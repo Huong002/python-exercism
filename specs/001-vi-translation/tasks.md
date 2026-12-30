@@ -80,8 +80,8 @@ description: "Danh sách tác vụ triển khai dịch python-exercism sang ti�
 - [X] T016 [US2] Chạy `translation/validate_exercism_vi.py` kiểm định toàn bộ 72 file `wave-2-concept-ex-docs` và cập nhật `Wave.status = completed` trong `translation/manifest.json`
 - [X] T017 [US2] Điều phối `wave-1-concepts-low` (**66 file `concepts/*/introduction.md`, 9 batch**) theo từng sub-wave 3–4 worker `Gemini Helium (Low)` (fallback `Gemini Hydrogen (Low)`), cập nhật `translation/manifest.json` và commit checkpoint sau mỗi sub-wave
 - [X] T018 [US2] Điều phối `wave-1-concepts-medium` (**66 file `concepts/*/about.md`, 10 batch**) theo từng sub-wave 3–4 worker `Gemini Helium (Medium)` (fallback `Gemini Hydrogen (Medium)`), tự động tạm dừng (`paused_quota`) nếu `/usage` cửa sổ 5 giờ đạt ngưỡng `75%` trong `translation/manifest.json`, và commit checkpoint sau mỗi sub-wave
-- [ ] T019 [US2] Thử lại các batch Tier A có trạng thái `failed` (nếu có) thông qua `translation/orchestrate_waves.py` với fallback `Gemini Hydrogen (Medium)` cho tới khi cả 212 file Tier A đạt `validated` trong `translation/manifest.json`
-- [ ] T020 [US2] Chạy tổng kiểm tra Tier A (`translation/validate_exercism_vi.py` trên đủ 212 file + xác nhận `git diff --name-only main -- '*.py'` rỗng) và tạo `git commit` cột mốc hoàn tất Tier A
+- [X] T019 [US2] Thử lại các batch Tier A có trạng thái `failed` (nếu có) thông qua `translation/orchestrate_waves.py` với fallback `Gemini Hydrogen (Medium)` cho tới khi cả 212 file Tier A đạt `validated` trong `translation/manifest.json`
+- [X] T020 [US2] Chạy tổng kiểm tra Tier A (`translation/validate_exercism_vi.py` trên đủ 212 file + xác nhận `git diff --name-only main -- '*.py'` rỗng) và tạo `git commit` cột mốc hoàn tất Tier A
 
 **Checkpoint**: Trọn bộ Syllabus 67 concepts + 21 concept exercises + tài liệu học viên đã Việt hoá sạch (Tier A hoàn tất)
 
