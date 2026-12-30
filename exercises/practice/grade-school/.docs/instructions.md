@@ -1,21 +1,21 @@
-# Instructions
+# Hướng dẫn
 
-Given students' names along with the grade they are in, create a roster for the school.
+Cho tên của các học sinh cùng với khối lớp mà các em đang học, hãy tạo danh sách lớp (roster) cho nhà trường.
 
-In the end, you should be able to:
+Cuối cùng, bạn sẽ có thể:
 
-- Add a student's name to the roster for a grade:
-  - "Add Jim to grade 2."
-  - "OK."
-- Get a list of all students enrolled in a grade:
-  - "Which students are in grade 2?"
-  - "We've only got Jim right now."
-- Get a sorted list of all students in all grades.
-  Grades should be sorted as 1, 2, 3, etc., and students within a grade should be sorted alphabetically by name.
-  - "Who is enrolled in school right now?"
-  - "Let me think.
-    We have Anna, Barb, and Charlie in grade 1, Alex, Peter, and Zoe in grade 2, and Jim in grade 5.
-    So the answer is: Anna, Barb, Charlie, Alex, Peter, Zoe, and Jim."
+- Thêm tên một học sinh vào danh sách của một khối lớp:
+  - "Thêm Jim vào lớp 2."
+  - "Được."
+- Lấy danh sách tất cả học sinh đã đăng ký trong một khối lớp:
+  - "Những học sinh nào đang học lớp 2?"
+  - "Hiện tại chúng ta chỉ có Jim."
+- Lấy danh sách đã sắp xếp của tất cả học sinh ở mọi khối lớp.
+  Các khối lớp cần được sắp xếp theo thứ tự 1, 2, 3, v.v., và học sinh trong mỗi khối lớp cần được sắp xếp theo thứ tự bảng chữ cái của tên.
+  - "Hiện tại có những ai đang theo học ở trường?"
+  - "Để tôi nghĩ xem.
+    Chúng ta có Anna, Barb và Charlie ở lớp 1, Alex, Peter và Zoe ở lớp 2, và Jim ở lớp 5.
+    Vậy câu trả lời là: Anna, Barb, Charlie, Alex, Peter, Zoe và Jim."
 
-Note that all our students only have one name (it's a small town, what do you want?), and each student cannot be added more than once to a grade or the roster.
-If a test attempts to add the same student more than once, your implementation should indicate that this is incorrect.
+Lưu ý rằng tất cả học sinh của chúng ta đều chỉ có một tên (thị trấn nhỏ mà, bạn mong đợi gì chứ?), và mỗi học sinh không thể được thêm nhiều hơn một lần vào một khối lớp hoặc vào danh sách chung.
+Nếu một bài kiểm thử cố gắng thêm cùng một học sinh nhiều hơn một lần, phần triển khai của bạn nên báo hiệu rằng điều này không hợp lệ.

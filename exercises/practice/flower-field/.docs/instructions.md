@@ -1,13 +1,14 @@
-# Instructions
+<a id="instructions"></a>
+# Hướng dẫn
 
-Your task is to add flower counts to empty squares in a completed Flower Field garden.
-The garden itself is a rectangle board composed of squares that are either empty (`' '`) or a flower (`'*'`).
+Nhiệm vụ của bạn là thêm số lượng hoa vào các ô trống trong một khu vườn Flower Field đã hoàn thành.
+Bản thân khu vườn là một bảng hình chữ nhật gồm các ô trống (`' '`) hoặc ô có hoa (`'*'`).
 
-For each empty square, count the number of flowers adjacent to it (horizontally, vertically, diagonally).
-If the empty square has no adjacent flowers, leave it empty.
-Otherwise replace it with the count of adjacent flowers.
+Với mỗi ô trống, hãy đếm số bông hoa nằm liền kề với nó (theo chiều ngang, dọc, chéo).
+Nếu ô trống không có bông hoa nào liền kề, hãy giữ nguyên ô trống đó.
+Ngược lại, hãy thay thế nó bằng số lượng hoa liền kề.
 
-For example, you may receive a 5 x 4 board like this (empty spaces are represented here with the '·' character for display on screen):
+Ví dụ, bạn có thể nhận được một bảng 5 x 4 như sau (các ô trống ở đây được biểu diễn bằng ký tự '·' để dễ hiển thị trên màn hình):
 
 ```text
 ·*·*·
@@ -16,7 +17,7 @@ For example, you may receive a 5 x 4 board like this (empty spaces are represent
 ·····
 ```
 
-Which your code should transform into this:
+Mã nguồn của bạn cần chuyển đổi bảng đó thành dạng này:
 
 ```text
 1*3*1

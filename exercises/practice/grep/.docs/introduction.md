@@ -1,5 +1,5 @@
-# Introduction
+# Giới thiệu
 
-You have taken a job at a local library helping organize their collection of old books.
-The student patrons are often hunting for half-remembered quotes to cite in their term papers.
-Rather than manually read every book from cover to cover, you decide to build a small tool to scan them, looking for these partial quotes.
+Bạn vừa nhận một công việc tại thư viện địa phương để giúp sắp xếp bộ sưu tập sách cũ của họ.
+Độc giả là sinh viên thường xuyên tìm kiếm những câu trích dẫn nhớ mang máng để trích dẫn trong bài tiểu luận.
+Thay vì tự tay đọc từng cuốn sách từ đầu đến cuối, bạn quyết định xây dựng một công cụ nhỏ để quét chúng, nhằm tìm ra những câu trích dẫn chưa trọn vẹn này.

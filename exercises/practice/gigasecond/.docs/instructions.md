@@ -1,8 +1,8 @@
-# Instructions
+# Hướng dẫn
 
-Your task is to determine the date and time one gigasecond after a certain date.
+Nhiệm vụ của bạn là xác định ngày và giờ sau một thời điểm cho trước đúng một gigasecond.
 
-A gigasecond is one thousand million seconds.
-That is a one with nine zeros after it.
+Một gigasecond là một nghìn triệu giây.
+Tức là số một có chín chữ số không theo sau.
 
-If you were born on _January 24th, 2015 at 22:00 (10:00:00pm)_, then you would be a gigasecond old on _October 2nd, 2046 at 23:46:40 (11:46:40pm)_.
+Nếu bạn sinh vào _ngày 24 tháng 1 năm 2015 lúc 22:00 (10:00:00pm)_, thì bạn sẽ tròn một gigasecond tuổi vào _ngày 2 tháng 10 năm 2046 lúc 23:46:40 (11:46:40pm)_.

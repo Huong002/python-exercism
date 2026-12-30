@@ -1,16 +1,16 @@
-# Instructions
+# Hướng dẫn
 
-Calculate the Hamming distance between two DNA strands.
+Hãy tính khoảng cách Hamming giữa hai chuỗi DNA.
 
-We read DNA using the letters C, A, G and T.
-Two strands might look like this:
+Chúng ta đọc DNA bằng các chữ cái C, A, G và T.
+Hai chuỗi có thể trông như thế này:
 
     GAGCCTACTAACGGGAT
     CATCGTAATGACGGCCT
     ^ ^ ^  ^ ^    ^^
 
-They have 7 differences, and therefore the Hamming distance is 7.
+Chúng có 7 điểm khác biệt, và do đó khoảng cách Hamming là 7.
 
-## Implementation notes
+## Ghi chú triển khai
 
-The Hamming distance is only defined for sequences of equal length, so an attempt to calculate it between sequences of different lengths should not work.
+Khoảng cách Hamming chỉ được định nghĩa cho các chuỗi có cùng độ dài, vì vậy mọi nỗ lực tính toán nó giữa các chuỗi có độ dài khác nhau đều không được phép thành công.

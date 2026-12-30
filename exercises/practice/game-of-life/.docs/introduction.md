@@ -1,9 +1,9 @@
-# Introduction
+# Giới thiệu
 
-[Conway's Game of Life][game-of-life] is a fascinating cellular automaton created by the British mathematician John Horton Conway in 1970.
+[Conway's Game of Life][game-of-life] là một ô-tô-mát tế bào (cellular automaton) thú vị do nhà toán học người Anh John Horton Conway sáng tạo vào năm 1970.
 
-The game consists of a two-dimensional grid of cells that can either be "alive" or "dead."
+Trò chơi gồm một lưới hai chiều các ô có thể ở trạng thái "sống" hoặc "chết".
 
-After each generation, the cells interact with their eight neighbors via a set of rules, which define the new generation.
+Sau mỗi thế hệ, các ô tương tác với tám ô lân cận của chúng thông qua một tập quy tắc để xác định thế hệ mới.
 
 [game-of-life]: https://en.wikipedia.org/wiki/Conway%27s_Game_of_Life

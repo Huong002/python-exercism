@@ -1,12 +1,13 @@
-# Instructions
+<a id="instructions"></a>
+# Hướng dẫn
 
-Generate the lyrics of the song 'I Know an Old Lady Who Swallowed a Fly'.
+Hãy tạo lời bài hát 'I Know an Old Lady Who Swallowed a Fly'.
 
-While you could copy/paste the lyrics, or read them from a file, this problem is much more interesting if you approach it algorithmically.
+Mặc dù bạn có thể sao chép/dán lời bài hát hoặc đọc chúng từ một tệp, bài toán này thú vị hơn nhiều nếu bạn tiếp cận theo hướng thuật toán.
 
-This is a [cumulative song][cumulative-song] of unknown origin.
+Đây là một [bài hát cộng dồn][cumulative-song] không rõ nguồn gốc.
 
-This is one of many common variants.
+Dưới đây là một trong nhiều biến thể phổ biến.
 
 ```text
 I know an old lady who swallowed a fly.

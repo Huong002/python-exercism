@@ -1,16 +1,16 @@
-# Instructions
+# Hướng dẫn
 
-The classical introductory exercise.
-Just say "Hello, World!".
+Đây là bài tập mở đầu kinh điển.
+Chỉ cần nói "Hello, World!".
 
-["Hello, World!"][hello-world] is the traditional first program for beginning programming in a new language or environment.
+["Hello, World!"][hello-world] là chương trình đầu tiên theo truyền thống dành cho người mới bắt đầu học một ngôn ngữ hoặc môi trường mới.
 
-The objectives are simple:
+Các mục tiêu rất đơn giản:
 
-- Modify the provided code so that it produces the string "Hello, World!".
-- Run the test suite and make sure that it succeeds.
-- Submit your solution and check it at the website.
+- Chỉnh sửa mã nguồn được cung cấp để nó tạo ra chuỗi "Hello, World!".
+- Chạy bộ kiểm thử và đảm bảo rằng nó thành công.
+- Nộp lời giải của bạn và kiểm tra nó trên trang web.
 
-If everything goes well, you will be ready to fetch your first real exercise.
+Nếu mọi thứ diễn ra suôn sẻ, bạn sẽ sẵn sàng lấy bài tập thực sự đầu tiên của mình.
 
 [hello-world]: https://en.wikipedia.org/wiki/%22Hello,_world!%22_program

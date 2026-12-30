@@ -1,16 +1,19 @@
-# Hints
+# Gợi ý
 
-## General
+## Chung
 
-- Your function should parse the passed-in [datetime object][datetime], add a gigasecond's worth of time to it, and then return the result.
+- Hàm của bạn nên phân tích [đối tượng datetime][datetime] được truyền vào, cộng thêm thời lượng tương ứng với một gigasecond, rồi trả về kết quả.
 
-- If you're having trouble, remember to take a look at the provided test cases under the Tests tab. These will help you figure out what the expected inputs and outputs of your function(s) should be.
+- Nếu gặp khó khăn, hãy nhớ xem các test case được cung cấp trong tab Tests.
+Chúng sẽ giúp bạn hình dung đầu vào và đầu ra mong đợi của hàm.
 
-- Most of the time, code is read rather than written, and a big number can be a challenge to read. Here are a couple of approaches to making big numbers in your code more readable:
+- Phần lớn thời gian, mã nguồn được đọc nhiều hơn là viết, và một con số lớn có thể gây khó đọc.
+Dưới đây là một vài cách giúp các con số lớn trong mã của bạn dễ đọc hơn:
 
-  - Using underscores (`_`) in numeric literals can help offset thousands, hundred-thousands, millions, etc. (_**ie:** `1_000_000` or `10_100_201_330` is far more readable than `1000000` or `10100201330`._) See [PEP-0515][underscores_notation] for more information.
+  - Dùng dấu gạch dưới (`_`) trong các literal số giúp tách hàng nghìn, hàng trăm nghìn, hàng triệu, v.v. (_**ví dụ:** `1_000_000` hay `10_100_201_330` dễ đọc hơn nhiều so với `1000000` hay `10100201330`._) Xem [PEP-0515][underscores_notation] để biết thêm thông tin.
 
-   - Scientific notation can be more compact and easier to scan when there are very large numbers (_**ie:** `1e6`, 1 is multiplied by 10 raised to the power of 6, which equals `1000000`_). For more information, see this reference on [scientific notation][scientific_notation].
+  - Ký hiệu khoa học có thể gọn gàng hơn và dễ lướt nhanh khi gặp các con số rất lớn (_**ví dụ:** `1e6`, tức 1 nhân với 10 mũ 6, bằng `1000000`_).
+Để biết thêm thông tin, hãy xem tài liệu tham khảo về [ký hiệu khoa học][scientific_notation].
 
 [datetime]: https://docs.python.org/3.9/library/datetime.html#datetime.datetime
 [scientific_notation]: https://python-reference.readthedocs.io/en/latest/docs/float/scientific.html

@@ -1,7 +1,8 @@
-# Introduction
+<a id="introduction"></a>
+# Giới thiệu
 
-[Flower Field][history] is a compassionate reimagining of the popular game Minesweeper.
-The object of the game is to find all the flowers in the garden using numeric hints that indicate how many flowers are directly adjacent (horizontally, vertically, diagonally) to a square.
-"Flower Field" shipped in regional versions of Microsoft Windows in Italy, Germany, South Korea, Japan and Taiwan.
+[Flower Field][history] là phiên bản giàu tính nhân văn được sáng tạo lại từ trò chơi Minesweeper nổi tiếng.
+Mục tiêu của trò chơi là tìm tất cả các bông hoa trong vườn bằng cách sử dụng các gợi ý dạng số cho biết có bao nhiêu bông hoa nằm liền kề trực tiếp (theo chiều ngang, dọc, chéo) với một ô.
+"Flower Field" được phát hành kèm theo các phiên bản khu vực của Microsoft Windows tại Ý, Đức, Hàn Quốc, Nhật Bản và Đài Loan.
 
 [history]: https://web.archive.org/web/20020409051321fw_/http://rcm.usr.dsi.unimi.it/rcmweb/fnm/

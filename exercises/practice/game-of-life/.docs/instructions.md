@@ -1,11 +1,11 @@
-# Instructions
+# Hướng dẫn
 
-After each generation, the cells interact with their eight neighbors, which are cells adjacent horizontally, vertically, or diagonally.
+Sau mỗi thế hệ, các ô (cell) tương tác với tám ô lân cận nằm kề theo chiều ngang, chiều dọc hoặc đường chéo.
 
-The following rules are applied to each cell:
+Các quy tắc sau được áp dụng cho từng ô:
 
-- Any live cell with two or three live neighbors lives on.
-- Any dead cell with exactly three live neighbors becomes a live cell.
-- All other cells die or stay dead.
+- Bất kỳ ô sống nào có hai hoặc ba ô lân cận còn sống sẽ tiếp tục sống.
+- Bất kỳ ô chết nào có đúng ba ô lân cận còn sống sẽ trở thành ô sống.
+- Tất cả các ô còn lại sẽ chết hoặc tiếp tục chết.
 
-Given a matrix of 1s and 0s (corresponding to live and dead cells), apply the rules to each cell, and return the next generation.
+Cho một ma trận gồm các số 1 và 0 (tương ứng với ô sống và ô chết), hãy áp dụng các quy tắc trên cho từng ô và trả về thế hệ tiếp theo.

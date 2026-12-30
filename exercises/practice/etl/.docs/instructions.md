@@ -1,27 +1,28 @@
-# Instructions
+<a id="instructions"></a>
+# Hướng dẫn
 
-Your task is to change the data format of letters and their point values in the game.
+Nhiệm vụ của bạn là thay đổi định dạng dữ liệu của các chữ cái và điểm số tương ứng trong trò chơi.
 
-Currently, letters are stored in groups based on their score, in a one-to-many mapping.
+Hiện tại, các chữ cái được lưu theo nhóm dựa trên điểm số, theo ánh xạ một-nhiều (*one-to-many mapping*).
 
-- 1 point: "A", "E", "I", "O", "U", "L", "N", "R", "S", "T",
-- 2 points: "D", "G",
-- 3 points: "B", "C", "M", "P",
-- 4 points: "F", "H", "V", "W", "Y",
-- 5 points: "K",
-- 8 points: "J", "X",
-- 10 points: "Q", "Z",
+- 1 điểm: "A", "E", "I", "O", "U", "L", "N", "R", "S", "T",
+- 2 điểm: "D", "G",
+- 3 điểm: "B", "C", "M", "P",
+- 4 điểm: "F", "H", "V", "W", "Y",
+- 5 điểm: "K",
+- 8 điểm: "J", "X",
+- 10 điểm: "Q", "Z",
 
-This needs to be changed to store each individual letter with its score in a one-to-one mapping.
+Cần thay đổi cấu trúc này để lưu từng chữ cái riêng lẻ kèm điểm số của nó theo ánh xạ một-một (*one-to-one mapping*).
 
-- "a" is worth 1 point.
-- "b" is worth 3 points.
-- "c" is worth 3 points.
-- "d" is worth 2 points.
-- etc.
+- "a" đáng giá 1 điểm.
+- "b" đáng giá 3 điểm.
+- "c" đáng giá 3 điểm.
+- "d" đáng giá 2 điểm.
+- v.v.
 
-As part of this change, the team has also decided to change the letters to be lower-case rather than upper-case.
+Là một phần của thay đổi này, nhóm cũng quyết định chuyển các chữ cái sang chữ thường thay vì chữ hoa.
 
 ~~~~exercism/note
-If you want to look at how the data was previously structured and how it needs to change, take a look at the examples in the test suite.
+Nếu bạn muốn xem dữ liệu trước đây có cấu trúc như thế nào và cần thay đổi ra sao, hãy xem các ví dụ trong bộ test.
 ~~~~

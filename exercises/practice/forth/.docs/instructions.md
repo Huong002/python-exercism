@@ -1,23 +1,22 @@
-# Instructions
+# Hướng dẫn
 
-Implement an evaluator for a very simple subset of Forth.
+Hãy cài đặt một bộ đánh giá (evaluator) cho một tập con rất đơn giản của Forth.
 
-[Forth][forth]
-is a stack-based programming language.
-Implement a very basic evaluator for a small subset of Forth.
+[Forth][forth] là một ngôn ngữ lập trình dựa trên stack.
+Hãy cài đặt một bộ đánh giá rất cơ bản cho một tập con nhỏ của Forth.
 
-Your evaluator has to support the following words:
+Bộ đánh giá của bạn phải hỗ trợ các từ (word) sau:
 
-- `+`, `-`, `*`, `/` (integer arithmetic)
-- `DUP`, `DROP`, `SWAP`, `OVER` (stack manipulation)
+- `+`, `-`, `*`, `/` (số học số nguyên)
+- `DUP`, `DROP`, `SWAP`, `OVER` (thao tác với stack)
 
-Your evaluator also has to support defining new words using the customary syntax: `: word-name definition ;`.
+Bộ đánh giá của bạn cũng phải hỗ trợ định nghĩa các từ mới bằng cú pháp thông thường: `: word-name definition ;`.
 
-To keep things simple the only data type you need to support is signed integers of at least 16 bits size.
+Để đơn giản, kiểu dữ liệu (*data type*) duy nhất bạn cần hỗ trợ là số nguyên có dấu kích thước ít nhất 16 bit.
 
-You should use the following rules for the syntax: a number is a sequence of one or more (ASCII) digits, a word is a sequence of one or more letters, digits, symbols or punctuation that is not a number.
-(Forth probably uses slightly different rules, but this is close enough.)
+Bạn nên dùng các quy tắc cú pháp sau: một số là một dãy gồm một hoặc nhiều chữ số (ASCII), còn một từ là một dãy gồm một hoặc nhiều chữ cái, chữ số, ký hiệu hoặc dấu câu không phải là số.
+(Forth có thể dùng các quy tắc hơi khác, nhưng như vậy là đủ gần đúng.)
 
-Words are case-insensitive.
+Các từ không phân biệt chữ hoa chữ thường.
 
 [forth]: https://en.wikipedia.org/wiki/Forth_%28programming_language%29

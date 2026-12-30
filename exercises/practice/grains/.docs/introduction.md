@@ -1,6 +1,6 @@
-# Introduction
+# Giới thiệu
 
-There once was a wise servant who saved the life of a prince.
-The king promised to pay whatever the servant could dream up.
-Knowing that the king loved chess, the servant told the king he would like to have grains of wheat.
-One grain on the first square of a chessboard, with the number of grains doubling on each successive square.
+Ngày xửa ngày xưa có một người hầu thông thái đã cứu mạng một vị hoàng tử.
+Nhà vua hứa sẽ ban thưởng bất cứ thứ gì người hầu có thể nghĩ ra.
+Biết nhà vua rất mê cờ vua, người hầu thưa rằng ông muốn được ban thưởng các hạt lúa mì.
+Một hạt ở ô đầu tiên của bàn cờ vua, và số hạt tăng gấp đôi ở mỗi ô tiếp theo.

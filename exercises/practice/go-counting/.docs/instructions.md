@@ -1,18 +1,18 @@
-# Instructions
+# Hướng dẫn
 
-Count the scored points on a Go board.
+Đếm số điểm ghi được trên một bàn cờ vây (Go).
 
-In the game of go (also known as baduk, igo, cờ vây and wéiqí) points are gained by completely encircling empty intersections with your stones.
-The encircled intersections of a player are known as its territory.
+Trong trò chơi cờ vây (còn gọi là baduk, igo, Go và wéiqí), người chơi ghi điểm bằng cách bao vây hoàn toàn các giao điểm trống bằng quân cờ của mình.
+Các giao điểm bị bao vây của một người chơi được gọi là lãnh thổ (territory) của họ.
 
-Calculate the territory of each player.
-You may assume that any stones that have been stranded in enemy territory have already been taken off the board.
+Hãy tính lãnh thổ của mỗi người chơi.
+Bạn có thể giả định rằng mọi quân cờ bị mắc kẹt trong lãnh thổ đối phương đều đã được nhấc khỏi bàn cờ.
 
-Determine the territory which includes a specified coordinate.
+Hãy xác định lãnh thổ chứa một toạ độ cho trước.
 
-Multiple empty intersections may be encircled at once and for encircling only horizontal and vertical neighbors count.
-In the following diagram the stones which matter are marked "O" and the stones that don't are marked "I" (ignored).
-Empty spaces represent empty intersections.
+Nhiều giao điểm trống có thể được bao vây cùng một lúc, và khi xét việc bao vây thì chỉ tính các giao điểm lân cận theo chiều ngang và chiều dọc.
+Trong sơ đồ dưới đây, các quân cờ có ý nghĩa được đánh dấu "O" và các quân cờ không có ý nghĩa được đánh dấu "I" (bỏ qua).
+Khoảng trắng biểu diễn các giao điểm trống.
 
 ```text
 +----+
@@ -23,9 +23,9 @@ Empty spaces represent empty intersections.
 +----+
 ```
 
-To be more precise an empty intersection is part of a player's territory if all of its neighbors are either stones of that player or empty intersections that are part of that player's territory.
+Chính xác hơn, một giao điểm trống thuộc lãnh thổ của một người chơi nếu tất cả các giao điểm lân cận của nó đều là quân cờ của người chơi đó hoặc là giao điểm trống thuộc lãnh thổ của người chơi đó.
 
-For more information see [Wikipedia][go-wikipedia] or [Sensei's Library][go-sensei].
+Để biết thêm thông tin, xem [Wikipedia][go-wikipedia] hoặc [Sensei's Library][go-sensei].
 
 [go-wikipedia]: https://en.wikipedia.org/wiki/Go_%28game%29
 [go-sensei]: https://senseis.xmp.net/

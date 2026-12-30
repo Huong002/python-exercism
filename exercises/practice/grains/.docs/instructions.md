@@ -1,11 +1,11 @@
-# Instructions
+# Hướng dẫn
 
-Calculate the number of grains of wheat on a chessboard.
+Tính số hạt lúa mì trên một bàn cờ vua.
 
-A chessboard has 64 squares.
-Square 1 has one grain, square 2 has two grains, square 3 has four grains, and so on, doubling each time.
+Một bàn cờ vua có 64 ô.
+Ô số 1 có một hạt, ô số 2 có hai hạt, ô số 3 có bốn hạt, và cứ tiếp tục như vậy, mỗi lần tăng gấp đôi.
 
-Write code that calculates:
+Hãy viết mã tính:
 
-- the number of grains on a given square
-- the total number of grains on the chessboard
+- số hạt trên một ô cho trước
+- tổng số hạt trên toàn bộ bàn cờ vua

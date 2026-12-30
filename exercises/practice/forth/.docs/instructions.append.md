@@ -1,14 +1,18 @@
-# Instructions append
+# Phụ lục hướng dẫn
 
-## Customizing and Raising Exceptions
+## Tuỳ chỉnh và raise ngoại lệ
 
-Sometimes it is necessary to both [customize](https://docs.python.org/3/tutorial/errors.html#user-defined-exceptions) and [`raise`](https://docs.python.org/3/tutorial/errors.html#raising-exceptions) exceptions in your code. When you do this, you should always include a **meaningful error message** to indicate what the source of the error is. This makes your code more readable and helps significantly with debugging. 
+Đôi khi trong mã nguồn, bạn cần đồng thời [tuỳ chỉnh](https://docs.python.org/3/tutorial/errors.html#user-defined-exceptions) và [`raise`](https://docs.python.org/3/tutorial/errors.html#raising-exceptions) các ngoại lệ (*exception*).
+Khi làm vậy, bạn nên luôn kèm theo một **thông báo lỗi có ý nghĩa** để chỉ rõ nguyên nhân gây lỗi.
+Điều này giúp mã nguồn dễ đọc hơn và hỗ trợ rất nhiều cho việc debug.
 
-Custom exceptions can be created through new exception classes (see [`classes`](https://docs.python.org/3/tutorial/classes.html#tut-classes) for more detail.) that are typically subclasses of [`Exception`](https://docs.python.org/3/library/exceptions.html#Exception).
+Bạn có thể tạo ngoại lệ tuỳ chỉnh thông qua các lớp ngoại lệ mới (xem [`classes`](https://docs.python.org/3/tutorial/classes.html#tut-classes) để biết thêm chi tiết) thường là lớp con của [`Exception`](https://docs.python.org/3/library/exceptions.html#Exception).
 
-For situations where you know the error source will be a derivative of a certain exception type, you can choose to inherit from one of the [`built in error types`](https://docs.python.org/3/library/exceptions.html#base-classes) under the _Exception_ class. When raising the error, you should still include a meaningful message.
+Trong những tình huống bạn biết rõ nguồn lỗi xuất phát từ một loại ngoại lệ cụ thể, bạn có thể chọn thừa kế (*inheritance*) từ một trong các [`built in error types`](https://docs.python.org/3/library/exceptions.html#base-classes) nằm dưới lớp _Exception_.
+Khi raise lỗi, bạn vẫn nên kèm theo một thông báo có ý nghĩa.
 
-This particular exercise requires that you create a _custom exception_ to be [raised](https://docs.python.org/3/reference/simple_stmts.html#the-raise-statement)/"thrown" when the stack is not sufficiently filled. The tests will only pass if you customize an appropriate exception, `raise` that exception, and include appropriate error messages.
+Bài tập này yêu cầu bạn tạo một _ngoại lệ tuỳ chỉnh_ để được [raise](https://docs.python.org/3/reference/simple_stmts.html#the-raise-statement)/"ném ra" khi stack chưa đủ phần tử.
+Các bài kiểm thử chỉ vượt qua nếu bạn tuỳ chỉnh đúng ngoại lệ phù hợp, `raise` ngoại lệ đó và kèm theo thông báo lỗi thích hợp.
 
 
 ```python
@@ -25,8 +29,8 @@ class StackUnderflowError(Exception):
 raise StackUnderflowError("Insufficient number of items in stack")
 ```
 
-Additionally, this exercise requires that you raise several `built-in exceptions` with error messages.
-To raise a `built-in exception` with a message, write the message as an argument to the `exception` type:
+Ngoài ra, bài tập này còn yêu cầu bạn raise một số `built-in exceptions` kèm theo thông báo lỗi.
+Để raise một `built-in exception` kèm thông báo, hãy viết thông báo đó như một đối số (*argument*) truyền vào kiểu `exception`:
 
 ```python
 # an example when division by zero is attempted.
