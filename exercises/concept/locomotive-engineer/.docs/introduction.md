@@ -1,19 +1,20 @@
-# Unpacking and Multiple Assignment
+# Unpacking và gán nhiều giá trị
 
-Unpacking refers to the act of extracting the elements of a collection, such as a `list`, `tuple`, or `dict`, using iteration.
-Unpacked values can then be assigned to variables within the same statement, which is commonly referred to as [Multiple assignment][multiple assignment].
+Unpacking là thao tác trích xuất các phần tử từ một tập hợp dữ liệu, chẳng hạn như `list`, `tuple` hoặc `dict`, thông qua việc duyệt qua các phần tử đó.
+Các giá trị đã được unpack sau đó có thể được gán cho các biến trong cùng một câu lệnh (*statement*), thường được gọi là [gán nhiều giá trị (*multiple assignment*)][multiple assignment].
 
-The special operators `*` and `**` are often used in unpacking contexts and with multiple assignment.
+Hai toán tử đặc biệt `*` và `**` thường được dùng trong ngữ cảnh unpacking và khi gán nhiều giá trị.
 
 ~~~~exercism/caution
-`*<variable_name>` and `**<variable_name>` should not be confused with `*` and `**`. While `*` and `**` are used for multiplication and exponentiation respectively, `*<variable_name>` and `**<variable_name>` are used as packing and unpacking operators.
+Không nên nhầm lẫn `*<variable_name>` và `**<variable_name>` với `*` và `**`.
+Trong khi `*` và `**` lần lượt được dùng cho phép nhân và phép lũy thừa, `*<variable_name>` và `**<variable_name>` lại được dùng làm toán tử packing và unpacking.
 ~~~~
 
 
-## Multiple assignment
+## Gán nhiều giá trị
 
-In multiple assignment, the number of variables on the left side of the assignment operator (`=`) must match the number of values on the right side.
-To separate the values, use a comma `,`:
+Khi gán nhiều giá trị, số lượng biến ở vế trái của toán tử gán (`=`) phải khớp với số lượng giá trị ở vế phải.
+Để phân tách các giá trị, bạn dùng dấu phẩy `,`:
 
 ```python
 >>> a, b = 1, 2
@@ -21,7 +22,7 @@ To separate the values, use a comma `,`:
 1
 ```
 
-If the multiple assignment gets an incorrect number of variables for the values given, a `ValueError` will be thrown:
+Nếu số lượng biến không khớp với số giá trị được cung cấp, Python sẽ phát sinh lỗi `ValueError`:
 
 ```python
 >>> x, y, z = 1, 2
@@ -29,7 +30,7 @@ If the multiple assignment gets an incorrect number of variables for the values 
 ValueError: too many values to unpack (expected 3, got 2)
 ```
 
-Multiple assignment is not limited to one data type:
+Gán nhiều giá trị không bị giới hạn trong một kiểu dữ liệu (*data type*) duy nhất:
 
 ```python
 >>> x, y, z = 1, "Hello", True
@@ -43,9 +44,9 @@ Multiple assignment is not limited to one data type:
 True
 ```
 
-Multiple assignment can be used to swap elements in `lists`.
-This practice is pretty common in [sorting algorithms][sorting algorithms].
-For example:
+Bạn có thể dùng gán nhiều giá trị để hoán đổi các phần tử trong `lists`.
+Cách làm này khá phổ biến trong các [thuật toán sắp xếp][sorting algorithms].
+Ví dụ:
 
 ```python
 >>> numbers = [1, 2]
@@ -54,17 +55,17 @@ For example:
 [2, 1]
 ```
 
-Since `tuples` are immutable, you can't swap elements in a `tuple`.
+Vì `tuples` là kiểu bất biến (*immutable*), bạn không thể hoán đổi phần tử trong một `tuple`.
 
 
 ## Unpacking
 
 ~~~~exercism/note
-The examples below use `lists` but the same concepts apply to `tuples`.
+Các ví dụ bên dưới sử dụng `lists`, nhưng cùng khái niệm này cũng áp dụng cho `tuples`.
 ~~~~
 
-In Python, it is possible to [unpack the elements of `list`/`tuple`/`dictionary`][unpacking] into distinct variables.
-Since values appear within `lists`/`tuples` in a specific order, they are unpacked into variables in the same order:
+Trong Python, bạn có thể [unpack các phần tử của `list`/`tuple`/`dictionary`][unpacking] vào các biến riêng biệt.
+Do các giá trị nằm trong `lists`/`tuples` theo một thứ tự cụ thể, chúng sẽ được unpack vào các biến theo đúng thứ tự đó:
 
 ```python
 >>> fruits = ["apple", "banana", "cherry"]
@@ -73,7 +74,7 @@ Since values appear within `lists`/`tuples` in a specific order, they are unpack
 "apple"
 ```
 
-If there are values that are not needed then you can use `_` to flag them:
+Nếu có những giá trị không cần dùng tới, bạn có thể dùng `_` để đánh dấu bỏ qua:
 
 ```python
 >>> fruits = ["apple", "banana", "cherry"]
@@ -83,9 +84,9 @@ If there are values that are not needed then you can use `_` to flag them:
 ```
 
 
-### Deep unpacking
+### Unpacking lồng nhau (deep unpacking)
 
-Unpacking and assigning values from a `list`/`tuple` enclosed inside a `list` or `tuple` (_also known as nested lists/tuples_) works in the same way a shallow unpacking does — but often needs qualifiers to clarify the context or position:
+Việc unpack và gán giá trị từ một `list`/`tuple` nằm bên trong một `list` hoặc `tuple` khác (_còn gọi là lists/tuples lồng nhau_) hoạt động tương tự như unpacking thông thường, nhưng thường cần chỉ định rõ cấu trúc để làm rõ ngữ cảnh hoặc vị trí:
 
 ```python
 >>> fruits_vegetables = [["apple", "banana"], ["carrot", "potato"]]
@@ -97,7 +98,7 @@ Unpacking and assigning values from a `list`/`tuple` enclosed inside a `list` or
 "potato"
 ```
 
-You can also deeply unpack just a portion of a nested `list`/`tuple`:
+Bạn cũng có thể chỉ unpack sâu một phần của `list`/`tuple` lồng nhau:
 
 ```python
 >>> fruits_vegetables = [["apple", "banana"], ["carrot", "potato"]]
@@ -109,7 +110,7 @@ You can also deeply unpack just a portion of a nested `list`/`tuple`:
 "carrot"
 ```
 
-If the unpacking has variables with incorrect placement and/or an incorrect number of values, you will get a `ValueError`:
+Nếu vị trí biến và/hoặc số lượng giá trị khi unpacking không khớp, bạn sẽ nhận được `ValueError`:
 
 ```python
 >>> fruits_vegetables = [["apple", "banana"], ["carrot", "potato"]]
@@ -118,11 +119,11 @@ If the unpacking has variables with incorrect placement and/or an incorrect numb
 ValueError: too many values to unpack (expected 1)
 ```
 
-### Unpacking a list/tuple with `*`
+### Unpacking một list/tuple với `*`
 
-When [unpacking a `list`/`tuple`][packing and unpacking] you can use the `*` operator to capture the "leftover" values.
-This is clearer than slicing the `list`/`tuple` (_which in some situations is less readable_).
-For example, the first element can be extracted and then the remaining values can be placed into a new `list` without the first element:
+Khi [unpack một `list`/`tuple`][packing and unpacking], bạn có thể dùng toán tử `*` để thu thập các giá trị "còn dư".
+Cách này rõ ràng hơn so với slicing `list`/`tuple` (_vốn trong một số tình huống sẽ khó đọc hơn_).
+Ví dụ, bạn có thể trích xuất phần tử đầu tiên rồi đưa tất cả các giá trị còn lại vào một `list` mới:
 
 ```python
 >>> fruits = ["apple", "banana", "cherry", "orange", "kiwi", "melon", "mango"]
@@ -134,7 +135,7 @@ For example, the first element can be extracted and then the remaining values ca
 ["banana", "cherry", "orange", "kiwi", "melon", "mango"]
 ```
 
-We can also extract the values at the beginning and end of the `list` while grouping all the values in the middle:
+Chúng ta cũng có thể lấy các giá trị ở đầu và cuối `list`, đồng thời gom tất cả các giá trị ở giữa:
 
 ```python
 >>> fruits = ["apple", "banana", "cherry", "orange", "kiwi", "melon", "mango"]
@@ -146,7 +147,7 @@ We can also extract the values at the beginning and end of the `list` while grou
 ["banana", "cherry", "orange", "kiwi"]
 ```
 
-We can also use `*` in deep unpacking:
+Chúng ta cũng có thể dùng `*` trong unpacking lồng nhau:
 
 ```python
 >>> fruits_vegetables = [["apple", "banana", "melon"], ["carrot", "potato", "tomato"]]
@@ -158,11 +159,11 @@ We can also use `*` in deep unpacking:
 ["banana", "melon"]
 ```
 
-### Unpacking a dictionary
+### Unpacking một dictionary
 
-[Unpacking a dictionary][packing and unpacking] is a bit different from unpacking a `list`/`tuple`.
-Iteration over dictionaries defaults to the **keys**.
-So when unpacking a `dict`, you can only unpack the **keys** and not the **values**:
+[Unpacking một dictionary][packing and unpacking] khác một chút so với unpacking một `list`/`tuple`.
+Khi duyệt qua dictionary, Python mặc định duyệt theo **khóa** (keys).
+Vì vậy khi unpack một `dict`, bạn chỉ unpack được các **khóa** chứ không phải **giá trị**:
 
 ```python
 >>> fruits_inventory = {"apple": 6, "banana": 2, "cherry": 3}
@@ -171,7 +172,7 @@ So when unpacking a `dict`, you can only unpack the **keys** and not the **value
 "apple"
 ```
 
-If you want to unpack the values then you can use the `<dict>.values()` method:
+Nếu muốn unpack các giá trị, bạn có thể dùng method `<dict>.values()`:
 
 ```python
 >>> fruits_inventory = {"apple": 6, "banana": 2, "cherry": 3}
@@ -180,9 +181,9 @@ If you want to unpack the values then you can use the `<dict>.values()` method:
 6
 ```
 
-If both **keys** and **values** are needed, use the [`<dict>.items()`][items] method.
-`<dict>.items()` generates an [iterable view][view-objects] containing **key-value** pairs.
-These can be unpacked into a `tuple`:
+Nếu cần cả **khóa** lẫn **giá trị**, hãy dùng method [`<dict>.items()`][items].
+`<dict>.items()` trả về một [view khả lặp][view-objects] chứa các cặp **khóa-giá trị**.
+Các cặp này có thể được unpack vào một `tuple`:
 
 ```python
 >>> fruits_inventory = {"apple": 6, "banana": 2, "cherry": 3}
@@ -193,14 +194,14 @@ These can be unpacked into a `tuple`:
 
 ## Packing
 
-[Packing][packing and unpacking] is the ability to group multiple values into one `list` that is assigned to a variable.
-This is useful when you want to _unpack_ values, make changes, and then _pack_ the results back into a variable.
-It also makes it possible to perform merges on 2 or more `lists`/`tuples`/`dicts`.
+[Packing][packing and unpacking] là khả năng gom nhiều giá trị vào một `list` và gán cho một biến.
+Điều này hữu ích khi bạn muốn _unpack_ các giá trị, chỉnh sửa chúng, rồi _pack_ kết quả trở lại vào một biến.
+Nó cũng giúp bạn dễ dàng thực hiện thao tác merge trên 2 hoặc nhiều `lists`/`tuples`/`dicts`.
 
-### Packing a list/tuple with `*`
+### Packing một list/tuple với `*`
 
-Packing a `list`/`tuple` can be done using the `*` operator.
-This will pack all the values into a `list`/`tuple`.
+Bạn có thể thực hiện packing một `list`/`tuple` bằng toán tử `*`.
+Thao tác này sẽ gom tất cả các giá trị vào một `list`/`tuple`.
 
 ```python
 >>> fruits = ("apple", "banana", "cherry")
@@ -220,13 +221,13 @@ This will pack all the values into a `list`/`tuple`.
 ['apple', 'banana', 'cherry', 'orange', 'kiwi', 'melon', 'mango']
 ```
 
-For more background on using `*` on the left-hand side, see [PEP 3132][pep-3132].
+Để tìm hiểu thêm về cách dùng `*` ở vế trái, hãy xem [PEP 3132][pep-3132].
 
 
-### Packing a dictionary with `**`
+### Packing một dictionary với `**`
 
-Packing a dictionary is done by using the `**` operator.
-This will pack all **key**-**value** pairs from one dictionary into another dictionary, or combine two dictionaries together.
+Packing một dictionary được thực hiện bằng toán tử `**`.
+Toán tử này sẽ gom tất cả các cặp **khóa**-**giá trị** từ một dictionary vào dictionary khác, hoặc kết hợp hai dictionary lại với nhau.
 
 ```python
 >>> fruits_inventory = {"apple": 6, "banana": 2, "cherry": 3}
@@ -240,15 +241,14 @@ This will pack all **key**-**value** pairs from one dictionary into another dict
 {"apple": 6, "banana": 2, "cherry": 3, "orange": 4, "kiwi": 1, "melon": 2, "mango": 3}
 ```
 
-## Usage of `*` and `**` with functions
+## Sử dụng `*` và `**` với hàm
 
-### Packing with function parameters
+### Packing với tham số hàm
 
-When you create a function that accepts an arbitrary number of arguments, you can use [`*args` or `**kwargs`][args and kwargs] in the function definition.
-`*args` is used to pack an arbitrary number of positional (_non-keyword_) arguments as a `tuple` and
-`**kwargs` is used to pack an arbitrary number of keyword arguments as a dictionary.
+Khi tạo một hàm nhận số lượng đối số (*argument*) tùy ý, bạn có thể dùng [`*args` hoặc `**kwargs`][args and kwargs] trong phần định nghĩa hàm.
+`*args` được dùng để gom số lượng tùy ý các đối số theo vị trí (_không có từ khóa_) thành một `tuple`, còn `**kwargs` được dùng để gom số lượng tùy ý các đối số theo từ khóa thành một dictionary.
 
-Usage of `*args`:
+Cách dùng `*args`:
 
 ```python
 # This function is defined to take any number of positional arguments
@@ -268,7 +268,7 @@ Usage of `*args`:
 (1, 2, 3, "Hello", "Mars")
 ```
 
-Usage of `**kwargs`:
+Cách dùng `**kwargs`:
 
 ```python
 # This function is defined to take any number of keyword arguments
@@ -282,7 +282,7 @@ Usage of `**kwargs`:
 {"a": 1, "b": 2, "c": 3}
 ```
 
-`*args` and `**kwargs` can also be used in combination with one another:
+`*args` và `**kwargs` cũng có thể dùng kết hợp với nhau:
 
 ```python
 >>> def my_function(*args, **kwargs):
@@ -297,15 +297,15 @@ b = 2
 c = 3
 ```
 
-You can also write parameters before `*args` to allow for specific positional arguments.
-Individual keyword arguments then have to appear before `**kwargs`.
+Bạn cũng có thể viết thêm các tham số (*parameter*) trước `*args` để nhận những đối số theo vị trí cụ thể.
+Các đối số theo từ khóa riêng lẻ khi đó phải đứng trước `**kwargs`.
 
 ~~~~exercism/caution
-[Arguments have to be structured](https://www.python-engineer.com/courses/advancedpython/18-function-arguments/) like this:
+[Các đối số phải được sắp xếp theo thứ tự](https://www.python-engineer.com/courses/advancedpython/18-function-arguments/) như sau:
 
 `def my_function(<positional_args>, *args, <key-word_args>, **kwargs)`
 
-If you don't follow this order then you will get an error.
+Nếu không tuân theo thứ tự này, bạn sẽ gặp lỗi.
 ~~~~
 
 ```python
@@ -320,7 +320,7 @@ If you don't follow this order then you will get an error.
 (3, 4, 5)
 ```
 
-Writing arguments in an incorrect order will result in an error:
+Viết sai thứ tự đối số sẽ dẫn đến lỗi:
 
 ```python
 >>>def my_function(*args, a, b):
@@ -333,10 +333,10 @@ Traceback (most recent call last):
 TypeError: my_function() missing 2 required keyword-only arguments: 'a' and 'b'
 ```
 
-### Unpacking into function calls
+### Unpacking khi gọi hàm
 
-You can use `*` to unpack a `list`/`tuple` of arguments into a function call.
-This is very useful for functions that don't accept an `iterable`:
+Bạn có thể dùng `*` để unpack một `list`/`tuple` chứa các đối số vào lời gọi hàm.
+Điều này rất hữu ích với những hàm không nhận trực tiếp một `iterable`:
 
 ```python
 >>> def my_function(a, b, c):
@@ -351,8 +351,8 @@ numbers = [1, 2, 3]
 1
 ```
 
-Using `*` unpacking with the [`zip()` built-in][zip] is another common use case.
-The `zip()` function takes multiple iterables and returns a `list` of `tuples` with the values from each `iterable` grouped:
+Dùng `*` để unpack với [hàm dựng sẵn `zip()`][zip] cũng là một trường hợp rất phổ biến.
+Hàm `zip()` nhận nhiều đối tượng khả lặp và trả về một `list` các `tuples` gom nhóm các giá trị tương ứng từ mỗi đối tượng `iterable`:
 
 ```python
 >>> values = (['x', 'y', 'z'], [1, 2, 3], [True, False, True])

@@ -1,35 +1,35 @@
 # Sets
 
 
-A [set][type-set] is a _mutable_ and _unordered_ collection of [_hashable_][hashable] objects.
-Set members must be distinct — duplicate items are not allowed.
-They can hold multiple different data types and even nested structures like a `tuple` of `tuples` — as long as all elements can be _hashed_.
-Sets also come in an immutable [`frozensets`][type-frozenset] flavor.
+Một [`set`][type-set] là một tập hợp khả biến (*mutable*) và _không có thứ tự_ gồm các đối tượng [`hashable`][hashable].
+Các phần tử của `set` phải phân biệt — không cho phép phần tử trùng lặp.
+`set` có thể chứa nhiều kiểu dữ liệu (*data type*) khác nhau và thậm chí cả cấu trúc lồng nhau như một `tuple` gồm các `tuples` — miễn là mọi phần tử đều `hashable`.
+Ngoài ra, `set` còn có phiên bản bất biến (*immutable*) là [`frozensets`][type-frozenset].
 
-Sets are most commonly used to quickly remove duplicates from other data structures or item groupings.
-They are also used for efficient comparisons when sequencing and duplicate tracking are not needed.
+`set` thường được dùng nhất để loại bỏ nhanh các phần tử trùng lặp khỏi cấu trúc dữ liệu khác hoặc các nhóm phần tử.
+Chúng cũng được dùng để so sánh hiệu quả khi không cần giữ thứ tự hay theo dõi phần tử trùng lặp.
 
-Like other collection types (_dictionaries, lists, tuples_), `sets` support:
-- Iteration via `for item in <set>`
-- Membership checking via `in` and `not in`,
-- Length calculation through `len()`, and
-- Shallow copies through `copy()`
+Giống như các kiểu tập hợp khác (_`dict`, `list`, `tuple`_), `sets` hỗ trợ:
+- Lặp bằng `for item in <set>`
+- Kiểm tra thành viên bằng `in` và `not in`
+- Tính độ dài bằng `len()`
+- Sao chép nông (*shallow copy*) bằng `copy()`
 
-`sets` do not support:
-- Indexing of any kind
-- Ordering via sorting or insertion
-- Slicing
-- Concatenation via `+`
-
-
-Checking membership in a `set` has constant time complexity (on average) versus checking membership in a `list` or `string`, where the time complexity grows as the length of the data increases.
-Methods such as `<set>.union()`, `<set>.intersection()`, or `<set>.difference()` also have constant time complexity (on average).
+`sets` không hỗ trợ:
+- `indexing` dưới mọi hình thức
+- Sắp xếp thứ tự bằng cách sort hoặc chèn phần tử
+- `slicing`
+- Nối bằng `+`
 
 
-## Set Literals
+Việc kiểm tra phần tử có thuộc `set` hay không có độ phức tạp thời gian hằng số (trung bình), so với `list` hoặc `string` nơi độ phức tạp tăng dần theo độ dài dữ liệu.
+Các `method` như `<set>.union()`, `<set>.intersection()`, hoặc `<set>.difference()` cũng có độ phức tạp thời gian hằng số (trung bình).
 
-A `set` can be directly entered as a _set literal_ with curly `{}` brackets and commas between elements.
-Duplicates are silently omitted:
+
+## Literal của `set`
+
+Bạn có thể tạo trực tiếp một `set` dưới dạng _set literal_ bằng cặp dấu ngoặc nhọn `{}` và dấu phẩy giữa các phần tử.
+Các phần tử trùng lặp sẽ tự động bị bỏ qua:
 
 ```python
 >>> one_element = {'➕'}
@@ -44,14 +44,14 @@ Duplicates are silently omitted:
 {'こんにちは！', '¡Hola!', 'Hello!', 'Привіт!'}
 ```
 
-Set literals use the same curly braces as `dict` literals, which means you need to use `set()` to create an empty `set`.
+Literal của `set` dùng chung dấu ngoặc nhọn với literal của `dict`, nên bạn phải dùng `set()` để tạo một `set` rỗng.
 
 
-## The Set Constructor
+## Hàm tạo `set()`
 
-`set()` (_the constructor for the `set` class_) can be used with any `iterable` passed as an argument.
-Elements of the `iterable` are cycled through and added to the `set` individually.
-Element order is not preserved and duplicates are silently omitted:
+`set()` (_hàm tạo của lớp `set`_) có thể nhận bất kỳ đối tượng khả lặp (`iterable`) nào làm đối số (*argument*).
+Các phần tử của `iterable` sẽ được duyệt qua và thêm từng cái một vào `set`.
+Thứ tự phần tử không được giữ nguyên và các phần tử trùng lặp sẽ tự động bị bỏ qua:
 
 ```python
 # To create an empty set, the constructor must be used.
@@ -71,9 +71,9 @@ set()
 {2, 3, 5, 7, 11, 13}
 ```
 
-### Gotchas when Creating Sets
+### Lưu ý dễ nhầm khi tạo `set`
 
-Due to its "unpacking" behavior, using `set()` with a string might be surprising:
+Do hành vi `unpacking`, việc dùng `set()` với một chuỗi có thể cho kết quả bất ngờ:
 
 ```python
 # String elements (Unicode code points) are 
@@ -87,7 +87,7 @@ Due to its "unpacking" behavior, using `set()` with a string might be surprising
 {'अ', 'भ', 'य', 'स', 'ा', '्'}
 ```
 
-Sets can hold different datatypes and _nested_ datatypes, but all `set` elements must be _hashable_:
+`set` có thể chứa nhiều kiểu dữ liệu khác nhau và kiểu dữ liệu _lồng nhau_, nhưng mọi phần tử của `set` đều phải là `hashable`:
 
 ```python
 # Attempting to use a list for a set member throws a TypeError
@@ -111,19 +111,19 @@ TypeError: unhashable type: 'set'
 ```
 
 
-## Working with Sets
+## Làm việc với `set`
 
-Sets have methods that generally mimic [mathematical set operations][mathematical-sets].
-Most (_not all_) of these methods have an [operator][operator] equivalent.
-Methods generally take any `iterable` as an argument, while operators require that both sides of the operation are `sets` or `frozensets`.
+`set` có các `method` mô phỏng [các phép toán tập hợp trong toán học][mathematical-sets].
+Hầu hết (_không phải tất cả_) các `method` này đều có [toán tử][operator] tương ứng.
+Các `method` thường nhận bất kỳ `iterable` nào làm đối số, trong khi toán tử yêu cầu cả hai vế của phép toán đều là `sets` hoặc `frozensets`.
 
 
-### Disjoint Sets
+### Tập hợp rời nhau (Disjoint Sets)
 
-The `<set>.isdisjoint(<other_collection>)` method is used to test if a `sets` elements have any overlap with the elements of another `set`.
-The method will accept any `iterable` or `set` as an argument.
-It will return `True` if the two sets have **no elements in common**, `False` if elements are **shared**.
-There is no operator equivalent:
+`method` `<set>.isdisjoint(<other_collection>)` dùng để kiểm tra xem các phần tử của một `sets` có trùng với phần tử nào của `set` khác hay không.
+`method` này nhận bất kỳ `iterable` hoặc `set` nào làm đối số.
+Nó trả về `True` nếu hai `set` **không có phần tử chung nào**, và `False` nếu có phần tử **chung**.
+Không có toán tử tương đương cho thao tác này:
 
 
 ```python
@@ -165,10 +165,10 @@ False
 ```
 
 
-### Subsets and Supersets
+### Tập con và tập cha (Subsets and Supersets)
 
-`<set>.issubset(<other_collection>)` is used to check if every element in `<set>` is also in `<other_collection>`.
-The operator form is `<set> <= <other_set>`:
+`<set>.issubset(<other_collection>)` dùng để kiểm tra xem mọi phần tử trong `<set>` có đồng thời nằm trong `<other_collection>` hay không.
+Dạng toán tử tương ứng là `<set> <= <other_set>`:
 
 
 ```python
@@ -213,9 +213,9 @@ False
 True
 ```
 
-`<set>.issuperset(<other_collection>)` is the inverse of `.issubset()`.
-It is used to check if every element in `<other_collection>` is also in `<set>`.
-The operator form is `<set> >= <other_set>`:
+`<set>.issuperset(<other_collection>)` là phép nghịch đảo của `.issubset()`.
+Nó dùng để kiểm tra xem mọi phần tử trong `<other_collection>` có đồng thời nằm trong `<set>` hay không.
+Dạng toán tử tương ứng là `<set> >= <other_set>`:
 
 
 ```python
@@ -239,10 +239,10 @@ True
 ```
 
 
-### Set Intersections
+### Giao của tập hợp (Set Intersections)
 
-`<set>.intersection(*<other iterables>)` returns a new `set` with elements common to the original `set` and all `<others>` (_in other words, the `set` where everything [intersects][intersection]_).
-The operator version of this method is `<set> & <other set> & <other set 2> & ... <other set n>`:
+`<set>.intersection(*<other iterables>)` trả về một `set` mới chứa các phần tử chung giữa `<set>` gốc và tất cả các `<others>` (_nói cách khác, `set` là nơi mọi tập hợp [giao nhau][intersection]_).
+Dạng toán tử của `method` này là `<set> & <other set> & <other set 2> & ... <other set n>`:
 
 
 ```python
@@ -274,10 +274,10 @@ The operator version of this method is `<set> & <other set> & <other set 2> & ..
 ```
 
 
-### Set Unions
+### Hợp của tập hợp (Set Unions)
 
-`<set>.union(*<other iterables>)` returns a new `set` with elements from `<set>` and all `<other iterables>`.
-The operator form of this method is `<set> | <other set 1> | <other set 2> | ... | <other set n>`:
+`<set>.union(*<other iterables>)` trả về một `set` mới gồm các phần tử từ `<set>` và tất cả `<other iterables>`.
+Dạng toán tử của `method` này là `<set> | <other set 1> | <other set 2> | ... | <other set n>`:
 
 
 ```python
@@ -304,10 +304,10 @@ The operator form of this method is `<set> | <other set 1> | <other set 2> | ...
 ```
 
 
-### Set Differences
+### Hiệu của tập hợp (Set Differences)
 
-`<set>.difference(*<other iterables>)` returns a new `set` with elements from the original `<set>` that are not in `<others>`.
-The operator version of this method is `<set> - <other set 1> - <other set 2> - ...<other set n>`.
+`<set>.difference(*<other iterables>)` trả về một `set` mới gồm các phần tử có trong `<set>` gốc nhưng không có trong `<others>`.
+Dạng toán tử của `method` này là `<set> - <other set 1> - <other set 2> - ...<other set n>`.
 
 ```python
 >>> berries_and_veggies = {'Asparagus', 
@@ -339,10 +339,10 @@ The operator version of this method is `<set> - <other set 1> - <other set 2> - 
 ```
 
 
-# Set Symmetric Difference
+# Hiệu đối xứng của tập hợp (Set Symmetric Difference)
 
-`<set>.symmetric_difference(<other iterable>)` returns a new `set` that contains elements that are in `<set>` OR `<other>`, **but not in both**.
-The operator version of this method is  `<set> ^ <other set>`:
+`<set>.symmetric_difference(<other iterable>)` trả về một `set` mới chứa các phần tử nằm trong `<set>` HOẶC `<other>`, **nhưng không nằm trong cả hai**.
+Dạng toán tử của `method` này là `<set> ^ <other set>`:
 
 
 ```python
@@ -366,9 +366,9 @@ The operator version of this method is  `<set> ^ <other set>`:
 
 ~~~~exercism/note
 
-A symmetric difference of more than two sets will result in a `set` that includes both the elements unique to each `set` AND elements shared between more than two sets in the series (_details in the Wikipedia article on [symmetric difference][symmetric_difference]_).  
+Phép hiệu đối xứng của nhiều hơn hai `set` sẽ tạo ra một `set` bao gồm cả các phần tử chỉ có riêng ở từng `set` VÀ các phần tử xuất hiện chung ở nhiều hơn hai `set` trong dãy (_chi tiết có trong bài viết Wikipedia về [hiệu đối xứng][symmetric_difference]_).
 
-To obtain only items unique to each `set` in the series, intersections between all 2-set combinations need to be aggregated in a separate step, and removed:  
+Để chỉ lấy các phần tử chỉ thuộc riêng từng `set` trong dãy, bạn cần gom phần giao giữa mọi cặp 2 `set` ở một bước riêng rồi loại bỏ chúng:
 
 
 ```python

@@ -1,11 +1,12 @@
-# Introduction
+# Giới thiệu
 
-A `str` in Python is an [immutable sequence][text sequence] of [Unicode code points][unicode code points].
-These could include letters, diacritical marks, positioning characters, numbers, currency symbols, emoji, punctuation, space and line break characters, and more.
- Being immutable, a `str` object's value in memory doesn't change; methods that appear to modify a string return a new copy or instance of that `str` object.
+Một `str` trong Python là một [sequence bất biến][text sequence] (*immutable*) gồm các [code point Unicode][unicode code points].
+Các code point này có thể bao gồm chữ cái, dấu phụ, ký tự định vị, số, ký hiệu tiền tệ, emoji, dấu câu, ký tự khoảng trắng, xuống dòng, và nhiều loại khác.
+Vì là bất biến, giá trị của đối tượng `str` trong bộ nhớ không bao giờ thay đổi; các method có vẻ như sửa đổi chuỗi thực chất trả về một bản sao hoặc thực thể mới của đối tượng `str` đó.
 
 
-A `str` literal can be declared via single `'` or double `"` quotes. The escape `\` character is available as needed.
+Bạn có thể khai báo `str` literal bằng dấu nháy đơn `'` hoặc nháy kép `"`.
+Ký tự escape `\` có thể được dùng khi cần thiết.
 
 
 ```python
@@ -17,7 +18,7 @@ A `str` literal can be declared via single `'` or double `"` quotes. The escape 
 >>> escapes = 'If needed, a \'slash\' can be used as an escape character within a string when switching quote styles won\'t work.'
 ```
 
-Multi-line strings are declared with `'''` or `"""`.
+Chuỗi nhiều dòng được khai báo bằng `'''` hoặc `"""`.
 
 
 ```python
@@ -29,8 +30,8 @@ Multi-line strings are declared with `'''` or `"""`.
     '''
 ```
 
-Strings can be concatenated using the `+` operator.
- This method should be used sparingly, as it is not very performant or easily maintained.
+Bạn có thể nối chuỗi bằng toán tử `+`.
+Tuy nhiên bạn nên hạn chế dùng cách này vì hiệu năng không cao và khó bảo trì.
 
 
 ```python
@@ -45,7 +46,7 @@ sentence = word + " " + "means" + " " + number + " in " + language + "."
 "дев'ять means nine in Ukrainian."
 ```
 
-If a `list`, `tuple`, `set` or other collection of individual strings needs to be combined into a single `str`, [`<str>.join(<iterable>)`][str-join], is a better option:
+Nếu cần ghép một `list`, `tuple`, `set` hoặc tập hợp các chuỗi rời rạc thành một `str` duy nhất, [`<str>.join(<iterable>)`][str-join] là lựa chọn tốt hơn:
 
 
 ```python
@@ -90,7 +91,7 @@ If a `list`, `tuple`, `set` or other collection of individual strings needs to b
  'upper 🌟 uppercrust 🌟 uppercase 🌟 upperclassmen 🌟 uppermost 🌟 uppercut'
 ```
 
-Code points within a `str` can be referenced by `0-based index` number from the left:
+Các code point trong một `str` có thể được tham chiếu bằng chỉ số `0-based index` tính từ trái sang:
 
 
 ```python
@@ -106,7 +107,7 @@ creative = '창의적인'
 '인'
 ```
 
-Indexing also works from the right, starting with a `-1-based index`:
+Indexing cũng hoạt động từ phải sang, bắt đầu bằng chỉ số `-1-based index`:
 
 
 ```python
@@ -123,7 +124,7 @@ creative = '창의적인'
 
 ```
 
-There is no separate “character” or "rune" type in Python, so indexing a string produces a new `str` of length 1:
+Python không có kiểu "character" hay "rune" riêng biệt, nên việc indexing một chuỗi sẽ tạo ra một `str` mới có độ dài 1:
 
 
 ```python
@@ -139,10 +140,10 @@ There is no separate “character” or "rune" type in Python, so indexing a str
 True
 ```
 
-Substrings can be selected via _slice notation_, using [`<str>[<start>:stop:<step>]`][common sequence operations] to produce a new string.
- Results exclude the `stop` index.
- If no `start` is given, the starting index will be 0.
- If no `stop` is given, the `stop` index will be the end of the string.
+Bạn có thể trích xuất chuỗi con bằng _cú pháp slice_, dùng [`<str>[<start>:stop:<step>]`][common sequence operations] để tạo ra một chuỗi mới.
+Kết quả sẽ không bao gồm chỉ số `stop`.
+Nếu không truyền `start`, chỉ số bắt đầu sẽ là 0.
+Nếu không truyền `stop`, chỉ số `stop` sẽ là cuối chuỗi.
 
 
 ```python
@@ -174,9 +175,9 @@ sun_and_moon = '🌞🌙🌞🌙🌞🌙🌞🌙🌞'
 '🌙🌙🌙🌙'
 ```
 
-Strings can also be broken into smaller strings via [`<str>.split(<separator>)`][str-split], which will return a `list` of substrings.
- The list can then be further indexed or split, if needed.
- Using `<str>.split()` without any arguments will split the string on whitespace.
+Chuỗi cũng có thể được tách thành các chuỗi nhỏ hơn bằng [`<str>.split(<separator>)`][str-split], trả về một `list` các chuỗi con.
+Sau đó bạn có thể tiếp tục indexing hoặc tách `list` đó nếu cần.
+Khi gọi `<str>.split()` không có đối số (*argument*), chuỗi sẽ được tách theo khoảng trắng.
 
 
 ```python
@@ -196,8 +197,8 @@ Strings can also be broken into smaller strings via [`<str>.split(<separator>)`]
 ['feline', 'four-footed', 'ferocious', 'furry']
 ```
 
-Separators for `<str>.split()` can be more than one character.
-The **whole string** is used for split matching.
+Chuỗi phân tách cho `<str>.split()` có thể dài hơn một ký tự.
+**Toàn bộ chuỗi** sẽ được dùng để so khớp khi tách.
 
 
 ```python
@@ -212,9 +213,9 @@ yellow"""
 ['red', 'orange', 'green', 'purple', 'yellow']
 ```
 
-Strings support all [common sequence operations][common sequence operations].
- Individual code points can be iterated through in a loop via `for item in <str>`.
- Indexes _with_ items can be iterated through in a loop via `for index, item in enumerate(<str>)`.
+Chuỗi hỗ trợ đầy đủ các [thao tác sequence thông dụng][common sequence operations].
+Bạn có thể lặp qua từng code point bằng `for item in <str>`.
+Bạn cũng có thể lặp qua cả chỉ số _và_ phần tử bằng `for index, item in enumerate(<str>)`.
 
 
 ```python

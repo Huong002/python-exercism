@@ -1,9 +1,9 @@
-# Introduction
+# Giới thiệu
 
-Python has three different types of built-in numbers: integers ([`int`][int]), floating-point ([`float`][float]), and complex ([`complex`][complex]).
-Fractions ([`fractions.Fraction`][fractions]) and Decimals ([`decimal.Decimal`][decimals]) are also available via import from the standard library.
+Python có ba kiểu số tích hợp sẵn: số nguyên ([`int`][int]), số dấu phẩy động ([`float`][float]), và số phức ([`complex`][complex]).
+Phân số ([`fractions.Fraction`][fractions]) và số thập phân ([`decimal.Decimal`][decimals]) cũng có sẵn khi import từ thư viện chuẩn (*standard library*).
 
-Whole numbers including hexadecimal ([_`hex()`_][hex]), octal ([_`oct()`_][oct]) and binary ([_`bin()`_][bin]) numbers **without** decimal places are also identified as `ints`:
+Các số nguyên, bao gồm số hệ thập lục phân ([_`hex()`_][hex]), hệ bát phân ([_`oct()`_][oct]) và hệ nhị phân ([_`bin()`_][bin]) **không có** phần thập phân, cũng được xác định là `ints`:
 
 ```python
 # Ints are whole numbers.
@@ -16,7 +16,7 @@ Whole numbers including hexadecimal ([_`hex()`_][hex]), octal ([_`oct()`_][oct])
 -12
 ```
 
-Numbers containing a decimal point (with or without fractional parts) are identified as `floats`:
+Các số có dấu chấm thập phân (có hoặc không có phần lẻ) được xác định là `floats`:
 
 ```python
 >>> 3.45
@@ -25,14 +25,14 @@ Numbers containing a decimal point (with or without fractional parts) are identi
 <class 'float'>
 ```
 
-## Arithmetic
+## Phép toán số học
 
-Python fully supports arithmetic between these different number types, and will convert narrower numbers to match their less narrow counterparts when used with the binary arithmetic operators (`+`, `-`, `*`, `/`, `//`, and `%`).
+Python hỗ trợ đầy đủ các phép toán số học giữa các kiểu số khác nhau này, và sẽ tự động chuyển đổi kiểu số hẹp hơn sang kiểu rộng hơn tương ứng khi dùng với các toán tử số học hai ngôi (`+`, `-`, `*`, `/`, `//`, và `%`).
 
-### Addition and subtraction
+### Phép cộng và phép trừ
 
-Addition and subtraction operators behave as they do in normal math.
-If one or more of the operands is a `float`, the remaining `int`s will be converted to `float`s as well:
+Các toán tử cộng và trừ hoạt động giống như trong toán học thông thường.
+Nếu một hoặc nhiều toán hạng là `float`, các toán hạng `int` còn lại cũng sẽ được chuyển đổi sang `float`:
 
 ```python
 >>> 5 - 3
@@ -42,9 +42,9 @@ If one or more of the operands is a `float`, the remaining `int`s will be conver
 7.0
 ```
 
-### Multiplication
+### Phép nhân
 
-As with addition and subtraction, multiplication will convert narrower numbers to match their less narrow counterparts:
+Tương tự phép cộng và phép trừ, phép nhân sẽ chuyển đổi các số có kiểu hẹp hơn sang kiểu rộng hơn tương ứng:
 
 ```python
 >>> 3 * 2
@@ -54,9 +54,9 @@ As with addition and subtraction, multiplication will convert narrower numbers t
 6.0
 ```
 
-### Division
+### Phép chia
 
-Division always returns a `float`, even if the result is a whole number:
+Phép chia luôn trả về một `float`, ngay cả khi kết quả là một số nguyên:
 
 ```python
 >>> 6/5
@@ -66,10 +66,10 @@ Division always returns a `float`, even if the result is a whole number:
 3.0
 ```
 
-### Floor division
+### Phép chia lấy phần nguyên
 
-If an `int` result is needed, you can use floor division to truncate the result.
-Floor division is performed using the `//` operator:
+Nếu cần kết quả kiểu `int`, bạn có thể dùng phép chia lấy phần nguyên để cắt bỏ phần thập phân.
+Phép chia lấy phần nguyên được thực hiện bằng toán tử `//`:
 
 ```python
 >>> 6//5
@@ -79,9 +79,9 @@ Floor division is performed using the `//` operator:
 3
 ```
 
-### Modulo
+### Phép chia lấy dư
 
-The modulo operator (`%`) returns the remainder of the division of the two operands:
+Toán tử chia lấy dư (`%`) trả về phần dư của phép chia giữa hai toán hạng:
 
 ```python
 # The result of % is zero here, because dividing 8 by 2 leaves no remainder
@@ -93,7 +93,7 @@ The modulo operator (`%`) returns the remainder of the division of the two opera
 2
 ```
 
-Another way to look at 5 % 3:
+Một cách khác để hiểu phép toán 5 % 3:
 
 ```python
 >>> whole_part = int(5/3)
@@ -106,10 +106,10 @@ Another way to look at 5 % 3:
 2.0
 ```
 
-## Round
+## Hàm làm tròn
 
-Python provides a built-in function [`round(number, <decimal_places>)`][round] to round off a floating point number to a given number of decimal places.
-If no number of decimal places is specified, the number is rounded off to the nearest integer and will return an `int`:
+Python cung cấp hàm tích hợp sẵn [`round(number, <decimal_places>)`][round] để làm tròn một số dấu phẩy động đến số chữ số thập phân nhất định.
+Nếu không chỉ định số chữ số thập phân, số sẽ được làm tròn đến số nguyên gần nhất và trả về một `int`:
 
 ```python
 >>> round(3.1415926535, 2)
@@ -119,10 +119,10 @@ If no number of decimal places is specified, the number is rounded off to the ne
 3
 ```
 
-## Priority and parentheses
+## Thứ tự ưu tiên và dấu ngoặc đơn
 
-Python allows you to use parentheses to group expressions.
-This is useful when you want to override the default order of operations.
+Python cho phép bạn dùng dấu ngoặc đơn để nhóm các biểu thức (*expression*).
+Cách này hữu ích khi bạn muốn ghi đè thứ tự thực hiện phép toán mặc định.
 
 ```python
 >>> 2 + 3 * 4
@@ -132,8 +132,8 @@ This is useful when you want to override the default order of operations.
 20
 ```
 
-Python follows the [PEMDAS][pemdas] rule for operator precedence.
-This means calculations within `()` have the highest priority, followed by `**`, then `*`, `/`, `//`, `%`, `+`, and `-`:
+Python tuân theo quy tắc [PEMDAS][pemdas] cho thứ tự ưu tiên của toán tử.
+Điều này có nghĩa là các phép tính trong `()` có độ ưu tiên cao nhất, tiếp theo là `**`, rồi đến `*`, `/`, `//`, `%`, `+`, và `-`:
 
 ```python
 >>> 2 + 3 - 4 * 4
@@ -148,14 +148,14 @@ This means calculations within `()` have the highest priority, followed by `**`,
 770
 ```
 
-## Precision & Representation
+## Độ chính xác và cách biểu diễn
 
-Integers in Python have [arbitrary precision][arbitrary-precision] -- the number of digits is limited only by the available memory of the host system.
+Số nguyên trong Python có [độ chính xác tuỳ ý][arbitrary-precision] — số lượng chữ số chỉ bị giới hạn bởi bộ nhớ khả dụng của hệ thống máy chủ.
 
-Floating point numbers are usually implemented using a `double` in C (_15 decimal places of precision_), but will vary in representation based on the host system.
-Complex numbers have a `real` and an `imaginary` part, both of which are represented by floating point numbers.
+Số dấu phẩy động thường được triển khai bằng kiểu `double` trong C (_độ chính xác 15 chữ số thập phân_), nhưng cách biểu diễn có thể khác nhau tuỳ theo hệ thống máy chủ.
+Số phức có phần thực (`real`) và phần ảo (`imaginary`), cả hai đều được biểu diễn bằng số dấu phẩy động.
 
-For a more detailed discussions of the issues and limitations of floating point arithmetic across programming languages, take a look at [0.30000000000000004.com][0.30000000000000004.com] and [The Python Tutorial][floating point math].
+Để tìm hiểu chi tiết hơn về các vấn đề và giới hạn của số học dấu phẩy động trong các ngôn ngữ lập trình, bạn có thể xem [0.30000000000000004.com][0.30000000000000004.com] và [Hướng dẫn Python][floating point math].
 
 [0.30000000000000004.com]: https://0.30000000000000004.com/
 [arbitrary-precision]: https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic

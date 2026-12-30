@@ -1,34 +1,39 @@
-# Introduction
+# Giới thiệu
 
-## Numbers
+## Kiểu số
 
-There are three different kinds of built-in numbers in Python : `ints`, `floats`, and `complex`. However, in this exercise you'll be dealing only with `ints` and `floats`.
+Có ba loại số dựng sẵn khác nhau trong Python: `ints`, `floats` và `complex`.
+Tuy nhiên, trong bài tập này bạn sẽ chỉ làm việc với `ints` và `floats`.
 
-### ints
+### `ints`
 
-`ints` are whole numbers. e.g. `1234`, `-10`, `20201278`.
+`ints` là các số nguyên, ví dụ như `1234`, `-10`, `20201278`.
 
-Integers in Python have [arbitrary precision][arbitrary-precision] -- the number of digits is limited only by the available memory of the host system.
+Số nguyên trong Python có [độ chính xác tuỳ ý][arbitrary-precision] — số lượng chữ số chỉ bị giới hạn bởi bộ nhớ khả dụng của máy tính chạy chương trình.
 
-### floats
+### `floats`
 
-`floats` are numbers containing a decimal point. e.g. `0.0`,`3.14`,`-9.01`.
+`floats` là các số có phần thập phân, ví dụ như `0.0`, `3.14`, `-9.01`.
 
-Floating point numbers are usually implemented in Python using a `double` in C (_15 decimal places of precision_), but will vary in representation based on the host system and other implementation details. This can create some surprises when working with floats, but is "good enough" for most situations.
+Số dấu phẩy động (*floating point number*) thường được Python cài đặt bằng kiểu `double` trong C (_độ chính xác 15 chữ số thập phân_), nhưng cách biểu diễn có thể thay đổi tuỳ theo hệ thống máy chủ và các chi tiết cài đặt khác.
+Điều này có thể gây ra vài kết quả bất ngờ khi làm việc với `float`, nhưng vẫn "đủ tốt" cho đa số tình huống.
 
-You can see more details and discussions in the following resources:
+Bạn có thể xem thêm chi tiết và thảo luận ở các tài nguyên sau:
 
-- [Python numeric type documentation][numeric-type-docs]
-- [The Python Tutorial][floating point math]
-- [Documentation for `int()` built in][`int()` built in]
-- [Documentation for `float()` built in][`float()` built in]
+- [Tài liệu về kiểu số trong Python][numeric-type-docs]
+- [Hướng dẫn Python (The Python Tutorial)][floating point math]
+- [Tài liệu về hàm dựng sẵn `int()`][`int()` built in]
+- [Tài liệu về hàm dựng sẵn `float()`][`float()` built in]
 - [0.30000000000000004.com][0.30000000000000004.com]
 
-## Arithmetic
+## Phép toán số học
 
-Python fully supports arithmetic between `ints` and `floats`. It will convert narrower numbers to match their less narrow counterparts when used with the binary arithmetic operators (`+`, `-`, `*`, `/`, `//`, and `%`).
+Python hỗ trợ đầy đủ các phép toán số học giữa `ints` và `floats`.
+Python sẽ chuyển đổi số có kiểu hẹp hơn sang kiểu rộng hơn tương ứng khi dùng với các toán tử số học hai ngôi (`+`, `-`, `*`, `/`, `//` và `%`).
 
-Python considers `ints` narrower than `floats`. So, using a float in an expression ensures the result will be a float too. However, when doing division, the result will always be a float, even if only integers are used.
+Python xem `ints` hẹp hơn `floats`.
+Vì vậy, chỉ cần có một `float` trong biểu thức (*expression*) là kết quả chắc chắn cũng sẽ là `float`.
+Tuy nhiên, khi thực hiện phép chia `/`, kết quả sẽ luôn là `float`, ngay cả khi cả hai toán hạng đều là số nguyên.
 
 ```python
 # The int is widened to a float here, and a float type is returned.
@@ -52,7 +57,7 @@ Python considers `ints` narrower than `floats`. So, using a float in an expressi
 0.75
 ```
 
-If an int result is needed, you can use `//` to truncate the result.
+Nếu cần kết quả là số nguyên, bạn có thể dùng toán tử `//` để cắt bỏ phần thập phân của kết quả.
 
 ```python
 >>> 6 // 2
@@ -61,7 +66,8 @@ If an int result is needed, you can use `//` to truncate the result.
 1
 ```
 
-To convert a float to an integer, you can use `int()`. To convert an integer to a float, you can use `float()`.
+Để chuyển đổi một `float` sang số nguyên, bạn có thể dùng `int()`.
+Để chuyển đổi một số nguyên sang `float`, bạn có thể dùng `float()`.
 
 ```python
 >>> int(6 / 2)

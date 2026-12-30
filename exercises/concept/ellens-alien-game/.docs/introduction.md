@@ -1,30 +1,30 @@
-# Introduction
+# Giới thiệu
 
-## Object Oriented Programming in Python
+## Lập trình hướng đối tượng trong Python
 
-If you have been programming in a [functional][functional], [declarative][declarative], or [imperative][imperative] style, shifting focus to [object oriented programming][oop] (OOP) may feel a bit foreign.
-An OOP approach asks the programmer to think about modeling a problem as one or more `objects` that interact with one another, keep state, and act upon data.
-Objects can represent real world entities (_such as cars or cats_) - or more abstract concepts (_such as integers, vehicles, or mammals_).
-Each object becomes a unique instance in computer memory and represents some part of the overall model.
+Nếu bạn quen lập trình theo phong cách [hàm][functional], [khai báo][declarative], hoặc [mệnh lệnh][imperative], việc chuyển sang [lập trình hướng đối tượng][oop] (OOP) có thể sẽ hơi lạ lẫm.
+Hướng tiếp cận OOP yêu cầu lập trình viên mô hình hoá bài toán thành một hoặc nhiều đối tượng (`objects`) tương tác với nhau, lưu giữ trạng thái và thao tác trên dữ liệu.
+Đối tượng có thể đại diện cho các thực thể trong thế giới thực (_như xe hơi hoặc mèo_) — hoặc các khái niệm trừu tượng hơn (_như số nguyên, phương tiện giao thông, hoặc động vật có vú_).
+Mỗi đối tượng trở thành một thực thể (*instance*) duy nhất trong bộ nhớ máy tính và đại diện cho một phần của mô hình tổng thể.
 
-## Classes
+## Lớp (Class)
 
-`Classes` are the definitions of new object types, and from which new `instances` of objects are created.
-They often bundle data with code or functions that operate on that data.
-In this sense, classes are _blueprints_ or sets of instructions from which many objects of a similar type can be built and used.
-A complex program can have many classes, each building many different flavors of objects.
-The process of building an object from a class is known as `instantiation` (_or creating an instance of the class_).
+`Classes` (các lớp) là định nghĩa của những kiểu đối tượng mới, và là khuôn mẫu để tạo ra các `instances` (thực thể) mới của đối tượng.
+Chúng thường gói gọn dữ liệu cùng với mã nguồn hoặc các hàm thao tác trên dữ liệu đó.
+Theo nghĩa này, lớp là _bản thiết kế_ hoặc tập hợp chỉ dẫn dùng để xây dựng và sử dụng nhiều đối tượng cùng kiểu.
+Một chương trình phức tạp có thể có nhiều lớp, mỗi lớp tạo ra nhiều loại đối tượng khác nhau.
+Quá trình tạo một đối tượng từ một lớp được gọi là `instantiation` (_hoặc khởi tạo thực thể của lớp_).
 
-A class definition in Python is straightforward:
+Định nghĩa một lớp trong Python rất đơn giản:
 
 ```python
 class MyClass:
     # Class body goes here
 ```
 
-### Class Attributes
+### Thuộc tính của lớp (Class Attributes)
 
-Class fields (_otherwise known as `properties`, `attributes`, `data members`, or `variables`_) can be added to the body of the class:
+Các trường của lớp (_còn gọi là `properties`, `attributes`, `data members`, hoặc `variables`_) có thể được thêm vào phần thân của lớp:
 
 ```python
 class MyClass:
@@ -32,7 +32,7 @@ class MyClass:
     string = "Hello!"
 ```
 
-An instance (_object_) of `MyClass` can be created and bound to a name by [_calling_][calling] the class (_in the same way a function is called_):
+Một thực thể (_đối tượng_) của `MyClass` có thể được tạo và gán cho một tên bằng cách [_gọi_][calling] lớp đó (_tương tự như cách gọi hàm_):
 
 ```python
 >>> new_object = MyClass()
@@ -43,7 +43,7 @@ An instance (_object_) of `MyClass` can be created and bound to a name by [_call
 <__main__.MyClass at 0x15adc55b0>
 ```
 
-`Class attributes` are shared across all objects (_or instances_) created from a class, and can be accessed via [`dot notation`][dot notation]  -  a `.` placed after the object name and before the attribute name:
+`Class attributes` (thuộc tính của lớp) được dùng chung cho mọi đối tượng (_hoặc thực thể_) tạo từ lớp đó, và có thể truy cập qua [`dot notation`][dot notation] — một dấu `.` đặt sau tên đối tượng và trước tên attribute:
 
 ```python
 >>> new_object = MyClass()
@@ -68,10 +68,10 @@ An instance (_object_) of `MyClass` can be created and bound to a name by [_call
 True
 ```
 
-Class attributes are defined in the body of the class itself, before any other methods.
-They are owned by the class - allowing them to be shared across instances of the class.
-Because these attributes are shared, their value can be accessed and manipulated from the class _directly_.
-Altering the value of class attributes alters the value _**for all objects instantiated from the class**_:
+Thuộc tính của lớp được định nghĩa ngay trong thân lớp, trước bất kỳ method nào khác.
+Chúng thuộc sở hữu của lớp — cho phép dùng chung giữa các thực thể của lớp.
+Vì các attribute này được dùng chung, giá trị của chúng có thể được truy cập và chỉnh sửa _trực tiếp_ từ lớp.
+Việc thay đổi giá trị của thuộc tính lớp sẽ thay đổi giá trị đó _**đối với tất cả đối tượng được khởi tạo từ lớp**_:
 
 ```python
 >>> obj_one = MyClass()
@@ -96,21 +96,21 @@ Altering the value of class attributes alters the value _**for all objects insta
 27
 ```
 
-Having a bunch of objects with synchronized data at all times is not particularly useful.
-Fortunately, objects created from a class can be customized with their own `instance attributes` (_or instance properties, variables, or fields_).
-As their name suggests, instance attributes are unique to each object, and can be modified independently.
+Việc có một loạt đối tượng luôn đồng bộ dữ liệu với nhau thường không hữu ích lắm.
+May mắn là các đối tượng tạo từ lớp có thể được tuỳ biến với `instance attributes` (_hoặc thuộc tính thực thể, biến, hoặc trường_) riêng của chúng.
+Đúng như tên gọi, thuộc tính thực thể là riêng biệt đối với từng đối tượng và có thể được sửa đổi độc lập.
 
 
-## Customizing Object Instantiation with `__init__()`
+## Tuỳ biến khởi tạo đối tượng với `__init__()`
 
-The special ["dunder method"][dunder] (_short for "double underscore method"_) `__init__()` is used to customize class instances, and can be used to initialize instance attributes or properties for objects.
-For its role in initializing instance attributes, `__init__()` is also referred to as a `class constructor` or `initializer`.
-`__init__()` takes one required parameter called `self`, which refers to the newly initialized or created object.
-Data for instance attributes or properties can then be passed as arguments of `__init__()`, following the `self` parameter.
+["dunder method"][dunder] đặc biệt (_viết tắt của "double underscore method"_) `__init__()` được dùng để tuỳ biến các thực thể của lớp, và có thể dùng để khởi tạo các `instance attributes` hoặc `properties` cho đối tượng.
+Vì vai trò khởi tạo thuộc tính thực thể, `__init__()` còn được gọi là `class constructor` (hàm tạo) hoặc `initializer` (hàm khởi tạo).
+`__init__()` nhận một tham số (*parameter*) bắt buộc tên là `self`, trỏ tới đối tượng vừa được tạo hoặc khởi tạo.
+Dữ liệu cho các thuộc tính thực thể có thể được truyền vào làm đối số (*argument*) của `__init__()`, ngay sau tham số `self`.
 
-Below, `MyClass` now has instance attributes called `location_x` and `location_y`.
-As you can see, the two attributes have been assigned to the first and second indexes of the `location` (_a tuple_) argument that has been passed to `__init__()`.
-The `location_x` and `location_y` attributes for a class instance will now be initialized when you instantiate the class, and an object is created:
+Bên dưới, `MyClass` giờ đây có các thuộc tính thực thể tên là `location_x` và `location_y`.
+Như bạn có thể thấy, hai attribute này được gán lần lượt bằng phần tử ở chỉ số thứ nhất và thứ hai của đối số `location` (_một `tuple`_) truyền vào `__init__()`.
+Các attribute `location_x` và `location_y` của thực thể sẽ được khởi tạo mỗi khi bạn tạo một đối tượng mới từ lớp:
 
 ```python
 class MyClass:
@@ -140,14 +140,14 @@ class MyClass:
 -8
 ```
 
-Note that you only need to pass one argument when initializing `MyClass` above -- Python takes care of passing `self` when the class is called.
+Lưu ý rằng bạn chỉ cần truyền một đối số khi khởi tạo `MyClass` ở trên — Python sẽ tự động truyền `self` khi lớp được gọi.
 
 
-## Methods
+## Phương thức (Method)
 
-A `method` is a `function` that is bound to either the class itself (_known as a [class method][class method], which will be discussed in a later exercise_) or an _instance_ of the class (object).
-Methods that operate on an object (instance) need to be defined with `self` as the first parameter.
-You can then define the rest of the parameters as you would for a "normal" or non-bound function:
+Một `method` là một hàm (`function`) gắn với chính lớp đó (_được gọi là [class method][class method], sẽ được giới thiệu trong bài tập sau_) hoặc gắn với một _thực thể_ của lớp (đối tượng).
+Các method thao tác trên một đối tượng (thực thể) cần được định nghĩa với `self` là tham số đầu tiên.
+Sau đó bạn có thể định nghĩa phần còn lại của các tham số giống như với một hàm "bình thường" không gắn với đối tượng:
 
 ```python
 class MyClass:
@@ -167,8 +167,8 @@ class MyClass:
         return self.location_x, self.location_y
 ```
 
-Like attribute access, calling a method simply requires putting a `.` after the object name, and before the method name.
-The called method does not need a copy of the object as a first parameter -- Python fills in `self` automatically:
+Giống như khi truy cập attribute, để gọi một method bạn chỉ cần đặt dấu `.` sau tên đối tượng và trước tên method.
+Khi gọi method, bạn không cần truyền bản sao của đối tượng làm tham số đầu tiên — Python tự động điền `self`:
 
 ```python
 class MyClass:
@@ -194,7 +194,7 @@ class MyClass:
 (10, 14)
 ```
 
-Class attributes can be accessed from within instance methods in the same way that they are accessed outside of the class:
+Thuộc tính lớp có thể được truy cập từ bên trong các instance method theo cùng cách như khi truy cập từ bên ngoài lớp:
 
 ```python
 class MyClass:
@@ -227,11 +227,11 @@ class MyClass:
 6
 ```
 
-## Placeholding or Stubbing Implementation with Pass
+## Giữ chỗ hoặc tạo khung triển khai với `pass`
 
-In previous concept exercises and practice exercise stubs, you will have seen the `pass` keyword used within the body of  functions in place of actual code.
-The `pass` keyword is a syntactically valid placeholder - it prevents Python from throwing a syntax error for an empty function or class definition.
-Essentially, it is a way to say to the Python interpreter, 'Don't worry! I _will_ put code here eventually, I just haven't done it yet.'
+Trong các bài tập khái niệm trước và các file mẫu của bài tập thực hành, bạn đã thấy từ khoá `pass` được dùng trong thân hàm để thay cho mã nguồn thực tế.
+Từ khoá `pass` là một phần giữ chỗ hợp lệ về mặt cú pháp — nó ngăn Python báo lỗi cú pháp khi gặp định nghĩa hàm hoặc lớp trống.
+Về cơ bản, đây là cách để báo với trình thông dịch (*interpreter*) Python rằng: "Đừng lo! Tôi _sẽ_ viết mã ở đây sau, chỉ là bây giờ chưa làm thôi."
 
 ```python
 class MyClass:

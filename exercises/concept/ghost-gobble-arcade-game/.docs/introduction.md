@@ -1,15 +1,15 @@
-# Introduction
+# Giới thiệu
 
-Python represents true and false values with the [`bool`][bools] type, which is a subclass of `int`.
- There are only two values in this type: `True` and `False`.
-  These values can be bound to a variable:
+Python biểu diễn giá trị đúng và sai bằng kiểu [`bool`][bools], vốn là lớp con của `int`.
+Kiểu dữ liệu (*data type*) này chỉ có hai giá trị: `True` và `False`.
+Bạn có thể gán các giá trị này cho một biến:
 
 ```python
 >>> true_variable = True
 >>> false_variable = False
 ```
 
-We can evaluate Boolean expressions using the `and`, `or`, and `not` operators:
+Chúng ta có thể đánh giá các biểu thức (*expression*) Boolean bằng ba toán tử `and`, `or`, và `not`:
 
 ```python
 >>> true_variable = True and True

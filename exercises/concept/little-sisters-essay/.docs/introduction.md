@@ -1,24 +1,24 @@
-# Introduction
+# Giới thiệu
 
-The `str` class offers [many useful methods][str methods] for working with and composing strings.
-These include searching, cleaning, splitting, transforming, translating, and many other techniques.
+Lớp `str` cung cấp [nhiều method hữu ích][str methods] để làm việc và ghép chuỗi.
+Các kỹ thuật này bao gồm tìm kiếm, làm sạch, tách, biến đổi, dịch ký tự, và nhiều thao tác khác.
 
-Strings are [sequences][text sequence] of [Unicode code points][unicode code points] -- individual "characters" or code points (_strings of length 1_) can be referenced by `0-based index` number from the left, or `-1-based index` number from the right.
-Strings implement all [common sequence operations][common sequence operations].
+Chuỗi là các [sequence][text sequence] gồm các [code point Unicode][unicode code points] — từng "ký tự" hoặc code point (_chuỗi có độ dài 1_) có thể được tham chiếu bằng chỉ số `0-based index` tính từ trái sang, hoặc chỉ số `-1-based index` tính từ phải sang.
+Chuỗi hỗ trợ đầy đủ các [thao tác sequence thông dụng][common sequence operations].
 
-They can be iterated through using `for item in <str>` or `for index, item in enumerate(<str>)` syntax.
-They can also be concatenated using `<str> + <other str>` or `<str>.join(<iterable>)`.
+Bạn có thể lặp qua chuỗi bằng cú pháp `for item in <str>` hoặc `for index, item in enumerate(<str>)`.
+Bạn cũng có thể nối chuỗi bằng `<str> + <other str>` hoặc `<str>.join(<iterable>)`.
 
-Strings are _immutable_, meaning the value of a `str` object in memory cannot change.
-Functions or methods that operate on a `str` (_like the ones we are learning about here_) will return a new `instance` of that `str` object instead of modifying the original `str`.
+Chuỗi là _bất biến (*immutable*)_, nghĩa là giá trị của đối tượng `str` trong bộ nhớ không thể thay đổi.
+Các hàm hoặc method thao tác trên `str` (_như những hàm chúng ta đang học ở đây_) sẽ trả về một `instance` mới của đối tượng `str` đó thay vì sửa đổi `str` gốc.
 
-Following is a small selection of Python string methods.
-For a complete list, see the [str class][str methods] in the Python docs.
+Dưới đây là một số method chuỗi tiêu biểu trong Python.
+Để xem danh sách đầy đủ, bạn có thể tham khảo [lớp str][str methods] trong tài liệu Python.
 
 
-[`<str>.title()`][str-title] parses a string and capitalizes the first "character" of each "word" found.
-In Python, this is very dependent on the [language codec][codecs] used and how the particular language represents words and characters.
-There may also be [locale][locale] rules in place for a language or character set.
+[`<str>.title()`][str-title] phân tích chuỗi và viết hoa "ký tự" đầu tiên của mỗi "từ" tìm thấy.
+Trong Python, hành vi này phụ thuộc rất nhiều vào [codec ngôn ngữ][codecs] được dùng và cách ngôn ngữ đó biểu diễn từ và ký tự.
+Ngoài ra có thể còn có các quy tắc [locale][locale] áp dụng cho từng ngôn ngữ hoặc bộ ký tự.
 
 
 ```python
@@ -40,7 +40,7 @@ man_in_hat_en = 'the man in the hat.'
 'The Man In The Hat.'
 ```
 
-[`<str>.endswith(<suffix>)`][str-endswith] returns `True` if the string ends with `<suffix>`, `False` otherwise.
+[`<str>.endswith(<suffix>)`][str-endswith] trả về `True` nếu chuỗi kết thúc bằng `<suffix>`, ngược lại trả về `False`.
 
 
 ```python
@@ -58,9 +58,9 @@ False
 False
 ```
 
-[`<str>.strip(<chars>)`][str-strip] returns a copy of the `str` with leading and trailing `<chars>` removed.
-The code points specified in `<chars>` are not a prefix or suffix - **all combinations** of the code points will be removed starting from **both ends** of the string.
- If nothing is specified for `<chars>`, all combinations of whitespace code points will be removed.
+[`<str>.strip(<chars>)`][str-strip] trả về một bản sao của `str` đã xoá các ký tự `<chars>` ở đầu và cuối.
+Các code point chỉ định trong `<chars>` không phải là tiền tố hay hậu tố — **mọi tổ hợp** của các code point đó đều sẽ bị xoá tính từ **cả hai đầu** chuỗi.
+Nếu không chỉ định `<chars>`, mọi tổ hợp của các code point khoảng trắng sẽ bị xoá.
 
 
  ```python
@@ -85,9 +85,9 @@ The code points specified in `<chars>` are not a prefix or suffix - **all combin
 ```
 
 
-[`<str>.replace(<substring>, <replacement substring>)`][str-replace] returns a copy of the string with all occurrences of `<substring>` replaced with `<replacement substring>`.
+[`<str>.replace(<substring>, <replacement substring>)`][str-replace] trả về một bản sao của chuỗi trong đó mọi lần xuất hiện của `<substring>` được thay bằng `<replacement substring>`.
 
-The quote used below is from [The Hunting of the Snark][The Hunting of the Snark] by [Lewis Carroll][Lewis Carroll]
+Đoạn trích dùng bên dưới lấy từ [The Hunting of the Snark][The Hunting of the Snark] của [Lewis Carroll][Lewis Carroll].
 
 ```python
 # The Hunting of the Snark, by Lewis Carroll

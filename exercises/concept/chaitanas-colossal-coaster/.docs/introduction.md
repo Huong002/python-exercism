@@ -1,25 +1,25 @@
-# Introduction
+# Giới thiệu
 
-A [`list`][list] is a mutable collection of items in _sequence_.
- Like most collections (_see the built-ins [`tuple`][tuple], [`dict`][dict] and [`set`][set]_), lists can hold reference to any (or multiple) data type(s) - including other lists.
- Lists can be copied in whole or in part via [slice notation][slice notation] or through the use of `<list>.copy()`.
- Like any [sequence][sequence type], elements within `lists` are referenced by `0-based index` number from the left, or `-1-based index` number from the right.
+[`list`][list] là một tập hợp khả biến (*mutable*) gồm các phần tử theo _tuần tự_.
+Giống như hầu hết các kiểu tập hợp khác (_xem các kiểu dựng sẵn [`tuple`][tuple], [`dict`][dict] và [`set`][set]_), `list` có thể lưu tham chiếu (*reference*) đến bất kỳ (hoặc nhiều) kiểu dữ liệu (*data type*) nào — bao gồm cả những `list` khác.
+Bạn có thể sao chép toàn bộ hoặc một phần `list` bằng [cú pháp slice][slice notation] hoặc `<list>.copy()`.
+Giống như mọi [kiểu tuần tự][sequence type], các phần tử trong `lists` được tham chiếu bằng chỉ số `0-based index` từ trái sang phải, hoặc `-1-based index` từ phải sang trái.
 
-Lists support both [common][common sequence operations] and [mutable][mutable sequence operations] sequence operations such as `min(<list>)`/`max(<list>)`, `<list>.index()`, `<list>.append()` and `<list>.reverse()`.
- Elements inside a `list`  can be iterated over using the `for item in <list>` construct.
- `for index, item in enumerate(<list>)` can be used when both the element index and element value are needed.
+`list` hỗ trợ cả [các thao tác tuần tự chung][common sequence operations] lẫn [các thao tác tuần tự khả biến][mutable sequence operations] như `min(<list>)`/`max(<list>)`, `<list>.index()`, `<list>.append()` và `<list>.reverse()`.
+Bạn có thể duyệt qua các phần tử bên trong `list` bằng cấu trúc `for item in <list>`.
+Khi cần cả chỉ số lẫn giá trị phần tử, bạn có thể dùng `for index, item in enumerate(<list>)`.
 
-Python also provides many useful [list-methods][list-methods] for working with lists.
- A selection of these `list methods` is covered below.
-
-
-Note that when you manipulate a `list` with a `list-method`, **you alter the list** object that has been passed.
- If you do not wish to mutate the original `list`, you will need to at least make a `shallow copy` of it via slice or `<list>.copy()`.
+Python cũng cung cấp nhiều [`method` của `list`][list-methods] hữu ích để thao tác với `list`.
+Dưới đây là một số `list methods` tiêu biểu.
 
 
-## Adding Items
+Lưu ý rằng khi bạn thao tác lên một `list` bằng `list-method`, **bạn đang thay đổi trực tiếp** đối tượng (*object*) `list` đã truyền vào.
+Nếu không muốn làm thay đổi `list` gốc, bạn cần ít nhất tạo một bản sao nông (`shallow copy`) của nó bằng `slice` hoặc `<list>.copy()`.
 
-To add an item to the end or "right-hand side" of an existing list, use `<list>.append(<item>)`:
+
+## Thêm phần tử
+
+Để thêm một phần tử vào cuối (hay phía "bên phải") của một `list` sẵn có, hãy dùng `<list>.append(<item>)`:
 
 ```python
 >>> numbers = [1, 2, 3]
@@ -29,14 +29,14 @@ To add an item to the end or "right-hand side" of an existing list, use `<list>.
 [1, 2, 3, 9]
 ```
 
-Rather than _appending_, `<list>.insert()` gives you the ability to add the item to a _specific index_ in the list.
-It takes 2 parameters:
+Thay vì _nối vào cuối_, `<list>.insert()` cho phép bạn chèn phần tử vào một _chỉ số cụ thể_ trong `list`.
+`method` này nhận 2 tham số (*parameter*):
 
-1. the `<index>` at which you want the item to be inserted.
-2. the `<item>` to be inserted.
+1. `<index>` nơi bạn muốn chèn phần tử.
+2. `<item>` cần chèn.
 
-**Note**: If the given `index` is 0, the item will be added to the start ("left-hand side") of the `list`.
- If the supplied `index` is greater than the final `index` on the `list`, the item will be added in the final position -- the equivalent of using `<list>.append(<item>)`.
+**Lưu ý**: Nếu `index` được truyền vào là 0, phần tử sẽ được thêm vào đầu ("phía bên trái") của `list`.
+Nếu `index` lớn hơn `index` cuối cùng trong `list`, phần tử sẽ được thêm vào vị trí cuối — tương đương với việc dùng `<list>.append(<item>)`.
 
 
 ```python
@@ -53,8 +53,8 @@ It takes 2 parameters:
 ```
 
 
-`<list>.extend(<item>)` can be used to combine an existing list with the elements from another iterable (for example, a `set`, `tuple`, `str`, or `list`).
-  The iterable is _unpacked_ and elements are appended in order (_Using `<list>.append(<item>)` in this circumstance would add the entire iterable as a **single item**._).
+`<list>.extend(<item>)` có thể dùng để nối các phần tử từ một đối tượng khả lặp (*iterable*) khác (ví dụ như `set`, `tuple`, `str` hoặc `list`) vào `list` hiện có.
+Đối tượng khả lặp sẽ được `unpacking` và từng phần tử được nối vào theo thứ tự (_nếu dùng `<list>.append(<item>)` trong trường hợp này thì toàn bộ đối tượng khả lặp sẽ được thêm vào như **một phần tử đơn lẻ**._).
 
 
 ```python
@@ -78,10 +78,10 @@ It takes 2 parameters:
 ```
 
 
-## Removing Items
+## Xoá phần tử
 
-To delete an item from a list use `<list>.remove(<item>)`, passing the item to be removed as an argument.
- `<list>.remove(<item>)` will throw a `ValueError` if the item is not present in the `list`.
+Để xoá một phần tử khỏi `list`, hãy dùng `<list>.remove(<item>)` và truyền phần tử cần xoá làm đối số (*argument*).
+`<list>.remove(<item>)` sẽ ném ra `ValueError` nếu phần tử không có trong `list`.
 
 
 ```python
@@ -97,12 +97,12 @@ ValueError: list.remove(x): x not in list
 ```
 
 
-Alternatively, using the `<list>.pop(<index>)` method will both remove **and** `return` an element for use.
+Ngoài ra, bạn có thể dùng `method` `<list>.pop(<index>)` để vừa xoá **vừa** `return` phần tử đó để sử dụng.
 
 
-`<list>.pop(<index>)` takes one optional parameter: the `index` of the item to be removed and returned.
- If the (optional) `index` argument is not specified, the final element of the `list` will be removed and returned.
- If the `index` specified is higher than the final item `index`, an `IndexError` is raised.
+`<list>.pop(<index>)` nhận một tham số tuỳ chọn: `index` của phần tử cần xoá và trả về.
+Nếu không truyền đối số `index` tuỳ chọn này, phần tử cuối cùng của `list` sẽ bị xoá và được trả về.
+Nếu `index` truyền vào lớn hơn `index` của phần tử cuối cùng, ngoại lệ (*exception*) `IndexError` sẽ được ném ra.
 
 
 ```python
@@ -126,7 +126,8 @@ Traceback (most recent call last):
 IndexError: pop index out of range
 ```
 
-All elements can be removed from a `list` with `list.clear()`. It doesn't take any parameters.
+Bạn có thể xoá toàn bộ phần tử khỏi `list` bằng `list.clear()`.
+`method` này không nhận tham số nào.
 
 ```python
 >>> numbers = [1, 2, 3]
@@ -136,9 +137,9 @@ All elements can be removed from a `list` with `list.clear()`. It doesn't take a
 []
 ```
 
-## Reversing and reordering
+## Đảo ngược và sắp xếp lại
 
-The `<list>.reverse()` method will reverse the order of elements **in-place**.
+`method` `<list>.reverse()` sẽ đảo ngược thứ tự các phần tử **trực tiếp tại chỗ** (*in-place*).
 
 
 ```python
@@ -150,12 +151,12 @@ The `<list>.reverse()` method will reverse the order of elements **in-place**.
 ```
 
 
-A list can be re-ordered _**in place**_ with the help of [`<list>.sort()`][sort].
-Default sort order is _ascending_ from the left.
-The Python docs offer [additional tips and techniques for sorting][sorting how to].
+Một `list` có thể được sắp xếp lại _**trực tiếp tại chỗ**_ nhờ [`<list>.sort()`][sort].
+Thứ tự sắp xếp mặc định là _tăng dần_ từ trái sang phải.
+Tài liệu Python có cung cấp [nhiều mẹo và kỹ thuật sắp xếp bổ sung][sorting how to].
 
 ~~~~exercism/note
- From 2002 to 2022, Python used an algorithm called [`Timsort`][timsort] internally to arrange lists, but switched to [`Powersort`][powersort] from `Python 3.11` onward.
+Từ năm 2002 đến năm 2022, Python sử dụng nội bộ thuật toán [`Timsort`][timsort] để sắp xếp `list`, nhưng từ `Python 3.11` trở đi đã chuyển sang [`Powersort`][powersort].
 
 [powersort]: https://www.wild-inter.net/publications/munro-wild-2018
 [timsort]: https://en.wikipedia.org/wiki/Timsort
@@ -172,7 +173,7 @@ The Python docs offer [additional tips and techniques for sorting][sorting how t
 ["Bruce", "Natasha", "Thor", "Tony"]
 ```
 
-If a _descending_ order is desired, pass the `reverse=True` argument:
+Nếu muốn sắp xếp _giảm dần_, hãy truyền đối số `reverse=True`:
 
 ```python
 >>> names = ["Tony", "Natasha", "Thor", "Bruce"]
@@ -182,7 +183,7 @@ If a _descending_ order is desired, pass the `reverse=True` argument:
 ["Tony", "Thor", "Natasha", "Bruce"]
 ```
 
-For cases where mutating the original list is undesirable, the built-in [`sorted(<iterable>)`][sorted] function can be used to return a sorted **copy**.
+Trong trường hợp không muốn làm thay đổi `list` gốc, bạn có thể dùng hàm dựng sẵn [`sorted(<iterable>)`][sorted] để trả về một **bản sao** đã được sắp xếp.
 
 
 ```python
@@ -193,10 +194,10 @@ For cases where mutating the original list is undesirable, the built-in [`sorted
 ```
 
 
-## Occurrences of an item in a list
+## Số lần xuất hiện của một phần tử trong `list`
 
-The number of occurrences of an element in a list can be calculated with the help of `list.count(<item>)`.
- It takes the `item` to be counted as its argument and returns the total number of times that element appears in the `list`.
+Bạn có thể đếm số lần xuất hiện của một phần tử trong `list` bằng `list.count(<item>)`.
+`method` này nhận `item` cần đếm làm đối số và trả về tổng số lần phần tử đó xuất hiện trong `list`.
 
 
 ```python
@@ -206,15 +207,15 @@ The number of occurrences of an element in a list can be calculated with the hel
 3
 ```
 
-## Finding the index of items
+## Tìm chỉ số của phần tử
 
-`<list>.index(<item>)` will return the `index` number of the _first occurrence_ of an item passed in.
- If there are no occurrences, a `ValueError` is raised.
- If the exact position of an item isn't needed, the built-in `in` operator is more efficient for checking if a list contains a given value.
+`<list>.index(<item>)` trả về số `index` của _lần xuất hiện đầu tiên_ của phần tử được truyền vào.
+Nếu không tìm thấy phần tử nào, ngoại lệ `ValueError` sẽ được ném ra.
+Nếu không cần biết vị trí chính xác của phần tử, toán tử dựng sẵn `in` sẽ hiệu quả hơn khi kiểm tra xem `list` có chứa một giá trị cho trước hay không.
 
 
-Indexing is zero-based from the left, so the position of the "first" item is `0`.
-Indexing will also work from the right, beginning with `-1`.
+Chỉ số bắt đầu từ 0 tính từ bên trái, nên vị trí của phần tử "đầu tiên" là `0`.
+Chỉ số cũng hoạt động từ bên phải, bắt đầu từ `-1`.
 
 
 ```python
@@ -227,7 +228,7 @@ Indexing will also work from the right, beginning with `-1`.
 ValueError: 10 is not in list
 ```
 
-`start` and `end` indices can also be provided to narrow the search to a specific section of the `list`:
+Bạn cũng có thể truyền thêm chỉ số `start` và `end` để thu hẹp phạm vi tìm kiếm vào một đoạn cụ thể của `list`:
 
 ```python
 >>> names = ["Tina", "Leo", "Thomas", "Tina", "Emily", "Justin"]

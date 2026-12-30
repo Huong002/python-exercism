@@ -1,21 +1,21 @@
-# Introduction
+# Giới thiệu
 
-A [`list`][list] is a mutable collection of items in _sequence_.
-Like most collections (_see the built-ins [`tuple`][tuple], [`dict`][dict] and [`set`][set]_), lists can hold reference to any (or multiple) data type(s) - including other lists.
-Like any [sequence][sequence type], items can be accessed via `0-based index` number from the left and `-1-based index` from the right.
-Lists can be copied in whole or in part via [slice notation][slice notation] or `<list>.copy()`.
+[`list`][list] là một tập hợp khả biến (*mutable*) gồm các phần tử theo _tuần tự_.
+Giống như hầu hết các kiểu tập hợp khác (_xem các kiểu dựng sẵn [`tuple`][tuple], [`dict`][dict] và [`set`][set]_), `list` có thể lưu tham chiếu (*reference*) đến bất kỳ (hoặc nhiều) kiểu dữ liệu (*data type*) nào — bao gồm cả những `list` khác.
+Giống như mọi [kiểu tuần tự][sequence type], bạn có thể truy cập phần tử qua chỉ số `0-based index` từ trái sang phải và `-1-based index` từ phải sang trái.
+Bạn có thể sao chép toàn bộ hoặc một phần `list` bằng [cú pháp slice][slice notation] hoặc `<list>.copy()`.
 
-Lists support both [common][common sequence operations] and [mutable][mutable sequence operations] sequence operations such as `min()`/`max()`, `<list>.index()`, `<list>.append()` and `<list>.reverse()`.
-List elements can be iterated over using the `for item in <list>` construct.
- `for index, item in enumerate(<list>)` can be used when both the element index and the element value are needed.
+`list` hỗ trợ cả [các thao tác tuần tự chung][common sequence operations] và [các thao tác tuần tự khả biến][mutable sequence operations] như `min()`/`max()`, `<list>.index()`, `<list>.append()` và `<list>.reverse()`.
+Bạn có thể duyệt qua các phần tử của `list` bằng cấu trúc `for item in <list>`.
+Khi cần cả chỉ số lẫn giá trị của phần tử, bạn có thể dùng `for index, item in enumerate(<list>)`.
 
-Under the hood, `lists` are implemented as [dynamic arrays][dynamic array] -- similar to Java's [`ArrayList`][arraylist] type, and are most often used to store groups of similar data (_strings, numbers, sets etc._) of unknown length.
-Lists are an extremely flexible and useful data structure and many built-in methods and operations in Python produce lists as their output.
+Bên dưới, `lists` được cài đặt dưới dạng [mảng động][dynamic array] — tương tự kiểu [`ArrayList`][arraylist] của Java — và thường được dùng để lưu các nhóm dữ liệu tương đồng (_chuỗi, số, set, v.v._) có độ dài không xác định.
+`list` là một cấu trúc dữ liệu cực kỳ linh hoạt và hữu ích, đồng thời nhiều `method` và thao tác dựng sẵn trong Python trả về kết quả là `list`.
 
 
-## Construction
+## Khởi tạo
 
-A `list` can be declared as a _literal_ with square `[]` brackets and commas between elements:
+Bạn có thể khai báo một `list` dưới dạng _literal_ bằng cặp dấu ngoặc vuông `[]` và dấu phẩy giữa các phần tử:
 
 
 ```python
@@ -35,7 +35,7 @@ A `list` can be declared as a _literal_ with square `[]` brackets and commas bet
 ['Parrot', 'Bird', 334782]
 ```
 
-For readability, line breaks can be used when there are many elements or nested data structures within a `list`:
+Để dễ đọc hơn, bạn có thể xuống dòng khi có nhiều phần tử hoặc các cấu trúc dữ liệu lồng nhau bên trong một `list`:
 
 
 ```python
@@ -64,8 +64,8 @@ For readability, line breaks can be used when there are many elements or nested 
 [{'fish': 'gold', 'monkey': 'brown', 'parrot': 'grey'}, ('fish', 'mammal', 'bird'), ['water', 'jungle', 'sky']]
 ```
 
-The `list()` constructor can be used empty or with an _iterable_ as an argument.
- Elements in the iterable are cycled through by the constructor and added to the `list` in order:
+Hàm tạo `list()` có thể được gọi không truyền gì hoặc truyền vào một đối tượng khả lặp (*iterable*) làm đối số (*argument*).
+Hàm tạo sẽ duyệt lần lượt qua các phần tử của `iterable` và thêm chúng vào `list` theo đúng thứ tự:
 
 
 ```python
@@ -87,7 +87,7 @@ The `list()` constructor can be used empty or with an _iterable_ as an argument.
 [2, 3, 5, 7, 11]
 ```
 
-Results when using a `list` constructor with a `string` or a `dict` may be surprising:
+Kết quả khi dùng hàm tạo `list` với một `string` hoặc một `dict` đôi khi có thể khiến bạn bất ngờ:
 
 
 ```python
@@ -110,8 +110,8 @@ Results when using a `list` constructor with a `string` or a `dict` may be surpr
 ['fish', 'monkey']
 ```
 
-Because the `list` constructor will only take _iterables_ (or nothing) as arguments, objects that are _not_ iterable will throw a type error.
- Consequently, it is much easier to create a one-item `list` via the literal method.
+Vì hàm tạo `list()` chỉ nhận các đối tượng khả lặp (hoặc không nhận đối số nào), những đối tượng _không_ khả lặp sẽ gây ra lỗi kiểu dữ liệu.
+Do đó, việc tạo một `list` chỉ có một phần tử bằng cách viết literal dễ dàng hơn nhiều.
 
 ```python
 # Numbers are not iterable, and so attempting to create a list with a number passed to the constructor fails.
@@ -127,21 +127,21 @@ TypeError: 'int' object is not iterable
 [16]
 ```
 
-## Accessing elements
+## Truy cập phần tử
 
-Items inside lists (_as well as items in other sequence types `str` & `tuple`_) can be accessed via `0-based index` and _bracket notation_.
- Indexes can be from **`left`** --> **`right`** (_starting at zero_) or **`right`** --> **`left`** (_starting at -1_).
+Các phần tử bên trong `list` (_cũng như trong các kiểu tuần tự khác như `str` và `tuple`_) có thể được truy cập qua chỉ số `0-based index` và _cú pháp ngoặc vuông_.
+Chỉ số có thể đi từ **`left`** --> **`right`** (_bắt đầu từ 0_) hoặc từ **`right`** --> **`left`** (_bắt đầu từ -1_).
 
 
 <table>
 <tr>
-  <td style="vertical-align: top"> index from left ⟹<br><br><br><br><br><br><br></td><td style="vertical-align: middle">
+  <td style="vertical-align: top"> chỉ số từ trái ⟹<br><br><br><br><br><br><br></td><td style="vertical-align: middle">
 
 |  0<br>👇🏾 	|  1<br>👇🏾 	|  2<br>👇🏾 	|  3<br>👇🏾 	|  4<br>👇🏾 	|  5<br>👇🏾 	|
 |:--------:	|:--------:	|:--------:	|:--------:	|:--------:	|:--------:	|
 |     P    	|     y    	|     t    	|     h    	|     o    	|     n    	|
 | 👆🏾<br>-6 	| 👆🏾<br>-5 	| 👆🏾<br>-4 	| 👆🏾<br>-3 	| 👆🏾<br>-2 	| 👆🏾<br>-1 	|
-</td><td style="vertical-align: bottom"><br><br><br><br><br>⟸ index from right</td>
+</td><td style="vertical-align: bottom"><br><br><br><br><br>⟸ chỉ số từ phải</td>
 </tr>
 </table>
 
@@ -168,12 +168,12 @@ Items inside lists (_as well as items in other sequence types `str` & `tuple`_) 
 'Toast'
 ```
 
-A section of the elements inside a `list` can be accessed via _slice notation_ (`<list>[start:stop]`).
- A _slice_ is defined as an element sequence at position `index`, such that `start <= index < stop`.
- _Slicing_ returns a copy of the "sliced" items and does not modify the original `list`.
+Một đoạn các phần tử trong `list` có thể được truy cập bằng _cú pháp `slice`_ (`<list>[start:stop]`).
+Một `slice` được định nghĩa là dãy phần tử ở vị trí `index` sao cho `start <= index < stop`.
+Thao tác `slicing` trả về một bản sao của các phần tử được tách và không làm thay đổi `list` gốc.
 
 
-A `step` parameter can also be used `[start:stop:step]` to "skip over" or filter the `list` elements (_for example, a `step` of 2 will select every other element in the range_):
+Bạn cũng có thể dùng tham số (*parameter*) `step` theo dạng `[start:stop:step]` để "bỏ qua" hoặc lọc các phần tử trong `list` (_ví dụ, `step` bằng 2 sẽ chọn cách một phần tử trong phạm vi đó_):
 
 
 ```python
@@ -193,9 +193,9 @@ A `step` parameter can also be used `[start:stop:step]` to "skip over" or filter
 ['Red', 'Yellow', 'Blue']
 ```
 
-## Working with lists
+## Làm việc với `list`
 
-The usage of the built-in `sum()` function on a list will return the sum of all the numbers in the list:
+Khi dùng hàm dựng sẵn `sum()` cho một `list`, hàm sẽ trả về tổng tất cả các số trong `list`:
 
 ```python
 >>> number_list = [1, 2, 3, 4]
@@ -203,7 +203,7 @@ The usage of the built-in `sum()` function on a list will return the sum of all 
 10
 ```
 
-You can also get the _length_ of a list by using the `len()` function:
+Bạn cũng có thể lấy _độ dài_ của một `list` bằng hàm `len()`:
 
 ```python
 >>> long_list = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"]
@@ -211,7 +211,7 @@ You can also get the _length_ of a list by using the `len()` function:
 10
 ```
 
-Lists can be also combined in various ways:
+`list` cũng có thể được kết hợp theo nhiều cách khác nhau:
 
 ```python
 # Using the plus + operator unpacks each list and creates a new list, but it is not efficient.
@@ -228,7 +228,7 @@ Lists can be also combined in various ways:
 ['cat', 'dog', 'elephant', 'cat', 'dog', 'elephant', 'cat', 'dog', 'elephant']
 ```
 
-Lists supply an _iterator_, and can be looped through/over in the same manner as other _sequence types_.
+`list` cung cấp một `iterator`, nên bạn có thể lặp qua từng phần tử tương tự như các _kiểu tuần tự_ khác.
 
 ```python
 #  Looping through the list and printing out each element.
@@ -243,7 +243,7 @@ Grey
 Blue
 ```
 
-_For a more in-depth explanation, of `loops` and `iterators`, complete the `loops` concept._
+_Để hiểu sâu hơn về `loops` và `iterators`, hãy hoàn thành khái niệm `loops`._
 
 [arraylist]: https://beginnersbook.com/2013/12/java-arraylist/
 [common sequence operations]: https://docs.python.org/3/library/stdtypes.html#common-sequence-operations
