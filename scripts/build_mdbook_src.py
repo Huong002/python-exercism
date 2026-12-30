@@ -178,6 +178,7 @@ def render_meta_bar(
     concept_label: str = "Concept",
     prerequisites: list[str] | None = None,
     concept_names: dict[str, str],
+    published_concepts: set[str] | None = None,
 ) -> str:
     badges: list[str] = []
     if difficulty is not None:
@@ -187,15 +188,37 @@ def render_meta_bar(
         badges.append(make_badge(f"Trạng thái: {status}", status_cls))
     for slug in concepts or []:
         name = concept_names.get(slug, slug)
-        href = f"../concepts/{slug}.html" if slug in concept_names else None
+        has_page = slug in published_concepts if published_concepts is not None else slug in concept_names
+        href = f"../concepts/{slug}.html" if has_page else None
         badges.append(make_badge(f"{concept_label}: {name}", "ex-badge-concept", href=href))
     for slug in prerequisites or []:
         name = concept_names.get(slug, slug)
-        href = f"../concepts/{slug}.html" if slug in concept_names else None
+        has_page = slug in published_concepts if published_concepts is not None else slug in concept_names
+        href = f"../concepts/{slug}.html" if has_page else None
         badges.append(make_badge(f"Yêu cầu: {name}", href=href))
     if not badges:
         return ""
     return '<div class="ex-meta">\n' + "\n".join(badges) + "\n</div>\n"
+
+
+TODO_LINE_RE = re.compile(r"^\s*#*\s*TODO\b", re.IGNORECASE)
+
+
+def is_todo_stub(path: Path) -> bool:
+    if not path.is_file():
+        return True
+    lines = [line for line in read_text(path).splitlines() if line.strip()]
+    return (not lines) or all(TODO_LINE_RE.match(line) for line in lines)
+
+
+def resolve_concept_body(c_dir: Path) -> Path | None:
+    about_path = c_dir / "about.md"
+    if not is_todo_stub(about_path):
+        return about_path
+    intro_path = c_dir / "introduction.md"
+    if not is_todo_stub(intro_path):
+        return intro_path
+    return None
 
 
 def strip_leading_h1(md: str) -> str:
@@ -216,6 +239,18 @@ def build() -> None:
     practice_exercises: list[dict[str, Any]] = cfg.get("exercises", {}).get("practice", [])
 
     concept_names: dict[str, str] = {c["slug"]: c["name"] for c in concepts}
+
+    # Resolve concepts that have real content (skip #TODO stubs)
+    published_concept_bodies: dict[str, Path] = {}
+    for concept in concepts:
+        slug = concept["slug"]
+        c_dir = REPO_ROOT / "concepts" / slug
+        if not c_dir.is_dir():
+            continue
+        body_src = resolve_concept_body(c_dir)
+        if body_src is not None:
+            published_concept_bodies[slug] = body_src
+    published_concepts: set[str] = set(published_concept_bodies)
 
     # Partition deprecated vs active
     active_concept_ex = [e for e in concept_exercises if e.get("status") != "deprecated"]
@@ -281,6 +316,7 @@ def build() -> None:
                 ex_dir,
                 is_concept=True,
                 concept_names=concept_names,
+                published_concepts=published_concepts,
             ),
         )
         cex_entries.append((name, rel_out))
@@ -299,14 +335,14 @@ def build() -> None:
             continue
         c_links = ", ".join(
             f"[{escape_md_label(concept_names.get(c, c))}](../concepts/{c}.md)"
-            if c in concept_names
-            else c
+            if c in published_concepts
+            else escape_md_label(concept_names.get(c, c))
             for c in ex.get("concepts", [])
         ) or "—"
         p_links = ", ".join(
             f"[{escape_md_label(concept_names.get(c, c))}](../concepts/{c}.md)"
-            if c in concept_names
-            else c
+            if c in published_concepts
+            else escape_md_label(concept_names.get(c, c))
             for c in ex.get("prerequisites", [])
         ) or "—"
         cex_index.append(
@@ -314,19 +350,14 @@ def build() -> None:
         )
     write_md("concept-exercises/index.md", "\n".join(cex_index))
 
-    # 3. Concepts
+    # 3. Concepts (only publish concepts with real content, skip #TODO stubs)
     concept_entries: list[tuple[str, str]] = []
     for concept in concepts:
         slug = concept["slug"]
         name = concept["name"]
         c_dir = REPO_ROOT / "concepts" / slug
-        if not c_dir.is_dir():
-            continue
-
-        body_src = c_dir / "about.md"
-        if not body_src.is_file():
-            body_src = c_dir / "introduction.md"
-        if not body_src.is_file():
+        body_src = published_concept_bodies.get(slug)
+        if body_src is None:
             continue
 
         parts = [f"# {name}", ""]
@@ -358,7 +389,13 @@ def build() -> None:
             except json.JSONDecodeError:
                 links_data = []
             valid_links = [
-                lk for lk in links_data if isinstance(lk, dict) and lk.get("url") and lk.get("description")
+                lk
+                for lk in links_data
+                if isinstance(lk, dict)
+                and lk.get("url")
+                and lk.get("description")
+                and "example.com" not in str(lk["url"]).lower()
+                and not str(lk["description"]).strip().upper().startswith("TODO")
             ]
             if valid_links:
                 parts.extend(["", "## Tài liệu đọc thêm", ""])
@@ -411,14 +448,15 @@ def build() -> None:
                     ex_dir,
                     is_concept=False,
                     concept_names=concept_names,
+                    published_concepts=published_concepts,
                 ),
             )
             diff = ex.get("difficulty", 1)
             entries.append((f"{ex['name']} ({diff})", rel_out))
             c_links = ", ".join(
                 f"[{escape_md_label(concept_names.get(c, c))}](../concepts/{c}.md)"
-                if c in concept_names
-                else c
+                if c in published_concepts
+                else escape_md_label(concept_names.get(c, c))
                 for c in ex.get("practices", [])
             ) or "—"
             tier_lines.append(
@@ -457,6 +495,7 @@ def build() -> None:
                     ex_dir,
                     is_concept=is_concept,
                     concept_names=concept_names,
+                    published_concepts=published_concepts,
                 ),
             )
             tag = "Concept" if is_concept else "Practice"
@@ -558,6 +597,7 @@ def render_exercise_page(
     *,
     is_concept: bool,
     concept_names: dict[str, str],
+    published_concepts: set[str] | None = None,
 ) -> str:
     name = ex["name"]
     docs_dir = ex_dir / ".docs"
@@ -572,6 +612,7 @@ def render_exercise_page(
         concept_label="Concept" if is_concept else "Practice",
         prerequisites=ex.get("prerequisites", []),
         concept_names=concept_names,
+        published_concepts=published_concepts,
     )
     if meta_bar:
         parts.append(meta_bar)
