@@ -1,16 +1,16 @@
-# About
+# Giới thiệu
 
-For the basics on function arguments, please see the [function concept][function concept].
+Để nắm các kiến thức cơ bản về đối số (*argument*) của hàm, vui lòng xem [khái niệm function][function concept].
 
-## Parameter Names
+## Tên tham số
 
-Parameter names, like variable names, must start with a letter or underscore and may contain letters, underscores, or numbers.
-Parameter names should not contain spaces or punctuation.
+Tên tham số (*parameter*), giống như tên biến, phải bắt đầu bằng một chữ cái hoặc dấu gạch dưới và có thể chứa các chữ cái, dấu gạch dưới, hoặc chữ số.
+Tên tham số không được chứa khoảng trắng hoặc dấu câu.
 
-## Positional Arguments
+## Đối số theo vị trí
 
-Positional arguments are values passed to a function in the same order as the parameters which bind to them.
-Positional arguments can optionally be passed by using their parameter name:
+Đối số theo vị trí (*positional argument*) là các giá trị được truyền vào hàm theo đúng thứ tự của các tham số gắn với chúng.
+Bạn cũng có thể tuỳ chọn truyền đối số theo vị trí bằng cách sử dụng tên tham số của chúng:
 
 
 ```python
@@ -26,24 +26,24 @@ print(concat(name="Glenn", greeting="Hello, "))
 #-> Hello, Glenn
 ```
 
-The first call to `concat` passes the arguments by position.
-The second call to `concat` passes the arguments by name, allowing their positions to be changed.
+Lời gọi hàm `concat` đầu tiên truyền các đối số theo vị trí.
+Lời gọi hàm `concat` thứ hai truyền các đối số theo tên, cho phép thay đổi vị trí của chúng.
 
-Note that positional arguments cannot follow arguments passed by name (_also called [keyword arguments][keyword-arguments]. **Not** to be confused with var-positional parameters or [**kwargs][kwargs]_).
+Lưu ý rằng các đối số theo vị trí không thể đứng sau các đối số được truyền theo tên (_còn gọi là [đối số từ khoá][keyword-arguments], **không** nhầm lẫn với tham số vị trí biến thiên hoặc [**kwargs][kwargs]_).
 
-This set of arguments:
+Tập đối số sau đây:
 
 ```python
 print(concat(greeting="Hello, ", "Gregor"))
 ```
 
-Results in this error:
+Sẽ dẫn đến lỗi này:
 
 ```
 SyntaxError: positional argument follows keyword argument
 ```
 
-Requiring positional-only arguments for function calls can be done through the use of the `/` operator in the parameter list:
+Bạn có thể bắt buộc chỉ dùng đối số theo vị trí khi gọi hàm bằng cách đặt toán tử `/` trong danh sách tham số:
 
 ```python
 # Parameters showing a position-only operator. 
@@ -60,10 +60,10 @@ Traceback (most recent call last):
 TypeError: concat() got some positional-only arguments passed as keyword arguments: 'greeting, name'
 ```
 
-## Keyword Arguments
+## Đối số từ khoá
 
-Keyword arguments use the parameter name when calling a function.
-They can optionally be referred to by position:
+Đối số từ khoá (*keyword argument*) sử dụng tên tham số khi gọi hàm.
+Bạn cũng có thể tuỳ chọn tham chiếu chúng theo vị trí:
 
 ```python
 def concat(greeting, name):
@@ -78,7 +78,7 @@ print(concat("Hello, ", "Tim"))
 #-> Hello, Tim
 ```
 
-Requiring keyword-only arguments for function calls can be done through the use of the `*` operator in the parameter list:
+Bạn có thể bắt buộc chỉ dùng đối số từ khoá khi gọi hàm bằng cách đặt toán tử `*` trong danh sách tham số:
 
 ```python
 # Function definition requiring keyword-only arguments.
@@ -96,11 +96,11 @@ Traceback (most recent call last):
 TypeError: concat() takes 0 positional arguments but 2 were given
 ```
 
-## Default Argument Values
+## Giá trị đối số mặc định
 
-Default values for one or more arguments can be supplied in the parameter list.
-This allows the function to be called with _fewer_ arguments if needed.
-Default values can be overridden by calling the function with a new argument value, overriding the default:
+Bạn có thể cung cấp giá trị mặc định cho một hoặc nhiều đối số ngay trong danh sách tham số.
+Điều này cho phép gọi hàm với _ít_ đối số hơn nếu cần.
+Bạn có thể ghi đè giá trị mặc định bằng cách gọi hàm với một giá trị đối số mới:
 
 ```python
 # Function with default argument values.
@@ -116,10 +116,10 @@ print(concat("Hello", name="Polly", punctuation="."))
 ```
 
 
-## Positional or Keyword Arguments
+## Đối số theo vị trí hoặc từ khoá
 
-Arguments can be positional or keyword if neither the `/` nor `*` operators are used in the parameter definitions.
-Alternately, the positional-or-keyword arguments can be placed between the positional-only parameters on the left and the keyword-only parameters on the right:
+Các đối số có thể là theo vị trí hoặc từ khoá nếu không có toán tử `/` hay `*` nào được dùng trong phần định nghĩa tham số.
+Ngoài ra, các đối số vị trí-hoặc-từ-khoá có thể được đặt ở giữa các tham số chỉ nhận vị trí ở bên trái và các tham số chỉ nhận từ khoá ở bên phải:
 
 ```python
 # Position-only argument followed by position-or-keyword, followed by keyword-only.
@@ -141,30 +141,30 @@ TypeError: concat() got some positional-only arguments passed as keyword argumen
 
 ## `*args`
 
-Code examples will often use a function definition something like the following:
+Các ví dụ code thường sử dụng một định nghĩa hàm tương tự như sau:
 
 ```python
 def my_function(*args, **kwargs):
     # code snipped
 ```
 
-`*args` is a two-part name that represents a `tuple` with an indefinite number of separate positional arguments, also known as a [`variadic argument`][variadic argument].
-`args` is the name given to the `tuple` of arguments, but it could be any other valid Python name, such as `my_args`, `arguments`, etc.
-The `*` is the operator which transforms the group of separate arguments into a [`tuple`][tuple].
+`*args` là một tên gồm hai phần đại diện cho một `tuple` chứa số lượng không xác định các đối số theo vị trí riêng lẻ, còn được gọi là [đối số biến thiên (`variadic argument`)][variadic argument].
+`args` là tên được đặt cho `tuple` chứa các đối số đó, nhưng nó có thể là bất kỳ tên Python hợp lệ nào khác, chẳng hạn như `my_args`, `arguments`, v.v.
+`*` là toán tử chuyển đổi nhóm các đối số riêng lẻ đó thành một [`tuple`][tuple].
 
 ~~~~exercism/note
-If you have ever [unpacked a tuple][unpack-a-tuple] you may find the `*` in `*args` to be confusing.
-The `*` in a _parameter_ definition, instead of unpacking a tuple, converts one or more positional arguments _into_ a tuple.
+Nếu bạn từng thực hiện [unpacking một tuple][unpack-a-tuple], bạn có thể thấy dấu `*` trong `*args` hơi khó hiểu.
+Trong phần định nghĩa _tham số_, thay vì giải nén một tuple, dấu `*` chuyển đổi một hoặc nhiều đối số theo vị trí _thành_ một tuple.
 
-We say that the `*` operator is [_overloaded_][overloading], as it has different behavior in different contexts.
-For instance, `*` is used for multiplication, it is used for unpacking, and it is used to define an arbitrary number of positional parameters.
+Chúng ta nói rằng toán tử `*` bị [_nạp chồng_ (*overloaded*)][overloading], vì nó có hành vi khác nhau trong các ngữ cảnh khác nhau.
+Chẳng hạn, `*` được dùng cho phép nhân, được dùng cho unpacking, và được dùng để định nghĩa số lượng tham số theo vị trí tuỳ ý.
 
 [overloading]: https://therenegadecoder.com/code/abusing-pythons-operator-overloading-feature/
 [unpack-a-tuple]: https://www.geeksforgeeks.org/unpacking-a-tuple-in-python/
 ~~~~
-    
-Since a `tuple` can be iterated over, `args` can be passed to any other function which takes an iterable.
-Although `*args` is commonly juxtaposed with `**kwargs`, it doesn't have to be:
+
+Vì có thể duyệt qua một `tuple`, `args` có thể được truyền vào bất kỳ hàm nào khác nhận đối tượng khả lặp (*iterable*).
+Dù `*args` thường đứng cạnh `**kwargs`, điều này không bắt buộc:
 
 
 ```python
@@ -176,7 +176,7 @@ print(add(1, 2, 3))
 #-> 6
 ```
 
-If `*args` follows one or more positional arguments, then `*args` will be what is left over after the positional arguments:
+Nếu `*args` đứng sau một hoặc nhiều đối số theo vị trí, thì `*args` sẽ chứa phần còn lại sau các đối số theo vị trí đó:
 
 
 ```python
@@ -188,7 +188,7 @@ print(add(1, 2, 3))
 #-> 6
 ```
 
-If one or more [default arguments][default arguments] are defined after `*args`, they are separate from the `*args` values:
+Nếu một hoặc nhiều [đối số mặc định][default arguments] được định nghĩa sau `*args`, chúng tách biệt với các giá trị trong `*args`:
 
 
 ```python
@@ -208,13 +208,13 @@ print(add(*[1, 2, 3]))
 #-> 6
 ```
 
-Note that when an argument is already inside an `iterable` (_such as a `tuple` or `list`_), it needs to be [_unpacked_][unpacking-and-multiple-assignment] before being passed to a function that takes an arbitrary number of separate arguments.
-This is accomplished by using `*`, which is the [unpacking operator][unpacking operator].
+Lưu ý rằng khi một đối số đã nằm bên trong một `iterable` (_chẳng hạn như `tuple` hoặc `list`_), nó cần được [_unpacking_][unpacking-and-multiple-assignment] trước khi truyền vào một hàm nhận số lượng tuỳ ý các đối số riêng lẻ.
+Điều này được thực hiện bằng `*`, tức là [toán tử unpacking][unpacking operator].
 
-`*` in this context _unpacks_ the container into its separate elements which are then transformed by `*args` into a `tuple`.
-Where there are only positional arguments, the unpacking action must result in the same number of arguments as there are formal parameters defined.
+`*` trong ngữ cảnh này sẽ _giải nén_ container thành các phần tử riêng lẻ, sau đó chúng lại được `*args` chuyển thành một `tuple`.
+Khi chỉ có các đối số theo vị trí, thao tác unpacking phải tạo ra số lượng đối số bằng đúng số lượng tham số chính thức đã được định nghĩa.
 
-Without unpacking the list passed into `add`, the program would error:
+Nếu không giải nén danh sách được truyền vào `add`, chương trình sẽ báo lỗi:
 
 ```python
 def add(first, *args, last=0):
@@ -230,12 +230,12 @@ TypeError: can only concatenate list (not "int") to list
 
 ## `**kwargs`
 
-`**kwargs` is a two-part name that represents an indefinite number of separate [key-value pair][key-value] arguments.
-`kwargs` is the name of the group of arguments and could be any other name, such as `my_args`, `arguments`, etc.
-The `**` transforms the group of named arguments into a [`dictionary`][dictionary] of `{argument name: argument value}` pairs.
+`**kwargs` là một tên gồm hai phần đại diện cho số lượng không xác định các đối số [cặp khoá-giá trị][key-value] riêng lẻ.
+`kwargs` là tên của nhóm đối số và có thể là bất kỳ tên nào khác, chẳng hạn như `my_args`, `arguments`, v.v.
+`**` chuyển đổi nhóm các đối số được đặt tên thành một [`dictionary`][dictionary] gồm các cặp `{argument name: argument value}`.
 
-Since a dictionary can be iterated over, `kwargs` can be passed to any other function which takes an iterable.
-Although `**kwargs` is commonly juxtaposed with `*args`, it doesn't have to be:
+Vì có thể duyệt qua một từ điển, `kwargs` có thể được truyền vào bất kỳ hàm nào khác nhận một đối tượng khả lặp.
+Dù `**kwargs` thường đứng cạnh `*args`, điều này không bắt buộc:
 
 
 ```python
@@ -246,8 +246,8 @@ print(add(one=1, two=2, three=3))
 #-> 6
 ```
 
-Note that the `dict.values()` method is called to iterate through the `kwargs` dictionary `values`.
-When iterating over a dictionary, the default is to iterate through the _`keys`_, so `dict.values()` needs to be specified explicitly:
+Lưu ý rằng method `dict.values()` được gọi để duyệt qua các `values` của từ điển `kwargs`.
+Khi duyệt qua một từ điển, mặc định Python sẽ lặp qua các _`keys`_, vì vậy cần chỉ rõ `dict.values()`:
 
 ```python
 def concat(**kwargs):
@@ -268,4 +268,3 @@ print(concat(one=1, two=2, three=3))
 [variadic argument]: https://en.wikipedia.org/wiki/Variadic_function
 [keyword-arguments]: https://docs.python.org/3/glossary.html#term-argument
 [kwargs]: https://docs.python.org/3/glossary.html#term-parameter
-

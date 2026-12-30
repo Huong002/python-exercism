@@ -1,8 +1,8 @@
-# About
+# Giới thiệu
 
-In Python, [an enum][enum-docs] is a set of unique names that are bound unique, **constant** values.
-`Enums` are defined by inheriting an `Enum` class.
-Built-in enum types are available in the module `enum` and the class `Enum` can be imported using `from enum import Enum`.
+Trong Python, [một enum][enum-docs] là một tập hợp các tên duy nhất được gắn với các giá trị **hằng số** duy nhất.
+`Enums` được định nghĩa bằng cách thừa kế (*inheritance*) từ một lớp `Enum`.
+Các kiểu enum tích hợp sẵn nằm trong module `enum` và bạn có thể import lớp `Enum` bằng `from enum import Enum`.
 
 
 ```python
@@ -13,7 +13,7 @@ class Color(Enum):
     GREEN = 2
 ```
 
-Note that the values of the `enum` members can be any data types such as `str`, `tuple`, `float`, etc.
+Lưu ý rằng giá trị của các thành viên trong `enum` có thể thuộc bất kỳ kiểu dữ liệu (*data type*) nào như `str`, `tuple`, `float`, v.v.
 
 ```python
 class Color(Enum):
@@ -21,7 +21,7 @@ class Color(Enum):
     GREEN = 'green'
 ```
 
-`Enums` can also be created using [function-call syntax][enum-functional-example].
+`Enums` cũng có thể được tạo bằng [cú pháp gọi hàm][enum-functional-example].
 
 ```python
 from enum import Enum
@@ -34,7 +34,8 @@ Animal.ANT.value
 #=> 1
 ```
 
-When assigning the same value to two members in an `enum`, the latter assigned member will be an alias to the former one. It is not allowed to use the same name for two different members of an `enum`.
+Khi gán cùng một giá trị cho hai thành viên trong một `enum`, thành viên được gán sau sẽ là bí danh (*aliasing*) của thành viên trước.
+Không được phép dùng cùng một tên cho hai thành viên khác nhau của một `enum`.
 
 ```python
 class Color(Enum):
@@ -46,7 +47,7 @@ Color.ALIAS_OF_RED
 #=> <Color.RED: 1>
 ```
 
-Iterating through the members of the enum can be done with the standard `for member in` syntax:
+Bạn có thể duyệt qua các thành viên của enum bằng cú pháp `for member in` tiêu chuẩn:
 
 ```python
 for member in Color:
@@ -62,7 +63,8 @@ for member in Color.__members__.items():
 #=> ('ALIAS_OF_RED', <Color.RED: 1>)
 ```
 
-`Enum` members can be compared using [`is` (_identity operator_)][identity-keyword] or `is not`. The `==` or `!=` (_equality operators_) work likewise:
+Các thành viên `Enum` có thể được so sánh bằng toán tử [`is` (_toán tử đồng nhất_)][identity-keyword] hoặc `is not`.
+Các toán tử `==` hoặc `!=` (_toán tử so sánh bằng_) cũng hoạt động tương tự:
 
 
 ```python
@@ -75,7 +77,7 @@ a == Color.RED
 #=> True
 ```
 
-To assign integer values, the [`auto()` function][enum-auto-docs] starts with `1` and automatically sets subsequent values.
+Để gán các giá trị số nguyên, [hàm `auto()`][enum-auto-docs] bắt đầu từ `1` và tự động thiết lập các giá trị tiếp theo.
 
 ```python
 class Shape(Enum):
@@ -84,7 +86,7 @@ class Shape(Enum):
     OVAL = auto()
 ```
 
-To disallow aliasing (_preventing duplicate values with different names_), the [class decorator][class-decorator] [`@enum.unique`][enum-unique-decorator] decorator may be used.
+Để không cho phép tạo bí danh (_ngăn chặn các giá trị trùng lặp với tên khác nhau_), bạn có thể sử dụng class [decorator][class-decorator] [`@enum.unique`][enum-unique-decorator].
 
 ```python
 @enum.unique
@@ -95,7 +97,7 @@ class Shape(Enum):
 #=> ValueError: duplicate values found in <enum 'Shape'>: TRIANGLE -> CIRCLE
 ```
 
-To access an `enum` member for a given value, this notation can be used: `<EnumName>(<value>)`.
+Để truy cập một thành viên `enum` dựa trên giá trị cho trước, bạn có thể dùng ký hiệu sau: `<EnumName>(<value>)`.
 
 ```python
 g = Color(2)
@@ -107,8 +109,8 @@ g
 #=> <Color.GREEN: 2>
 ```
 
-A custom [restricted `Enum`][restricted-enums] can be written by subclassing the `Enum` class with any mix-in or data-type.
-For example:
+Bạn có thể viết một [`Enum` bị giới hạn][restricted-enums] tuỳ chỉnh bằng cách tạo lớp con từ lớp `Enum` kết hợp với bất kỳ mix-in hoặc kiểu dữ liệu nào.
+Ví dụ:
 
 
 ```python
@@ -116,8 +118,8 @@ class StrEnum(str, Enum):
     pass
 ```
 
-Subclassing `Enum` is only allowed if the `enum` does **not** define any members.
-See the [`enum` how-to][enum-docs] and the [`enum` cookbook][cookbook] for more details and explanations.
+Việc tạo lớp con từ `Enum` chỉ được phép nếu `enum` đó **không** định nghĩa bất kỳ thành viên nào.
+Xem [hướng dẫn sử dụng `enum`][enum-docs] và [sổ tay `enum`][cookbook] để biết thêm chi tiết và giải thích.
 
 [class-decorator]: https://docs.python.org/3/reference/compound_stmts.html#class-definitions
 [cookbook]: https://docs.python.org/3/howto/enum.html#enum-cookbook

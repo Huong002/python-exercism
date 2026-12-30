@@ -1,19 +1,20 @@
-# About
+# Giới thiệu
 
-A `generator` is a function or expression that returns a special type of [iterator][iterator] called [generator iterator][generator-iterator].
-`Generator-iterators` are [lazy][lazy iterator]: they do not store their `values` in memory, but _generate_ their values when needed.
+Một `generator` là một hàm hoặc biểu thức (*expression*) trả về một loại [iterator][iterator] đặc biệt gọi là [generator iterator][generator-iterator].
+`Generator-iterators` có tính [đánh giá lười][lazy iterator]: chúng không lưu trữ `values` trong bộ nhớ mà chỉ _sinh ra_ các giá trị khi cần đến.
 
-A generator function looks like any other function, but contains one or more [yield expressions][yield expression].
-Each `yield` will suspend code execution, saving the current execution state (_including all local variables and try-statements_).
-When the generator resumes, it picks up state from the suspension - unlike regular functions which reset with every call.
+Một hàm generator trông giống như mọi hàm khác, nhưng chứa một hoặc nhiều [biểu thức yield][yield expression].
+Mỗi câu lệnh (*statement*) `yield` sẽ tạm dừng việc thực thi mã và lưu lại trạng thái thực thi hiện tại (_bao gồm toàn bộ các biến cục bộ và các khối try_).
+Khi generator tiếp tục chạy, nó khôi phục lại trạng thái tại điểm tạm dừng — khác với các hàm thông thường vốn bị đặt lại sau mỗi lần gọi.
 
 
-## Constructing a generator
+<a id="constructing-a-generator"></a>
+## Khởi tạo generator
 
-Generators are constructed much like other looping or recursive functions, but require a [`yield` expression](#the-yield-expression), which we will explore in depth a bit later.
+Generator được xây dựng khá giống với các hàm lặp hoặc đệ quy thông thường, nhưng bắt buộc phải có một [biểu thức `yield`](#the-yield-expression), phần này chúng ta sẽ tìm hiểu sâu hơn ở ngay bên dưới.
 
-An example is a function that returns the _squares_ from a given list of numbers.  
-As currently written, all input must be processed before any values can be returned:
+Một ví dụ là hàm trả về _bình phương_ của các số trong một list cho trước.
+Với cách viết hiện tại, toàn bộ dữ liệu đầu vào phải được xử lý xong thì các giá trị mới được trả về:
 
 ```python
 >>> def squares(list_of_numbers):
@@ -23,7 +24,7 @@ As currently written, all input must be processed before any values can be retur
 ...     return squares
 ```
 
-You can convert that function into a generator like this:
+Bạn có thể chuyển đổi hàm đó thành một generator như sau:
 
 ```python
 >>> def squares_generator(list_of_numbers):
@@ -31,31 +32,32 @@ You can convert that function into a generator like this:
 ...         yield number ** 2
 ```
 
-The rationale behind this is that you use a generator when you do not need all the values _at once_.
+Lý do đằng sau cách làm này là bạn nên dùng generator khi không cần tất cả các giá trị _cùng một lúc_.
 
-This saves memory and processing power, since only the value you are _currently working on_ is calculated.
+Điều này giúp tiết kiệm bộ nhớ và năng lực xử lý, vì chỉ giá trị bạn _đang thao tác ở thời điểm hiện tại_ mới được tính toán.
 
 
-## Using a generator
+<a id="using-a-generator"></a>
+## Sử dụng generator
 
-Generators (_technically [`generator-iterator`s][generator-iterator] — see the note below._) are a type of `iterator` and can be used anywhere in Python where an `iterator` or `iterable` is expected.
-This includes _functions_ or _objects_ that require an `iterable`/`iterator` as an argument.
-For a deeper dive, see [How to Make an Iterator in Python][how-to-iterator].
+Generator (_về mặt kỹ thuật là [`generator-iterator`s][generator-iterator] — xem ghi chú bên dưới._) là một loại `iterator` và có thể được dùng ở bất cứ nơi nào trong Python yêu cầu một `iterator` hoặc đối tượng khả lặp (*iterable*) (`iterable`).
+Điều này bao gồm các _hàm_ hoặc _đối tượng_ nhận vào một `iterable`/`iterator` làm đối số (*argument*).
+Để tìm hiểu sâu hơn, hãy xem [How to Make an Iterator in Python][how-to-iterator].
 
 
 ~~~~exercism/note
 
-Generator-iterators are a special sub-set of [iterators][iterator].
-`Iterators` are the mechanism/protocol that enables looping over _iterables_.
-Generator-iterators and the iterators returned by common Python [`iterables`][iterables] act very similarly, but there are some important differences to note:
+Generator-iterator là một tập con đặc biệt của [iterator][iterator].
+`Iterators` là cơ chế/giao thức cho phép lặp qua các đối tượng _khả lặp_.
+Generator-iterator và iterator do các [`iterables`][iterables] phổ biến trong Python trả về hoạt động rất giống nhau, nhưng có một số điểm khác biệt quan trọng cần lưu ý:
 
-- They are _[lazily evaluated][lazy evaluation]_; iteration is _one-way_ and there is no "backing up" to a previous value.
-- They are _consumed_ by iterating over the returned values; there is no resetting or saving in memory.
-- They are not sortable and cannot be reversed.
-- They are not sequence types, and _do not_ have `indexes`. 
-  You cannot reference a previous or future value using addition or subtraction and you cannot use bracket (`[]`) notation or slicing.
-- They cannot be used with the `len()` function, as they have no length.
-- They can be _finite_ or _infinite_ - be careful when collecting all values from an _infinite_ `generator-iterator`!
+- Chúng được _[đánh giá lười][lazy evaluation]_; phép lặp là _một chiều_ và không thể "lùi lại" giá trị trước đó.
+- Chúng bị _tiêu thụ hết_ khi bạn lặp qua các giá trị trả về; không thể đặt lại hay lưu vào bộ nhớ.
+- Chúng không thể sắp xếp và không thể đảo ngược.
+- Chúng không phải kiểu chuỗi tuần tự và _không_ có `indexes`.
+  Bạn không thể tham chiếu tới giá trị trước hoặc sau bằng phép cộng hay phép trừ, cũng không thể dùng cú pháp ngoặc vuông (`[]`) hoặc slicing.
+- Chúng không thể dùng với hàm `len()`, vì chúng không có độ dài.
+- Chúng có thể _hữu hạn_ hoặc _vô hạn_ — hãy cẩn thận khi thu thập tất cả các giá trị từ một `generator-iterator` _vô hạn_!
 
 [iterator]: https://docs.python.org/3.11/glossary.html#term-iterator
 [iterables]: https://wiki.python.org/moin/Iterator
@@ -63,7 +65,7 @@ Generator-iterators and the iterators returned by common Python [`iterables`][it
 ~~~~
 
 
-To use the `squares_generator()` generator:
+Để sử dụng generator `squares_generator()`:
 
 ```python
 >>> squared_numbers = squares_generator([1, 2, 3, 4])
@@ -77,8 +79,8 @@ To use the `squares_generator()` generator:
 16
 ```
 
-Values within a generator can also be produced/accessed via the `next()` function.
-`next()` calls the `__next__()` method of a generator object, "advancing" or evaluating the generator code up to its `yield` expression, which then "yields" or returns the value.
+Các giá trị bên trong một generator cũng có thể được tạo/truy cập thông qua hàm `next()`.
+`next()` gọi method `__next__()` của đối tượng generator để "tiến tới" hoặc đánh giá mã nguồn của generator cho đến biểu thức `yield`, rồi "nhường" hay trả về giá trị đó.
 
 ```python
 >>> squared_numbers = squares_generator([1, 2])
@@ -89,7 +91,7 @@ Values within a generator can also be produced/accessed via the `next()` functio
 4
 ```
 
-When a `generator` is fully consumed and has no more values to return, it throws a `StopIteration` error.
+Khi một `generator` đã bị tiêu thụ hết và không còn giá trị nào để trả về, nó sẽ ném ra lỗi `StopIteration`.
 
 ```python
 >>> next(squared_numbers)
@@ -98,36 +100,38 @@ Traceback (most recent call last):
 StopIteration
 ```
 
-### Difference between iterables and generators
+<a id="difference-between-iterables-and-generators"></a>
+### Sự khác biệt giữa iterable và generator
 
-Generators are a special sub-set of _iterators_.
-`Iterators` are the mechanism/protocol that enables looping over _iterables_.
-Generators and the iterators returned by common Python [`iterables`][iterables] act very similarly, but there are some important differences to note:
+Generator là một tập con đặc biệt của _iterator_.
+`Iterators` là cơ chế/giao thức cho phép lặp qua các đối tượng _khả lặp_.
+Generator và các iterator do những [`iterables`][iterables] phổ biến trong Python trả về hoạt động rất giống nhau, nhưng có một số điểm khác biệt quan trọng cần lưu ý:
 
-- Generators are _one-way_; there is no "backing up" to a previous value.
+- Generator chỉ đi _một chiều_; không thể "lùi lại" giá trị trước đó.
 
-- Iterating over generators consume the returned values; no resetting.
+- Việc lặp qua generator sẽ tiêu thụ hết các giá trị trả về; không thể đặt lại.
 
-- Generators (_being lazily evaluated_) are not sortable and can not be reversed.
+- Generator (_do được đánh giá lười_) không thể sắp xếp và không thể đảo ngược.
 
-- Generators do _not_ have `indexes`, so you can't reference a previous or future value using addition or subtraction.
+- Generator _không_ có `indexes`, nên bạn không thể tham chiếu tới giá trị trước hoặc sau bằng phép cộng hay phép trừ.
 
-- Generators cannot be used with the `len()` function.
+- Generator không thể dùng với hàm `len()`.
 
-- Generators can be _finite_ or _infinite_, be careful when collecting all values from an _infinite_ generator.
+- Generator có thể _hữu hạn_ hoặc _vô hạn_, vì vậy hãy cẩn thận khi thu thập tất cả các giá trị từ một generator _vô hạn_.
 
-## The yield expression
+<a id="the-yield-expression"></a>
+## Biểu thức yield
 
-The [yield expression][yield expression] is very similar to the `return` expression.
+[Biểu thức yield][yield expression] rất giống với biểu thức `return`.
 
-_Unlike_ the `return` expression, `yield` gives up values to the caller at a _specific point_, suspending evaluation/return of any additional values until they are requested.
+_Khác với_ biểu thức `return`, `yield` trả giá trị về cho nơi gọi tại một _thời điểm cụ thể_, đồng thời tạm dừng việc đánh giá/trả về bất kỳ giá trị nào khác cho đến khi có yêu cầu.
 
-When `yield` is evaluated, it pauses the execution of the enclosing function and returns any values of the function _at that point in time_.
+Khi `yield` được đánh giá, nó tạm dừng quá trình thực thi của hàm bao ngoài và trả về các giá trị của hàm _tại thời điểm đó_.
 
-The function then _stays in scope_, and when `__next__()` is called, execution resumes until `yield` is encountered again.
+Hàm vẫn _giữ nguyên trong scope_, và khi `__next__()` được gọi, quá trình thực thi sẽ tiếp tục cho đến khi gặp `yield` lần nữa.
 
 ~~~~exercism/note
-Using `yield` expressions is prohibited outside of functions.
+Không được phép sử dụng biểu thức `yield` bên ngoài hàm.
 ~~~~
 
 ```python
@@ -144,14 +148,15 @@ Using `yield` expressions is prohibited outside of functions.
 1
 ```
 
-## Why generators?
+<a id="why-generators"></a>
+## Tại sao nên dùng generator?
 
-Generators are useful in a lot of applications.
+Generator rất hữu ích trong nhiều ứng dụng.
 
-When working with a large collection, you might not want to put all of its values into `memory`.
-A generator can be used to work on larger data piece-by-piece, saving memory and improving performance.
+Khi làm việc với một tập dữ liệu lớn, bạn có thể không muốn đưa toàn bộ giá trị của nó vào `memory`.
+Bạn có thể dùng generator để xử lý dữ liệu lớn theo từng phần nhỏ, giúp tiết kiệm bộ nhớ và cải thiện hiệu năng.
 
-Generators are also very helpful when a process or calculation is _complex_, _expensive_, or _infinite_:
+Generator cũng đặc biệt hữu ích khi một quy trình hoặc phép tính trở nên _phức tạp_, _tốn kém_ hoặc _vô hạn_:
 
 ```python
 >>> def infinite_sequence():
@@ -161,7 +166,7 @@ Generators are also very helpful when a process or calculation is _complex_, _ex
 ...         current_number += 1
 ```
 
-Now whenever `__next__()` is called on the `infinite_sequence` object, it will return the _previous number_ + 1.
+Giờ đây, mỗi khi `__next__()` được gọi trên đối tượng `infinite_sequence`, nó sẽ trả về _số trước đó_ + 1.
 
 
 [generator-iterator]: https://docs.python.org/3/glossary.html#term-generator-iterator

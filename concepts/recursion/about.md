@@ -1,51 +1,51 @@
-# About
+# Giới thiệu
 
-Recursion is a way to repeatedly execute code inside a function through the function calling itself.
-Functions that call themselves are known as _recursive_ functions.
-Recursion can be viewed as another way to loop/iterate. 
-And like looping, a Boolean expression or `True`/`False` test is used to determine when to stop the recursive execution.
+Đệ quy (*recursion*) là cách thực thi lặp lại đoạn code bên trong một hàm thông qua việc hàm đó tự gọi chính nó.
+Các hàm tự gọi chính nó được gọi là hàm _đệ quy_.
+Đệ quy có thể được xem như một cách khác để lặp (*loop/iterate*).
+Và giống như vòng lặp, một biểu thức (*expression*) Boolean hoặc phép kiểm tra `True`/`False` được dùng để xác định khi nào cần dừng việc thực thi đệ quy.
 
-_Unlike_ looping, recursion without termination in Python cannot not run infinitely.
-Values used in each function call are placed in their own frame on the Python interpreter stack.
-If the total number of function calls takes up more space than the stack has room for, it will result in an error.
+_Khác với_ vòng lặp, đệ quy không có điều kiện dừng trong Python không thể chạy vô hạn.
+Các giá trị được dùng trong mỗi lần gọi hàm đều được đặt vào một frame riêng trên stack của trình thông dịch (*interpreter*) Python.
+Nếu tổng số lần gọi hàm chiếm nhiều không gian hơn sức chứa của stack, chương trình sẽ gặp lỗi.
 
-## Looping vs Recursive Implementation
+## Cài đặt bằng vòng lặp so với đệ quy
 
-Looping and recursion may _feel_ similar in that they are both iterative.
-However, they _look_ different, both at the code level and at the implementation level.
-Looping can take place within the same frame on the [call stack][what-is-the-call-stack].
-This is usually managed by updating one or more variable values to progressively maintain state for each iteration.
-This is an efficient implementation, but it can be somewhat cluttered when looking at the code.
+Vòng lặp và đệ quy có thể _cảm giác_ giống nhau vì cả hai đều mang tính lặp.
+Tuy nhiên, chúng _trông_ khác nhau cả ở mức code lẫn mức cài đặt.
+Vòng lặp có thể diễn ra trong cùng một frame trên [call stack][what-is-the-call-stack].
+Điều này thường được quản lý bằng cách cập nhật giá trị của một hoặc nhiều biến để duy trì trạng thái dần dần qua từng lượt lặp.
+Đây là cách cài đặt hiệu quả, nhưng khi nhìn vào code thì có thể hơi rối.
 
-Recursion, rather than updating _variable state_, can pass _updated values_ directly as arguments to the next call (iteration) of the same function.
-This de-clutters the body of the function and can clarify how each update happens.
-However,  it is also a less efficient implementation, as each call to the same function adds another frame to the stack.
+Thay vì cập nhật _trạng thái biến_, đệ quy có thể truyền trực tiếp các _giá trị đã cập nhật_ làm đối số (*argument*) cho lần gọi (lượt lặp) tiếp theo của chính hàm đó.
+Cách này giúp phần thân hàm gọn gàng hơn và có thể làm rõ mỗi bước cập nhật diễn ra như thế nào.
+Tuy nhiên, đây cũng là cách cài đặt kém hiệu quả hơn, vì mỗi lần gọi lại chính hàm đó đều thêm một frame mới vào stack.
 
-## Recursion: Why and Why Not?
+## Đệ quy: Tại sao nên và tại sao không?
 
-If there is risk of causing a stack error or overflow, why would anyone use a recursive strategy to solve a problem?
-_Readability, traceability, and intent._ 
-There may be situations where a solution is more readable and/or easier to reason through when expressed through recursion than when expressed through looping.
-There may also be program constraints with using/mutating data, managing complexity, delegating responsibility, or organizing workloads.
+Nếu có rủi ro gây lỗi stack hoặc tràn stack, tại sao vẫn có người dùng chiến lược đệ quy để giải bài toán?
+_Khả năng đọc hiểu, khả năng truy vết và tính rõ ràng về chủ đích._
+Có thể có những tình huống mà một lời giải dễ đọc hơn và/hoặc dễ suy luận hơn khi diễn đạt bằng đệ quy thay vì bằng vòng lặp.
+Cũng có thể có các ràng buộc của chương trình liên quan đến việc sử dụng/thay đổi dữ liệu, quản lý độ phức tạp, uỷ quyền trách nhiệm hoặc tổ chức khối lượng công việc.
 
-Problems that lend themselves to recursion include complex but repetitive problems that grow smaller over time, particularly [divide and conquer][divide and conquer] algorithms and [cumulative][cumulative] algorithms.
-However, due to Python's limit for how many frames are allowed on the stack, not all problems will benefit from a fully recursive strategy.
-Problems less naturally suited to recursion include ones that have a steady state, but need to repeat for a certain number of cycles, problems that need to execute asynchronously, and situations calling for a great number of iterations.
+Những bài toán phù hợp với đệ quy bao gồm các bài toán phức tạp nhưng lặp đi lặp lại và nhỏ dần theo thời gian, đặc biệt là các thuật toán [chia để trị][divide and conquer] và thuật toán [tích luỹ][cumulative].
+Tuy nhiên, do giới hạn của Python về số lượng frame được phép trên stack, không phải bài toán nào cũng hưởng lợi từ chiến lược đệ quy hoàn toàn.
+Các bài toán ít phù hợp tự nhiên với đệ quy hơn bao gồm những bài có trạng thái ổn định nhưng cần lặp một số chu kỳ nhất định, các bài toán cần thực thi bất đồng bộ (*asynchronous*) và những tình huống đòi hỏi số lượt lặp rất lớn.
 
-## Looping vs Recursive Strategy: Indira's Insecurity
+## Chiến lược vòng lặp so với đệ quy: Nỗi lo của Indira
 
-Indira has her monthly social security auto-deposited in her bank account on the **_second Wednesday_** of every month.
-Indira is concerned about balancing her check book.
-She is afraid she will write checks before her money is deposited.
-She asks her granddaughter Adya to give her a list of dates her money will appear in her account.
+Indira được tự động chuyển khoản tiền trợ cấp an sinh xã hội hàng tháng vào tài khoản ngân hàng vào **_thứ Tư thứ hai_** của mỗi tháng.
+Indira lo lắng về việc cân đối sổ séc của mình.
+Bà sợ sẽ viết séc trước khi tiền kịp vào tài khoản.
+Bà nhờ cháu gái Adya đưa cho mình danh sách các ngày tiền sẽ xuất hiện trong tài khoản.
 
-Adya, who is just learning how to program in Python, writes a program based on her first thoughts.
-She wants to return a `list` of the deposit dates so they can be printed.
-She wants to write a function that will work for _any year_.
-In case the schedule changes (_or in case other relatives want Adya to calculate their deposit schedules_),  she decides the function needs to take an additional parameter for the _weekday_.
-Finally, Adya decides that the function needs a parameter for _which weekday_ of the month it is: the first, second, etc.
-For all these requirements, she decides to use the `date` class imported from `datetime`.
-Putting all of that together, Adya comes up with:
+Adya, người mới học lập trình Python, viết một chương trình dựa trên ý tưởng đầu tiên của mình.
+Cô muốn trả về một `list` chứa các ngày nhận tiền để có thể in ra.
+Cô muốn viết một hàm hoạt động được cho _bất kỳ năm nào_.
+Phòng khi lịch thay đổi (_hoặc phòng khi người thân khác muốn Adya tính giúp lịch nhận tiền của họ_), cô quyết định hàm cần nhận thêm một tham số (*parameter*) cho _thứ trong tuần_.
+Cuối cùng, Adya quyết định hàm cần một tham số cho biết đó là _ngày thứ ấy lần thứ mấy_ trong tháng: lần thứ nhất, lần thứ hai, v.v.
+Cho tất cả các yêu cầu này, cô quyết định dùng lớp `date` được import từ `datetime`.
+Kết hợp tất cả lại, Adya viết ra:
 
 ```python
 from datetime import date
@@ -76,13 +76,13 @@ def paydates_for_year(year, weekday, ordinal):
 print(paydates_for_year(2022, 3, 2))
 ```
 
-This first iteration works, but Adya wonders if she can refactor the code to use fewer lines and less nested looping.
-She's also read that it is good to minimize mutating state, so she'd like to see if she can avoid mutating some of her variables such as `output`, `month`, and `day_num` .  
+Phiên bản đầu tiên này chạy đúng, nhưng Adya tự hỏi liệu cô có thể tái cấu trúc (*refactor*) code để dùng ít dòng hơn và bớt vòng lặp lồng nhau hay không.
+Cô cũng đọc được rằng nên hạn chế việc thay đổi trạng thái (*mutating state*), nên cô muốn xem liệu có thể tránh thay đổi một số biến như `output`, `month`, và `day_num` hay không.
 
-She also knows about recursion, and thinks about how she might change her program to use a recursive approach.
-The variables that are created and mutated in her looping function could  be passed in as arguments instead.
-Rather than  mutating the variables _inside_ her function, she could pass _updated values as arguments_ to the next function call.
-With those intentions she arrives at this recursive approach:
+Cô cũng biết về đệ quy, và nghĩ xem mình có thể đổi chương trình sang cách tiếp cận đệ quy như thế nào.
+Các biến được tạo ra và thay đổi trong hàm vòng lặp có thể được truyền vào dưới dạng đối số.
+Thay vì thay đổi các biến _bên trong_ hàm, cô có thể truyền _giá trị đã cập nhật làm đối số_ cho lần gọi hàm tiếp theo.
+Với ý định đó, cô đi đến cách tiếp cận đệ quy sau:
 
 ```python
 from datetime import date
@@ -117,23 +117,23 @@ def paydates_for_year_rec(year, weekday, ordinal, month, day_num, output):
 print(paydates_for_year_rec(2022, 3, 2, 1, 1, []))
 ```
 
-Adya is happy that there are no more nested loops, no mutated state, and 2 fewer lines of code!  
+Adya rất vui vì không còn vòng lặp lồng nhau, không còn trạng thái bị thay đổi và code ngắn đi 2 dòng!
 
-She is a little concerned that the recursive approach uses more steps than the looping approach, and so is less "performant".
-But re-writing the problem using recursion has definitely helped her deal with ugly nested looping (_a performance hazard_), extensive state mutation, and confusion around complex conditional logic.
-It also feels more "readable" — she is sure that when she comes back to this code after a break, she will be able to read through and remember what it does more easily.
+Cô hơi lo rằng cách tiếp cận đệ quy dùng nhiều bước hơn cách dùng vòng lặp, nên kém "hiệu năng" hơn.
+Nhưng việc viết lại bài toán bằng đệ quy chắc chắn đã giúp cô xử lý được vòng lặp lồng nhau khó nhìn (_một nguy cơ về hiệu năng_), việc thay đổi trạng thái quá nhiều và sự rối rắm quanh logic điều kiện phức tạp.
+Nó cũng tạo cảm giác "dễ đọc" hơn — cô chắc rằng khi quay lại đọc đoạn code này sau một thời gian nghỉ, cô sẽ đọc lướt và nhớ ra nó làm gì dễ dàng hơn.
 
-In the future, Adya may try to work through problems recursively first.
-She may find it easier to initially walk through the problem in clear steps when nesting, mutation, and complexity are minimized.
-After working out the basic logic, she can then focus on optimizing her initial recursive steps into a more performant looping approach.
+Trong tương lai, Adya có thể thử giải quyết các bài toán bằng đệ quy trước.
+Cô có thể thấy dễ hơn khi ban đầu đi qua bài toán theo các bước rõ ràng, khi việc lồng nhau, thay đổi trạng thái và độ phức tạp được giảm thiểu.
+Sau khi đã nắm rõ logic cơ bản, cô có thể tập trung tối ưu các bước đệ quy ban đầu thành cách tiếp cận vòng lặp có hiệu năng tốt hơn.
 
-Even later, when she learns about [concept:python/tuples](), Adya could consider further "optimizing" approaches, such as using a [`list comprehension`][list-comprehension] with [`Calendar.itermonthdates`][itermonthdates], or [memoizing][memoization] certain values.
+Thậm chí sau này, khi học về [concept:python/tuples](), Adya có thể cân nhắc các cách "tối ưu hoá" xa hơn, chẳng hạn dùng một [`list comprehension`][list-comprehension] cùng với [`Calendar.itermonthdates`][itermonthdates], hoặc [ghi nhớ (*memoizing*)][memoization] một số giá trị nhất định.
 
 
-## Recursive Variation: The Tail Call
+## Biến thể đệ quy: Lời gọi đuôi (Tail Call)
 
-A tail call is when the last statement of a function only calls itself and nothing more.
-This example is not a tail call, as the function adds 1 to the result of calling itself:
+Lời gọi đuôi (*tail call*) là khi câu lệnh (*statement*) cuối cùng của một hàm chỉ gọi chính nó và không làm thêm gì khác.
+Ví dụ sau đây không phải là lời gọi đuôi, vì hàm cộng thêm 1 vào kết quả của việc tự gọi chính nó:
 
 ```python
 def print_increment(step, max_value):
@@ -152,7 +152,7 @@ if __name__ == "__main__":
 
 ```
 
-This will print:
+Đoạn code này sẽ in ra:
 
 ```
 The step is 1
@@ -160,7 +160,7 @@ The step is 2
 retval is 3 after recursion
 ```
 
-To refactor it to a tail call, make `retval` a parameter of `print_increment`.
+Để tái cấu trúc nó thành lời gọi đuôi, hãy biến `retval` thành một tham số của `print_increment`.
 
 ```python
 def print_increment(step, max_value, retval):
@@ -179,20 +179,20 @@ if __name__ == "__main__":
 
 ```
 
-You may find a tail call even easier to reason through than a recursive call that is not a tail call.
-However, it is always important when using recursion to know that there will not be so many iterations that the stack will overflow.
+Bạn có thể thấy lời gọi đuôi thậm chí còn dễ suy luận hơn một lời gọi đệ quy không phải là lời gọi đuôi.
+Tuy nhiên, khi dùng đệ quy, điều quan trọng là luôn biết chắc sẽ không có quá nhiều lượt lặp đến mức làm tràn stack.
 
-## Recursion Limits in Python
+## Giới hạn đệ quy trong Python
 
-Some languages are able to optimize tail calls so that each recursive call reuses the [stack frame][stack-frame] of the first call to the function (_similar to the way a loop reuses a frame_), instead of adding an additional frame to the stack.
-Python is not one of those languages.
-To guard against stack overflow, Python has a recursion limit that defaults to one thousand frames.
-A [RecursionError][RecursionError] exception is raised when the interpreter detects that the recursion limit has been exceeded.
-It is possible to use the [sys.setrecursionlimit][sys.setrecursionlimit] method to increase the recursion limit, but doing so runs the risk of having a runtime segmentation fault that will crash the program, and possibly the operating system.
+Một số ngôn ngữ có thể tối ưu hoá lời gọi đuôi sao cho mỗi lời gọi đệ quy tái sử dụng [stack frame][stack-frame] của lần gọi hàm đầu tiên (_tương tự cách một vòng lặp tái sử dụng frame_), thay vì thêm một frame mới vào stack.
+Python không phải là một trong những ngôn ngữ đó.
+Để phòng tránh tràn stack, Python có một giới hạn đệ quy mặc định là một nghìn frame.
+Một ngoại lệ (*exception*) [RecursionError][RecursionError] sẽ được phát sinh khi trình thông dịch phát hiện đã vượt quá giới hạn đệ quy.
+Bạn có thể dùng method [sys.setrecursionlimit][sys.setrecursionlimit] để tăng giới hạn đệ quy, nhưng làm vậy có nguy cơ gây lỗi phân đoạn (*segmentation fault*) tại runtime khiến chương trình bị sập, và có thể ảnh hưởng đến cả hệ điều hành.
 
-## Resources
+## Tài nguyên
 
-To learn more about using recursion in Python you can start with 
+Để tìm hiểu thêm về việc sử dụng đệ quy trong Python, bạn có thể bắt đầu với:
 - [python-programming: recursion][python-programming: recursion]
 - [Real Python: python-recursion][Real Python: python-recursion]
 - [Real Python: python-thinking-recursively][Real Python: python-thinking-recursively]

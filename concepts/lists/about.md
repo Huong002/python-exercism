@@ -1,30 +1,33 @@
-# About
+<a id="about"></a>
+# Giới thiệu
 
-A [`list`][list] is a mutable collection of items in _sequence_.
- Like most collections (_see the built-ins [`tuple`][tuple], [`dict`][dict] and [`set`][set]_), lists can hold reference to any (or multiple) data type(s) - including other lists.
- Like any [sequence][sequence type], items can be accessed via `0-based index` number from the left and `-1-based index` from the right.
- Lists can be copied in whole or in part via [slice notation][slice notation] or `<list>.copy()`.
-
-
-Lists support both [common][common sequence operations] and [mutable][mutable sequence operations] sequence operations such as `min()`/`max()`, `<list>.index()`, `.append()` and `.reverse()`.
- List elements can be iterated over using the `for item in <list>` construct. `for index, item in enumerate(<list>)` can be used when both the element index and the element value are needed.
+Một [`list`][list] là tập hợp khả biến (*mutable*) gồm các phần tử theo _thứ tự_.
+Giống như hầu hết các tập hợp (_xem các kiểu dựng sẵn [`tuple`][tuple], [`dict`][dict] và [`set`][set]_), `list` có thể chứa reference tới bất kỳ (hoặc nhiều) kiểu dữ liệu (*data type*) nào — bao gồm cả những `list` khác.
+Giống như mọi [kiểu dãy][sequence type], bạn có thể truy cập các phần tử thông qua chỉ số `0-based index` từ bên trái và `-1-based index` từ bên phải.
+Bạn có thể sao chép toàn bộ hoặc một phần `list` thông qua [ký pháp slice][slice notation] hoặc `<list>.copy()`.
 
 
-Lists are implemented as [dynamic arrays][dynamic array] -- similar to Java's [`Arraylist`][arraylist] type, and are most often used to store groups of similar data (_strings, numbers, sets etc._) of unknown length (_the number of entries may arbitrarily expand or shrink_).
+`list` hỗ trợ cả các thao tác dãy [phổ biến][common sequence operations] lẫn [khả biến][mutable sequence operations] như `min()`/`max()`, `<list>.index()`, `.append()` và `.reverse()`.
+Bạn có thể lặp qua các phần tử của `list` bằng cấu trúc `for item in <list>`.
+Bạn có thể dùng `for index, item in enumerate(<list>)` khi cần cả chỉ mục lẫn giá trị của phần tử.
 
 
-Accessing elements, checking for membership via `in`, or appending items to the "right-hand" side of a list are all very efficient.
- Prepending (_appending to the "left-hand" side_) or inserting into the middle of a list are much _less_ efficient because those operations require shifting elements to keep them in sequence.
- For a similar data structure that supports memory efficient `appends`/`pops` from both sides, see [`collections.deque`][deque], which has approximately the same O(1) performance in either direction.
+`list` được cài đặt dưới dạng [mảng động][dynamic array] — tương tự kiểu [`Arraylist`][arraylist] của Java, và thường được dùng nhất để lưu các nhóm dữ liệu tương đồng (_chuỗi, số, tập hợp v.v._) có độ dài không xác định trước (_số lượng phần tử có thể tuỳ ý mở rộng hoặc thu gọn_).
 
 
-Because lists are mutable and can contain references to arbitrary Python objects, they also take up more space in memory than an [`array.array`][array.array] or a [`tuple`][tuple] (_which is immutable_) of the same apparent length.
- Despite this, lists are an extremely flexible and useful data structure and many built-in methods and operations in Python produce lists as their output.
+Việc truy cập phần tử, kiểm tra sự tồn tại bằng `in`, hoặc thêm phần tử vào phía "bên phải" (cuối) của `list` đều rất hiệu quả.
+Việc thêm vào đầu (_chèn vào phía "bên trái"_) hoặc chèn vào giữa một `list` kém hiệu quả hơn _nhiều_ vì các thao tác đó đòi hỏi phải dịch chuyển các phần tử để giữ đúng thứ tự.
+Để tìm một cấu trúc dữ liệu tương tự hỗ trợ `appends`/`pops` tiết kiệm bộ nhớ từ cả hai đầu, hãy xem [`collections.deque`][deque], vốn có hiệu năng xấp xỉ O(1) theo cả hai hướng.
 
 
-## Construction
+Vì `list` có tính khả biến và có thể chứa reference tới các đối tượng Python tuỳ ý, chúng cũng chiếm nhiều không gian bộ nhớ hơn một [`array.array`][array.array] hoặc một [`tuple`][tuple] (_vốn bất biến (*immutable*)_) có cùng độ dài hiển nhiên.
+Dù vậy, `list` vẫn là một cấu trúc dữ liệu cực kỳ linh hoạt và hữu ích, đồng thời nhiều method và thao tác dựng sẵn trong Python đều trả về kết quả là `list`.
 
-A `list` can be declared as a _literal_ with square `[]` brackets and commas between elements:
+
+<a id="construction"></a>
+## Khởi tạo
+
+Bạn có thể khai báo một `list` dưới dạng giá trị tường minh (_literal_) bằng cặp dấu ngoặc vuông `[]` và dấu phẩy giữa các phần tử:
 
 
 ```python
@@ -44,7 +47,7 @@ A `list` can be declared as a _literal_ with square `[]` brackets and commas bet
 ['Parrot', 'Bird', 334782]
 ```
 
-For readability, line breaks can be used when there are many elements or nested data structures within a list:
+Để mã dễ đọc hơn, bạn có thể xuống dòng khi có nhiều phần tử hoặc các cấu trúc dữ liệu lồng nhau bên trong `list`:
 
 
 ```python
@@ -74,8 +77,8 @@ For readability, line breaks can be used when there are many elements or nested 
 [{'fish': 'gold', 'monkey': 'brown', 'parrot': 'grey'}, ('fish', 'mammal', 'bird'), ['water', 'jungle', 'sky']]
 ```
 
-The `list()` constructor can be used empty or with an _iterable_ as an argument.
- Elements in the iterable are cycled through by the constructor and added to the list in order:
+Hàm khởi tạo `list()` có thể được gọi không có đối số (*argument*) hoặc truyền vào một đối tượng khả lặp (*iterable*).
+Hàm khởi tạo sẽ duyệt lần lượt qua các phần tử trong `iterable` và thêm chúng vào `list` theo đúng thứ tự:
 
 
 ```python
@@ -96,7 +99,7 @@ The `list()` constructor can be used empty or with an _iterable_ as an argument.
 [2, 3, 5, 7, 11]
 ```
 
-Results when using a list constructor with a string or a dict may be surprising:
+Kết quả khi dùng hàm khởi tạo `list()` với một chuỗi hoặc một `dict` có thể khiến bạn bất ngờ:
 
 ```python
 # String elements (Unicode code points) are iterated through and added *individually*.
@@ -117,7 +120,8 @@ Results when using a list constructor with a string or a dict may be surprising:
 ['fish', 'monkey']
 ```
 
-Because the `list()` constructor will only take iterables (or nothing) as arguments, objects that are **not** iterable will raise a `TypeError`. Consequently, it is much easier to create a one-item list via the literal method.
+Vì hàm khởi tạo `list()` chỉ nhận các `iterable` (hoặc không nhận gì) làm đối số, các đối tượng **không** khả lặp sẽ ném ra ngoại lệ (*exception*) `TypeError`.
+Do đó, việc tạo một `list` gồm một phần tử bằng cú pháp literal sẽ dễ dàng hơn nhiều.
 
 ```python
 # Numbers are not iterable, and so attempting to create a list with a number passed to the constructor fails.
@@ -133,21 +137,22 @@ TypeError: 'int' object is not iterable
 [16]
 ```
 
-## Accessing elements
+<a id="accessing-elements"></a>
+## Truy cập phần tử
 
-Items inside lists (_as well as elements in other sequence types such as [`str`][string] & [`tuple`][tuple]_), can be accessed using  _bracket notation_.
-Indexes can be from **`left`** --> **`right`** (_starting at zero_) or **`right`** --> **`left`** (_starting at -1_).
+Bạn có thể truy cập các phần tử bên trong `list` (_cũng như phần tử trong các kiểu dãy khác như [`str`][string] & [`tuple`][tuple]_) bằng _ký pháp ngoặc vuông_.
+Chỉ mục có thể tính từ **`left`** (trái) --> **`right`** (phải) (_bắt đầu từ 0_) hoặc từ **`right`** --> **`left`** (_bắt đầu từ -1_).
 
 
 <table>
 <tr>
-  <td style="vertical-align: top"> index from left ⟹<br><br><br><br><br><br><br></td><td style="vertical-align: middle">
+  <td style="vertical-align: top"> chỉ mục từ trái ⟹<br><br><br><br><br><br><br></td><td style="vertical-align: middle">
 
 |  0<br>👇🏾 	|  1<br>👇🏾 	|  2<br>👇🏾 	|  3<br>👇🏾 	|  4<br>👇🏾 	|  5<br>👇🏾 	|
 |:--------:	|:--------:	|:--------:	|:--------:	|:--------:	|:--------:	|
 |     P    	|     y    	|     t    	|     h    	|     o    	|     n    	|
 | 👆🏾<br>-6 	| 👆🏾<br>-5 	| 👆🏾<br>-4 	| 👆🏾<br>-3 	| 👆🏾<br>-2 	| 👆🏾<br>-1 	|
-</td><td style="vertical-align: bottom"><br><br><br><br><br>⟸ index from right</td>
+</td><td style="vertical-align: bottom"><br><br><br><br><br>⟸ chỉ mục từ phải</td>
 </tr>
 </table>
 
@@ -174,11 +179,11 @@ Indexes can be from **`left`** --> **`right`** (_starting at zero_) or **`right`
 'Toast'
 ```
 
-A section of a list can be accessed via _slice notation_ (`<list>[<start>:<stop>]`).
-A _slice_ is defined as an element sequence at position `index`, such that `start <= index < stop`.
-[_Slicing_][slice notation] returns a copy of the "sliced" items and does not modify the original `list`.
+Bạn có thể truy cập một phần của `list` bằng _ký pháp slice_ (`<list>[<start>:<stop>]`).
+Một _slice_ được định nghĩa là dãy phần tử tại vị trí `index`, sao cho `start <= index < stop`.
+[_Slicing_][slice notation] trả về một bản sao của các phần tử được tách và không làm thay đổi `list` gốc.
 
-A `step` parameter can also be used in the slice (`<list>[<start>:<stop>:<step>]`) to "skip over" or filter the returned elements (_for example, a `step` of 2 will select every other element in the section_):
+Bạn cũng có thể dùng tham số (*parameter*) `step` trong `slice` (`<list>[<start>:<stop>:<step>]`) để "bỏ qua" hoặc lọc các phần tử trả về (_ví dụ: `step` bằng 2 sẽ chọn cách một phần tử trong đoạn đó_):
 
 ```python
 >>> colors = ["Red", "Purple", "Green", "Yellow", "Orange", "Pink", "Blue", "Grey"]
@@ -198,9 +203,10 @@ A `step` parameter can also be used in the slice (`<list>[<start>:<stop>:<step>]
 ```
 
 
-## Working with lists
+<a id="working-with-lists"></a>
+## Làm việc với list
 
-Lists supply an [_iterator_][iterator], and can be looped through/over in the same manner as other _sequence types_, using either `for item in <list>` or `for index, item in enumerate(<list>)`:
+`list` cung cấp một [_iterator_][iterator], và có thể được duyệt qua bằng vòng lặp theo cách tương tự các _kiểu dãy_ khác, sử dụng `for item in <list>` hoặc `for index, item in enumerate(<list>)`:
 
 ```python
 # Make a list, and then loop through it to print out the elements
@@ -236,7 +242,7 @@ Blue : 3
 4096
 ```
 
-One common way to compose a list of values is to use `<list>.append()` within a loop:
+Một cách phổ biến để tạo ra một `list` gồm các giá trị là dùng `<list>.append()` bên trong một vòng lặp:
 
 ```python
 >>> cubes_to_1000 = []
@@ -247,7 +253,7 @@ One common way to compose a list of values is to use `<list>.append()` within a 
 [0, 1, 8, 27, 64, 125, 216, 343, 512, 729, 1000]
 ```
 
-Lists can also be combined via various techniques:
+Bạn cũng có thể kết hợp các `list` bằng nhiều kỹ thuật khác nhau:
 
 ```python
 # Using the plus + operator unpacks each list and creates a new list, but it is not efficient.
@@ -284,20 +290,24 @@ Lists can also be combined via various techniques:
 ```
 
 
-## Some cautions
+<a id="some-cautions"></a>
+## Một số lưu ý
 
-Recall that variables in Python are _labels_ that point to _underlying objects_.
-`lists` add one more layer as  _container objects_ -- they hold object _references_ for their collected items.
-This can lead to multiple potential issues when working with lists, if not handled properly.
-
-
-### Assigning more than one variable name
-Assigning a `list` object to a new variable _name_ **does not copy the `list` object nor its elements**.
-Any change made to the elements in the `list` under the _new_ name _impact the original_.
+Hãy nhớ rằng biến trong Python là các _nhãn_ trỏ tới các _đối tượng nền bên dưới_.
+`lists` bổ sung thêm một tầng nữa vì chúng là các _đối tượng chứa_ (*container*) — chúng giữ các _reference_ tới những phần tử được gom lại bên trong.
+Điều này có thể dẫn đến nhiều vấn đề tiềm ẩn khi làm việc với `list` nếu không được xử lý đúng cách.
 
 
-Making a `shallow_copy` via `list.copy()` or slice will avoid this first-level referencing complication.
-A `shallow_copy` will create a new `list` object, but **will not** create new objects for the contained list _elements_. This type of copy will usually be enough for you to add or remove items from the two `list` objects independently, and effectively have two "separate" lists.
+<a id="assigning-more-than-one-variable-name"></a>
+### Gán nhiều tên biến
+
+Việc gán một đối tượng `list` cho một _tên_ biến mới **không sao chép đối tượng `list` lẫn các phần tử của nó**.
+Bất kỳ thay đổi nào thực hiện trên các phần tử của `list` thông qua tên _mới_ đều sẽ _ảnh hưởng tới bản gốc_.
+
+
+Tạo một `shallow_copy` thông qua `list.copy()` hoặc `slice` sẽ tránh được sự phức tạp về tham chiếu ở tầng đầu tiên này.
+Một `shallow_copy` sẽ tạo ra đối tượng `list` mới, nhưng **sẽ không** tạo đối tượng mới cho các _phần tử_ chứa bên trong.
+Loại bản sao này thường đủ để bạn thêm hoặc xoá phần tử ở hai đối tượng `list` một cách độc lập, và về thực chất là có hai `list` "riêng biệt".
 
 
 ```python
@@ -329,7 +339,7 @@ A `shallow_copy` will create a new `list` object, but **will not** create new ob
 ```
 
 
-This reference complication becomes exacerbated when working with nested or multiplied lists (_the following examples are from the excellent 2013 [`Ned Batchelder`][ned batchelder] blog post [Names and values: making a game board][names and values]_):
+Sự phức tạp về tham chiếu này càng trở nên rõ rệt khi làm việc với `list` lồng nhau hoặc nhân bội (_các ví dụ dưới đây lấy từ bài viết blog xuất sắc năm 2013 của [`Ned Batchelder`][ned batchelder]: [Names and values: making a game board][names and values]_):
 
 ```python
 from pprint import pprint
@@ -362,7 +372,7 @@ from pprint import pprint
  [0, 0, 0, 0, 0, 0, 0, 'X']]
 ```
 
-But in this circumstance, a `shallow_copy` is enough to allow the behavior we'd like:
+Nhưng trong hoàn cảnh này, một `shallow_copy` là đủ để đạt được hành vi mà chúng ta mong muốn:
 
 ```python
 from pprint import pprint
@@ -398,9 +408,9 @@ from pprint import pprint
  [0, 0, 0, 0, 0, 0, 0, 'X']]
 ```
 
-As mentioned earlier, lists are containers of _references_, so there is a second layer of potential complication.
-If a list contains variables, objects, or nested data structures, those second-level references **will not be copied** via `shallow_copy` or slice.
-Mutating the underlying objects will then affect _any and all_ copies, since each `list` object only contains _references pointing to_ the contained elements.
+Như đã đề cập trước đó, `list` là các container chứa _reference_, nên còn có một tầng phức tạp tiềm ẩn thứ hai.
+Nếu một `list` chứa biến, đối tượng hoặc cấu trúc dữ liệu lồng nhau, các reference tầng thứ hai đó **sẽ không được sao chép** qua `shallow_copy` hay `slice`.
+Do đó, việc thay đổi các đối tượng nền bên dưới sẽ ảnh hưởng tới _mọi_ bản sao, vì mỗi đối tượng `list` chỉ chứa _reference trỏ tới_ các phần tử bên trong.
 
 ```python
 from pprint import pprint
@@ -433,12 +443,13 @@ from pprint import pprint
  [0, 0, 0, 0, 0, 0, 0, 'X']]
 ```
 
-## Related data types
+<a id="related-data-types"></a>
+## Các kiểu dữ liệu liên quan
 
-Lists are often used as _stacks_ and _queues_ -- although their underlying implementation makes prepending and inserting slow.
-The [collections][collections] module offers a [deque][deque] variant optimized for fast appends and pops from either end that is implemented as a [doubly linked list][doubly linked list].
-Nested lists are also used to model small _matrices_ -- although the [Numpy][numpy] and [Pandas][pandas] libraries are much more robust for efficient matrix and tabular data manipulation.
-The collections module also provides a `UserList` type that can be customized to fit specialized list needs.
+`list` thường được dùng làm _stack_ và _queue_ — mặc dù cách cài đặt bên dưới khiến việc thêm vào đầu và chèn vào giữa chậm.
+Module [collections][collections] cung cấp biến thể [deque][deque] được tối ưu cho thao tác thêm và lấy nhanh từ cả hai đầu, cài đặt dưới dạng [danh sách liên kết đôi][doubly linked list].
+Các `list` lồng nhau cũng được dùng để mô hình hoá các _ma trận_ nhỏ — mặc dù các thư viện [Numpy][numpy] và [Pandas][pandas] mạnh mẽ hơn nhiều trong việc xử lý hiệu quả dữ liệu ma trận và dữ liệu bảng.
+Module `collections` cũng cung cấp kiểu `UserList` có thể tuỳ biến cho các nhu cầu chuyên biệt về `list`.
 
 [array.array]: https://docs.python.org/3/library/array.html
 [arraylist]: https://beginnersbook.com/2013/12/java-arraylist/

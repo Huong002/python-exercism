@@ -1,13 +1,15 @@
-# Loops
+<a id="loops"></a>
+# Vòng lặp
 
-Python has two looping constructs.
-`while` loops for _indefinite_ (uncounted) iteration and `for` loops for _definite_, (counted) iteration.
-The keywords `break`, `continue`, and `else` help customize loop behavior.
-`range()` and `enumerate()` help with loop counting and indexing.
+Python có hai cấu trúc vòng lặp.
+Vòng lặp `while` dùng cho việc lặp _không xác định_ (không đếm trước số lần), còn vòng lặp `for` dùng cho việc lặp _xác định_ (có đếm số lần).
+Các từ khoá `break`, `continue` và `else` giúp tuỳ chỉnh hành vi của vòng lặp.
+`range()` và `enumerate()` hỗ trợ đếm số lần lặp và đánh chỉ mục.
 
+<a id="while"></a>
 ## While
 
-[`while`][while statement] loops will continue to execute as long as the `loop expression` or "test" evaluates to `True` in a [`boolean context`][truth value testing], terminating when it evaluates to `False`:
+Vòng lặp [`while`][while statement] sẽ tiếp tục thực thi chừng nào `loop expression` hay biểu thức (*expression*) "kiểm tra" còn cho giá trị `True` trong một [`boolean context`][truth value testing], và kết thúc khi nó cho giá trị `False`:
 
 ```python
 # Lists are considered "truthy" in a boolean context if they
@@ -26,9 +28,10 @@ The keywords `break`, `continue`, and `else` help customize loop behavior.
 'green_eggs'
 ```
 
+<a id="for"></a>
 ## For
 
-The basic [`for`][for statement] `loop` in Python is better described as a _`for each`_ which cycles through the values of any [iterable object][iterable], terminating when there are no values returned from calling [`next()`][next built-in] (_raising a [`StopIteration`][stopiteration]_).
+Vòng lặp [`for`][for statement] `loop` cơ bản trong Python được mô tả chính xác hơn là một _`for each`_, nó duyệt lần lượt qua các giá trị của bất kỳ [đối tượng khả lặp][iterable] (*iterable*) nào, và kết thúc khi không còn giá trị nào được trả về từ lời gọi [`next()`][next built-in] (_ném ra [`StopIteration`][stopiteration]_).
 
 ```python
 >>> word_list = ["bird", "chicken", "barrel", "bongo"]
@@ -46,13 +49,14 @@ The basic [`for`][for statement] `loop` in Python is better described as a _`for
 ```
 
 
-## Sequence Object `range()`
+<a id="sequence-object-range"></a>
+## Đối tượng dãy `range()`
 
-When there isn't a specific `iterable` given, the special [`range()`][range] sequence is used as a loop counter.
-`range()` requires an `int` before which to `stop` the sequence, and can optionally take `start` and `step` parameters.
-If no `start` number is provided, the sequence will begin with 0.
-`range()` objects are **lazy** (_values are generated on request_), support all [common sequence operations][common sequence operations], and take up a fixed amount of memory, no matter how long the sequence specified.
-Interestingly, `range()` [_is not an iterator_][range is not an iterator], and can be used in many non-looping contexts where a sequence of numbers is needed.
+Khi không có một `iterable` cụ thể nào được cung cấp, dãy đặc biệt [`range()`][range] được dùng làm bộ đếm vòng lặp.
+`range()` yêu cầu một `int` để làm mốc `stop` (dừng trước giá trị này), và có thể nhận thêm các tham số (*parameter*) tuỳ chọn là `start` và `step`.
+Nếu không cung cấp số `start`, dãy sẽ bắt đầu từ 0.
+Đối tượng `range()` hoạt động theo cơ chế **lười** (_giá trị chỉ được sinh ra khi được yêu cầu_), hỗ trợ mọi [thao tác dãy phổ biến][common sequence operations] và chiếm một lượng bộ nhớ cố định, bất kể dãy được chỉ định dài đến đâu.
+Điều thú vị là `range()` [_không phải là một iterator_][range is not an iterator], và có thể được dùng trong nhiều ngữ cảnh không phải vòng lặp khi cần một dãy số.
 
 
 ```python
@@ -89,9 +93,10 @@ Interestingly, `range()` [_is not an iterator_][range is not an iterator], and c
 ```
 
 
-## Values and Indexes with `enumerate()`
+<a id="values-and-indexes-with-enumerate"></a>
+## Giá trị và chỉ mục với `enumerate()`
 
-If both values and indexes are needed, the built-in [`enumerate(<iterable>)`][enumerate] will return an [`iterator`][iterator] over (`index`, `value`) pairs:
+Nếu bạn cần cả giá trị lẫn chỉ mục, hàm dựng sẵn [`enumerate(<iterable>)`][enumerate] sẽ trả về một [`iterator`][iterator] duyệt qua các cặp (`index`, `value`):
 
 ```python
 >>> word_list = ["bird", "chicken", "barrel", "apple"]
@@ -127,7 +132,7 @@ If both values and indexes are needed, the built-in [`enumerate(<iterable>)`][en
 'Spinach is in category: vegetable.'
 ```
 
-The `enumerate(<iterable>)` function can also be set to `start` the index count at a different number:
+Hàm `enumerate(<iterable>)` cũng có thể được đặt để `start` việc đếm chỉ mục từ một số khác:
 
 
 ```python
@@ -145,9 +150,10 @@ The `enumerate(<iterable>)` function can also be set to `start` the index count 
 ```
 
 
-## Altering Loop Behavior
+<a id="altering-loop-behavior"></a>
+## Thay đổi hành vi vòng lặp
 
-The [`continue`][continue statement] keyword can be used to skip forward to the next iteration cycle:
+Từ khoá [`continue`][continue statement] có thể được dùng để bỏ qua phần còn lại và chuyển sang chu kỳ lặp tiếp theo:
 
 ```python
 >>> word_list = ["bird", "chicken", "barrel", "bongo", "sliver", "apple", "bear"]
@@ -165,7 +171,7 @@ The [`continue`][continue statement] keyword can be used to skip forward to the 
 ```
 
 
-The [`break`][break statement] (_like in many C-related languages_) keyword can be used to stop the iteration and "break out" of the innermost enclosing `loop`:
+Từ khoá [`break`][break statement] (_tương tự trong nhiều ngôn ngữ họ C_) có thể được dùng để dừng việc lặp và "thoát ra khỏi" `loop` bao ngoài gần nhất:
 
 ```python
 >>>  word_list = ["bird", "chicken", "barrel", "bongo", "sliver", "apple"]
@@ -187,8 +193,8 @@ The [`break`][break statement] (_like in many C-related languages_) keyword can 
 ```
 
 
-The loop [`else` clause][loop else] is unique to Python and can be used for "wrap up" or "concluding" actions when iteration has been exhausted.
- Statements following the `else` keyword will not execute if iteration terminates via `break`:
+Mệnh đề [`else` của vòng lặp][loop else] là nét đặc trưng của Python và có thể được dùng cho các hành động "tổng kết" hay "kết thúc" khi việc lặp đã đi hết các phần tử.
+Các câu lệnh (*statement*) nằm sau từ khoá `else` sẽ không thực thi nếu vòng lặp kết thúc thông qua `break`:
 
 
 ```python

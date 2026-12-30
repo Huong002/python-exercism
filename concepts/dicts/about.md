@@ -1,37 +1,37 @@
-# About
+# Giới thiệu
 
-A dictionary (`dict`) in Python is a data structure that associates [hashable][term-hashable] _keys_ to _values_ and is known in other programming languages as a resizable [hash table][hashtable-wikipedia], hashmap, or [associative array][associative-array].
-Dictionaries are Python's only built-in [mapping type][mapping-types-dict].
+Một từ điển (`dict`) trong Python là cấu trúc dữ liệu liên kết các _khoá_ [hashable][term-hashable] với các _giá trị_, và trong các ngôn ngữ lập trình khác nó được biết đến như một [bảng băm (*hash table*)][hashtable-wikipedia] có thể thay đổi kích thước, hashmap, hoặc [mảng liên kết (*associative array*)][associative-array].
+Từ điển là [kiểu ánh xạ (*mapping type*)][mapping-types-dict] tích hợp sẵn duy nhất của Python.
 
-`keys` must be hashable and unique across the dictionary.
-Key types can include `number`s, `str`s, or `tuple`s (of _immutable_ values).
-They cannot contain _mutable_ data structures such as `list`s, `dict`s, or `set`s.
-As of Python 3.7, `dict` key order is guaranteed to be the order in which entries are inserted.
+`keys` phải là hashable và duy nhất trong toàn bộ từ điển.
+Kiểu dữ liệu (*data type*) của khoá có thể bao gồm `number`, `str`, hoặc `tuple` (gồm các giá trị _bất biến (*immutable*)_).
+Chúng không thể chứa các cấu trúc dữ liệu _khả biến (*mutable*)_ như `list`, `dict`, hoặc `set`.
+Kể từ Python 3.7, thứ tự khoá trong `dict` được đảm bảo đúng theo thứ tự mà các phần tử được chèn vào.
 
-`values` can be of any data type or structure.
- Values can also nest _arbitrarily_, so they can include lists-of-lists, sub-dictionaries, and other custom or compound data structures.
+`values` có thể thuộc bất kỳ kiểu hoặc cấu trúc dữ liệu nào.
+Các giá trị cũng có thể lồng nhau _tuỳ ý_, vì vậy chúng có thể bao gồm danh sách lồng danh sách, từ điển con, và các cấu trúc dữ liệu tuỳ chỉnh hoặc phức hợp khác.
 
-Given a `key`, dictionaries can retrieve a `value` in (on average) constant time (_independent of the number of entries_).
-Compared to searching for a value within a `list` or `array` (_without knowing the `index` position_), a `dict` uses significantly more memory, but has very rapid retrieval.
+Khi có một `key`, từ điển có thể truy xuất `value` trong thời gian (trung bình) là hằng số (_không phụ thuộc vào số lượng phần tử_).
+So với việc tìm kiếm một giá trị bên trong `list` hoặc `array` (_mà không biết vị trí `index`_), một `dict` sử dụng nhiều bộ nhớ hơn đáng kể, nhưng có tốc độ truy xuất rất nhanh.
 
-Dictionaries are especially useful in scenarios where the collection of items is large and must be accessed and updated frequently.
+Từ điển đặc biệt hữu ích trong các tình huống có tập hợp phần tử lớn và cần được truy cập cũng như cập nhật thường xuyên.
 
 
-## Dictionary Construction
+## Khởi tạo từ điển
 
-Dictionaries can be created in many different ways, including:
- - Using the [`fromkeys()`][fromkeys] class method.
- - Using [dictionary comprehensions][dict-comprehensions].
- - Merging two dictionaries via unpacking (`**`).
- - Merging dictionaries via the `|` (_update_) operator.
- - Using a loop to iteratively add entries to a previously created empty `dict`.
+Từ điển có thể được tạo bằng nhiều cách khác nhau, bao gồm:
+- Sử dụng class method [`fromkeys()`][fromkeys].
+- Sử dụng [dict comprehension][dict-comprehensions].
+- Gộp hai từ điển thông qua unpacking (`**`).
+- Gộp các từ điển thông qua toán tử `|` (_cập nhật_).
+- Sử dụng vòng lặp để lần lượt thêm các phần tử vào một `dict` rỗng đã được tạo trước đó.
 
-The two most straightforward methods are the dictionary _constructor_ and the dictionary _literal_.
+Hai cách đơn giản nhất là sử dụng _hàm tạo_ (*constructor*) của từ điển và _ký hiệu từ điển trực tiếp_ (*dictionary literal*).
 
-### The Dictionary Constructor
+### Hàm tạo từ điển
 
-`dict()` (_the constructor for the `dict` class_) can be used with any iterable of `key`, `value` pairs.
- It can also be called with a series of `<name>=<value>` _arguments_:
+`dict()` (_hàm tạo của lớp `dict`_) có thể được dùng với bất kỳ đối tượng khả lặp (*iterable*) nào chứa các cặp `key`, `value`.
+Nó cũng có thể được gọi với một loạt các _đối số (*argument*)_ dạng `<name>=<value>`:
 
 ```python
 # Passing a list of key,value tuples.
@@ -48,13 +48,13 @@ The two most straightforward methods are the dictionary _constructor_ and the di
 {'name': 'Black Bear', 'speed': 40, 'land_animal': True}
 ```
 
-The [documentation on `dict`s][dicts-docs] outlines additional variations and options in constructor use.
+[Tài liệu về `dict`][dicts-docs] trình bày thêm các biến thể và tuỳ chọn khác khi sử dụng hàm tạo.
 
 
-### Dictionary Literals
+### Ký hiệu từ điển trực tiếp
 
-A dictionary can also be directly entered as a _dictionary literal_, using curly brackets (`{}`) enclosing `key : value` pairs.
-Entries that are enclosed in the `{}` can also appear on separate lines:
+Một từ điển cũng có thể được nhập trực tiếp dưới dạng _dictionary literal_, sử dụng dấu ngoặc nhọn (`{}`) bao quanh các cặp `key : value`.
+Các phần tử nằm trong `{}` cũng có thể đặt trên các dòng riêng biệt:
 
 ```python
 >>> whale = {"name": "Blue Whale", 
@@ -71,9 +71,9 @@ Entries that are enclosed in the `{}` can also appear on separate lines:
 {'name': 'Wombat', 'speed': 23, 'land_animal': True, 'color': 'Brindle'}
 ```
 
-### Nested Dictionaries
+### Từ điển lồng nhau
 
-Dictionaries can be arbitrarily nested:
+Các từ điển có thể được lồng nhau tuỳ ý:
 
 ```python
 animals = {
@@ -108,10 +108,10 @@ animals = {
    }
 ```
 
-## Accessing Values in a `dict`
+## Truy cập giá trị trong `dict`
 
-You can access a `value` in a dictionary using a _key_ in square brackets.
-If a key does not exist in the dictionary, a `KeyError` is thrown:
+Bạn có thể truy cập một `value` trong từ điển bằng cách đặt _khoá_ trong dấu ngoặc vuông.
+Nếu khoá không tồn tại trong từ điển, một `KeyError` sẽ được ném ra:
 
 ```python
 >>> bear["speed"]
@@ -123,17 +123,17 @@ Traceback (most recent call last):
 KeyError: 'color'
 ```
 
-Accessing an entry via the `get(<key>, <default value>)` method can avoid the `KeyError`:
+Truy cập phần tử qua method `get(<key>, <default value>)` có thể tránh được lỗi `KeyError`:
 
 ```python
 >>> bear.get("color", 'not found')
 'not found'
 ```
 
-### Accessing Nested Dictionary Entries
+### Truy cập phần tử trong từ điển lồng nhau
 
-To access entries in nested dictionaries, use successive brackets.
-If a given key is missing, the usual KeyError will be thrown:
+Để truy cập các phần tử trong từ điển lồng nhau, hãy dùng các cặp ngoặc vuông liên tiếp.
+Nếu một khoá nào đó bị thiếu, lỗi KeyError thông thường sẽ được ném ra:
 
 ```python
 # Using the animals nested dictionary.
@@ -146,7 +146,7 @@ Traceback (most recent call last):
 KeyError: 'Kestrel'
 ```
 
-To avoid the `KeyError`, `.get()` can be used, but the calls to `.get()` must be _chained_:
+Để tránh `KeyError`, bạn có thể dùng `.get()`, nhưng các lời gọi `.get()` phải được _nối chuỗi_ (*chained*):
 
 ```python
 # Using the animals nested dictionary.
@@ -159,9 +159,9 @@ To avoid the `KeyError`, `.get()` can be used, but the calls to `.get()` must be
 'I have no idea!'
 ```
 
-## Changing or Adding Dictionary Values
+## Thay đổi hoặc thêm giá trị vào từ điển
 
-You can change an entry `value` by assigning to its _key_:
+Bạn có thể thay đổi `value` của một phần tử bằng cách gán giá trị mới cho _khoá_ của nó:
 
 ```python
 # Assigning the value "Grizzly Bear" to the name key.
@@ -172,7 +172,7 @@ You can change an entry `value` by assigning to its _key_:
 {'name': 'Blue Whale', 'speed': 25, 'land_animal': False}
 ```
 
-New `key`:`value` pairs can be _added_ in the same fashion:
+Các cặp `key`:`value` mới cũng có thể được _thêm vào_ theo cách tương tự:
 
 ```python
 # Adding a new "color" key with a new "tawney" value.
@@ -184,12 +184,12 @@ New `key`:`value` pairs can be _added_ in the same fashion:
 ```
 
 
-## Removing (Pop-ing and del) Dictionary Entries
+## Xoá phần tử khỏi từ điển (dùng pop và del)
 
-You can use the `<dict>.pop(<key>)` method to delete a dictionary entry.
-`<dict>.pop()` removes the (`key`, `value`) pair and returns the `value` for use.
-Like `<dict>.get()`, `<dict>.pop(<key>)` accepts second argument (_`<dict>.pop(<key>, <default value>)`_) that will be returned if the `key` is not found.
-This prevents a `KeyError` being raised:
+Bạn có thể dùng method `<dict>.pop(<key>)` để xoá một phần tử khỏi từ điển.
+`<dict>.pop()` xoá cặp (`key`, `value`) và trả về `value` để bạn sử dụng.
+Tương tự `<dict>.get()`, `<dict>.pop(<key>)` nhận đối số thứ hai (_`<dict>.pop(<key>, <default value>)`_) sẽ được trả về nếu không tìm thấy `key`.
+Điều này giúp ngăn `KeyError` xảy ra:
 
 ```python
 # Using .pop() removes both the key and value, returning the value.
@@ -211,8 +211,8 @@ KeyError: 'name'
 'Unknown'
 ```
 
-You can also use the `del` statement to remove one or more entries.
-A `KeyError` is raised if the entry to be removed is not found in the dictionary:
+Bạn cũng có thể dùng câu lệnh (*statement*) `del` để xoá một hoặc nhiều phần tử.
+Một lỗi `KeyError` sẽ được ném ra nếu không tìm thấy phần tử cần xoá trong từ điển:
 
 ```python
 >>> wombat = {'name': 'Wombat',
@@ -241,10 +241,10 @@ Traceback (most recent call last):
 KeyError: 'number_of_legs'
 ```
 
-## Looping Through/Iterating over a Dictionary
+## Duyệt qua từ điển
 
-Looping through a dictionary using `for item in dict` or `while item` will iterate over the _keys_ by default.
-You can access _values_ within the same loop by using _square brackets_:
+Duyệt qua từ điển bằng `for item in dict` hoặc `while item` mặc định sẽ lặp qua các _khoá_.
+Bạn có thể truy cập các _giá trị_ ngay trong cùng vòng lặp đó bằng _dấu ngoặc vuông_:
 
 ```python
 >>> for key in bear:
@@ -254,7 +254,7 @@ You can access _values_ within the same loop by using _square brackets_:
 ('land_animal', True)
 ```
 
-You can also use the `.items()` method, which returns (`key`, `value`) tuples:
+Bạn cũng có thể sử dụng method `.items()`, method này trả về các bộ (`key`, `value`):
 
 ```python
 # dict.items() forms (key, value tuples) that can be 
@@ -267,19 +267,19 @@ land_animal : False
 blowholes : 1
 ```
 
-Likewise, `.keys()` will return the `keys` and `.values()` will return the `values`.
+Tương tự, `.keys()` sẽ trả về các `keys` và `.values()` sẽ trả về các `values`.
 
-For a detailed explanation of dictionaries in Python, the [official documentation][dicts-docs] is an excellent starting place, or you can also check out the [W3-Schools][how-to-dicts] tutorial.
+Để hiểu chi tiết về từ điển trong Python, [tài liệu chính thức][dicts-docs] là một điểm khởi đầu tuyệt vời, hoặc bạn cũng có thể xem qua bài hướng dẫn trên [W3-Schools][how-to-dicts].
 
 
-## Extending Dictionary Functionality: The Collections Module
+## Mở rộng chức năng từ điển: Module Collections
 
-The [`collections`][collections-docs] module adds specialized functionality to Python's standard collection-based datatypes (`dict`, `set`, `list`, `tuple`).
-Three of the most useful dictionary-based classes are:
+Module [`collections`][collections-docs] bổ sung các chức năng chuyên biệt cho những kiểu dữ liệu dạng tập hợp tiêu chuẩn của Python (`dict`, `set`, `list`, `tuple`).
+Ba lớp dựa trên từ điển hữu ích nhất gồm:
 
-- [`Counter`][counter-dicts] automatically counts items and returns them in a `dict` with the items as keys and their counts as values.
-- [`OrderedDict`][ordered-dicts-docs] has methods specialized for arranging the order of dictionary entries.
-- [`defaultdict`][default-dicts] uses a factory method to set a default value if a `key` is not found when trying to retrieve or assign to a dictionary entry.
+- [`Counter`][counter-dicts] tự động đếm các phần tử và trả về một `dict` với các phần tử làm khoá và số lần xuất hiện làm giá trị.
+- [`OrderedDict`][ordered-dicts-docs] cung cấp các method chuyên biệt để sắp xếp thứ tự các phần tử trong từ điển.
+- [`defaultdict`][default-dicts] sử dụng một hàm khởi tạo (*factory method*) để đặt giá trị mặc định nếu không tìm thấy `key` khi cố truy xuất hoặc gán giá trị cho một phần tử trong từ điển.
 
 [associative-array]: https://en.wikipedia.org/wiki/Associative_array#:~:text=In%20computer%20science%2C%20an%20associative,a%20function%20with%20finite%20domain.
 [collections-docs]: https://docs.python.org/3/library/collections.html

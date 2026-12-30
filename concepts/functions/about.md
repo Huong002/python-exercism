@@ -1,34 +1,36 @@
-# About
+# Giới thiệu
 
-A [`function`][function] is a block of organized, reusable code that is used to perform a specific task.
-`Functions` provide better modularity for your application and a high degree of code reuse.
-Python, like other programming languages, has [_built-in functions_][built-in functions] ([`print`][print], [`map`][map], and so on) that are readily available.
-You can also define your own functions. Those are called [`user-defined functions`][user defined functions].
-Functions can run something as simple as _printing a message to the console_ or they can be quite complex.
+[`function`][function] (hàm) là một khối mã có tổ chức, có thể tái sử dụng và được dùng để thực hiện một tác vụ cụ thể.
+`Functions` giúp ứng dụng của bạn có tính mô-đun tốt hơn và mức độ tái sử dụng mã cao.
+Cũng như các ngôn ngữ lập trình khác, Python có các [_hàm tích hợp sẵn_][built-in functions] ([`print`][print], [`map`][map], v.v.) luôn sẵn sàng để bạn sử dụng.
+Bạn cũng có thể tự định nghĩa các hàm của riêng mình.
+Những hàm đó được gọi là [`user-defined functions`][user defined functions] (hàm do người dùng tự định nghĩa).
+Hàm có thể thực hiện những tác vụ đơn giản như _in một thông báo ra màn hình console_, hoặc cũng có thể rất phức tạp.
 
-To execute the code inside a function, you need to call the function, which is done by using the function name followed by parentheses [`()`].
-Data, known as [`arguments`][arguments], can be passed to the function by placing them inside the parenthesese.
-A function definition may include zero or more [`parameters`][parameters].
-Parameters define what argument(s) the function accepts.
-A parameter defines what _type_ of argument is to be passed.
-The argument is the actual _value_ passed when the function is called.
-Functions can perform different tasks depending on the arguments passed to the parameters.
+Để thực thi đoạn mã bên trong một hàm, bạn cần gọi hàm đó bằng cách viết tên hàm theo sau là cặp dấu ngoặc đơn [`()`].
+Dữ liệu, được gọi là đối số (*argument*) ([`arguments`][arguments]), có thể được truyền vào hàm bằng cách đặt chúng bên trong dấu ngoặc đơn.
+Một định nghĩa hàm có thể có không, một hoặc nhiều tham số (*parameter*) ([`parameters`][parameters]).
+Tham số xác định những đối số nào mà hàm chấp nhận.
+Tham số mô tả _kiểu_ đối số sẽ được truyền vào.
+Đối số là _giá trị_ thực tế được truyền khi hàm được gọi.
+Hàm có thể thực hiện các tác vụ khác nhau tuỳ thuộc vào đối số được truyền cho từng tham số.
 
-A function can also return a value using the [`return`][return] keyword.
-The value returned by the function is known as the `return value`.
-The return value is returned to the caller of the function.
+Một hàm cũng có thể trả về một giá trị bằng cách sử dụng từ khoá [`return`][return].
+Giá trị được hàm trả về được gọi là `return value`.
+Giá trị trả về này được gửi lại cho nơi đã gọi hàm.
 
-## Creation
+<a id="creation"></a>
+## Khởi tạo
 
-In python, functions are created using the [`def`][def] keyword.
-The function definition is followed by the function name and parentheses [`()`].
-Inside the parentheses, the parameters are specified, separated by commas.
-After the close parenthesis, the colon (`:`) is used to separate the function signature from the function body.
+Trong Python, hàm được tạo bằng từ khoá [`def`][def].
+Theo sau từ khoá này là tên hàm và cặp dấu ngoặc đơn [`()`].
+Bên trong dấu ngoặc đơn, các tham số được khai báo và phân tách bằng dấu phẩy.
+Sau dấu ngoặc đơn đóng, dấu hai chấm (`:`) được dùng để phân tách chữ ký hàm với phần thân hàm.
 
-The function body is a block of code that is executed when the function is called.
-The body of the function is indented.
-The indentation is important because Python relies on it to know where that block of code ends.
-A value can be returned from the function by using the `return` keyword, which can then be used by the caller of the function.
+Phần thân hàm là một khối mã được thực thi khi hàm được gọi.
+Phần thân của hàm phải được thụt lề (*indentation*).
+Việc thụt lề rất quan trọng vì Python dựa vào đó để biết khối mã kết thúc ở đâu.
+Bạn có thể trả về một giá trị từ hàm bằng từ khoá `return`, và nơi gọi hàm có thể sử dụng giá trị đó.
 
 ```python
 def function_name(parameter1, parameter2, ...):
@@ -37,7 +39,7 @@ def function_name(parameter1, parameter2, ...):
 
 ```
 
-We can also define a function without any parameters or return value.
+Chúng ta cũng có thể định nghĩa một hàm không có tham số hoặc giá trị trả về nào.
 
 ```python
 def function_name():
@@ -46,7 +48,7 @@ def function_name():
 
 ```
 
-Note that the function does need a body, even if the body does nothing, or trying to run the program will generate an indentation error:
+Lưu ý rằng hàm bắt buộc phải có phần thân, ngay cả khi phần thân đó không làm gì cả; nếu không, khi chạy chương trình sẽ phát sinh lỗi thụt lề:
 
 ```python
 >>> def my_bodyless_func():
@@ -58,12 +60,13 @@ File ~/temp.py:1
 IndentationError: expected an indented block
 ```
 
-## Calling a Function
+<a id="calling-a-function"></a>
+## Gọi hàm
 
-To call a function, use the function name followed by parenthesese [`()`].
-Parameters passed to the function are placed inside the parenthesese, separated by commas.
+Để gọi một hàm, hãy dùng tên hàm theo sau là cặp dấu ngoặc đơn [`()`].
+Các đối số truyền vào hàm được đặt bên trong dấu ngoặc đơn, phân tách bằng dấu phẩy.
 
-Consider the following function:
+Hãy xem xét hàm sau đây:
 
 ```python
 def greet():
@@ -71,19 +74,20 @@ def greet():
 
 ```
 
-The above function can be called by using the following syntax:
+Hàm trên có thể được gọi bằng cú pháp sau:
 
 ```python
 >>> greet()
 Hello
 ```
 
-## Parameters and their Arguments
+<a id="parameters-and-their-arguments"></a>
+## Tham số và đối số
 
-Arguments are values that are passed to the function when it is called.
-They can be of any data type, including other functions or classes.
+Đối số là các giá trị được truyền vào hàm khi hàm được gọi.
+Chúng có thể thuộc bất kỳ kiểu dữ liệu (*data type*) nào, bao gồm cả các hàm hoặc lớp (*class*) khác.
 
-Let's define a function `add` which adds two numbers together:
+Hãy định nghĩa một hàm `add` để cộng hai số lại với nhau:
 
 ```python
 def add(first, second):
@@ -91,10 +95,10 @@ def add(first, second):
 
 ```
 
-The parameters `first` and `second` define what arguments the `add` function will accept.
-(It should be noted that the words `parameter` and `argument` are often used interchangeably, albeit imprecisely.)
-When the function is called, the arguments are passed to the function.
-We need to pass arguments for both of the parameters, otherwise a [`TypeError`][type-error] will be raised.
+Các tham số `first` và `second` xác định những đối số mà hàm `add` sẽ chấp nhận.
+(Cần lưu ý rằng hai từ `parameter` và `argument` thường được dùng thay thế cho nhau, dù điều này không hoàn toàn chính xác.)
+Khi hàm được gọi, các đối số sẽ được truyền vào hàm.
+Chúng ta cần truyền đối số cho cả hai tham số; nếu không, một ngoại lệ (*exception*) [`TypeError`][type-error] sẽ được ném ra.
 
 ```python
 >>> add(2, 3)
@@ -118,14 +122,15 @@ Traceback (most recent call last):
 TypeError: add() takes 2 positional arguments but 3 were given
 ```
 
-## Return Value
+<a id="return-value"></a>
+## Giá trị trả về
 
-The return value is a value that is returned to the caller of the function.
-A `return value` can be any data type including other functions or classes.
-It can be used by caller of the function to perform further operations.
-If a function does not explicitly define a `return value`, the value `None` will be returned by the Python interpreter.
+Giá trị trả về là giá trị được gửi lại cho nơi đã gọi hàm.
+Một `return value` có thể thuộc bất kỳ kiểu dữ liệu nào, bao gồm cả các hàm hoặc lớp khác.
+Nơi gọi hàm có thể sử dụng giá trị này để thực hiện các thao tác tiếp theo.
+Nếu một hàm không chỉ định rõ ràng một `return value`, trình thông dịch (*interpreter*) Python sẽ trả về giá trị `None`.
 
-Let's define a function `add`:
+Hãy định nghĩa một hàm `add`:
 
 ```python
 def add(first, second):
@@ -133,7 +138,7 @@ def add(first, second):
 
 ```
 
-We can store the return value in a variable and then print it:
+Chúng ta có thể lưu giá trị trả về vào một biến rồi in nó ra:
 
 ```python
 >>> result = add(2, 3)
@@ -158,7 +163,7 @@ Hello
 None
 ```
 
-Use of `return` immediately exits the function and returns the value to the caller.
+Việc sử dụng `return` sẽ thoát khỏi hàm ngay lập tức và trả giá trị về cho nơi gọi.
 
 ```python
 >>> def show(first, second):
@@ -171,18 +176,19 @@ Use of `return` immediately exits the function and returns the value to the call
 1
 ```
 
-## Modularity
+<a id="modularity"></a>
+## Tính mô-đun
 
-Complex programs can be broken down into smaller parts.
-Different functions can be used to perform different specific tasks.
+Các chương trình phức tạp có thể được chia nhỏ thành nhiều phần.
+Các hàm khác nhau có thể được dùng để thực hiện những tác vụ cụ thể khác nhau.
 
-Assume a program has to perform the following tasks:
+Giả sử một chương trình phải thực hiện các tác vụ sau:
 
-* Calculate the area of a circle
-* Calculate the area of a rectangle
-* Calculate the area of a triangle
+- Tính diện tích hình tròn
+- Tính diện tích hình chữ nhật
+- Tính diện tích hình tam giác
 
-We can break down the program into smaller parts.
+Chúng ta có thể chia nhỏ chương trình thành các phần như sau.
 
 ```python
 def circle_area(radius):
@@ -196,7 +202,7 @@ def triangle_area(base, height):
 
 ```
 
-Now, we can call the functions in the order we want.
+Bây giờ, chúng ta có thể gọi các hàm theo thứ tự mình muốn.
 
 ```python
 >>> circle_area(2)
@@ -209,22 +215,23 @@ Now, we can call the functions in the order we want.
 15.56
 ```
 
-## Scope of Variables
+<a id="scope-of-variables"></a>
+## Phạm vi của biến
 
-If a variable (_or name_) is defined inside a function, it will be only accessible _inside_ the function scope (_or local namespace_), even if there is a variable with the same name outside the function scope.
+Nếu một biến (_hoặc tên_) được định nghĩa bên trong một hàm, nó sẽ chỉ có thể truy cập được _bên trong_ scope của hàm đó (_hoặc local namespace_), ngay cả khi bên ngoài scope của hàm cũng có một biến trùng tên.
 
-Variables defined outside a function at the _module level_ are considered in the _global namespace_.
-Variables defined outside a function but _inside_ an enclosing function or class are in the _nonlocal namespace_.
+Các biến được định nghĩa bên ngoài hàm ở _cấp module_ được xem là nằm trong _global namespace_.
+Các biến được định nghĩa bên ngoài một hàm nhưng _bên trong_ một hàm hoặc lớp bao ngoài thì nằm trong _nonlocal namespace_.
 
 
-Python uses the [LEGB Rule][LEGB Rule] (**L**ocal, **E**nclosing, **G**lobal, **B**uilt-in) to resolve variable names when a program is running:
+Python sử dụng [quy tắc LEGB][LEGB Rule] (**L**ocal, **E**nclosing, **G**lobal, **B**uilt-in) để phân giải tên biến khi chương trình chạy:
 
-1. Lookup in the **local** (or _function_) namespace.
-2. Lookup in the **enclosing** (or _nonlocal_) namespace if a name is not found in local.
-3. Lookup in the **global** namespace (_module level_) if the name is not found in nonlocal/enclosing.
-4. Lookup in the **built-in** (_program or python-wide_) namespace if the name is not found in global.
+1. Tra cứu trong **local** namespace (hoặc namespace của _hàm_).
+2. Tra cứu trong **enclosing** namespace (hoặc _nonlocal_ namespace) nếu không tìm thấy tên trong local.
+3. Tra cứu trong **global** namespace (_cấp module_) nếu không tìm thấy tên trong nonlocal/enclosing.
+4. Tra cứu trong **built-in** namespace (_toàn chương trình hoặc toàn Python_) nếu không tìm thấy tên trong global.
 
-If the name remains unresolved, Python will raise a `NameError exception`.
+Nếu tên vẫn chưa được phân giải, Python sẽ ném ra ngoại lệ `NameError exception`.
 
 ```python
 # Global namespace.
@@ -263,25 +270,26 @@ print(favorite)
 
 ```
 
-If we want to make a variable name accessible _outside_ the local function scope (_or modify a variable that has been defined outside the function scope_), we need to use either the [`global`][global] or [`nonlocal`][nonlocal] keywords.
+Nếu muốn một tên biến có thể truy cập được từ _bên ngoài_ scope cục bộ của hàm (_hoặc muốn sửa đổi một biến đã được định nghĩa bên ngoài scope của hàm_), chúng ta cần dùng từ khoá [`global`][global] hoặc [`nonlocal`][nonlocal].
 
-Using the `global` keyword signals Python to start the lookup in the _global namespace_.
-Assignments to the variable will then modify the _global_ variable, instead of creating a _local_ version.
-When `global` is used to declare a variable, the variable will be _added_ to the global namespace.
-As a result, `global` should be used cautiously, as adding or modifying a global variable could have effects on all other code that uses its value.
+Việc dùng từ khoá `global` báo hiệu cho Python bắt đầu tra cứu trong _global namespace_.
+Các phép gán cho biến đó sẽ sửa đổi biến _global_, thay vì tạo ra một phiên bản _local_.
+Khi `global` được dùng để khai báo một biến, biến đó sẽ được _thêm vào_ global namespace.
+Do đó, bạn nên thận trọng khi dùng `global`, vì việc thêm hoặc sửa đổi biến toàn cục có thể ảnh hưởng đến toàn bộ mã nguồn khác đang sử dụng giá trị của nó.
 
-The `nonlocal` keyword signals to Python to look for/create the variable in the _nonlocal or enclosing namespace_.
-It is used when a function is nested inside another function or class, and needs access to the outer functions variables and scope.
+Từ khoá `nonlocal` báo hiệu cho Python tìm kiếm/tạo biến trong _nonlocal hoặc enclosing namespace_.
+Nó được dùng khi một hàm được lồng bên trong một hàm hoặc lớp khác, và cần truy cập vào các biến cũng như scope của hàm bên ngoài.
 
 
-## Functions as first class objects
+<a id="functions-as-first-class-objects"></a>
+## Hàm là đối tượng hạng nhất
 
-In python, functions can be assigned to variables and passed as arguments to other functions.
-They can be used as return values.
-Functions can also be placed into a sequence([`list`][list], [`tuple`][tuple] etc) or as value in a [`dict`][dict].
-Functions can be used anywhere any other object can be used.
-This is because _functions are [_first class objects_][first class objects]_.
-As such, they carry special attributes, and can even define getting and setting custom attributes of their own. 
+Trong Python, hàm có thể được gán cho biến và truyền làm đối số cho các hàm khác.
+Chúng có thể được dùng làm giá trị trả về.
+Hàm cũng có thể được đặt vào một chuỗi phần tử ([`list`][list], [`tuple`][tuple], v.v.) hoặc làm giá trị trong một [`dict`][dict].
+Hàm có thể được sử dụng ở bất kỳ nơi nào mà một đối tượng khác có thể dùng được.
+Điều này là do _hàm là [_đối tượng hạng nhất_][first class objects]_.
+Vì vậy, chúng mang các attribute đặc biệt, và thậm chí có thể định nghĩa việc đọc và ghi các attribute tuỳ chỉnh của riêng chúng.
 
 ```python
 # print is a function
@@ -316,7 +324,7 @@ Hello
 Hello
 ```
 
-Functions can also be nested inside other functions.
+Hàm cũng có thể được lồng bên trong các hàm khác.
 
 ```python
 def outer():
@@ -330,7 +338,7 @@ def outer():
     inner()
 ```
 
-The inner function can access the variable `num` defined in the outer function.
+Hàm bên trong có thể truy cập biến `num` được định nghĩa trong hàm bên ngoài.
 
 ```python
 >>> outer()
@@ -338,15 +346,17 @@ The inner function can access the variable `num` defined in the outer function.
 ```
 
 
-## Special Attributes
+<a id="special-attributes"></a>
+## Các attribute đặc biệt
 
-Functions in python have special attributes. Some of them are:
+Hàm trong Python có các attribute đặc biệt.
+Một số trong đó gồm:
 
-* `__name__`: Name of the function
-* `__doc__`: Documentation string of the function
-* `__module__`: Module in which the function is defined
-* `__globals__`: Dictionary of global variables in the function
-* `__code__`: Code object containing the instructions of the function
+- `__name__`: Tên của hàm
+- `__doc__`: docstring của hàm
+- `__module__`: module nơi hàm được định nghĩa
+- `__globals__`: Dictionary chứa các biến toàn cục trong hàm
+- `__code__`: Đối tượng mã chứa các chỉ lệnh của hàm
 
 ```python
 >>> def add(first, second):
@@ -371,7 +381,7 @@ Functions in python have special attributes. Some of them are:
 '__main__'
 ```
 
-The full list of function attributes can be found at [Python DataModel][attributes].
+Danh sách đầy đủ các attribute của hàm có thể được xem tại [Python DataModel][attributes].
 
 [LEGB Rule]: https://realpython.com/python-scope-legb-rule/
 [arguments]: https://www.w3schools.com/python/gloss_python_function_arguments.asp

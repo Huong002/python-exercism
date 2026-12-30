@@ -1,2 +1,1 @@
-#TODO: Add about for this concept.
-
+#TODO: Bổ sung nội dung about cho khái niệm này.
