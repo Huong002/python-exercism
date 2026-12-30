@@ -1,28 +1,28 @@
-# Instructions
+# Hướng dẫn
 
-Parse and evaluate simple math word problems returning the answer as an integer.
+Phân tích cú pháp và tính toán các bài toán đố đơn giản, trả về đáp án là một số nguyên.
 
-## Iteration 0 — Numbers
+## Vòng lặp 0 — Số
 
-Problems with no operations simply evaluate to the number given.
+Những bài toán không có phép tính nào đơn giản chỉ trả về chính con số được cho.
 
 > What is 5?
 
-Evaluates to 5.
+Kết quả là 5.
 
-## Iteration 1 — Addition
+## Vòng lặp 1 — Phép cộng
 
-Add two numbers together.
+Cộng hai số lại với nhau.
 
 > What is 5 plus 13?
 
-Evaluates to 18.
+Kết quả là 18.
 
-Handle large numbers and negative numbers.
+Hãy xử lý cả số lớn và số âm.
 
-## Iteration 2 — Subtraction, Multiplication and Division
+## Vòng lặp 2 — Phép trừ, phép nhân và phép chia
 
-Now, perform the other three operations.
+Bây giờ, thực hiện ba phép tính còn lại.
 
 > What is 7 minus 5?
 
@@ -36,11 +36,11 @@ Now, perform the other three operations.
 
 5
 
-## Iteration 3 — Multiple Operations
+## Vòng lặp 3 — Nhiều phép tính
 
-Handle a set of operations, in sequence.
+Xử lý một chuỗi phép tính theo đúng thứ tự.
 
-Since these are verbal word problems, evaluate the expression from left-to-right, _ignoring the typical order of operations._
+Vì đây là các bài toán đố bằng lời, hãy tính biểu thức (*expression*) từ trái sang phải, _bỏ qua thứ tự ưu tiên phép tính thông thường._
 
 > What is 5 plus 13 plus 6?
 
@@ -48,12 +48,12 @@ Since these are verbal word problems, evaluate the expression from left-to-right
 
 > What is 3 plus 2 multiplied by 3?
 
-15 (i.e. not 9)
+15 (tức là không phải 9)
 
-## Iteration 4 — Errors
+## Vòng lặp 4 — Lỗi
 
-The parser should reject:
+Bộ phân tích cú pháp nên từ chối:
 
-- Unsupported operations ("What is 52 cubed?")
-- Non-math questions ("Who is the President of the United States")
-- Word problems with invalid syntax ("What is 1 plus plus 2?")
+- Các phép toán không được hỗ trợ ("What is 52 cubed?")
+- Các câu hỏi không phải toán học ("Who is the President of the United States")
+- Các bài toán đố có cú pháp không hợp lệ ("What is 1 plus plus 2?")

@@ -1,30 +1,31 @@
-# Hints
+# Gợi ý
 
-## General
+## Tổng quan
 
-This exercise has many potential solutions and many paths you can take along the way.
-No path is manifestly "better" than another, although a particular path may be more interesting or better suited to what you want to learn or explore right now.
-Some paths may trade speed for clarity, others might take up more memory but be more scalable or maintainable.
-We encourage you to try out more than one strategy to see what happens.
+Bài tập này có nhiều cách giải tiềm năng và nhiều hướng tiếp cận bạn có thể đi.
+Không có hướng nào rõ ràng là "tốt hơn" hướng khác, mặc dù một hướng cụ thể có thể thú vị hơn hoặc phù hợp hơn với những gì bạn muốn học hoặc khám phá ngay lúc này.
+Một số hướng có thể đánh đổi tốc độ lấy sự rõ ràng, trong khi những hướng khác có thể tốn nhiều bộ nhớ hơn nhưng lại dễ mở rộng hoặc dễ bảo trì hơn.
+Chúng ta khuyến khích bạn thử nhiều hơn một chiến lược để xem điều gì xảy ra.
 
 _______
--  Python has a robust set of tools to work with strings. [`str.split`][str.split] [`str.replace`][str.replace] [`str.lower`][str.lower] and [`str.strip`][str.strip] can be particularly helpful with this challenge.
--  String methods can be chained together (_as long as the method returns a `str`_))
--  While `str.split()` is very _specific_, `str.strip()` behaves differently, and allows multiple combinations.
--  The [`string`][string] module (as opposed to `str`) has some constants that can be useful for filtering and comparison when processing strings.
+- Python có một bộ công cụ mạnh mẽ để làm việc với chuỗi.
+  [`str.split`][str.split], [`str.replace`][str.replace], [`str.lower`][str.lower] và [`str.strip`][str.strip] có thể đặc biệt hữu ích với thử thách này.
+- Các method của chuỗi có thể được nối chuỗi với nhau (_miễn là method đó trả về một `str`_).
+- Trong khi `str.split()` rất _cụ thể_, `str.strip()` hoạt động khác và cho phép nhiều tổ hợp ký tự.
+- Module [`string`][string] (khác với `str`) có một số hằng số hữu ích cho việc lọc và so sánh khi xử lý chuỗi.
 ________
 
--  [Dictionaries][dict] can be helpful for tabulating when items (keys) appear more than once in a string.
--  [`dict.setdefault()`][dict.setdefault] can help in processing when a key might be missing from a dictionary.
--  The [Collections][collections] module implements some really useful subtypes to the core `dict` (dictionary), purpose-built to do things like [tally][collections.counter].
+- [Dictionary][dict] có thể hữu ích để thống kê khi các phần tử (key) xuất hiện nhiều hơn một lần trong chuỗi.
+- [`dict.setdefault()`][dict.setdefault] có thể giúp xử lý khi một key có thể bị thiếu trong dictionary.
+- Module [Collections][collections] triển khai một số kiểu con rất hữu ích cho `dict` (dictionary) cốt lõi, được thiết kế riêng cho những việc như [đếm tần suất][collections.counter].
 ________
--  Exploring the [`re`][re] module and regular expressions can be fun, but is by no means necessary to solve this challenge.
--  [Regex101][regex101] is very helpful for experimenting with regular expression logic.
--  Both [`re.sub`][re.sub] and [`re.findall`][re.findall] can be interesting strategies to employ.
+- Việc khám phá module [`re`][re] và biểu thức chính quy (*regular expression*) có thể rất thú vị, nhưng không hề bắt buộc để giải bài tập này.
+- [Regex101][regex101] rất hữu ích để thử nghiệm logic của biểu thức chính quy.
+- Cả [`re.sub`][re.sub] và [`re.findall`][re.findall] đều có thể là những chiến lược thú vị để áp dụng.
 ________
--  [Comprehensions][comprehensions] can often "flatten" loops where items are being appended to a list or inserted into a dictionary.
--  [Generator expressions][generator expressions] can often "stand in" for a list comprehension when an iterable is needed.
-  Generator expressions are evaluated in a "lazy" fashion, and take up less space in memory than a corresponding list comprehension.
+- [Comprehension][comprehensions] thường có thể "làm phẳng" các vòng lặp nơi các phần tử đang được thêm vào một `list` hoặc chèn vào một `dict`.
+- [Biểu thức generator][generator expressions] thường có thể "thay thế" cho một list comprehension khi cần một đối tượng khả lặp (*iterable*).
+  Biểu thức generator được đánh giá theo kiểu "lười" (lazy) và chiếm ít không gian bộ nhớ hơn so với list comprehension tương ứng.
 
 
 [collections.counter]: https://docs.python.org/3/library/collections.html#collections.Counter

@@ -1,8 +1,8 @@
-# Introduction
+# Giới thiệu
 
-You teach English as a foreign language to high school students.
+Bạn dạy tiếng Anh như một ngoại ngữ cho học sinh trung học.
 
-You've decided to base your entire curriculum on TV shows.
-You need to analyze which words are used, and how often they're repeated.
+Bạn đã quyết định xây dựng toàn bộ chương trình giảng dạy của mình dựa trên các chương trình TV.
+Bạn cần phân tích xem những từ nào được sử dụng và chúng lặp lại thường xuyên như thế nào.
 
-This will let you choose the simplest shows to start with, and to gradually increase the difficulty as time passes.
+Điều này sẽ giúp bạn chọn những chương trình đơn giản nhất để bắt đầu, và tăng dần độ khó theo thời gian.

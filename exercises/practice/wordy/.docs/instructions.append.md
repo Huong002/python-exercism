@@ -1,14 +1,18 @@
-# Instructions append
+# Hướng dẫn bổ sung
 
-## Exception messages
+## Thông báo ngoại lệ
 
-Sometimes it is necessary to [raise an exception][raise-an-exception]. When you do this, you should always include a **meaningful error message** to indicate what the source of the error is. This makes your code more readable and helps significantly with debugging. For situations where you know that the error source will be a certain type, you can choose to raise one of the [built in error types][built-in-errors], but should still include a meaningful message.
+Đôi khi bạn cần [phát sinh ngoại lệ][raise-an-exception] (*exception*).
+Khi làm vậy, bạn luôn nên kèm theo một **thông báo lỗi có ý nghĩa** để chỉ rõ nguồn gốc của lỗi.
+Điều này giúp mã nguồn dễ đọc hơn và hỗ trợ đáng kể cho việc debug.
+Với những tình huống mà bạn biết trước nguồn lỗi thuộc một loại cụ thể, bạn có thể chọn phát sinh một trong các [kiểu lỗi tích hợp sẵn][built-in-errors], nhưng vẫn nên kèm theo thông báo có ý nghĩa.
 
-This particular exercise requires that you use the [raise statement][raise-statement] to "throw" a `ValueError` if the question passed to `answer()` is malformed/invalid, or contains an unknown operation. The tests will only pass if you both `raise` the `exception` and include a message with it.
-**Please note**: The message needed is different for each scenario, even though the same _error type_ is being raised.
-Check the tests carefully.
+Bài tập này yêu cầu bạn dùng [câu lệnh raise][raise-statement] để "ném" một `ValueError` nếu câu hỏi truyền vào `answer()` bị sai định dạng/không hợp lệ, hoặc chứa phép toán không xác định.
+Các bài kiểm thử chỉ đạt nếu bạn vừa `raise` `exception` vừa kèm theo thông báo.
+**Lưu ý**: Thông báo cần dùng khác nhau cho từng kịch bản, dù cùng phát sinh một _kiểu lỗi_.
+Hãy kiểm tra kỹ các bài kiểm thử.
 
-To raise a [`ValueError`][value-error] with a message, write the message as an argument to the `exception` type:
+Để phát sinh một [`ValueError`][value-error] kèm thông báo, hãy truyền thông báo đó làm đối số (*argument*) cho kiểu `exception`:
 
 
 ```python
@@ -19,8 +23,8 @@ raise ValueError("unknown operation")
 raise ValueError("syntax error")
 ```
 
-To _handle_ a raised error within a particular code block, one can use a [try-except][handling-exceptions].
-`try-except` blocks "wrap" the code that could potentially cause an error, mapping all the exceptions to one error, multiple errors, or other pieces of code to deal with the problem:
+Để _xử lý_ lỗi đã phát sinh trong một khối mã cụ thể, người ta có thể dùng [try-except][handling-exceptions].
+Các khối `try-except` "bọc" đoạn mã có khả năng gây lỗi, ánh xạ tất cả ngoại lệ về một lỗi, nhiều lỗi, hoặc các đoạn mã khác để xử lý vấn đề:
 
 
 ```python

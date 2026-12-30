@@ -1,28 +1,28 @@
-# Instructions
+# Hướng dẫn
 
-Determine if a triangle is equilateral, isosceles, or scalene.
+Xác định xem một tam giác là tam giác đều, tam giác cân hay tam giác thường.
 
-An _equilateral_ triangle has all three sides the same length.
+Một tam giác _đều_ có cả ba cạnh bằng nhau.
 
-An _isosceles_ triangle has at least two sides the same length.
-(It is sometimes specified as having exactly two sides the same length, but for the purposes of this exercise we'll say at least two.)
+Một tam giác _cân_ có ít nhất hai cạnh bằng nhau.
+(Đôi khi người ta định nghĩa là có đúng hai cạnh bằng nhau, nhưng trong phạm vi bài tập này chúng ta sẽ quy ước là ít nhất hai.)
 
-A _scalene_ triangle has all sides of different lengths.
+Một tam giác _thường_ có tất cả các cạnh đều có độ dài khác nhau.
 
-## Note
+## Lưu ý
 
-For a shape to be a triangle at all, all sides have to be of length > 0, and the sum of the lengths of any two sides must be greater than or equal to the length of the third side.
+Để một hình thực sự là tam giác, tất cả các cạnh đều phải có độ dài > 0, và tổng độ dài của bất kỳ hai cạnh nào cũng phải lớn hơn hoặc bằng độ dài của cạnh thứ ba.
 
 ~~~~exercism/note
-_Degenerate triangles_ are triangles where the sum of the length of two sides is **equal** to the length of the third side, e.g. `1, 1, 2`.
-We opted to not include tests for degenerate triangles in this exercise.
-You may handle those situations if you wish to do so, or safely ignore them.
+_Tam giác suy biến_ là tam giác có tổng độ dài hai cạnh **bằng** độ dài cạnh thứ ba, ví dụ `1, 1, 2`.
+Chúng tôi đã chọn không đưa các bài kiểm thử cho tam giác suy biến vào bài tập này.
+Bạn có thể xử lý các tình huống đó nếu muốn, hoặc bỏ qua chúng một cách an toàn.
 ~~~~
 
-In equations:
+Dưới dạng phương trình:
 
-Let `a`, `b`, and `c` be sides of the triangle.
-Then all three of the following expressions must be true:
+Gọi `a`, `b`, và `c` là các cạnh của tam giác.
+Khi đó, cả ba biểu thức (*expression*) sau phải đúng:
 
 ```text
 a + b ≥ c
@@ -30,6 +30,6 @@ b + c ≥ a
 a + c ≥ b
 ```
 
-See [Triangle Inequality][triangle-inequality]
+Xem thêm [Bất đẳng thức tam giác][triangle-inequality]
 
 [triangle-inequality]: https://en.wikipedia.org/wiki/Triangle_inequality

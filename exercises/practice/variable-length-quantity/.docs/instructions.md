@@ -1,19 +1,19 @@
-# Instructions
+# Hướng dẫn
 
-Implement variable length quantity encoding and decoding.
+Triển khai mã hoá và giải mã đại lượng độ dài biến đổi (variable length quantity).
 
-The goal of this exercise is to implement [VLQ][vlq] encoding/decoding.
+Mục tiêu của bài tập này là triển khai mã hoá/giải mã [VLQ][vlq].
 
-In short, the goal of this encoding is to encode integer values in a way that would save bytes.
-Only the first 7 bits of each byte are significant (right-justified; sort of like an ASCII byte).
-So, if you have a 32-bit value, you have to unpack it into a series of 7-bit bytes.
-Of course, you will have a variable number of bytes depending upon your integer.
-To indicate which is the last byte of the series, you leave bit #7 clear.
-In all of the preceding bytes, you set bit #7.
+Nói ngắn gọn, mục tiêu của phép mã hoá này là mã hoá các giá trị số nguyên theo cách tiết kiệm byte.
+Chỉ 7 bit đầu tiên của mỗi byte là có ý nghĩa (căn phải; tương tự như một byte ASCII).
+Vì vậy, nếu bạn có một giá trị 32-bit, bạn phải tách nó thành một chuỗi các byte 7-bit.
+Tất nhiên, bạn sẽ có số lượng byte thay đổi tuỳ thuộc vào số nguyên của bạn.
+Để chỉ ra byte nào là byte cuối cùng của chuỗi, bạn để bit #7 bằng 0.
+Ở tất cả các byte đứng trước, bạn đặt bit #7 bằng 1.
 
-So, if an integer is between `0-127`, it can be represented as one byte.
-Although VLQ can deal with numbers of arbitrary sizes, for this exercise we will restrict ourselves to only numbers that fit in a 32-bit unsigned integer.
-Here are examples of integers as 32-bit values, and the variable length quantities that they translate to:
+Vì vậy, nếu một số nguyên nằm trong khoảng `0-127`, nó có thể được biểu diễn bằng một byte.
+Mặc dù VLQ có thể xử lý các số có kích thước tuỳ ý, trong bài tập này chúng ta sẽ chỉ giới hạn ở những số vừa trong một số nguyên không dấu 32-bit.
+Dưới đây là các ví dụ về số nguyên dưới dạng giá trị 32-bit và đại lượng độ dài biến đổi tương ứng:
 
 ```text
  NUMBER        VARIABLE QUANTITY

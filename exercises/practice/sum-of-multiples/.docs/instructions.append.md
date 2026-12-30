@@ -1,11 +1,8 @@
-# Instructions append
+# Phần bổ sung hướng dẫn
 
-# Notes for this exercise on the Python track
+# Ghi chú cho bài tập này trên track Python
 
-You can make the following assumptions about the test inputs to the
-`sum_of_multiples` function:
+Bạn có thể đưa ra các giả định sau về dữ liệu đầu vào kiểm thử cho hàm `sum_of_multiples`:
 
-- All input numbers are **_non-negative `int`s_** (_i.e. natural numbers
-including zero_).
-- A `list` of factors must be given, and its elements are unique
-and sorted in ascending order.
+- Tất cả các số đầu vào đều là số **_`int` không âm_** (_tức là số tự nhiên bao gồm cả số 0_).
+- Một `list` các thừa số phải được truyền vào, và các phần tử của nó là duy nhất cũng như được sắp xếp theo thứ tự tăng dần.

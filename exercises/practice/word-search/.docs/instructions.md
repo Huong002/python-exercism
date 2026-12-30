@@ -1,8 +1,8 @@
-# Instructions
+# Hướng dẫn
 
-In a word search puzzle, you find specific words hidden in a rectangular grid of letters.
+Trong một trò chơi ô chữ tìm từ, bạn sẽ tìm các từ cụ thể ẩn trong một lưới chữ cái hình chữ nhật.
 
-For example:
+Ví dụ:
 
 ```text
 jefblpepre
@@ -17,8 +17,8 @@ jalaycalmp
 clojurermt
 ```
 
-There are several programming languages hidden in the above square.
+Có nhiều ngôn ngữ lập trình ẩn trong hình vuông phía trên.
 
-Words can be hidden in all kinds of directions: left-to-right, right-to-left, vertical and diagonal.
+Các từ có thể ẩn theo đủ mọi hướng: từ trái sang phải, từ phải sang trái, theo chiều dọc và theo đường chéo.
 
-Given a puzzle and a list of words return the location of the first and last letter of each word.
+Cho trước một bảng ô chữ và một danh sách các từ, hãy trả về vị trí chữ cái đầu tiên và cuối cùng của mỗi từ.

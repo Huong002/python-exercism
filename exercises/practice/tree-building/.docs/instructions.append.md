@@ -1,7 +1,11 @@
-# Instructions append
+# Hướng dẫn bổ sung
 
-## Exception messages
+## Thông báo ngoại lệ
 
-Sometimes it is necessary to [raise an exception](https://docs.python.org/3/tutorial/errors.html#raising-exceptions). When you do this, you should always include a **meaningful error message** to indicate what the source of the error is. This makes your code more readable and helps significantly with debugging. For situations where you know that the error source will be a certain type, you can choose to raise one of the [built in error types](https://docs.python.org/3/library/exceptions.html#base-classes), but should still include a meaningful message.
+Đôi khi bạn cần [ném ra một ngoại lệ](https://docs.python.org/3/tutorial/errors.html#raising-exceptions).
+Khi làm vậy, bạn nên luôn kèm theo một **thông báo lỗi có ý nghĩa** để chỉ rõ nguồn gốc của lỗi.
+Điều này giúp mã nguồn dễ đọc hơn và hỗ trợ đáng kể khi debug.
+Trong những tình huống bạn biết trước nguồn gốc lỗi thuộc một kiểu cụ thể, bạn có thể chọn `raise` một trong các [kiểu lỗi tích hợp sẵn](https://docs.python.org/3/library/exceptions.html#base-classes), nhưng vẫn nên kèm theo thông báo có ý nghĩa.
 
-This particular exercise requires that you refactor how/where the [raise statement](https://docs.python.org/3/reference/simple_stmts.html#the-raise-statement) is used to "throw" a `ValueError` for invalid tree input. The tests will only pass if the code both `raise`s the appropriate `exception` and includes an appropriate message with it.
+Bài tập cụ thể này yêu cầu bạn tái cấu trúc cách/nơi sử dụng [câu lệnh `raise`](https://docs.python.org/3/reference/simple_stmts.html#the-raise-statement) để "ném ra" một `ValueError` khi đầu vào của cây không hợp lệ.
+Các bài kiểm thử chỉ vượt qua nếu mã nguồn vừa `raise` đúng `exception` vừa kèm theo một thông báo phù hợp.

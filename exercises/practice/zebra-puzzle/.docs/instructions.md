@@ -1,32 +1,32 @@
-# Instructions
+# Hướng dẫn
 
-Your task is to solve the Zebra Puzzle to find the answer to these two questions:
+Nhiệm vụ của bạn là giải câu đố Zebra Puzzle để tìm câu trả lời cho hai câu hỏi sau:
 
-- Which of the residents drinks water?
-- Who owns the zebra?
+- Cư dân nào uống nước?
+- Ai nuôi ngựa vằn?
 
-## Puzzle
+## Câu đố
 
-The following 15 statements are all known to be true:
+15 mệnh đề sau đây đều được biết là đúng:
 
-1. There are five houses.
-2. The Englishman lives in the red house.
-3. The Spaniard owns the dog.
-4. The person in the green house drinks coffee.
-5. The Ukrainian drinks tea.
-6. The green house is immediately to the right of the ivory house.
-7. The snail owner likes to go dancing.
-8. The person in the yellow house is a painter.
-9. The person in the middle house drinks milk.
-10. The Norwegian lives in the first house.
-11. The person who enjoys reading lives in the house next to the person with the fox.
-12. The painter's house is next to the house with the horse.
-13. The person who plays football drinks orange juice.
-14. The Japanese person plays chess.
-15. The Norwegian lives next to the blue house.
+1. Có năm ngôi nhà.
+2. Người Anh sống trong ngôi nhà màu đỏ.
+3. Người Tây Ban Nha nuôi chó.
+4. Người trong ngôi nhà màu xanh lá cây uống cà phê.
+5. Người Ukraine uống trà.
+6. Ngôi nhà màu xanh lá cây nằm ngay bên phải ngôi nhà màu trắng ngà.
+7. Người nuôi ốc sên thích đi khiêu vũ.
+8. Người trong ngôi nhà màu vàng là hoạ sĩ.
+9. Người ở ngôi nhà giữa uống sữa.
+10. Người Na Uy sống trong ngôi nhà đầu tiên.
+11. Người thích đọc sách sống cạnh nhà người nuôi cáo.
+12. Nhà của hoạ sĩ nằm cạnh nhà có nuôi ngựa.
+13. Người chơi bóng đá uống nước cam.
+14. Người Nhật chơi cờ vua.
+15. Người Na Uy sống cạnh ngôi nhà màu xanh dương.
 
-Additionally, each of the five houses is painted a different color, and their inhabitants are of different national extractions, own different pets, drink different beverages and engage in different hobbies.
+Ngoài ra, mỗi ngôi nhà trong năm ngôi nhà được sơn một màu khác nhau, và cư dân của chúng có quốc tịch khác nhau, nuôi thú cưng khác nhau, uống đồ uống khác nhau và có sở thích khác nhau.
 
 ~~~~exercism/note
-There are 24 billion (5!⁵ = 24,883,200,000) possible solutions, so try ruling out as many solutions as possible.
+Có hơn 24 tỷ (5!⁵ = 24.883.200.000) lời giải khả dĩ, vì vậy hãy cố gắng loại trừ càng nhiều lời giải càng tốt.
 ~~~~

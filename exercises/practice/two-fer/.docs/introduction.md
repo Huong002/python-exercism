@@ -1,8 +1,8 @@
-# Introduction
+# Giới thiệu
 
-In some English accents, when you say "two for" quickly, it sounds like "two fer".
-Two-for-one is a way of saying that if you buy one, you also get one for free.
-So the phrase "two-fer" often implies a two-for-one offer.
+Ở một số giọng tiếng Anh, khi bạn nói nhanh "two for", nghe sẽ giống như "two fer".
+Two-for-one là cách nói rằng nếu bạn mua một cái, bạn cũng được tặng miễn phí thêm một cái nữa.
+Vì vậy, cụm từ "two-fer" thường hàm ý một chương trình ưu đãi mua một tặng một.
 
-Imagine a bakery that has a holiday offer where you can buy two cookies for the price of one ("two-fer one!").
-You take the offer and (very generously) decide to give the extra cookie to someone else in the queue.
+Hãy tưởng tượng một tiệm bánh có chương trình ưu đãi dịp lễ cho phép bạn mua hai chiếc bánh quy với giá của một chiếc ("two-fer one!").
+Bạn tận dụng ưu đãi đó và (rất hào phóng) quyết định tặng chiếc bánh quy dư ra cho một người khác đang xếp hàng.

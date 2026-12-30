@@ -1,22 +1,22 @@
-# Instructions
+# Hướng dẫn
 
-Your task is to determine what you will say as you give away the extra cookie.
+Nhiệm vụ của bạn là xác định bạn sẽ nói gì khi tặng chiếc bánh quy tặng kèm.
 
-If you know the person's name (e.g. if they're named Do-yun), then you will say:
+Nếu bạn biết tên của người đó (ví dụ họ tên là Do-yun), bạn sẽ nói:
 
 ```text
 One for Do-yun, one for me.
 ```
 
-If you don't know the person's name, you will say _you_ instead.
+Nếu bạn không biết tên của người đó, bạn sẽ nói _you_ thay thế.
 
 ```text
 One for you, one for me.
 ```
 
-Here are some examples:
+Dưới đây là một số ví dụ:
 
-| Name   | Dialogue                    |
+| Tên    | Lời thoại                   |
 | :----- | :-------------------------- |
 | Alice  | One for Alice, one for me.  |
 | Bohdan | One for Bohdan, one for me. |

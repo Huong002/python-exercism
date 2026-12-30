@@ -1,50 +1,50 @@
-# Instructions
+# Hướng dẫn
 
-Your task is to convert delivery date descriptions to _actual_ delivery dates, based on when the meeting started.
+Nhiệm vụ của bạn là chuyển đổi các mô tả ngày giao hàng thành ngày giao hàng _thực tế_, dựa trên thời điểm cuộc họp bắt đầu.
 
-There are two types of delivery date descriptions:
+Có hai loại mô tả ngày giao hàng:
 
-1. Fixed: a predefined set of words.
-2. Variable: words that have a variable component, but follow a predefined set of patterns.
+1. Cố định: một tập hợp các từ được định sẵn.
+2. Biến thiên: các từ có thành phần thay đổi, nhưng tuân theo một tập hợp các mẫu định sẵn.
 
-## Fixed delivery date descriptions
+## Mô tả ngày giao hàng cố định
 
-There are three fixed delivery date descriptions:
+Có ba mô tả ngày giao hàng cố định:
 
 - `"NOW"`
-- `"ASAP"` (As Soon As Possible)
-- `"EOW"` (End Of Week)
+- `"ASAP"` (Càng sớm càng tốt)
+- `"EOW"` (Cuối tuần)
 
-The following table shows how to translate them:
+Bảng sau đây cho thấy cách diễn giải chúng:
 
-| Description | Meeting start                 | Delivery date                       |
-| ----------- | ----------------------------- | ----------------------------------- |
-| `"NOW"`     | -                             | Two hours after the meeting started |
-| `"ASAP"`    | Before 13:00                  | Today at 17:00                      |
-| `"ASAP"`    | After or at 13:00             | Tomorrow at 13:00                   |
-| `"EOW"`     | Monday, Tuesday, or Wednesday | Friday at 17:00                     |
-| `"EOW"`     | Thursday or Friday            | Sunday at 20:00                     |
+| Mô tả    | Thời điểm bắt đầu cuộc họp | Ngày giao hàng                   |
+| -------- | -------------------------- | -------------------------------- |
+| `"NOW"`  | -                          | Hai giờ sau khi cuộc họp bắt đầu |
+| `"ASAP"` | Trước 13:00                | Hôm nay lúc 17:00                |
+| `"ASAP"` | Sau hoặc vào lúc 13:00     | Ngày mai lúc 13:00               |
+| `"EOW"`  | Thứ Hai, Thứ Ba, hoặc Thứ Tư | Thứ Sáu lúc 17:00              |
+| `"EOW"`  | Thứ Năm hoặc Thứ Sáu       | Chủ Nhật lúc 20:00               |
 
-## Variable delivery date descriptions
+## Mô tả ngày giao hàng biến thiên
 
-There are two variable delivery date description patterns:
+Có hai mẫu mô tả ngày giao hàng biến thiên:
 
-- `"<N>M"` (N-th month)
-- `"Q<N>"` (N-th quarter)
+- `"<N>M"` (Tháng thứ N)
+- `"Q<N>"` (Quý thứ N)
 
-| Description | Meeting start             | Delivery date                                             |
-| ----------- | ------------------------- | --------------------------------------------------------- |
-| `"<N>M"`    | Before N-th month         | At 8:00 on the _first_ workday of this year's N-th month  |
-| `"<N>M"`    | After or in N-th month    | At 8:00 on the _first_ workday of next year's N-th month  |
-| `"Q<N>"`    | Before or in N-th quarter | At 8:00 on the _last_ workday of this year's N-th quarter |
-| `"Q<N>"`    | After N-th quarter        | At 8:00 on the _last_ workday of next year's N-th quarter |
+| Mô tả    | Thời điểm bắt đầu cuộc họp | Ngày giao hàng                                                |
+| -------- | -------------------------- | ------------------------------------------------------------- |
+| `"<N>M"` | Trước tháng thứ N          | Lúc 8:00 vào ngày làm việc _đầu tiên_ của tháng thứ N năm nay |
+| `"<N>M"` | Sau hoặc trong tháng thứ N | Lúc 8:00 vào ngày làm việc _đầu tiên_ của tháng thứ N năm sau |
+| `"Q<N>"` | Trước hoặc trong quý thứ N | Lúc 8:00 vào ngày làm việc _cuối cùng_ của quý thứ N năm nay  |
+| `"Q<N>"` | Sau quý thứ N              | Lúc 8:00 vào ngày làm việc _cuối cùng_ của quý thứ N năm sau  |
 
 ~~~~exercism/note
-A workday is a Monday, Tuesday, Wednesday, Thursday, or Friday.
+Một ngày làm việc là Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, hoặc Thứ Sáu.
 
-A year has four quarters, each with three months:
-1. January/February/March
-2. April/May/June
-3. July/August/September
-4. October/November/December.
+Một năm có bốn quý, mỗi quý có ba tháng:
+1. Tháng 1/Tháng 2/Tháng 3
+2. Tháng 4/Tháng 5/Tháng 6
+3. Tháng 7/Tháng 8/Tháng 9
+4. Tháng 10/Tháng 11/Tháng 12.
 ~~~~

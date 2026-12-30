@@ -1,6 +1,6 @@
-# Introduction
+# Giới thiệu
 
-This week, it is your turn to take notes in the department's planning meeting.
-In this meeting, your boss will set delivery dates for all open work items.
-Annoyingly, instead of specifying the _actual_ delivery dates, your boss will only _describe them_ in an abbreviated format.
-As many of your colleagues won't be familiar with this corporate lingo, you'll need to convert these delivery date descriptions to actual delivery dates.
+Tuần này, đến lượt bạn ghi chép biên bản trong cuộc họp lập kế hoạch của phòng ban.
+Trong cuộc họp này, sếp của bạn sẽ ấn định ngày giao hàng cho tất cả các hạng mục công việc đang mở.
+Thật khó chịu, thay vì chỉ định ngày giao hàng _thực tế_, sếp của bạn chỉ _mô tả chúng_ dưới dạng viết tắt.
+Vì nhiều đồng nghiệp của bạn sẽ không quen với biệt ngữ doanh nghiệp này, bạn sẽ cần chuyển đổi các mô tả ngày giao hàng đó thành ngày giao hàng thực tế.

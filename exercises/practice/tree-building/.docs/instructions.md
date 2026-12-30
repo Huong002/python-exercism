@@ -1,17 +1,17 @@
-# Instructions
+# Hướng dẫn
 
-Refactor a tree building algorithm.
+Tái cấu trúc một thuật toán xây dựng cây.
 
-Some web-forums have a tree layout, so posts are presented as a tree.
-However the posts are typically stored in a database as an unsorted set of records.
-Thus when presenting the posts to the user the tree structure has to be reconstructed.
+Một số diễn đàn web có bố cục dạng cây, nhờ đó các bài viết được hiển thị theo cấu trúc cây.
+Tuy nhiên, các bài viết thường được lưu trong cơ sở dữ liệu dưới dạng một tập hợp bản ghi chưa được sắp xếp.
+Vì vậy, khi hiển thị bài viết cho người dùng, cấu trúc cây phải được tái dựng lại.
 
-Your job will be to refactor a working but slow and ugly piece of code that implements the tree building logic for highly abstracted records.
-The records only contain an ID number and a parent ID number.
-The ID number is always between 0 (inclusive) and the length of the record list (exclusive).
-All records have a parent ID lower than their own ID, except for the root record, which has a parent ID that's equal to its own ID.
+Nhiệm vụ của bạn là tái cấu trúc một đoạn mã hoạt động đúng nhưng chậm và khó đọc, dùng để triển khai logic xây dựng cây cho các bản ghi có mức trừu tượng (*abstraction*) cao.
+Các bản ghi chỉ chứa một số ID và một số ID cha.
+Số ID luôn nằm trong khoảng từ 0 (bao gồm) đến độ dài của danh sách bản ghi (không bao gồm).
+Mọi bản ghi đều có ID cha nhỏ hơn ID của chính nó, ngoại trừ bản ghi gốc có ID cha bằng đúng ID của chính nó.
 
-An example tree:
+Ví dụ về một cây:
 
 ```text
 root (ID: 0, parent ID: 0)

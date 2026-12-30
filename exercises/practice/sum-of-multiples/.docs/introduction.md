@@ -1,6 +1,6 @@
-# Introduction
+# Giới thiệu
 
-You work for a company that makes an online, fantasy-survival game.
+Bạn làm việc cho một công ty phát triển trò chơi sinh tồn giả tưởng trực tuyến.
 
-When a player finishes a level, they are awarded energy points.
-The amount of energy awarded depends on which magical items the player found while exploring that level.
+Khi một người chơi hoàn thành một màn chơi, họ sẽ được thưởng điểm năng lượng.
+Lượng năng lượng được thưởng phụ thuộc vào những vật phẩm phép thuật mà người chơi tìm thấy khi khám phá màn chơi đó.

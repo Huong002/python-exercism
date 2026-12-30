@@ -1,29 +1,32 @@
-# Hints
+# Gợi ý
 
-## General
+## Tổng quát
 
--  This challenge is all about validating, "cleaning up", and processing the given question in the **_correct order_**.
--  If you read the directions and tests carefully, you will find there are three conditions that need to be met for a question to be "valid".
-If a question is not valid, you will need to [raise ][raise-statement] a [ValueError][value-error] with a message (_`ValueError("unknown operation")`_).
-   It is best if you get this particular check out of the way before doing anything else.
--  Processing a question before calculating the answer is all about utilizing [string methods][str-methods].
-A few popular ones to investigate include `str.removeprefix`, `str.removesuffix`, `str.replace`, and `str.strip`.
-Others you might want to check out are `str.startswith`, `str.endswith`, and `in` (_which can apply to more than just strings_).
+- Thử thách này xoay quanh việc kiểm tra hợp lệ, "làm sạch" và xử lý câu hỏi được đưa vào theo **_đúng thứ tự_**.
+- Nếu đọc kỹ hướng dẫn và các bài kiểm thử, bạn sẽ thấy có ba điều kiện cần thoả mãn để một câu hỏi là "hợp lệ".
+Nếu câu hỏi không hợp lệ, bạn sẽ cần [phát sinh][raise-statement] một [ValueError][value-error] kèm thông báo (_`ValueError("unknown operation")`_).
+  Tốt nhất là bạn nên hoàn tất bước kiểm tra này trước khi làm bất kỳ việc gì khác.
+- Việc xử lý câu hỏi trước khi tính đáp án chủ yếu dựa vào việc tận dụng các [phương thức chuỗi][str-methods].
+Một vài phương thức phổ biến nên tìm hiểu gồm `str.removeprefix`, `str.removesuffix`, `str.replace` và `str.strip`.
+Những phương thức/toán tử khác bạn có thể muốn xem qua là `str.startswith`, `str.endswith` và `in` (_có thể áp dụng cho nhiều kiểu hơn là chỉ chuỗi_).
 
--  It is possible to iterate over a string.  However, it is **much** easier to iterate over a list of _words_ if the string you are processing is a sentence or fragment with spaces.  [`str.split`][split]  can break apart a string and return a list of "words".
--  A [`while-loop`][while-loop] is very useful for iterating over the question to process items.
--  For fewer error checks and cleaner error-handling, a [`try-except`][handling-exceptions] is recommended as you process the question.
--  **Remember**: the question is processed **_left-to-right_**.  That means "1 plus 12 minus 3 multiplied by 4" gets processed by:
-   -  Calculating "1 plus 12" (13),
-   -  Calculating "13 minus 3" (10),
-   -  Calculating "10 multiplied by 4" (40).
-   -  The result of the first calculation is _concatenated with the remainder of the question to form a new question for the next step_.
-       -  This technique is sometimes called [the accumulator pattern][accumulator-pattern], or [fold][fold] / [foldl][foldl] in functional programming languages like [Haskell][haskell-folds] or Lisp.
-       -  Python includes two methods that are purpose-built to apply the `accumulator-pattern` to iterable data structures like `lists`, `tuples`, and `strings`.
-               [`functools.reduce`][reduce] and [`itertools.accumulate`][accumulate] could be interesting to investigate here.
+- Bạn có thể lặp qua một chuỗi.
+Tuy nhiên, sẽ **dễ hơn nhiều** nếu lặp qua một danh sách các _từ_ khi chuỗi cần xử lý là một câu hoặc đoạn văn có khoảng trắng.
+[`str.split`][split] có thể tách chuỗi và trả về một danh sách các "từ".
+- Một vòng lặp [`while-loop`][while-loop] rất hữu ích để lặp qua câu hỏi nhằm xử lý từng phần tử.
+- Để giảm bớt các bước kiểm tra lỗi và xử lý lỗi gọn gàng hơn, nên dùng [`try-except`][handling-exceptions] khi xử lý câu hỏi.
+- **Lưu ý**: câu hỏi được xử lý **_từ trái sang phải_**.
+Điều đó có nghĩa là "1 plus 12 minus 3 multiplied by 4" sẽ được xử lý bằng cách:
+  - Tính "1 plus 12" (13),
+  - Tính "13 minus 3" (10),
+  - Tính "10 multiplied by 4" (40).
+  - Kết quả của phép tính đầu tiên được _ghép với phần còn lại của câu hỏi để tạo thành câu hỏi mới cho bước tiếp theo_.
+    - Kỹ thuật này đôi khi được gọi là [mẫu tích luỹ][accumulator-pattern] (*accumulator pattern*), hoặc [fold][fold] / [foldl][foldl] trong các ngôn ngữ lập trình hàm như [Haskell][haskell-folds] hay Lisp.
+    - Python có hai công cụ được thiết kế sẵn để áp dụng `accumulator-pattern` cho các cấu trúc dữ liệu khả lặp (*iterable*) như `lists`, `tuples` và `strings`.
+      [`functools.reduce`][reduce] và [`itertools.accumulate`][accumulate] có thể rất thú vị để tìm hiểu ở đây.
 
--  This exercise has many potential solutions and many paths you can take along the way.
-   No path is manifestly "better" than another, although a particular path may be more interesting or better suited to what you want to learn or explore right now.
+- Bài tập này có nhiều cách giải tiềm năng và nhiều hướng tiếp cận khác nhau.
+Không có hướng nào rõ ràng là "tốt hơn" hướng khác, mặc dù một hướng cụ thể có thể thú vị hơn hoặc phù hợp hơn với điều bạn muốn học hay khám phá lúc này.
 
 
 [accumulate]: https://docs.python.org/3/library/itertools.html#itertools.accumulate

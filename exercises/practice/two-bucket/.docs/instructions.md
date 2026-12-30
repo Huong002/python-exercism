@@ -1,46 +1,46 @@
-# Instructions
+# Hướng dẫn
 
-Given two buckets of different size and which bucket to fill first, determine how many actions are required to measure an exact number of liters by strategically transferring fluid between the buckets.
+Cho hai cái xô có kích thước khác nhau và biết xô nào cần đổ đầy trước, hãy xác định số hành động cần thiết để đong được chính xác số lít mong muốn bằng cách chuyển chất lỏng một cách có chiến lược giữa hai xô.
 
-There are some rules that your solution must follow:
+Có một số quy tắc mà lời giải của bạn phải tuân theo:
 
-- You can only do one action at a time.
-- There are only 3 possible actions:
-  1. Pouring one bucket into the other bucket until either:
-     a) the first bucket is empty
-     b) the second bucket is full
-  2. Emptying a bucket and doing nothing to the other.
-  3. Filling a bucket and doing nothing to the other.
-- After an action, you may not arrive at a state where the initial starting bucket is empty and the other bucket is full.
+- Bạn chỉ có thể thực hiện một hành động tại một thời điểm.
+- Chỉ có 3 hành động khả dĩ:
+  1. Đổ từ xô này sang xô kia cho đến khi một trong hai điều xảy ra:
+     a) xô thứ nhất cạn sạch
+     b) xô thứ hai đầy
+  2. Đổ hết nước trong một xô và không làm gì với xô còn lại.
+  3. Đổ đầy một xô và không làm gì với xô còn lại.
+- Sau một hành động, bạn không được rơi vào trạng thái mà xô bắt đầu ban đầu bị cạn sạch còn xô kia lại đầy.
 
-Your program will take as input:
+Chương trình của bạn sẽ nhận đầu vào là:
 
-- the size of bucket one
-- the size of bucket two
-- the desired number of liters to reach
-- which bucket to fill first, either bucket one or bucket two
+- kích thước của xô thứ nhất
+- kích thước của xô thứ hai
+- số lít mong muốn cần đạt được
+- xô nào cần đổ đầy trước, xô thứ nhất hoặc xô thứ hai
 
-Your program should determine:
+Chương trình của bạn cần xác định:
 
-- the total number of actions it should take to reach the desired number of liters, including the first fill of the starting bucket
-- which bucket should end up with the desired number of liters - either bucket one or bucket two
-- how many liters are left in the other bucket
+- tổng số hành động cần thực hiện để đạt được số lít mong muốn, bao gồm cả lần đổ đầy đầu tiên của xô bắt đầu
+- xô nào cuối cùng sẽ chứa số lít mong muốn - xô thứ nhất hoặc xô thứ hai
+- còn lại bao nhiêu lít trong xô còn lại
 
-Note: any time a change is made to either or both buckets counts as one (1) action.
+Lưu ý: bất kỳ khi nào có thay đổi ở một trong hai hoặc cả hai xô đều được tính là một (1) hành động.
 
-Example:
-Bucket one can hold up to 7 liters, and bucket two can hold up to 11 liters.
-Let's say at a given step, bucket one is holding 7 liters and bucket two is holding 8 liters (7,8).
-If you empty bucket one and make no change to bucket two, leaving you with 0 liters and 8 liters respectively (0,8), that counts as one action.
-Instead, if you had poured from bucket one into bucket two until bucket two was full, resulting in 4 liters in bucket one and 11 liters in bucket two (4,11), that would also only count as one action.
+Ví dụ:
+Xô thứ nhất chứa được tối đa 7 lít, và xô thứ hai chứa được tối đa 11 lít.
+Giả sử ở một bước nhất định, xô thứ nhất đang chứa 7 lít và xô thứ hai đang chứa 8 lít (7,8).
+Nếu bạn đổ hết xô thứ nhất và không thay đổi xô thứ hai, để lại lần lượt 0 lít và 8 lít (0,8), thì đó được tính là một hành động.
+Thay vào đó, nếu bạn đổ từ xô thứ nhất sang xô thứ hai cho đến khi xô thứ hai đầy, kết quả là 4 lít ở xô thứ nhất và 11 lít ở xô thứ hai (4,11), thì đó cũng chỉ được tính là một hành động.
 
-Another Example:
-Bucket one can hold 3 liters, and bucket two can hold up to 5 liters.
-You are told you must start with bucket one.
-So your first action is to fill bucket one.
-You choose to empty bucket one for your second action.
-For your third action, you may not fill bucket two, because this violates the third rule -- you may not end up in a state after any action where the starting bucket is empty and the other bucket is full.
+Một ví dụ khác:
+Xô thứ nhất chứa được 3 lít, và xô thứ hai chứa được tối đa 5 lít.
+Bạn được yêu cầu bắt đầu với xô thứ nhất.
+Vì vậy, hành động đầu tiên của bạn là đổ đầy xô thứ nhất.
+Bạn chọn đổ hết xô thứ nhất cho hành động thứ hai.
+Ở hành động thứ ba, bạn không được đổ đầy xô thứ hai, vì điều này vi phạm quy tắc thứ ba -- bạn không được kết thúc ở trạng thái sau bất kỳ hành động nào mà xô bắt đầu bị cạn sạch và xô kia lại đầy.
 
-Written with <3 at [Fullstack Academy][fullstack] by Lindsay Levine.
+Được viết với <3 tại [Fullstack Academy][fullstack] bởi Lindsay Levine.
 
 [fullstack]: https://www.fullstackacademy.com/

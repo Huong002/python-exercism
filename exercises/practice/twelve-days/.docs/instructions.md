@@ -1,13 +1,13 @@
-# Instructions
+# Hướng dẫn
 
-Your task in this exercise is to write code that returns the lyrics of the song: "The Twelve Days of Christmas."
+Nhiệm vụ của bạn trong bài tập này là viết mã trả về lời bài hát: "The Twelve Days of Christmas."
 
-"The Twelve Days of Christmas" is a common English Christmas carol.
-Each subsequent verse of the song builds on the previous verse.
+"The Twelve Days of Christmas" là một bài hát Giáng sinh tiếng Anh phổ biến.
+Mỗi đoạn tiếp theo của bài hát được xây dựng dựa trên đoạn trước đó.
 
-The lyrics your code returns should _exactly_ match the full song text shown below.
+Lời bài hát mà mã nguồn của bạn trả về phải khớp _chính xác_ với toàn bộ văn bản bài hát bên dưới.
 
-## Lyrics
+## Lời bài hát
 
 ```text
 On the first day of Christmas my true love gave to me: a Partridge in a Pear Tree.

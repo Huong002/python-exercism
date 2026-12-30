@@ -1,15 +1,15 @@
-# Instructions
+# Hướng dẫn
 
-Given an input text output it transposed.
+Cho một văn bản đầu vào, hãy xuất ra dạng chuyển vị của nó.
 
-Roughly explained, the transpose of a matrix:
+Giải thích sơ lược, phép chuyển vị của một ma trận:
 
 ```text
 ABC
 DEF
 ```
 
-is given by:
+được cho bởi:
 
 ```text
 AD
@@ -17,22 +17,22 @@ BE
 CF
 ```
 
-Rows become columns and columns become rows.
-See [transpose][].
+Hàng trở thành cột và cột trở thành hàng.
+Xem [chuyển vị][transpose].
 
-If the input has rows of different lengths, this is to be solved as follows:
+Nếu đầu vào có các hàng với độ dài khác nhau, hãy xử lý như sau:
 
-- Pad to the left with spaces.
-- Don't pad to the right.
+- Đệm bên trái bằng dấu cách.
+- Không đệm bên phải.
 
-Therefore, transposing this matrix:
+Do đó, chuyển vị ma trận này:
 
 ```text
 ABC
 DE
 ```
 
-results in:
+cho kết quả:
 
 ```text
 AD
@@ -40,14 +40,14 @@ BE
 C
 ```
 
-And transposing:
+Và chuyển vị:
 
 ```text
 AB
 DEF
 ```
 
-results in:
+cho kết quả:
 
 ```text
 AD
@@ -55,7 +55,7 @@ BE
  F
 ```
 
-In general, all characters from the input should also be present in the transposed output.
-That means that if a column in the input text contains only spaces on its bottom-most row(s), the corresponding output row should contain the spaces in its right-most column(s).
+Nhìn chung, tất cả các ký tự từ đầu vào cũng phải có mặt trong đầu ra đã chuyển vị.
+Điều đó có nghĩa là nếu một cột trong văn bản đầu vào chỉ chứa dấu cách ở (các) hàng dưới cùng, thì hàng đầu ra tương ứng phải chứa các dấu cách ở (các) cột ngoài cùng bên phải.
 
 [transpose]: https://en.wikipedia.org/wiki/Transpose

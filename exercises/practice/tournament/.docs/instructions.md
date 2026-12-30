@@ -1,8 +1,8 @@
-# Instructions
+# Hướng dẫn
 
-Tally the results of a small football competition.
+Tổng hợp kết quả của một giải đấu bóng đá nhỏ.
 
-Based on an input file containing which team played against which and what the outcome was, create a file with a table like this:
+Dựa trên một tệp đầu vào chứa thông tin đội nào đã đấu với đội nào và kết quả ra sao, hãy tạo một tệp có bảng như sau:
 
 ```text
 Team                           | MP |  W |  D |  L |  P
@@ -12,24 +12,24 @@ Blithering Badgers             |  3 |  1 |  0 |  2 |  3
 Courageous Californians        |  3 |  0 |  1 |  2 |  1
 ```
 
-What do those abbreviations mean?
+Những chữ viết tắt đó có nghĩa là gì?
 
-- MP: Matches Played
-- W: Matches Won
-- D: Matches Drawn (Tied)
-- L: Matches Lost
-- P: Points
+- MP: Số trận đã đấu
+- W: Số trận thắng
+- D: Số trận hoà
+- L: Số trận thua
+- P: Điểm số
 
-A win earns a team 3 points.
-A draw earns 1.
-A loss earns 0.
+Một trận thắng mang lại cho đội 3 điểm.
+Một trận hoà được 1 điểm.
+Một trận thua được 0 điểm.
 
-The outcome is ordered by points, descending.
-In case of a tie, teams are ordered alphabetically.
+Kết quả được sắp xếp theo điểm số giảm dần.
+Trong trường hợp bằng điểm, các đội được sắp xếp theo thứ tự bảng chữ cái.
 
-## Input
+## Đầu vào
 
-Your tallying program will receive input that looks like:
+Chương trình tổng hợp của bạn sẽ nhận dữ liệu đầu vào trông như sau:
 
 ```text
 Allegoric Alaskans;Blithering Badgers;win
@@ -40,27 +40,27 @@ Blithering Badgers;Devastating Donkeys;loss
 Allegoric Alaskans;Courageous Californians;win
 ```
 
-The result of the match refers to the first team listed.
-So this line:
+Kết quả của trận đấu đề cập đến đội đầu tiên được liệt kê.
+Vì vậy dòng này:
 
 ```text
 Allegoric Alaskans;Blithering Badgers;win
 ```
 
-means that the Allegoric Alaskans beat the Blithering Badgers.
+có nghĩa là Allegoric Alaskans đã thắng Blithering Badgers.
 
-This line:
+Dòng này:
 
 ```text
 Courageous Californians;Blithering Badgers;loss
 ```
 
-means that the Blithering Badgers beat the Courageous Californians.
+có nghĩa là Blithering Badgers đã thắng Courageous Californians.
 
-And this line:
+Và dòng này:
 
 ```text
 Devastating Donkeys;Courageous Californians;draw
 ```
 
-means that the Devastating Donkeys and Courageous Californians tied.
+có nghĩa là Devastating Donkeys và Courageous Californians đã hoà nhau.

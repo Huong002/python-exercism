@@ -1,13 +1,13 @@
-# Instructions
+# Hướng dẫn
 
-Convert a trinary number, represented as a string (e.g. '102012'), to its decimal equivalent using first principles.
+Chuyển đổi một số tam phân (trinary), được biểu diễn dưới dạng chuỗi (ví dụ '102012'), sang giá trị thập phân tương ứng dựa trên nguyên lý cơ bản.
 
-The program should consider strings specifying an invalid trinary as the value 0.
+Chương trình cần coi các chuỗi biểu diễn số tam phân không hợp lệ là giá trị 0.
 
-Trinary numbers contain three symbols: 0, 1, and 2.
+Số tam phân bao gồm ba ký hiệu: 0, 1, và 2.
 
-The last place in a trinary number is the 1's place.
-The second to last is the 3's place, the third to last is the 9's place, etc.
+Vị trí cuối cùng trong một số tam phân là hàng 1.
+Vị trí kế cuối là hàng 3, vị trí thứ ba từ cuối lên là hàng 9, v.v.
 
 ```shell
 # "102012"
@@ -16,4 +16,4 @@ The second to last is the 3's place, the third to last is the 9's place, etc.
   243 +     0 +    54 +     0 +     3 +     2 =  302
 ```
 
-If your language provides a method in the standard library to perform the conversion, pretend it doesn't exist and implement it yourself.
+Nếu ngôn ngữ của bạn cung cấp sẵn một method trong thư viện chuẩn (*standard library*) để thực hiện phép chuyển đổi này, hãy coi như nó không tồn tại và tự mình triển khai.
