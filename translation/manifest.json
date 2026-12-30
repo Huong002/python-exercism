@@ -34,7 +34,7 @@
       "wave_id": "wave-2-concept-ex-docs",
       "tier": "A",
       "enabled": true,
-      "status": "in_progress",
+      "status": "completed",
       "batch_ids": [
         "w2-001",
         "w2-002",
@@ -52,7 +52,8 @@
       ],
       "checkpoint_commits": [
         "70037125",
-        "9fc5918b"
+        "9fc5918b",
+        "0dc676eb"
       ]
     },
     {
@@ -461,9 +462,9 @@
         "exercises/concept/tisbury-treasure-hunt/.docs/introduction.md"
       ],
       "est_en_tokens": 4257,
-      "status": "pending",
+      "status": "validated",
       "worker_conversation_id": null,
-      "error_summary": null
+      "error_summary": "4/4 passed exit 0."
     },
     {
       "batch_id": "w1l-001",
@@ -5563,11 +5564,11 @@
       "en_chars": 5661,
       "est_en_tokens": 1490,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 2,
+      "model_used": "Gemini Helium (Medium)",
+      "updated_at": "2026-12-30T07:35:32.006506Z"
     },
     {
       "path": "exercises/concept/plane-tickets/.meta/design.md",
@@ -5623,11 +5624,11 @@
       "en_chars": 4724,
       "est_en_tokens": 1243,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 2,
+      "model_used": "Gemini Helium (Medium)",
+      "updated_at": "2026-12-30T07:35:32.006506Z"
     },
     {
       "path": "exercises/concept/pretty-leaflet/.meta/design.md",
@@ -5698,11 +5699,11 @@
       "en_chars": 1119,
       "est_en_tokens": 294,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 2,
+      "model_used": "Gemini Helium (Medium)",
+      "updated_at": "2026-12-30T07:35:32.006506Z"
     },
     {
       "path": "exercises/concept/restaurant-rozalynn/.meta/design.md",
@@ -5758,11 +5759,11 @@
       "en_chars": 4675,
       "est_en_tokens": 1230,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 2,
+      "model_used": "Gemini Helium (Medium)",
+      "updated_at": "2026-12-30T07:35:32.006506Z"
     },
     {
       "path": "exercises/concept/tisbury-treasure-hunt/.meta/design.md",

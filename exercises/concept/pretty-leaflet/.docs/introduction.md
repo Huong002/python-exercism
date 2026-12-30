@@ -1,12 +1,17 @@
-# string-formatting
+<a id="string-formatting"></a>
+# Định dạng chuỗi (string-formatting)
 
-The Python `str` built-in can be initialized using two robust string formatting methods : `f-strings` and `str.format()`. String interpolation with `f'{variable}'` is preferred because it is an easily read, complete, and very fast module. When an internationalization-friendly or more flexible approach is needed, `str.format()` allows creating almost all the other `str` variations you might need.
+Kiểu dữ liệu `str` dựng sẵn của Python có thể được khởi tạo bằng hai method định dạng chuỗi mạnh mẽ: `f-strings` và `str.format()`.
+Nội suy chuỗi với `f'{variable}'` được ưu tiên hơn vì cú pháp dễ đọc, đầy đủ và rất nhanh.
+Khi cần một cách tiếp cận linh hoạt hơn hoặc hỗ trợ đa ngôn ngữ tốt hơn, `str.format()` cho phép bạn tạo ra hầu hết các biến thể `str` khác mà bạn cần.
 
-# literal string interpolation. f-string
+<a id="literal-string-interpolation-f-string"></a>
+# Nội suy chuỗi ký tự: f-string
 
-Literal string interpolation is a way of quickly and efficiently formatting and evaluating expressions to `str` using the `f` prefix and the curly brace `{object}`. It can be used with all enclosing string types as: single quote `'`, double quote `"` and for multi-lines and escaping triple quotes `'''` or `"""`.
+Nội suy chuỗi ký tự là cách định dạng và đánh giá các biểu thức (*expression*) sang `str` nhanh chóng và hiệu quả bằng tiền tố `f` cùng dấu ngoặc nhọn `{object}`.
+Cú pháp này có thể dùng với mọi loại dấu bao chuỗi như: dấu nháy đơn `'`, dấu nháy kép `"`, và với chuỗi nhiều dòng hoặc thoát ký tự thì dùng ba dấu nháy `'''` hoặc `"""`.
 
-In this basic example of **f-string**, the variable `name` is rendered at the beginning of the string, and the variable `age` of type `int` is converted to `str` and rendered after `' is '`.
+Trong ví dụ cơ bản về **f-string** dưới đây, biến `name` được hiển thị ở đầu chuỗi, còn biến `age` có kiểu `int` được chuyển thành `str` và hiển thị sau `' is '`.
 
 ```python
 >>> name, age = 'Artemis', 21
@@ -14,7 +19,9 @@ In this basic example of **f-string**, the variable `name` is rendered at the be
 'Artemis is 21 years old.'
 ```
 
-The expressions evaluated by an `f-string` can be almost anything -- so the usual cautions about sanitizing input apply. Some of the many values that can be evaluated: `str`, numbers, variables, arithmetic expressions, conditional expressions, built-in types, slices, functions or any objects with either `__str__` or `__repr__` methods defined. Some examples:
+Biểu thức được đánh giá trong một `f-string` có thể là hầu hết mọi thứ — do đó bạn vẫn cần lưu ý các nguyên tắc an toàn khi làm sạch dữ liệu đầu vào.
+Một số trong rất nhiều giá trị có thể được đánh giá bao gồm: `str`, số, biến, biểu thức số học, biểu thức điều kiện, kiểu dựng sẵn, slice, hàm, hoặc bất kỳ đối tượng nào có định nghĩa method `__str__` hay `__repr__`.
+Một vài ví dụ:
 
 ```python
 >>> waves = {'water': 1, 'light': 3, 'sound': 5}
@@ -26,26 +33,32 @@ The expressions evaluated by an `f-string` can be almost anything -- so the usua
 'Tenfold the value of "light" is 30.'
 ```
 
-f-string output supports the same control mechanisms such as _width_, _alignment_, and _precision_ that are described for `.format()`. String interpolation cannot be used together with the GNU gettext API for internationalization (I18N) and localization (L10N), `str.format()` needs to be used instead.
+Đầu ra của f-string hỗ trợ các cơ chế kiểm soát tương tự như _độ rộng_, _căn lề_, và _độ chính xác_ giống như `.format()`.
+Nội suy chuỗi không thể dùng chung với GNU gettext API cho mục đích quốc tế hoá (I18N) và bản địa hoá (L10N); thay vào đó, bạn cần dùng `str.format()`.
 
-# str.format() method
+<a id="strformat-method"></a>
+# Method str.format()
 
-`str.format()` allows for the replacement of in-text placeholders. Placeholders are identified with named indexes `{price}` or numbered indexes `{0}` or empty placeholders `{}`. Their values are specified as parameters in the `str.format()` method. Example:
+`str.format()` cho phép thay thế các chỗ giữ chỗ (placeholder) nằm trong văn bản.
+Các placeholder được xác định bằng chỉ số theo tên `{price}`, chỉ số theo số `{0}`, hoặc placeholder rỗng `{}`.
+Giá trị của chúng được truyền vào dưới dạng tham số (*parameter*) trong method `str.format()`.
+Ví dụ:
 
 ```python
 >>> 'My text: {placeholder1} and {}.'.format(12, placeholder1='value1')
 'My text: value1 and 12.'
 ```
 
-Python `.format()` supports a whole range of [mini language specifier][format-mini-language] that can be used to align text, convert, etc.
+`.format()` của Python hỗ trợ đầy đủ [ngôn ngữ đặc tả định dạng rút gọn][format-mini-language] để căn lề văn bản, chuyển đổi kiểu, v.v.
 
-The complex formatting specifier is `{[<name>][!<conversion>][:<format_specifier>]}`:
+Cú pháp đặc tả định dạng đầy đủ là `{[<name>][!<conversion>][:<format_specifier>]}`:
 
-- `<name>` can be a named placeholder or a number or empty.
-- `!<conversion>` is optional and should be one of the three: `!s` for [`str()`][str-conversion], `!r` for [`repr()`][repr-conversion] or `!a` for [`ascii()`][ascii-conversion]. By default, `str()` is used.
-- `:<format_specifier>` is optional and has a lot of options, which we are [listed here][format-specifiers].
+- `<name>` có thể là placeholder có tên, một con số, hoặc để trống.
+- `!<conversion>` là tuỳ chọn và phải là một trong ba giá trị: `!s` cho [`str()`][str-conversion], `!r` cho [`repr()`][repr-conversion], hoặc `!a` cho [`ascii()`][ascii-conversion].
+  Mặc định, `str()` sẽ được sử dụng.
+- `:<format_specifier>` là tuỳ chọn và có rất nhiều lựa chọn, được [liệt kê tại đây][format-specifiers].
 
-Example of conversions for a diacritical ascii letter:
+Ví dụ về chuyển đổi đối với một ký tự ASCII có dấu phụ:
 
 ```python
 >>> '{0!s}'.format('ë')
@@ -59,14 +72,14 @@ Example of conversions for a diacritical ascii letter:
 "She said her name is not Anna but 'Zoë'."
 ```
 
-Example of format specifiers, [more examples at the end of this page][summary-string-format]:
+Ví dụ về đặc tả định dạng, bạn có thể xem [thêm ví dụ ở cuối trang này][summary-string-format]:
 
 ```python
 >>> "The number {0:d} has a representation in binary: '{0: >8b}'.".format(42)
 "The number 42 has a representation in binary: '  101010'."
 ```
 
-`str.format()` should be used together with the [GNU gettext API][gnu-gettext-api] for internationalization (I18N) and localization (L10N).
+Bạn nên dùng `str.format()` cùng với [GNU gettext API][gnu-gettext-api] cho mục đích quốc tế hoá (I18N) và bản địa hoá (L10N).
 
 [all-about-formatting]: https://realpython.com/python-formatted-output
 [difference-formatting]: https://realpython.com/python-string-formatting/#2-new-style-string-formatting-strformat

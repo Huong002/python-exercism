@@ -1,8 +1,11 @@
-# Introduction
+<a id="introduction"></a>
+# Giới thiệu
 
-In Python, `None` is frequently used to represent the absence of a value -- a placeholder to define a `null` (empty) variable, object, or argument.
+Trong Python, `None` thường được dùng để biểu thị sự vắng mặt của một giá trị — một chỗ giữ chỗ (placeholder) để định nghĩa một biến, đối tượng, hoặc đối số (*argument*) mang giá trị `null` (rỗng).
 
-If you've heard about or used a `NULL` or `nil` type in another programming language, then this usage of `None` in Python will be familiar to you. `None` helps you to declare variables or function arguments that you don't yet have values for. These can then be re-assigned to specific values later as needed.
+Nếu bạn từng nghe nói đến hoặc sử dụng kiểu `NULL` hay `nil` trong một ngôn ngữ lập trình khác, cách dùng `None` trong Python sẽ rất quen thuộc với bạn.
+`None` giúp bạn khai báo các biến hoặc đối số hàm mà bạn chưa có giá trị.
+Sau đó, chúng có thể được gán lại các giá trị cụ thể khi cần thiết.
 
 ```python
 a = None
@@ -20,7 +23,8 @@ def add_to_todos(new_task, todo_list=None):
 
 ```
 
-`None` will evaluate to `False` when used in a conditional check, so it is useful for validating the "presence of" or "absence of" a value - _any_ value -- a pattern frequently used when a function or process might hand back an error object or message.
+`None` sẽ được đánh giá là `False` khi dùng trong câu lệnh kiểm tra điều kiện, nên nó rất hữu ích để kiểm tra sự "có mặt" hoặc "vắng mặt" của một giá trị — _bất kỳ_ giá trị nào.
+Đây là một mẫu thường gặp khi một hàm hoặc quy trình có thể trả về đối tượng lỗi hoặc thông báo lỗi.
 
 ```python
 a = None

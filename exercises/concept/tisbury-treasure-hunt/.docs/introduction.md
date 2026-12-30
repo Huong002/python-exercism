@@ -1,20 +1,23 @@
-# Introduction
+<a id="introduction"></a>
+# Giới thiệu
 
-In Python, a [tuple][tuple] is an _immutable_ collection of items in _sequence_.
-Like most collections, `tuples` can hold any (or multiple) data type(s) -- including other `tuples`.
-Tuples support all [common sequence operations][common sequence operations], but **do not** support [mutable sequence operations][mutable sequence operations].
+Trong Python, một [tuple][tuple] là một tập hợp các phần tử _bất biến (*immutable*)_ nằm theo _thứ tự_.
+Giống như hầu hết các kiểu tập hợp khác, `tuples` có thể chứa bất kỳ (hoặc nhiều) kiểu dữ liệu (*data type*) nào — bao gồm cả những `tuples` khác.
+Tuple hỗ trợ tất cả các [thao tác chuỗi thứ tự phổ biến][common sequence operations], nhưng **không** hỗ trợ các [thao tác chuỗi thứ tự khả biến][mutable sequence operations].
 
-The elements of a tuple can be iterated over using the `for item in <tuple>` construct.
-If both element index and value are needed, `for index, item in enumerate(<tuple>)` can be used.
-Like any sequence, elements within `tuples` can be accessed via _bracket notation_ using a `0-based index` number from the left or a `-1-based index` number from the right.
-Tuples can also be copied in whole or in part using slice notation (_`<tuple>[<start>:<stop>:<step>]`_).
+Các phần tử của tuple có thể được lặp qua bằng cấu trúc `for item in <tuple>`.
+Nếu cần cả chỉ số lẫn giá trị phần tử, bạn có thể dùng `for index, item in enumerate(<tuple>)`.
+Giống như mọi chuỗi thứ tự khác, các phần tử bên trong `tuples` có thể được truy cập qua _ký pháp ngoặc vuông_ bằng chỉ số `0-based index` tính từ trái sang hoặc `-1-based index` tính từ phải sang.
+Tuple cũng có thể được sao chép toàn bộ hoặc một phần bằng ký pháp slice (_`<tuple>[<start>:<stop>:<step>]`_).
 
 
-## Tuple Construction
+<a id="tuple-construction"></a>
+## Khởi tạo tuple
 
-Tuples can be formed in multiple ways, using either the `tuple(<iterable>)` class constructor or the `tuple` literal declaration.
+Bạn có thể tạo tuple theo nhiều cách, bằng hàm khởi tạo lớp `tuple(<iterable>)` hoặc bằng khai báo trực tiếp (`tuple` literal).
 
-### Using the `tuple()` constructor empty or with an _iterable_:
+<a id="using-the-tuple-constructor-empty-or-with-an-iterable"></a>
+### Dùng hàm khởi tạo `tuple()` rỗng hoặc với một đối tượng khả lặp (*iterable*):
 
 ```python
 >>> no_elements = tuple()
@@ -25,7 +28,7 @@ Tuples can be formed in multiple ways, using either the `tuple(<iterable>)` clas
 (16,)
 ```
 
-Strings are iterable, so using a single `str` as an argument to the `tuple()` constructor can have surprising results:
+Chuỗi ký tự có tính khả lặp, nên việc truyền một `str` đơn lẻ làm đối số (*argument*) cho hàm khởi tạo `tuple()` có thể mang lại kết quả bất ngờ:
 
 ```python
 # String elements (characters) are iterated through and added to the tuple
@@ -33,7 +36,7 @@ Strings are iterable, so using a single `str` as an argument to the `tuple()` co
 ('T', 'i', 'm', 'b', 'u', 'k', 't', 'u')
 ```
 
-Single iterables have their elements added one by one:
+Một đối tượng khả lặp đơn lẻ sẽ được thêm từng phần tử một:
 
 ```python
 >>> multiple_elements_list = tuple(["Parrot", "Bird", 334782])
@@ -43,10 +46,10 @@ Single iterables have their elements added one by one:
 (2,3,5,7,11)
 ```
 
-#### Declaring a tuple as a _literal_ :
+<a id="declaring-a-tuple-as-a-literal-"></a>
+#### Khai báo tuple dạng _literal_:
 
-Because the `tuple(<iterable>)` constructor only takes _iterables_ (or nothing) as arguments, it is much easier to create
- a one-tuple via the literal method.
+Vì hàm khởi tạo `tuple(<iterable>)` chỉ nhận _iterable_ (hoặc không nhận gì) làm đối số, việc tạo một tuple có một phần tử sẽ dễ dàng hơn nhiều nếu dùng cách khai báo literal.
 
 ```python
 >>> no_elements = ()
@@ -56,7 +59,7 @@ Because the `tuple(<iterable>)` constructor only takes _iterables_ (or nothing) 
 ("Guava",)
 ```
 
-Nested data structures can be included as `tuple` elements, including other `tuples`:
+Các cấu trúc dữ liệu lồng nhau có thể được đưa vào làm phần tử của `tuple`, bao gồm cả các `tuples` khác:
 
 ```python
 >>> nested_data_structures = ({"fish": "gold", "monkey": "brown", "parrot" : "grey"}, ("fish", "mammal", "bird"))
@@ -66,9 +69,10 @@ Nested data structures can be included as `tuple` elements, including other `tup
 (["fish", "gold", "monkey", "brown", "parrot", "grey"], ("fish", "mammal", "bird"))
 ```
 
-## Tuple Concatenation
+<a id="tuple-concatenation"></a>
+## Nối tuple
 
-Tuples can be concatenated using plus `+` operator, which unpacks each `tuple` creating a new, combined `tuple`.
+Bạn có thể nối các tuple bằng toán tử cộng `+`; thao tác này sẽ unpacking từng `tuple` và tạo ra một `tuple` mới đã gộp.
 
 ```python
 >>> new_via_concatenate = ("George", 5) + ("cat", "Tabby")
@@ -81,9 +85,10 @@ Tuples can be concatenated using plus `+` operator, which unpacks each `tuple` c
 ('cat', 'dog', 'elephant', 'cat', 'dog', 'elephant', 'cat', 'dog', 'elephant')
 ```
 
-## Accessing Elements Inside a Tuple
+<a id="accessing-elements-inside-a-tuple"></a>
+## Truy cập phần tử bên trong tuple
 
-Elements within a `tuple` can be accessed via _bracket notation_ using a `0-based index` number from the left or a `-1-based index` number from the right.
+Các phần tử bên trong một `tuple` có thể được truy cập qua _ký pháp ngoặc vuông_ bằng chỉ số `0-based index` tính từ trái sang hoặc `-1-based index` tính từ phải sang.
 
 ```python
 student_info = ("Alyssa", "grade 3", "female", 8 )
@@ -103,10 +108,11 @@ Alyssa
 Alyssa
 ```
 
-## Iterating Over a Tuples Elements
+<a id="iterating-over-a-tuples-elements"></a>
+## Lặp qua các phần tử của tuple
 
-Elements inside a `tuple` can be _iterated over_ in a loop using `for item in <tuple>` syntax.
-If both indexes and values are needed, `for index, item in enumerate(<tuple>)` can be used.
+Các phần tử bên trong một `tuple` có thể được _lặp qua_ trong vòng lặp bằng cú pháp `for item in <tuple>`.
+Nếu cần cả chỉ số và giá trị, bạn có thể dùng `for index, item in enumerate(<tuple>)`.
 
 ```python
 >>> student_info = ("Alyssa", "grade 3", "female", 8 )
@@ -129,9 +135,10 @@ Index is: 2, value is: female.
 Index is: 3, value is: 8.
 ```
 
-## Checking Membership in a Tuple
+<a id="checking-membership-in-a-tuple"></a>
+## Kiểm tra thành viên trong tuple
 
-The `in` operator can be used to check membership in a `tuple`.
+Toán tử `in` có thể được dùng để kiểm tra xem một phần tử có nằm trong `tuple` hay không.
 
 ```python
 >>> multiple_elements_list = tuple(["Parrot", "Bird", 334782])
