@@ -1,28 +1,28 @@
 # Sets
 
-A [`set`][type-set] is a _mutable_ and _unordered_ collection of [_hashable_][hashable] objects.
-Set members must be distinct — duplicate items are not allowed.
-They can hold multiple different data types and even nested structures like a `tuple` of `tuples` — as long as all elements can be _hashed_.
-Sets also come in an immutable [`frozenset`][type-frozenset] flavor.
+Một [`set`][type-set] là một tập hợp _khả biến_ (*mutable*) và _không có thứ tự_ gồm các đối tượng [_hashable_][hashable].
+Các phần tử của `set` phải phân biệt — không cho phép phần tử trùng lặp.
+Chúng có thể chứa nhiều kiểu dữ liệu khác nhau và thậm chí cả các cấu trúc lồng nhau như `tuple` chứa các `tuples` — miễn là mọi phần tử đều có thể được _băm_ (*hashed*).
+`set` cũng có phiên bản bất biến (*immutable*) là [`frozenset`][type-frozenset].
 
-Sets are most commonly used to quickly remove duplicates from other data structures or item groupings.
-They are also used for efficient comparisons when sequencing and duplicate tracking are not needed.
+`set` thường được dùng nhất để loại bỏ nhanh các phần tử trùng lặp khỏi những cấu trúc dữ liệu hoặc nhóm phần tử khác.
+Chúng cũng được dùng để so sánh hiệu quả khi không cần giữ thứ tự hay theo dõi phần tử trùng lặp.
 
-Like other collection types (_dictionaries, lists, tuples_), `sets` support:
-- Iteration via `for item in <set>`,
-- Membership checking via `in` and `not in`,
-- Length calculation through `len()`, and
-- Shallow copies through `copy()`.
+Giống như các kiểu tập hợp khác (_dictionary, list, tuple_), `sets` hỗ trợ:
+- Duyệt phần tử qua `for item in <set>`,
+- Kiểm tra phần tử thuộc tập qua `in` và `not in`,
+- Tính độ dài thông qua `len()`, và
+- Tạo bản sao nông (*shallow copy*) thông qua `copy()`.
 
-`sets` do not support:
-- Indexing of any kind
-- Ordering via sorting or insertion
-- Slicing
-- Concatenation via `+`
+`sets` không hỗ trợ:
+- Đánh chỉ số (`indexing`) dưới bất kỳ hình thức nào
+- Sắp xếp theo thứ tự hoặc theo thứ tự chèn
+- Cắt đoạn (`slicing`)
+- Nối chuỗi bằng `+`
 
 
-Checking membership in a `set` has constant time complexity (on average) versus checking membership in a `list` or `string`, where the time complexity grows as the length of the data increases.
-Methods such as `<set>.union()`, `<set>.intersection()`, or `<set>.difference()` also have constant time complexity (on average).
+Việc kiểm tra phần tử thuộc một `set` có độ phức tạp thời gian hằng số (trung bình), so với việc kiểm tra trong `list` hoặc `string`, vốn có độ phức tạp thời gian tăng dần theo độ dài dữ liệu.
+Các method như `<set>.union()`, `<set>.intersection()`, hay `<set>.difference()` cũng có độ phức tạp thời gian hằng số (trung bình).
 
 [type-set]: https://docs.python.org/3/library/stdtypes.html#set
 [hashable]: https://docs.python.org/3.7/glossary.html#term-hashable

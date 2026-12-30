@@ -1,17 +1,17 @@
-# Introduction
+# Giới thiệu
 
-A `str` in Python is an [immutable sequence][text sequence] of [Unicode code points][unicode code points].
-These could include letters, diacritical marks, positioning characters, numbers, currency symbols, emoji, punctuation, space and line break characters, and more.
+Trong Python, một `str` là một [dãy bất biến (*immutable sequence*)][text sequence] gồm các [Unicode code point][unicode code points].
+Chúng có thể bao gồm chữ cái, dấu phụ, ký tự định vị, chữ số, ký hiệu tiền tệ, emoji, dấu câu, khoảng trắng, ký tự xuống dòng và nhiều loại khác.
 
-Strings implement all [common sequence operations][common sequence operations], and can be iterated through using `for item in <string>` or `for index, item in enumerate(<string>)` syntax.
+Chuỗi hỗ trợ tất cả các [thao tác dãy phổ biến (*common sequence operations*)][common sequence operations] và có thể được duyệt qua bằng cú pháp `for item in <string>` hoặc `for index, item in enumerate(<string>)`.
 
-Strings can be concatenated with `<str> + <other str>` or `<str>.join(<iterable>)` and split via `<str>.split(<separator>)`.
-They also offer multiple additional formatting, assembly, and templating options.
+Chuỗi có thể được nối với nhau bằng `<str> + <other str>` hoặc `<str>.join(<iterable>)` và tách ra thông qua `<str>.split(<separator>)`.
+Chúng cũng cung cấp nhiều tuỳ chọn định dạng, ghép nối và tạo mẫu khác.
 
-Being immutable, a `str` object's value in memory doesn't change; methods that appear to modify a string return a new copy or instance of `str`.
+Vì là bất biến, giá trị của một đối tượng `str` trong bộ nhớ không thay đổi; các phương thức trông có vẻ chỉnh sửa chuỗi thực chất trả về một bản sao hoặc thể hiện mới của `str`.
 
-For a deep dive on what information a string encodes (or, _"how does a computer know how to translate zeroes and ones into letters?"_), [this blog post is enduringly helpful][joel-on-text].
-The Python docs also provide a very detailed [unicode HOWTO][unicode how-to] that discusses Python's support for the Unicode specification in the `str`, `bytes` and `re` modules, considerations for locales, and some common issues with encoding and translation.
+Để tìm hiểu sâu hơn về thông tin mà một chuỗi mã hoá (hay _"làm thế nào máy tính biết cách dịch các số không và số một thành chữ cái?"_), [bài blog này luôn rất hữu ích][joel-on-text].
+Tài liệu Python cũng cung cấp một bài hướng dẫn rất chi tiết về [Unicode HOWTO][unicode how-to], thảo luận về việc Python hỗ trợ đặc tả Unicode trong các module `str`, `bytes` và `re`, các lưu ý về locale, cũng như một số vấn đề thường gặp khi mã hoá và dịch thuật.
 
 
 [common sequence operations]: https://docs.python.org/3/library/stdtypes.html#common-sequence-operations

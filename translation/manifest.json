@@ -73,7 +73,9 @@
         "w1l-008",
         "w1l-009"
       ],
-      "checkpoint_commits": []
+      "checkpoint_commits": [
+        "d1194461"
+      ]
     },
     {
       "wave_id": "wave-1-concepts-medium",
@@ -573,9 +575,9 @@
         "concepts/memoryview/introduction.md"
       ],
       "est_en_tokens": 901,
-      "status": "pending",
+      "status": "validated",
       "worker_conversation_id": null,
-      "error_summary": null
+      "error_summary": "8/8 passed exit 0 on first pass."
     },
     {
       "batch_id": "w1l-006",
@@ -595,9 +597,9 @@
         "concepts/recursion/introduction.md"
       ],
       "est_en_tokens": 2042,
-      "status": "pending",
+      "status": "validated",
       "worker_conversation_id": null,
-      "error_summary": null
+      "error_summary": "8/8 passed exit 0 on first pass."
     },
     {
       "batch_id": "w1l-007",
@@ -617,9 +619,9 @@
         "concepts/string-methods/introduction.md"
       ],
       "est_en_tokens": 1655,
-      "status": "pending",
+      "status": "validated",
       "worker_conversation_id": null,
-      "error_summary": null
+      "error_summary": "8/8 passed exit 0 on first pass."
     },
     {
       "batch_id": "w1l-008",
@@ -639,9 +641,9 @@
         "concepts/user-defined-errors/introduction.md"
       ],
       "est_en_tokens": 1336,
-      "status": "pending",
+      "status": "validated",
       "worker_conversation_id": null,
-      "error_summary": null
+      "error_summary": "8/8 passed exit 0 on first pass."
     },
     {
       "batch_id": "w1l-009",
@@ -3315,11 +3317,11 @@
       "en_chars": 43,
       "est_en_tokens": 11,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T07:37:42.292128Z"
     },
     {
       "path": "concepts/iterators/about.md",
@@ -3345,11 +3347,11 @@
       "en_chars": 43,
       "est_en_tokens": 11,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T07:37:42.292128Z"
     },
     {
       "path": "concepts/itertools/about.md",
@@ -3375,11 +3377,11 @@
       "en_chars": 43,
       "est_en_tokens": 11,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T07:37:42.292128Z"
     },
     {
       "path": "concepts/list-comprehensions/about.md",
@@ -3405,11 +3407,11 @@
       "en_chars": 43,
       "est_en_tokens": 11,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T07:37:42.292128Z"
     },
     {
       "path": "concepts/list-methods/about.md",
@@ -3435,11 +3437,11 @@
       "en_chars": 1060,
       "est_en_tokens": 279,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T07:37:42.292128Z"
     },
     {
       "path": "concepts/lists/about.md",
@@ -3465,11 +3467,11 @@
       "en_chars": 1014,
       "est_en_tokens": 267,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T07:37:42.292128Z"
     },
     {
       "path": "concepts/loops/about.md",
@@ -3495,11 +3497,11 @@
       "en_chars": 1141,
       "est_en_tokens": 300,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T07:37:42.292128Z"
     },
     {
       "path": "concepts/memoryview/about.md",
@@ -3525,11 +3527,11 @@
       "en_chars": 43,
       "est_en_tokens": 11,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T07:37:42.292128Z"
     },
     {
       "path": "concepts/none/about.md",
@@ -3555,11 +3557,11 @@
       "en_chars": 1141,
       "est_en_tokens": 300,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T07:37:43.962020Z"
     },
     {
       "path": "concepts/number-variations/about.md",
@@ -3585,11 +3587,11 @@
       "en_chars": 43,
       "est_en_tokens": 11,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T07:37:43.962020Z"
     },
     {
       "path": "concepts/numbers/about.md",
@@ -3615,11 +3617,11 @@
       "en_chars": 1232,
       "est_en_tokens": 324,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T07:37:43.962020Z"
     },
     {
       "path": "concepts/operator-overloading/about.md",
@@ -3645,11 +3647,11 @@
       "en_chars": 43,
       "est_en_tokens": 11,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T07:37:43.962020Z"
     },
     {
       "path": "concepts/other-comprehensions/about.md",
@@ -3675,11 +3677,11 @@
       "en_chars": 43,
       "est_en_tokens": 11,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T07:37:43.962020Z"
     },
     {
       "path": "concepts/raising-and-handling-errors/about.md",
@@ -3705,11 +3707,11 @@
       "en_chars": 43,
       "est_en_tokens": 11,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T07:37:43.962020Z"
     },
     {
       "path": "concepts/random/about.md",
@@ -3735,11 +3737,11 @@
       "en_chars": 3963,
       "est_en_tokens": 1043,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T07:37:43.962020Z"
     },
     {
       "path": "concepts/recursion/about.md",
@@ -3765,11 +3767,11 @@
       "en_chars": 1256,
       "est_en_tokens": 331,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T07:37:43.962020Z"
     },
     {
       "path": "concepts/regular-expressions/about.md",
@@ -3795,11 +3797,11 @@
       "en_chars": 43,
       "est_en_tokens": 11,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T07:37:45.676544Z"
     },
     {
       "path": "concepts/rich-comparisons/about.md",
@@ -3825,11 +3827,11 @@
       "en_chars": 43,
       "est_en_tokens": 11,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T07:37:45.676544Z"
     },
     {
       "path": "concepts/secrets/about.md",
@@ -3855,11 +3857,11 @@
       "en_chars": 1125,
       "est_en_tokens": 296,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T07:37:45.676544Z"
     },
     {
       "path": "concepts/sequences/about.md",
@@ -3885,11 +3887,11 @@
       "en_chars": 43,
       "est_en_tokens": 11,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T07:37:45.676544Z"
     },
     {
       "path": "concepts/sets/about.md",
@@ -3915,11 +3917,11 @@
       "en_chars": 1472,
       "est_en_tokens": 387,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T07:37:45.676544Z"
     },
     {
       "path": "concepts/string-formatting/about.md",
@@ -3945,11 +3947,11 @@
       "en_chars": 2129,
       "est_en_tokens": 560,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T07:37:45.676544Z"
     },
     {
       "path": "concepts/string-methods-splitting/about.md",
@@ -3975,11 +3977,11 @@
       "en_chars": 43,
       "est_en_tokens": 11,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T07:37:45.676544Z"
     },
     {
       "path": "concepts/string-methods/about.md",
@@ -4005,11 +4007,11 @@
       "en_chars": 1399,
       "est_en_tokens": 368,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T07:37:45.676544Z"
     },
     {
       "path": "concepts/strings/about.md",
@@ -4035,11 +4037,11 @@
       "en_chars": 1865,
       "est_en_tokens": 491,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T07:37:47.470247Z"
     },
     {
       "path": "concepts/testing/about.md",
@@ -4065,11 +4067,11 @@
       "en_chars": 43,
       "est_en_tokens": 11,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T07:37:47.470247Z"
     },
     {
       "path": "concepts/text-processing/about.md",
@@ -4095,11 +4097,11 @@
       "en_chars": 43,
       "est_en_tokens": 11,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T07:37:47.470247Z"
     },
     {
       "path": "concepts/tuples/about.md",
@@ -4125,11 +4127,11 @@
       "en_chars": 986,
       "est_en_tokens": 259,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T07:37:47.470247Z"
     },
     {
       "path": "concepts/type-hinting/about.md",
@@ -4155,11 +4157,11 @@
       "en_chars": 43,
       "est_en_tokens": 11,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T07:37:47.470247Z"
     },
     {
       "path": "concepts/unicode-regular-expressions/about.md",
@@ -4185,11 +4187,11 @@
       "en_chars": 43,
       "est_en_tokens": 11,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T07:37:47.470247Z"
     },
     {
       "path": "concepts/unpacking-and-multiple-assignment/about.md",
@@ -4215,11 +4217,11 @@
       "en_chars": 2017,
       "est_en_tokens": 531,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T07:37:47.470247Z"
     },
     {
       "path": "concepts/user-defined-errors/about.md",
@@ -4245,11 +4247,11 @@
       "en_chars": 43,
       "est_en_tokens": 11,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T07:37:47.470247Z"
     },
     {
       "path": "concepts/walrus-operator/about.md",

@@ -1,7 +1,7 @@
-# Introduction
+# Giới thiệu
 
-The [Zen of Python][zen-of-python] asserts there should be "one _obvious_ way to do something in Python".
-For Python 3.6+, [**literal string interpolation**][string-interpolation] ([**`f-string`s**][f-string]) is often the obvious and preferred way to format strings:
+[Zen of Python][zen-of-python] khẳng định rằng nên có "một cách _rõ ràng_ để làm một việc gì đó trong Python".
+Từ Python 3.6+, [**nội suy chuỗi trực tiếp**][string-interpolation] ([**`f-string`s**][f-string]) thường là cách rõ ràng và được ưu tiên để định dạng chuỗi:
 
 ```python
 >>> adjective = "easy"
@@ -9,16 +9,16 @@ For Python 3.6+, [**literal string interpolation**][string-interpolation] ([**`f
 'This is an easy way to format strings!'
 ```
 
-However, given Python's long history and different use-cases, it might not be surprising that there are **three** other common ways to perform string formatting in Python:
+Tuy nhiên, xét đến lịch sử lâu dài và nhiều trường hợp sử dụng khác nhau của Python, không có gì ngạc nhiên khi có **ba** cách phổ biến khác để định dạng chuỗi trong Python:
 
-1. [`str.format()`][str-format] is versatile, very powerful and compatible with both [`gnu gettext`][gettext] and most versions of Python.
-2. If simplicity, safety, and/or heavy internationalization is what you need, [`string.Template()`][string-template] can be used to mitigate risks when inputs need to be handled and for wrapping translation strings.
-3. The `%` operator is generally considered deprecated for new code, though it still works in modern Python.
-  It should mostly be used for compatibility with older codebases.
-  `%` formatting can lead to issues displaying non-ASCII and Unicode characters and has more errors and less functionality than other methods.
-  Check your specific Python distribution for support details if you intend to use it.
+1. [`str.format()`][str-format] rất linh hoạt, mạnh mẽ và tương thích với cả [`gnu gettext`][gettext] lẫn hầu hết các phiên bản Python.
+2. Nếu bạn cần sự đơn giản, an toàn và/hoặc quốc tế hoá ở mức cao, bạn có thể dùng [`string.Template()`][string-template] để giảm thiểu rủi ro khi xử lý dữ liệu đầu vào và để bọc các chuỗi dịch.
+3. Toán tử `%` thường được xem là đã lỗi thời đối với mã mới, dù nó vẫn hoạt động trong Python hiện đại.
+  Chủ yếu chỉ nên dùng nó để tương thích với các codebase cũ hơn.
+  Định dạng bằng `%` có thể gây lỗi khi hiển thị ký tự không phải ASCII và Unicode, đồng thời dễ phát sinh lỗi hơn và có ít tính năng hơn các phương pháp khác.
+  Hãy kiểm tra chi tiết hỗ trợ của bản phân phối Python bạn đang dùng nếu có ý định sử dụng nó.
 
-If you want to go further, [all about formatting][all-about-formatting] and [Python String Formatting Best Practices][formatting-best-practices] are good places to start.
+Nếu muốn tìm hiểu sâu hơn, [mọi điều về định dạng chuỗi][all-about-formatting] và [Python String Formatting Best Practices][formatting-best-practices] là những điểm khởi đầu tốt.
 
 [all-about-formatting]: https://realpython.com/python-formatted-output
 [f-string]: https://docs.python.org/3/reference/lexical_analysis.html#f-strings

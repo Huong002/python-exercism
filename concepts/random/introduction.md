@@ -1,35 +1,35 @@
-# Introduction
+# Giới thiệu
 
-Many programs need (_seemingly_) random values to simulate real-world events.
+Nhiều chương trình cần các giá trị ngẫu nhiên (_có vẻ như_) để mô phỏng các sự kiện trong thế giới thực.
 
-Common, familiar examples include:
-- A coin toss: a random value from `('Heads', 'Tails')`.
-- The roll of a die: a random integer from 1 to 6.
-- Shuffling a deck of cards: a random ordering of a card list.
-- The creation of trees and bushes in a 3-D graphics simulation.
+Các ví dụ phổ biến, quen thuộc gồm có:
+- Tung đồng xu: một giá trị ngẫu nhiên từ `('Heads', 'Tails')`.
+- Gieo xúc xắc: một số nguyên ngẫu nhiên từ 1 đến 6.
+- Xào bài: sắp xếp ngẫu nhiên một danh sách các lá bài.
+- Tạo cây cối và bụi rậm trong mô phỏng đồ hoạ 3-D.
 
-Generating _truly_ random values with a computer is a [surprisingly difficult technical challenge][truly-random], so you may see these results referred to as "pseudorandom".
+Việc tạo ra các giá trị _thực sự_ ngẫu nhiên bằng máy tính là một [thách thức kỹ thuật khó đáng ngạc nhiên][truly-random], nên bạn có thể thấy những kết quả này được gọi là "giả ngẫu nhiên" (*pseudorandom*).
 
-In practice, a well-designed library like the [`random`][random] module in the Python standard library is fast, flexible, and gives results that are amply good enough for most applications in modelling, simulation and games.
+Trong thực tế, một thư viện được thiết kế tốt như module [`random`][random] trong thư viện chuẩn (*standard library*) của Python rất nhanh, linh hoạt và cho kết quả đủ tốt cho hầu hết các ứng dụng mô hình hoá, mô phỏng và trò chơi.
 
-For this brief introduction, we show the four most commonly used functions from the module.
-We encourage you to explore the full [`random`][random] documentation, as there are many tools and options.
+Trong phần giới thiệu ngắn này, chúng ta sẽ xem bốn hàm được dùng phổ biến nhất trong module.
+Chúng tôi khuyến khích bạn khám phá đầy đủ tài liệu về [`random`][random], vì ở đó còn rất nhiều công cụ và tuỳ chọn khác.
 
 
 ~~~~exercism/caution
 
-The `random` module should __NOT__ be used for security or cryptographic applications!!
+**KHÔNG** được dùng module `random` cho các ứng dụng bảo mật hoặc mật mã học!
 
-Instead, Python provides the [`secrets`][secrets] module.
-This is specially optimized for cryptographic security.
-Some of the prior issues and reasons for creating the secrets module can be found in [PEP 506][PEP 506].
+Thay vào đó, Python cung cấp module [`secrets`][secrets].
+Module này được tối ưu riêng cho bảo mật mật mã học.
+Bạn có thể xem một số vấn đề trước đây và lý do tạo ra module secrets trong [PEP 506][PEP 506].
 
 [secrets]: https://docs.python.org/3.11/library/secrets.html#module-secrets
 [PEP 506]: https://peps.python.org/pep-0506/
 ~~~~
 
 
-Before you can utilize the tools in the `random` module, you must first import it:
+Trước khi có thể dùng các công cụ trong module `random`, bạn phải import nó trước:
 
 ```python
 >>> import random
@@ -50,7 +50,7 @@ Before you can utilize the tools in the `random` module, you must first import i
 
 ```
 
-To avoid typing the name of the module, you can import specific functions by name:
+Để tránh phải gõ lại tên module, bạn có thể import trực tiếp các hàm cụ thể theo tên:
 
 ```python
 >>> from random import choice, choices
@@ -73,29 +73,29 @@ To avoid typing the name of the module, you can import specific functions by nam
 
 
 
-## `randrange()` and `randint()`
+## `randrange()` và `randint()`
 
-Shown in the first example above, the `randrange()` function has three forms:
+Như trong ví dụ đầu tiên ở trên, hàm `randrange()` có ba dạng:
 
-1. `randrange(stop)` gives an integer `n` such that `0 <= n < stop`
-2. `randrange(start, stop)` gives an integer `n` such that `start <= n < stop`
-3. `randrange(start, stop, step)` gives an integer `n` such that `start <= n < stop`
-    and `n` is in the sequence `start, start + step, start + 2*step...`
+1. `randrange(stop)` trả về một số nguyên `n` sao cho `0 <= n < stop`
+2. `randrange(start, stop)` trả về một số nguyên `n` sao cho `start <= n < stop`
+3. `randrange(start, stop, step)` trả về một số nguyên `n` sao cho `start <= n < stop`
+    và `n` nằm trong dãy `start, start + step, start + 2*step...`
 
-For the most common case where `step == 1`, `randint(a, b)` may be more convenient and readable.
-Possible results from `randint()` _include_ the upper bound, so `randint(a, b)` is the same as using `randrange(a, b+1)`.
+Với trường hợp phổ biến nhất khi `step == 1`, `randint(a, b)` có thể tiện lợi và dễ đọc hơn.
+Các kết quả có thể có từ `randint()` _bao gồm cả_ cận trên, nên `randint(a, b)` tương đương với `randrange(a, b+1)`.
 
 
 
-## `choice()` and `choices()`
+## `choice()` và `choices()`
 
-These two functions assume that you are starting from some [sequence][sequence-types] or other container.
-This will typically be a `list`, or with some limitations, a `tuple` or a `set` (_a `tuple` is immutable, and `set` is unordered_).
+Hai hàm này giả định bạn bắt đầu từ một [sequence][sequence-types] hoặc một container nào đó.
+Thông thường đó sẽ là một `list`, hoặc với một số hạn chế nhất định là một `tuple` hay `set` (_`tuple` là bất biến (*immutable*), còn `set` không có thứ tự_).
 
-The `choice()` function will return one member chosen at random from a given sequence, and `choices()` will return a specified number of members (`k`) chosen at random from a given sequence.
-In the examples shown above, we assumed a fair coin with equal probability of heads or tails, but weights can also be specified.
+Hàm `choice()` sẽ trả về một phần tử được chọn ngẫu nhiên từ một dãy cho trước, còn `choices()` sẽ trả về một số lượng phần tử xác định (`k`) được chọn ngẫu nhiên từ một dãy cho trước.
+Trong các ví dụ trên, chúng ta giả định một đồng xu cân bằng với xác suất ngửa và sấp như nhau, nhưng bạn cũng có thể chỉ định trọng số.
 
-For example, if a bag contains 10 red balls and 15 green balls, and we would like to pull one out at random:
+Ví dụ, nếu một túi có 10 quả bóng đỏ và 15 quả bóng xanh lá, và chúng ta muốn rút ngẫu nhiên một quả:
 
 
 ```python

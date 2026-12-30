@@ -1,11 +1,11 @@
-# Introduction
+# Giới thiệu
 
-Recursion is a way to repeat code in a function by the function calling itself.
-It can be viewed as another way to loop/iterate. 
-Like looping, a Boolean expression or `True`/`False` test is used to determine when to stop the recursive execution.
-_Unlike_ looping, recursion without termination in Python cannot not run infinitely.
-Values used in each function call are placed in their own [frame][stack-frame] on the Python [interpreter stack][what-is-the-call-stack].
-If the total number of function calls takes up more space than the stack has room for, it will result in an error.
+Đệ quy (*recursion*) là cách lặp lại mã trong một hàm bằng việc chính hàm đó tự gọi lại chính nó.
+Có thể xem nó như một cách khác để tạo vòng lặp hoặc duyệt lặp.
+Giống như vòng lặp, một biểu thức (*expression*) Boolean hoặc phép kiểm tra `True`/`False` được dùng để xác định khi nào cần dừng thực thi đệ quy.
+_Khác với_ vòng lặp, đệ quy không có điều kiện dừng trong Python không thể chạy vô hạn.
+Các giá trị được dùng trong mỗi lần gọi hàm đều được đặt vào một [frame][stack-frame] riêng trên [stack của trình thông dịch (*interpreter*)][what-is-the-call-stack] Python.
+Nếu tổng số lần gọi hàm chiếm nhiều dung lượng hơn phần bộ nhớ mà stack còn trống, chương trình sẽ gặp lỗi.
 
 ```python
 def print_increment(step, max_value):
@@ -24,7 +24,7 @@ if __name__ == "__main__":
 
 ```
 
-This will print
+Đoạn mã này sẽ in ra
 
 ```
 The step is 1
@@ -32,7 +32,7 @@ The step is 2
 After recursion
 ```
 
-There may be some situations that are more readable and/or easier to reason through when expressed through recursion than when expressed through looping.
+Trong một số tình huống, cách biểu diễn bằng đệ quy có thể dễ đọc hơn và/hoặc dễ suy luận hơn so với cách dùng vòng lặp.
 
 
 [stack-frame]: https://shanechang.com/p/python-frames-systems-programming-connection/

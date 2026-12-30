@@ -1,11 +1,11 @@
-# Introduction
+# Giới thiệu
 
-Python has three different types of built-in numbers: integers ([`int`][int]), floating-point ([`float`][float]), and complex ([`complex`][complex]).
-Fractions ([`fractions.Fraction`][fractions]) and Decimals ([`decimal.Decimal`][decimals]) are also available via import from the standard library.
+Python có ba kiểu số dựng sẵn khác nhau: số nguyên ([`int`][int]), số dấu phẩy động ([`float`][float]) và số phức ([`complex`][complex]).
+Phân số ([`fractions.Fraction`][fractions]) và số thập phân chính xác ([`decimal.Decimal`][decimals]) cũng có sẵn thông qua việc import từ thư viện chuẩn (*standard library*).
 
-Whole numbers including hexadecimal ([_`hex()`_][hex]), octal ([_`oct()`_][oct]) and binary ([_`bin()`_][bin]) numbers **without** decimal places are also identified as `ints`.
+Các số nguyên bao gồm hệ thập lục phân ([_`hex()`_][hex]), hệ bát phân ([_`oct()`_][oct]) và hệ nhị phân ([_`bin()`_][bin]) **không có** phần thập phân cũng được nhận diện là `ints`.
 
-Python fully supports arithmetic between these different number types, and will convert narrower numbers to match their less narrow counterparts when used with the binary arithmetic operators (`+`, `-`, `*`, `/`, `//`, and `%`).
+Python hỗ trợ đầy đủ các phép toán số học giữa những kiểu số khác nhau này, và sẽ tự động chuyển đổi kiểu số hẹp hơn sang kiểu số rộng hơn tương ứng khi dùng với các toán tử số học nhị phân (`+`, `-`, `*`, `/`, `//` và `%`).
 
 
 [bin]: https://docs.python.org/3/library/functions.html#bin
