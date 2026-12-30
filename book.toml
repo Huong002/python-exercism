@@ -1,0 +1,24 @@
+[book]
+title = "Exercism Python — Học & Luyện Python"
+authors = ["Exercism Python Track", "Huong002"]
+language = "vi"
+src = "mdbook_src"
+
+[build]
+build-dir = "book"
+
+[output.html]
+default-theme = "navy"
+preferred-dark-theme = "navy"
+mathjax-support = false
+additional-js = ["theme/highlights.js"]
+additional-css = ["theme/custom.css", "theme/highlights.css"]
+git-repository-url = "https://github.com/Huong002/python-exercism"
+git-repository-icon = "fab-github"
+
+[output.html.search]
+use-boolean-and = true
+
+[output.html.fold]
+enable = true
+level = 1

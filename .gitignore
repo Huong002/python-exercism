@@ -13,3 +13,7 @@ bin/configlet.exe
 .pytest_cache
 __pycache__
 .venv
+
+# Generated mdBook output & staging source
+mdbook_src/
+book/
