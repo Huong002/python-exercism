@@ -61,7 +61,7 @@
       "wave_id": "wave-1-concepts-low",
       "tier": "A",
       "enabled": true,
-      "status": "in_progress",
+      "status": "completed",
       "batch_ids": [
         "w1l-001",
         "w1l-002",
@@ -74,14 +74,15 @@
         "w1l-009"
       ],
       "checkpoint_commits": [
-        "d1194461"
+        "d1194461",
+        "3847f7b2"
       ]
     },
     {
       "wave_id": "wave-1-concepts-medium",
       "tier": "A",
       "enabled": true,
-      "status": "pending",
+      "status": "in_progress",
       "batch_ids": [
         "w1m-001",
         "w1m-002",
@@ -657,9 +658,9 @@
         "concepts/with-statement/introduction.md"
       ],
       "est_en_tokens": 22,
-      "status": "pending",
+      "status": "validated",
       "worker_conversation_id": null,
-      "error_summary": null
+      "error_summary": "2/2 #TODO stubs validated exit 0."
     },
     {
       "batch_id": "w1m-001",
@@ -679,7 +680,7 @@
         "concepts/bytes/about.md"
       ],
       "est_en_tokens": 5117,
-      "status": "pending",
+      "status": "in_progress",
       "worker_conversation_id": null,
       "error_summary": null
     },
@@ -701,7 +702,7 @@
         "concepts/complex-numbers/about.md"
       ],
       "est_en_tokens": 8252,
-      "status": "pending",
+      "status": "in_progress",
       "worker_conversation_id": null,
       "error_summary": null
     },
@@ -721,7 +722,7 @@
         "concepts/dict-methods/about.md"
       ],
       "est_en_tokens": 7708,
-      "status": "pending",
+      "status": "in_progress",
       "worker_conversation_id": null,
       "error_summary": null
     },
@@ -2312,11 +2313,11 @@
       "en_chars": 36,
       "est_en_tokens": 9,
       "lint_scoped": false,
-      "status": "pending",
+      "status": "in_progress",
       "validator_exit": null,
       "attempts": 0,
       "model_used": null,
-      "updated_at": null
+      "updated_at": "2026-12-30T07:37:48.010847Z"
     },
     {
       "path": "concepts/aliasing/introduction.md",
@@ -2342,11 +2343,11 @@
       "en_chars": 36,
       "est_en_tokens": 9,
       "lint_scoped": false,
-      "status": "pending",
+      "status": "in_progress",
       "validator_exit": null,
       "attempts": 0,
       "model_used": null,
-      "updated_at": null
+      "updated_at": "2026-12-30T07:37:48.010847Z"
     },
     {
       "path": "concepts/anonymous-functions/introduction.md",
@@ -2402,11 +2403,11 @@
       "en_chars": 36,
       "est_en_tokens": 9,
       "lint_scoped": false,
-      "status": "pending",
+      "status": "in_progress",
       "validator_exit": null,
       "attempts": 0,
       "model_used": null,
-      "updated_at": null
+      "updated_at": "2026-12-30T07:37:48.010847Z"
     },
     {
       "path": "concepts/binary-data/introduction.md",
@@ -2432,11 +2433,11 @@
       "en_chars": 6794,
       "est_en_tokens": 1788,
       "lint_scoped": false,
-      "status": "pending",
+      "status": "in_progress",
       "validator_exit": null,
       "attempts": 0,
       "model_used": null,
-      "updated_at": null
+      "updated_at": "2026-12-30T07:37:48.010847Z"
     },
     {
       "path": "concepts/binary-octal-hexadecimal/introduction.md",
@@ -2462,11 +2463,11 @@
       "en_chars": 36,
       "est_en_tokens": 9,
       "lint_scoped": false,
-      "status": "pending",
+      "status": "in_progress",
       "validator_exit": null,
       "attempts": 0,
       "model_used": null,
-      "updated_at": null
+      "updated_at": "2026-12-30T07:37:48.010847Z"
     },
     {
       "path": "concepts/bitflags/introduction.md",
@@ -2492,11 +2493,11 @@
       "en_chars": 8690,
       "est_en_tokens": 2287,
       "lint_scoped": false,
-      "status": "pending",
+      "status": "in_progress",
       "validator_exit": null,
       "attempts": 0,
       "model_used": null,
-      "updated_at": null
+      "updated_at": "2026-12-30T07:37:48.010847Z"
     },
     {
       "path": "concepts/bitwise-operators/introduction.md",
@@ -2522,11 +2523,11 @@
       "en_chars": 3788,
       "est_en_tokens": 997,
       "lint_scoped": false,
-      "status": "pending",
+      "status": "in_progress",
       "validator_exit": null,
       "attempts": 0,
       "model_used": null,
-      "updated_at": null
+      "updated_at": "2026-12-30T07:37:48.010847Z"
     },
     {
       "path": "concepts/bools/introduction.md",
@@ -2552,11 +2553,11 @@
       "en_chars": 35,
       "est_en_tokens": 9,
       "lint_scoped": false,
-      "status": "pending",
+      "status": "in_progress",
       "validator_exit": null,
       "attempts": 0,
       "model_used": null,
-      "updated_at": null
+      "updated_at": "2026-12-30T07:37:48.010847Z"
     },
     {
       "path": "concepts/bytes/introduction.md",
@@ -2582,11 +2583,11 @@
       "en_chars": 36,
       "est_en_tokens": 9,
       "lint_scoped": false,
-      "status": "pending",
+      "status": "in_progress",
       "validator_exit": null,
       "attempts": 0,
       "model_used": null,
-      "updated_at": null
+      "updated_at": "2026-12-30T07:37:48.149013Z"
     },
     {
       "path": "concepts/class-composition/introduction.md",
@@ -2612,11 +2613,11 @@
       "en_chars": 36,
       "est_en_tokens": 9,
       "lint_scoped": false,
-      "status": "pending",
+      "status": "in_progress",
       "validator_exit": null,
       "attempts": 0,
       "model_used": null,
-      "updated_at": null
+      "updated_at": "2026-12-30T07:37:48.149013Z"
     },
     {
       "path": "concepts/class-customization/introduction.md",
@@ -2642,11 +2643,11 @@
       "en_chars": 35,
       "est_en_tokens": 9,
       "lint_scoped": false,
-      "status": "pending",
+      "status": "in_progress",
       "validator_exit": null,
       "attempts": 0,
       "model_used": null,
-      "updated_at": null
+      "updated_at": "2026-12-30T07:37:48.149013Z"
     },
     {
       "path": "concepts/class-inheritance/introduction.md",
@@ -2672,11 +2673,11 @@
       "en_chars": 36,
       "est_en_tokens": 9,
       "lint_scoped": false,
-      "status": "pending",
+      "status": "in_progress",
       "validator_exit": null,
       "attempts": 0,
       "model_used": null,
-      "updated_at": null
+      "updated_at": "2026-12-30T07:37:48.149013Z"
     },
     {
       "path": "concepts/class-interfaces/introduction.md",
@@ -2702,11 +2703,11 @@
       "en_chars": 11895,
       "est_en_tokens": 3130,
       "lint_scoped": false,
-      "status": "pending",
+      "status": "in_progress",
       "validator_exit": null,
       "attempts": 0,
       "model_used": null,
-      "updated_at": null
+      "updated_at": "2026-12-30T07:37:48.149013Z"
     },
     {
       "path": "concepts/classes/introduction.md",
@@ -2732,11 +2733,11 @@
       "en_chars": 36,
       "est_en_tokens": 9,
       "lint_scoped": false,
-      "status": "pending",
+      "status": "in_progress",
       "validator_exit": null,
       "attempts": 0,
       "model_used": null,
-      "updated_at": null
+      "updated_at": "2026-12-30T07:37:48.149013Z"
     },
     {
       "path": "concepts/collections/introduction.md",
@@ -2762,11 +2763,11 @@
       "en_chars": 11036,
       "est_en_tokens": 2904,
       "lint_scoped": false,
-      "status": "pending",
+      "status": "in_progress",
       "validator_exit": null,
       "attempts": 0,
       "model_used": null,
-      "updated_at": null
+      "updated_at": "2026-12-30T07:37:48.149013Z"
     },
     {
       "path": "concepts/comparisons/introduction.md",
@@ -2792,11 +2793,11 @@
       "en_chars": 8258,
       "est_en_tokens": 2173,
       "lint_scoped": false,
-      "status": "pending",
+      "status": "in_progress",
       "validator_exit": null,
       "attempts": 0,
       "model_used": null,
-      "updated_at": null
+      "updated_at": "2026-12-30T07:37:48.149013Z"
     },
     {
       "path": "concepts/complex-numbers/introduction.md",
@@ -2822,11 +2823,11 @@
       "en_chars": 5233,
       "est_en_tokens": 1377,
       "lint_scoped": false,
-      "status": "pending",
+      "status": "in_progress",
       "validator_exit": null,
       "attempts": 0,
       "model_used": null,
-      "updated_at": null
+      "updated_at": "2026-12-30T07:37:48.301349Z"
     },
     {
       "path": "concepts/conditionals/introduction.md",
@@ -2852,11 +2853,11 @@
       "en_chars": 36,
       "est_en_tokens": 9,
       "lint_scoped": false,
-      "status": "pending",
+      "status": "in_progress",
       "validator_exit": null,
       "attempts": 0,
       "model_used": null,
-      "updated_at": null
+      "updated_at": "2026-12-30T07:37:48.301349Z"
     },
     {
       "path": "concepts/context-manager-customization/introduction.md",
@@ -2882,11 +2883,11 @@
       "en_chars": 36,
       "est_en_tokens": 9,
       "lint_scoped": false,
-      "status": "pending",
+      "status": "in_progress",
       "validator_exit": null,
       "attempts": 0,
       "model_used": null,
-      "updated_at": null
+      "updated_at": "2026-12-30T07:37:48.301349Z"
     },
     {
       "path": "concepts/dataclasses/introduction.md",
@@ -2912,11 +2913,11 @@
       "en_chars": 8779,
       "est_en_tokens": 2310,
       "lint_scoped": false,
-      "status": "pending",
+      "status": "in_progress",
       "validator_exit": null,
       "attempts": 0,
       "model_used": null,
-      "updated_at": null
+      "updated_at": "2026-12-30T07:37:48.301349Z"
     },
     {
       "path": "concepts/decorators/introduction.md",
@@ -2942,11 +2943,11 @@
       "en_chars": 36,
       "est_en_tokens": 9,
       "lint_scoped": false,
-      "status": "pending",
+      "status": "in_progress",
       "validator_exit": null,
       "attempts": 0,
       "model_used": null,
-      "updated_at": null
+      "updated_at": "2026-12-30T07:37:48.301349Z"
     },
     {
       "path": "concepts/descriptors/introduction.md",
@@ -2972,11 +2973,11 @@
       "en_chars": 15176,
       "est_en_tokens": 3994,
       "lint_scoped": false,
-      "status": "pending",
+      "status": "in_progress",
       "validator_exit": null,
       "attempts": 0,
       "model_used": null,
-      "updated_at": null
+      "updated_at": "2026-12-30T07:37:48.301349Z"
     },
     {
       "path": "concepts/dict-methods/introduction.md",
@@ -4277,11 +4278,11 @@
       "en_chars": 43,
       "est_en_tokens": 11,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T07:38:38.860583Z"
     },
     {
       "path": "concepts/with-statement/about.md",
@@ -4307,11 +4308,11 @@
       "en_chars": 43,
       "est_en_tokens": 11,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T07:38:38.860583Z"
     },
     {
       "path": "docs/ABOUT.md",
