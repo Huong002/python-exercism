@@ -1,12 +1,12 @@
-# Instructions
+# Hướng dẫn
 
-Given a number, your task is to express it in English words exactly as your friend should say it out loud.
-Yaʻqūb expects to use numbers from 0 up to 999,999,999,999.
+Cho một số, nhiệm vụ của bạn là diễn đạt nó thành chữ tiếng Anh đúng như cách người bạn của bạn nên đọc to lên.
+Yaʻqūb mong đợi sử dụng các số từ 0 đến 999.999.999.999.
 
-Examples:
+Ví dụ:
 
 - 0 → zero
 - 1 → one
 - 12 → twelve
 - 123 → one hundred twenty-three
-- 1,234 → one thousand two hundred thirty-four
+- 1.234 → one thousand two hundred thirty-four

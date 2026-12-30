@@ -1,20 +1,21 @@
-# Instructions
+<a id="instructions"></a>
+# Hướng dẫn
 
-Implement run-length encoding and decoding.
+Hãy cài đặt nén và giải nén theo độ dài dãy lặp (*run-length encoding* - RLE).
 
-Run-length encoding (RLE) is a simple form of data compression, where runs (consecutive data elements) are replaced by just one data value and count.
+Mã hoá độ dài dãy lặp (RLE) là một dạng nén dữ liệu đơn giản, trong đó các dãy lặp (các phần tử dữ liệu liên tiếp giống nhau) được thay thế chỉ bằng một giá trị dữ liệu và số lần xuất hiện.
 
-For example we can represent the original 53 characters with only 13.
+Ví dụ, chúng ta có thể biểu diễn 53 ký tự ban đầu chỉ với 13 ký tự.
 
 ```text
 "WWWWWWWWWWWWBWWWWWWWWWWWWBBBWWWWWWWWWWWWWWWWWWWWWWWWB"  ->  "12WB12W3B24WB"
 ```
 
-RLE allows the original data to be perfectly reconstructed from the compressed data, which makes it a lossless data compression.
+RLE cho phép tái tạo chính xác hoàn toàn dữ liệu gốc từ dữ liệu đã nén, nên đây là phương pháp nén dữ liệu không mất mát (*lossless data compression*).
 
 ```text
 "AABCCCDEEEE"  ->  "2AB3CD4E"  ->  "AABCCCDEEEE"
 ```
 
-For simplicity, you can assume that the unencoded string will only contain the letters A through Z (either lower or upper case) and whitespace.
-This way data to be encoded will never contain any numbers and numbers inside data to be decoded always represent the count for the following character.
+Để đơn giản, bạn có thể giả định rằng chuỗi chưa mã hoá chỉ chứa các chữ cái từ A đến Z (chữ thường hoặc chữ hoa) và khoảng trắng.
+Nhờ vậy, dữ liệu cần mã hoá sẽ không bao giờ chứa chữ số nào, và các chữ số bên trong dữ liệu cần giải nén luôn biểu thị số lần lặp của ký tự ngay sau đó.

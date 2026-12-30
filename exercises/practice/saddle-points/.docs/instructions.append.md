@@ -1,12 +1,18 @@
-# Instructions append
+<a id="instructions-append"></a>
+# Hướng dẫn bổ sung
 
-## Exception messages
+<a id="exception-messages"></a>
+## Thông báo ngoại lệ
 
-Sometimes it is necessary to [raise an exception](https://docs.python.org/3/tutorial/errors.html#raising-exceptions). When you do this, you should always include a **meaningful error message** to indicate what the source of the error is. This makes your code more readable and helps significantly with debugging. For situations where you know that the error source will be a certain type, you can choose to raise one of the [built in error types](https://docs.python.org/3/library/exceptions.html#base-classes), but should still include a meaningful message.
+Đôi khi bạn cần [phát sinh một ngoại lệ](https://docs.python.org/3/tutorial/errors.html#raising-exceptions).
+Khi làm vậy, bạn nên luôn kèm theo một **thông báo lỗi có ý nghĩa** để chỉ rõ nguyên nhân gây lỗi.
+Điều này giúp mã nguồn dễ đọc hơn và hỗ trợ rất nhiều cho việc gỡ lỗi.
+Trong những trường hợp biết rõ nguồn gốc lỗi thuộc một kiểu cụ thể, bạn có thể chọn phát sinh một trong các [kiểu lỗi dựng sẵn](https://docs.python.org/3/library/exceptions.html#base-classes), nhưng vẫn nên kèm theo thông báo có ý nghĩa.
 
-This particular exercise requires that you use the [raise statement](https://docs.python.org/3/reference/simple_stmts.html#the-raise-statement) to "throw" a `ValueError` if the `matrix` is irregular. The tests will only pass if you both `raise` the `exception` and include a message with it.
+Bài tập cụ thể này yêu cầu bạn dùng [câu lệnh raise](https://docs.python.org/3/reference/simple_stmts.html#the-raise-statement) để phát sinh `ValueError` nếu `matrix` không đều.
+Các bài kiểm thử sẽ chỉ vượt qua khi bạn vừa `raise` đúng `exception` vừa kèm theo một thông báo lỗi.
 
-To raise a `ValueError` with a message, write the message as an argument to the `exception` type:
+Để phát sinh `ValueError` kèm thông báo, hãy viết thông báo đó làm đối số cho kiểu `exception`:
 
 ```python
 # if the matrix is irregular

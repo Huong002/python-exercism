@@ -1,5 +1,6 @@
-# Introduction
+<a id="introduction"></a>
+# Giới thiệu
 
-Reversing strings (reading them from right to left, rather than from left to right) is a surprisingly common task in programming.
+Đảo ngược chuỗi (đọc từ phải sang trái thay vì từ trái sang phải) là một tác vụ phổ biến đến bất ngờ trong lập trình.
 
-For example, in bioinformatics, reversing the sequence of DNA or RNA strings is often important for various analyses, such as finding complementary strands or identifying palindromic sequences that have biological significance.
+Ví dụ, trong tin sinh học, việc đảo ngược trình tự của chuỗi DNA hoặc RNA thường rất quan trọng đối với nhiều phân tích khác nhau, chẳng hạn như tìm mạch bổ sung hoặc xác định các trình tự đối xứng (*palindromic*) có ý nghĩa sinh học.

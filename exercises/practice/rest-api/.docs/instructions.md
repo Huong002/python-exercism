@@ -1,14 +1,14 @@
-# Instructions
+# Hướng dẫn
 
-Implement a RESTful API for tracking IOUs.
+Triển khai một RESTful API để theo dõi các khoản vay nợ (IOU).
 
-Four roommates have a habit of borrowing money from each other frequently, and have trouble remembering who owes whom, and how much.
+Bốn người bạn cùng phòng có thói quen vay tiền qua lại thường xuyên và gặp khó khăn trong việc nhớ ai nợ ai, và nợ bao nhiêu.
 
-Your task is to implement a simple [RESTful API][restful-wikipedia] that receives [IOU][iou]s as POST requests, and can deliver specified summary information via GET requests.
+Nhiệm vụ của bạn là triển khai một [RESTful API][restful-wikipedia] đơn giản nhận các [IOU][iou] dưới dạng yêu cầu POST và có thể trả về thông tin tổng hợp được chỉ định qua các yêu cầu GET.
 
-## API Specification
+## Đặc tả API
 
-### User object
+### Đối tượng User
 
 ```json
 {
@@ -26,18 +26,18 @@ Your task is to implement a simple [RESTful API][restful-wikipedia] that receive
 }
 ```
 
-### Methods
+### Các phương thức
 
-| Description              | HTTP Method | URL    | Payload Format                                                            | Response w/o Payload                   | Response w/ Payload                                                             |
-| ------------------------ | ----------- | ------ | ------------------------------------------------------------------------- | -------------------------------------- | ------------------------------------------------------------------------------- |
-| List of user information | GET         | /users | `{"users":["Adam","Bob"]}`                                                | `{"users":<List of all User objects>}` | `{"users":<List of User objects for <users> (sorted by name)>}`                 |
-| Create user              | POST        | /add   | `{"user":<name of new user (unique)>}`                                    | N/A                                    | `<User object for new user>`                                                    |
-| Create IOU               | POST        | /iou   | `{"lender":<name of lender>,"borrower":<name of borrower>,"amount":5.25}` | N/A                                    | `{"users":<updated User objects for <lender> and <borrower> (sorted by name)>}` |
+| Mô tả                      | HTTP Method | URL    | Định dạng payload                                                         | Phản hồi không có payload              | Phản hồi có payload                                                             |
+| -------------------------- | ----------- | ------ | ------------------------------------------------------------------------- | -------------------------------------- | ------------------------------------------------------------------------------- |
+| Danh sách thông tin user   | GET         | /users | `{"users":["Adam","Bob"]}`                                                | `{"users":<List of all User objects>}` | `{"users":<List of User objects for <users> (sorted by name)>}`                 |
+| Tạo user                   | POST        | /add   | `{"user":<name of new user (unique)>}`                                    | N/A                                    | `<User object for new user>`                                                    |
+| Tạo IOU                    | POST        | /iou   | `{"lender":<name of lender>,"borrower":<name of borrower>,"amount":5.25}` | N/A                                    | `{"users":<updated User objects for <lender> and <borrower> (sorted by name)>}` |
 
-## Other Resources
+## Tài nguyên khác
 
-- [REST API Tutorial][restfulapi]
-- Example RESTful APIs
+- [Hướng dẫn REST API][restfulapi]
+- Các RESTful API mẫu
   - [GitHub][github-rest]
   - [Reddit][reddit-rest]
 

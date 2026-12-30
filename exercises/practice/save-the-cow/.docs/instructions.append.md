@@ -1,28 +1,29 @@
-# Instructions append
+# Hướng dẫn bổ sung
 
+<a id="enum"></a>
 ## Enum
 
-This exercise expects you to use an [Enum][enum] to track the game state.
-For more about enumerations, see the [Basic Tutorial][basic-tutorial] in the Python documentation.
+Bài tập này yêu cầu bạn sử dụng một [Enum][enum] để theo dõi trạng thái trò chơi.
+Để tìm hiểu thêm về kiểu liệt kê (*enumeration*), hãy xem [Hướng dẫn cơ bản][basic-tutorial] trong tài liệu Python.
 
+<a id="customizing-and-raising-exceptions"></a>
+## Tùy chỉnh và ném ngoại lệ
 
-## Customizing and Raising Exceptions
+Đôi khi bạn cần vừa [tùy chỉnh][customize] vừa [`raise`][raise-tutorial] ngoại lệ (*exception*) trong mã nguồn của mình.
+Khi làm vậy, bạn luôn nên kèm theo một **thông báo lỗi có ý nghĩa** để chỉ rõ nguyên nhân gây lỗi.
+Điều này giúp mã nguồn của bạn dễ đọc hơn và hỗ trợ rất nhiều cho việc debug.
 
-Sometimes it is necessary to both [customize] and [`raise`][raise-tutorial] exceptions in your code.
-When you do this, you should always include a **meaningful error message** to indicate what the source of the error is.
-This makes your code more readable and helps significantly with debugging.
+Các ngoại lệ tùy chỉnh có thể được tạo thông qua các lớp ngoại lệ mới (xem [`classes`][classes] để biết thêm chi tiết) thường là lớp con của [`Exception`][exception].
 
-Custom exceptions can be created through new exception classes (see [`classes`][classes]) for more detail.) that are typically subclasses of [`Exception`][exception].
+Với những tình huống mà bạn biết nguồn gốc lỗi là biến thể của một kiểu ngoại lệ cụ thể, bạn có thể chọn thừa kế (*inheritance*) từ một trong các [`built in error types`][builtin-exceptions] thuộc lớp _Exception_.
+Khi ném lỗi, bạn vẫn nên kèm theo một thông báo có ý nghĩa.
 
-For situations where you know the error source will be a derivative of a certain exception type, you can choose to inherit from one of the [`built in error types`][builtin-exceptions] under the _Exception_ class.
-When raising the error, you should still include a meaningful message.
+Bài tập này yêu cầu bạn tạo một _ngoại lệ tùy chỉnh_ để được [raise][raise-statement]/"ném" khi trò chơi đã kết thúc nhưng người chơi vẫn cố gắng chơi tiếp.
+Các bài kiểm thử sẽ chỉ vượt qua nếu bạn tùy chỉnh đúng các ngoại lệ, `raise` các ngoại lệ đó, và kèm theo thông báo lỗi phù hợp.
+Hãy kiểm tra kỹ file kiểm thử để xem thông báo được mong đợi.
 
-This particular exercise requires that you create a _custom exception_ to be [raised][raise-statement]/"thrown" when the game has ended but the player tries to continue playing.
-The tests will only pass if you customize appropriate exceptions, `raise` those exceptions, and include appropriate error messages.
-Check the test file carefully for the expected message.
-
-To customize a `built-in exception`, create a `class` that inherits from that exception.
-When raising the custom exception with a message, write the message as an argument to the `exception` type:
+Để tùy chỉnh một `built-in exception`, hãy tạo một `class` thừa kế từ ngoại lệ đó.
+Khi ném ngoại lệ tùy chỉnh kèm thông báo, hãy viết thông báo đó làm đối số (*argument*) cho kiểu `exception`:
 
 ```python
 # subclassing the built-in RuntimeError to create GameOverError

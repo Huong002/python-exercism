@@ -1,16 +1,17 @@
-# Instructions
+<a id="instructions"></a>
+# Hướng dẫn
 
-Your task is to find the potential trees where you could build your tree house.
+Nhiệm vụ của bạn là tìm các cây tiềm năng nơi bạn có thể xây nhà trên cây.
 
-The data company provides the data as grids that show the heights of the trees.
-The rows of the grid represent the east-west direction, and the columns represent the north-south direction.
+Công ty khảo sát cung cấp dữ liệu dưới dạng các lưới thể hiện chiều cao của từng cây.
+Các hàng của lưới biểu diễn hướng đông-tây, còn các cột biểu diễn hướng bắc-nam.
 
-An acceptable tree will be the largest in its row, while being the smallest in its column.
+Một cây phù hợp phải là cây cao nhất trong hàng của nó, đồng thời là cây thấp nhất trong cột của nó.
 
-A grid might not have any good trees at all.
-Or it might have one, or even several.
+Một lưới có thể không có bất kỳ cây phù hợp nào.
+Hoặc nó có thể có một, hay thậm chí nhiều cây.
 
-Here is a grid that has exactly one candidate tree.
+Dưới đây là một lưới có đúng một cây ứng viên.
 
 ```text
       ↓
@@ -21,7 +22,7 @@ Here is a grid that has exactly one candidate tree.
   3 | 6  6  7  1
 ```
 
-- Row 2 has values 5, 3, 2, and 4. The largest value is 5.
-- Column 1 has values 9, 5, and 6. The smallest value is 5.
+- Hàng 2 có các giá trị 5, 3, 2 và 4. Giá trị lớn nhất là 5.
+- Cột 1 có các giá trị 9, 5 và 6. Giá trị nhỏ nhất là 5.
 
-So the point at `[2, 1]` (row: 2, column: 1) is a great spot for a tree house.
+Vì vậy, điểm tại `[2, 1]` (hàng: 2, cột: 1) là một vị trí tuyệt vời để làm nhà trên cây.

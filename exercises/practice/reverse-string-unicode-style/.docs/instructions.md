@@ -1,10 +1,11 @@
-# Instructions
+<a id="instructions"></a>
+# Hướng dẫn
 
-Your task is to reverse a given Unicode string or phrase.
+Nhiệm vụ của bạn là đảo ngược một chuỗi hoặc cụm từ Unicode cho trước.
 
-Some examples:
+Một vài ví dụ:
 
-- Turn `"子猫"` into `"猫子"`
-- Turn `"stressed"` into `"desserts"`.
-- Turn `"Würstchenstand"` into `"dnatsnehctsrüW"`
-- Turn `"별똥별"` into `"별똥별"`.
+- Biến `"子猫"` thành `"猫子"`
+- Biến `"stressed"` thành `"desserts"`.
+- Biến `"Würstchenstand"` thành `"dnatsnehctsrüW"`
+- Biến `"별똥별"` thành `"별똥별"`.

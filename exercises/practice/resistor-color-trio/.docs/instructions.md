@@ -1,55 +1,55 @@
-# Instructions
+# Hướng dẫn
 
-If you want to build something using a Raspberry Pi, you'll probably use _resistors_.
-For this exercise, you need to know only three things about them:
+Nếu muốn chế tạo thứ gì đó bằng Raspberry Pi, có thể bạn sẽ dùng đến _điện trở_ (*resistors*).
+Với bài tập này, bạn chỉ cần biết ba điều về chúng:
 
-- Each resistor has a resistance value.
-- Resistors are small - so small in fact that if you printed the resistance value on them, it would be hard to read.
-  To get around this problem, manufacturers print color-coded bands onto the resistors to denote their resistance values.
-- Each band acts as a digit of a number.
-  For example, if they printed a brown band (value 1) followed by a green band (value 5), it would translate to the number 15.
-  In this exercise, you are going to create a helpful program so that you don't have to remember the values of the bands.
-  The program will take 3 colors as input, and output the correct value, in ohms.
-  The color bands are encoded as follows:
+- Mỗi điện trở đều có một giá trị điện trở.
+- Điện trở rất nhỏ - nhỏ đến mức nếu in giá trị điện trở lên thân thì rất khó đọc.
+  Để giải quyết vấn đề này, nhà sản xuất in các vòng màu mã hoá lên điện trở để biểu thị giá trị điện trở của chúng.
+- Mỗi vòng màu đóng vai trò như một chữ số của một con số.
+  Ví dụ, nếu họ in một vòng màu nâu (giá trị 1) tiếp theo là một vòng màu xanh lá (giá trị 5), nó sẽ được chuyển thành số 15.
+  Trong bài tập này, bạn sẽ tạo một chương trình hữu ích để không phải ghi nhớ giá trị của các vòng màu.
+  Chương trình sẽ nhận đầu vào gồm 3 màu và xuất ra giá trị đúng tính theo ohm.
+  Các vòng màu được mã hoá như sau:
 
-- black: 0
-- brown: 1
-- red: 2
-- orange: 3
-- yellow: 4
-- green: 5
-- blue: 6
-- violet: 7
-- grey: 8
-- white: 9
+- black (đen): 0
+- brown (nâu): 1
+- red (đỏ): 2
+- orange (cam): 3
+- yellow (vàng): 4
+- green (xanh lá): 5
+- blue (xanh dương): 6
+- violet (tím): 7
+- grey (xám): 8
+- white (trắng): 9
 
-In Resistor Color Duo you decoded the first two colors.
-For instance: orange-orange got the main value `33`.
-The third color stands for how many zeros need to be added to the main value.
-The main value plus the zeros gives us a value in ohms.
-For the exercise it doesn't matter what ohms really are.
-For example:
+Trong bài Resistor Color Duo, bạn đã giải mã hai màu đầu tiên.
+Ví dụ: cam-cam cho giá trị chính là `33`.
+Màu thứ ba cho biết cần thêm bao nhiêu số không vào sau giá trị chính.
+Giá trị chính cộng thêm các số không cho chúng ta giá trị tính theo ohm.
+Trong phạm vi bài tập này, bạn không cần quan tâm ohm thực chất là gì.
+Ví dụ:
 
-- orange-orange-black would be 33 and no zeros, which becomes 33 ohms.
-- orange-orange-red would be 33 and 2 zeros, which becomes 3300 ohms.
-- orange-orange-orange would be 33 and 3 zeros, which becomes 33000 ohms.
+- orange-orange-black sẽ là 33 và không có số không nào, tức là 33 ohm.
+- orange-orange-red sẽ là 33 và 2 số không, tức là 3300 ohm.
+- orange-orange-orange sẽ là 33 và 3 số không, tức là 33000 ohm.
 
-(If Math is your thing, you may want to think of the zeros as exponents of 10.
-If Math is not your thing, go with the zeros.
-It really is the same thing, just in plain English instead of Math lingo.)
+(Nếu bạn thích Toán, bạn có thể nghĩ về các số không đó như số mũ của 10.
+Nếu không thích Toán, cứ hiểu đơn giản là số lượng số không.
+Về bản chất chúng giống hệt nhau, chỉ là diễn đạt bằng ngôn ngữ thông thường thay vì thuật ngữ Toán học.)
 
-This exercise is about translating the colors into a label:
+Bài tập này yêu cầu chuyển đổi các màu thành một nhãn:
 
 > "... ohms"
 
-So an input of `"orange", "orange", "black"` should return:
+Vì vậy, đầu vào gồm `"orange", "orange", "black"` sẽ trả về:
 
 > "33 ohms"
 
-When we get to larger resistors, a [metric prefix][metric-prefix] is used to indicate a larger magnitude of ohms, such as "kiloohms".
-That is similar to saying "2 kilometers" instead of "2000 meters", or "2 kilograms" for "2000 grams".
+Khi gặp các điện trở lớn hơn, một [tiền tố hệ mét][metric-prefix] được dùng để chỉ độ lớn của ohm, chẳng hạn như "kiloohms".
+Điều này tương tự như việc nói "2 kilometers" thay vì "2000 meters", hay "2 kilograms" thay cho "2000 grams".
 
-For example, an input of `"orange", "orange", "orange"` should return:
+Ví dụ, đầu vào gồm `"orange", "orange", "orange"` sẽ trả về:
 
 > "33 kiloohms"
 

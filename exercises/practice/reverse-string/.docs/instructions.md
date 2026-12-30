@@ -1,9 +1,10 @@
-# Instructions
+<a id="instructions"></a>
+# Hướng dẫn
 
-Your task is to reverse a given string.
+Nhiệm vụ của bạn là đảo ngược một chuỗi cho trước.
 
-Some examples:
+Một vài ví dụ:
 
-- Turn `"stressed"` into `"desserts"`.
-- Turn `"strops"` into `"sports"`.
-- Turn `"racecar"` into `"racecar"`.
+- Biến `"stressed"` thành `"desserts"`.
+- Biến `"strops"` thành `"sports"`.
+- Biến `"racecar"` thành `"racecar"`.

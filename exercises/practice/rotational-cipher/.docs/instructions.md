@@ -1,29 +1,31 @@
-# Instructions
+<a id="instructions"></a>
+# Hướng dẫn
 
-Create an implementation of the rotational cipher, also sometimes called the Caesar cipher.
+Hãy cài đặt mật mã xoay (*rotational cipher*), đôi khi còn được gọi là mật mã Caesar.
 
-The Caesar cipher is a simple shift cipher that relies on transposing all the letters in the alphabet using an integer key between `0` and `26`.
-Using a key of `0` or `26` will always yield the same output due to modular arithmetic.
-The letter is shifted for as many values as the value of the key.
+Mật mã Caesar là một mật mã dịch chuyển đơn giản dựa trên việc hoán vị toàn bộ chữ cái trong bảng chữ cái bằng một khoá số nguyên nằm trong khoảng từ `0` đến `26`.
+Việc dùng khoá `0` hoặc `26` sẽ luôn cho ra cùng một kết quả đầu ra nhờ phép toán modulo.
+Mỗi chữ cái được dịch chuyển một số vị trí bằng đúng giá trị của khoá.
 
-The general notation for rotational ciphers is `ROT + <key>`.
-The most commonly used rotational cipher is `ROT13`.
+Ký hiệu chung cho mật mã xoay là `ROT + <key>`.
+Loại mật mã xoay phổ biến nhất là `ROT13`.
 
-A `ROT13` on the Latin alphabet would be as follows:
+Một phép `ROT13` trên bảng chữ cái Latin sẽ như sau:
 
 ```text
 Plain:  abcdefghijklmnopqrstuvwxyz
 Cipher: nopqrstuvwxyzabcdefghijklm
 ```
 
-It is stronger than the Atbash cipher because it has 27 possible keys, and 25 usable keys.
+Mật mã này mạnh hơn mật mã Atbash vì nó có 27 khoá khả dĩ và 25 khoá dùng được.
 
-Ciphertext is written out in the same formatting as the input including spaces and punctuation.
+Bản mã được viết ra với cùng định dạng như đầu vào, bao gồm cả khoảng trắng và dấu câu.
 
-## Examples
+<a id="examples"></a>
+## Ví dụ
 
-- ROT5 `omg` gives `trl`
-- ROT0 `c` gives `c`
-- ROT26 `Cool` gives `Cool`
-- ROT13 `The quick brown fox jumps over the lazy dog.` gives `Gur dhvpx oebja sbk whzcf bire gur ynml qbt.`
-- ROT13 `Gur dhvpx oebja sbk whzcf bire gur ynml qbt.` gives `The quick brown fox jumps over the lazy dog.`
+- ROT5 `omg` cho ra `trl`
+- ROT0 `c` cho ra `c`
+- ROT26 `Cool` cho ra `Cool`
+- ROT13 `The quick brown fox jumps over the lazy dog.` cho ra `Gur dhvpx oebja sbk whzcf bire gur ynml qbt.`
+- ROT13 `Gur dhvpx oebja sbk whzcf bire gur ynml qbt.` cho ra `The quick brown fox jumps over the lazy dog.`

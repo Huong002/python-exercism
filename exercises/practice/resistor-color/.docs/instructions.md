@@ -1,39 +1,39 @@
-# Instructions
+# Hướng dẫn
 
-If you want to build something using a Raspberry Pi, you'll probably use _resistors_.
-For this exercise, you need to know two things about them:
+Nếu muốn chế tạo thứ gì đó bằng Raspberry Pi, có thể bạn sẽ dùng đến _điện trở_ (*resistors*).
+Với bài tập này, bạn cần biết hai điều về chúng:
 
-- Each resistor has a resistance value.
-- Resistors are small - so small in fact that if you printed the resistance value on them, it would be hard to read.
+- Mỗi điện trở đều có một giá trị điện trở.
+- Điện trở rất nhỏ - nhỏ đến mức nếu in giá trị điện trở lên thân thì rất khó đọc.
 
-To get around this problem, manufacturers print color-coded bands onto the resistors to denote their resistance values.
-Each band has a position and a numeric value.
+Để giải quyết vấn đề này, nhà sản xuất in các vòng màu mã hoá lên điện trở để biểu thị giá trị điện trở của chúng.
+Mỗi vòng màu có một vị trí và một giá trị số.
 
-The first 2 bands of a resistor have a simple encoding scheme: each color maps to a single number.
+Hai vòng đầu tiên của một điện trở có sơ đồ mã hoá đơn giản: mỗi màu tương ứng với một chữ số.
 
-In this exercise you are going to create a helpful program so that you don't have to remember the values of the bands.
+Trong bài tập này, bạn sẽ tạo một chương trình hữu ích để không phải ghi nhớ giá trị của các vòng màu.
 
-These colors are encoded as follows:
+Các màu này được mã hoá như sau:
 
-- black: 0
-- brown: 1
-- red: 2
-- orange: 3
-- yellow: 4
-- green: 5
-- blue: 6
-- violet: 7
-- grey: 8
-- white: 9
+- black (đen): 0
+- brown (nâu): 1
+- red (đỏ): 2
+- orange (cam): 3
+- yellow (vàng): 4
+- green (xanh lá): 5
+- blue (xanh dương): 6
+- violet (tím): 7
+- grey (xám): 8
+- white (trắng): 9
 
-The goal of this exercise is to create a way:
+Mục tiêu của bài tập này là tạo ra cách:
 
-- to look up the numerical value associated with a particular color band
-- to list the different band colors
+- tra cứu giá trị số tương ứng với một vòng màu cụ thể
+- liệt kê các màu vòng khác nhau
 
-Mnemonics map the colors to the numbers, that, when stored as an array, happen to map to their index in the array:
+Các câu ghi nhớ (*mnemonics*) giúp ánh xạ màu sắc với con số, để khi lưu trong một mảng thì chúng trùng khớp với chỉ số của mình trong mảng:
 Better Be Right Or Your Great Big Values Go Wrong.
 
-More information on the color encoding of resistors can be found in the [Electronic color code Wikipedia article][e-color-code].
+Thông tin thêm về cách mã hoá màu trên điện trở có thể được tìm thấy trong [bài viết mã màu điện tử trên Wikipedia][e-color-code].
 
 [e-color-code]: https://en.wikipedia.org/wiki/Electronic_color_code

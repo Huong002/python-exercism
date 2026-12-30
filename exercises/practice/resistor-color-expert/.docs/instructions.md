@@ -1,81 +1,81 @@
-# Instructions
+# Hướng dẫn
 
-In this exercise, you are going to create a helpful program so that you don't have to remember the values of the bands.
-The program will take 1, 4, or 5 colors as input and output the correct value in ohms.
-The color bands are encoded as follows:
+Trong bài tập này, bạn sẽ tạo một chương trình hữu ích để không phải ghi nhớ giá trị của các vòng màu.
+Chương trình sẽ nhận đầu vào gồm 1, 4 hoặc 5 màu và xuất ra giá trị đúng tính theo ohm.
+Các vòng màu được mã hoá như sau:
 
-- black: 0
-- brown: 1
-- red: 2
-- orange: 3
-- yellow: 4
-- green: 5
-- blue: 6
-- violet: 7
-- grey: 8
-- white: 9
+- black (đen): 0
+- brown (nâu): 1
+- red (đỏ): 2
+- orange (cam): 3
+- yellow (vàng): 4
+- green (xanh lá): 5
+- blue (xanh dương): 6
+- violet (tím): 7
+- grey (xám): 8
+- white (trắng): 9
 
-In [`Resistor Color Trio`][resistor-color-trio-exercise] you decoded the first three color bands.
-For instance: orange-orange-brown translated to the main value `330`.
-In this exercise you will need to add _tolerance_ to the mix.
-Tolerance is the maximum amount that a value can be above or below the main value.
-For example, if the last band is green, the maximum tolerance will be `±0.5%`.
+Trong bài [`Resistor Color Trio`][resistor-color-trio-exercise], bạn đã giải mã ba vòng màu đầu tiên.
+Ví dụ: cam-cam-nâu được chuyển thành giá trị chính `330`.
+Trong bài tập này, bạn sẽ cần thêm _sai số_ (*tolerance*) vào bài toán.
+Sai số là mức chênh lệch tối đa mà một giá trị có thể cao hơn hoặc thấp hơn giá trị chính.
+Ví dụ: nếu vòng cuối cùng là màu xanh lá, sai số tối đa sẽ là `±0.5%`.
 
-The tolerance band will have one of these values:
+Vòng sai số sẽ có một trong các giá trị sau:
 
-- grey - 0.05%
-- violet - 0.1%
-- blue - 0.25%
-- green - 0.5%
-- brown - 1%
-- red - 2%
-- gold - 5%
-- silver - 10%
+- grey (xám) - 0,05%
+- violet (tím) - 0,1%
+- blue (xanh dương) - 0,25%
+- green (xanh lá) - 0,5%
+- brown (nâu) - 1%
+- red (đỏ) - 2%
+- gold (vàng kim) - 5%
+- silver (bạc) - 10%
 
-The four-band resistor is built up like this:
+Điện trở bốn vòng được cấu tạo như sau:
 
 | Band_1  | Band_2  | Band_3     | Band_4    |
 | ------- | ------- | ---------- | --------- |
 | Value_1 | Value_2 | Multiplier | Tolerance |
 
-Examples:
+Ví dụ:
 
-- orange-orange-brown-green would be `330` ohms with a `±0.5%` tolerance.
-- orange-orange-red-grey would be `3300` ohms with a `±0.05%` tolerance.
+- orange-orange-brown-green sẽ là `330` ohm với sai số `±0.5%`.
+- orange-orange-red-grey sẽ là `3300` ohm với sai số `±0.05%`.
 
-The difference between a four and five-band resistor is that the five-band resistor has an extra band to indicate a more precise value.
+Điểm khác biệt giữa điện trở bốn vòng và năm vòng là điện trở năm vòng có thêm một vòng để biểu thị giá trị chính xác hơn.
 
 | Band_1  | Band_2  | Band_3  | Band_4     | Band_5    |
 | ------- | ------- | ------- | ---------- | --------- |
 | Value_1 | Value_2 | Value_3 | Multiplier | Tolerance |
 
-Examples:
+Ví dụ:
 
-- orange-orange-orange-black-green would be `333` ohms with a `±0.5%` tolerance.
-- orange-red-orange-blue-violet would be `323 million` ohms with a `±0.1%` tolerance.
+- orange-orange-orange-black-green sẽ là `333` ohm với sai số `±0.5%`.
+- orange-red-orange-blue-violet sẽ là `323 million` ohm với sai số `±0.1%`.
 
-There are also one band resistors.
-One band resistors only have the color black with a value of 0.
+Ngoài ra còn có điện trở một vòng.
+Điện trở một vòng chỉ có màu đen với giá trị là 0.
 
 
-Your program should translate an input `list` of resistor band colors into a label:
+Chương trình của bạn cần chuyển đổi một `list` đầu vào gồm các màu vòng điện trở thành một nhãn:
 
 "... ohms ±...%"
 
-So an input `list` of `["orange", "orange", "black", "green"]` should return:
+Vì vậy, một `list` đầu vào là `["orange", "orange", "black", "green"]` sẽ trả về:
 
-"33 ohms ±0.5%"
+"33 ohms ±0,5%"
 
-When there are thousands of ohms, we say "kiloohms".
-That's similar to saying "kilometer" for 1000 meters, and "kilograms" for 1000 grams.
+Khi có hàng nghìn ohm, chúng ta gọi là "kiloohms".
+Điều này tương tự như việc nói "kilometer" cho 1000 mét và "kilograms" cho 1000 gam.
 
-So an input `list` of `["orange", "orange", "orange", "grey"]` should return:
+Vì vậy, một `list` đầu vào là `["orange", "orange", "orange", "grey"]` sẽ trả về:
 
-"33 kiloohms ±0.05%"
+"33 kiloohms ±0,05%"
 
-When there are millions of ohms, we say "megaohms".
+Khi có hàng triệu ohm, chúng ta gọi là "megaohms".
 
-So an input `list` of `["orange", "orange", "blue", "red"]` should return:
+Vì vậy, một `list` đầu vào là `["orange", "orange", "blue", "red"]` sẽ trả về:
 
 "33 megaohms ±2%"
 

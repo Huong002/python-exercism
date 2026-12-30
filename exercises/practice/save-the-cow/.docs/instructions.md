@@ -1,7 +1,7 @@
-# Instructions
+# Hướng dẫn
 
-Implement the logic for a word-guessing game.
+Triển khai logic cho một trò chơi đoán từ.
 
-A player tries to solve a secret word by guessing individual letters.
-They win if they reveal all the letters in the secret word.
-They lose if they make ten incorrect guesses before revealing the word.
+Người chơi cố gắng giải một từ bí mật bằng cách đoán từng chữ cái một.
+Họ sẽ thắng nếu mở được tất cả các chữ cái trong từ bí mật.
+Họ sẽ thua nếu đoán sai mười lần trước khi mở được từ đó.

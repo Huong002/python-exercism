@@ -1,28 +1,29 @@
-# Introduction
+<a id="introduction"></a>
+# Giới thiệu
 
-Today, most people in the world use Arabic numerals (0–9).
-But if you travelled back two thousand years, you'd find that most Europeans were using Roman numerals instead.
+Ngày nay, hầu hết mọi người trên thế giới sử dụng chữ số Ả Rập (0–9).
+Nhưng nếu quay ngược lại hai nghìn năm trước, bạn sẽ thấy phần lớn người châu Âu lại dùng chữ số La Mã.
 
-To write a Roman numeral we use the following Latin letters, each of which has a value:
+Để viết một số La Mã, chúng ta sử dụng các chữ cái Latin sau, mỗi chữ cái có một giá trị:
 
 | M    | D   | C   | L   | X   | V   | I   |
 | ---- | --- | --- | --- | --- | --- | --- |
 | 1000 | 500 | 100 | 50  | 10  | 5   | 1   |
 
-A Roman numeral is a sequence of these letters, and its value is the sum of the letters' values.
-For example, `XVIII` has the value 18 (`10 + 5 + 1 + 1 + 1 = 18`).
+Một số La Mã là một chuỗi các chữ cái này, và giá trị của nó bằng tổng giá trị của các chữ cái.
+Ví dụ, `XVIII` có giá trị là 18 (`10 + 5 + 1 + 1 + 1 = 18`).
 
-There's one rule that makes things trickier though, and that's that **the same letter cannot be used more than three times in succession**.
-That means that we can't express numbers such as 4 with the seemingly natural `IIII`.
-Instead, for those numbers, we use a subtraction method between two letters.
-So we think of `4` not as `1 + 1 + 1 + 1` but instead as `5 - 1`.
-And slightly confusingly to our modern thinking, we write the smaller number first.
-This applies only in the following cases: 4 (`IV`), 9 (`IX`), 40 (`XL`), 90 (`XC`), 400 (`CD`) and 900 (`CM`).
+Tuy nhiên, có một quy tắc khiến mọi thứ phức tạp hơn: **không được dùng cùng một chữ cái quá ba lần liên tiếp**.
+Điều đó có nghĩa là chúng ta không thể biểu diễn những số như 4 bằng cách viết tưởng chừng tự nhiên là `IIII`.
+Thay vào đó, với các số này, chúng ta dùng phương pháp trừ giữa hai chữ cái.
+Vì vậy, ta xem `4` không phải là `1 + 1 + 1 + 1` mà là `5 - 1`.
+Và hơi ngược với tư duy hiện đại một chút, chúng ta viết số nhỏ hơn ở phía trước.
+Quy tắc này chỉ áp dụng cho các trường hợp sau: 4 (`IV`), 9 (`IX`), 40 (`XL`), 90 (`XC`), 400 (`CD`) và 900 (`CM`).
 
-Order matters in Roman numerals!
-Letters (and the special compounds above) must be ordered by decreasing value from left to right.
+Thứ tự rất quan trọng trong chữ số La Mã!
+Các chữ cái (và các tổ hợp đặc biệt ở trên) phải được sắp xếp theo giá trị giảm dần từ trái sang phải.
 
-Here are some examples:
+Dưới đây là một số ví dụ:
 
 ```text
  105 => CV
@@ -46,7 +47,7 @@ Here are some examples:
 +  4 =>  IV
 ```
 
-And a final more complex example:
+Và một ví dụ cuối cùng phức tạp hơn:
 
 ```text
  1996 => MCMXCVI

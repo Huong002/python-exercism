@@ -1,25 +1,25 @@
-# Instructions
+<a id="instructions"></a>
+# Hướng dẫn
 
-Write a robot simulator.
+Viết chương trình mô phỏng robot.
 
-A robot factory's test facility needs a program to verify robot movements.
+Cơ sở thử nghiệm của một nhà máy robot cần chương trình để xác minh chuyển động của robot.
 
-The robots have three possible movements:
+Các robot có ba chuyển động khả dĩ:
 
-- turn right
-- turn left
-- advance
+- rẽ phải
+- rẽ trái
+- tiến lên
 
-Robots are placed on a hypothetical infinite grid, facing a particular direction (north, east, south, or west) at a set of {x,y} coordinates,
-e.g., {3,8}, with coordinates increasing to the north and east.
+Robot được đặt trên một lưới vô hạn giả định, hướng về một phía cụ thể (bắc, đông, nam, hoặc tây) tại một tập toạ độ {x,y}, ví dụ {3,8}, với toạ độ tăng dần về phía bắc và phía đông.
 
-The robot then receives a number of instructions, at which point the testing facility verifies the robot's new position, and in which direction it is pointing.
+Sau đó, robot nhận một loạt chỉ dẫn; tại thời điểm đó, cơ sở thử nghiệm sẽ xác minh vị trí mới của robot và hướng mà nó đang quay mặt tới.
 
-- The letter-string "RAALAL" means:
-  - Turn right
-  - Advance twice
-  - Turn left
-  - Advance once
-  - Turn left yet again
-- Say a robot starts at {7, 3} facing north.
-  Then running this stream of instructions should leave it at {9, 4} facing west.
+- Chuỗi chữ cái "RAALAL" có nghĩa là:
+  - Rẽ phải
+  - Tiến lên hai lần
+  - Rẽ trái
+  - Tiến lên một lần
+  - Rẽ trái thêm một lần nữa
+- Giả sử một robot xuất phát tại {7, 3} hướng về phía bắc.
+  Khi chạy chuỗi chỉ dẫn này, nó sẽ dừng ở {9, 4} hướng về phía tây.

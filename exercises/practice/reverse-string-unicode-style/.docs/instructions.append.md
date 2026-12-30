@@ -1,28 +1,30 @@
-# Instructions append
+<a id="instructions-append"></a>
+# Hướng dẫn bổ sung
 
 
-## How this Exercise is Implemented in Python
+<a id="how-this-exercise-is-implemented-in-python"></a>
+## Cách bài tập này được triển khai trong Python
 
-Reverse String Unicode Style asks you to reverse a Unicode input string or phrase.
-But there is a [difference between what human readers _interpret_ as characters, and what computers interpret as the elements of a string][how-unicode-actually-works].
-In this Unicode version of Reverse String, we ask that you reverse the **_user perceived_** characters.
-However, spaces and punctuation count, so don't forget them!
+Reverse String Unicode Style yêu cầu bạn đảo ngược một chuỗi đầu vào hoặc cụm từ Unicode.
+Nhưng có một [sự khác biệt giữa những gì người đọc _hiểu_ là ký tự và những gì máy tính hiểu là các phần tử của một chuỗi][how-unicode-actually-works].
+Trong phiên bản Unicode này của Reverse String, chúng tôi yêu cầu bạn đảo ngược các ký tự **_mà người dùng cảm nhận được_**.
+Tuy nhiên, khoảng trắng và dấu câu vẫn được tính, nên đừng quên chúng!
 
 
-This exercise uses features introduced in [`Python 3.15.2`][whats-new-in-3.15.2].
-In particular, changes to the [unicodedata module][unicodedata] and the Unicode database included with core Python.
-For additional information, see:
+Bài tập này sử dụng các tính năng được giới thiệu trong [`Python 3.15.2`][whats-new-in-3.15.2].
+Cụ thể là các thay đổi đối với [module unicodedata][unicodedata] và cơ sở dữ liệu Unicode đi kèm với Python cốt lõi.
+Để biết thêm thông tin, hãy xem:
 
 -  [Short Introduction to Unicode and UTF-8][short-intro-to-unicode-utf8]
 -  [Unicode Facts You Should Know][unicode-facts]
 -  [Unicode How-To from the Python Docs][how-to-unicode]
--  [Unicode 17 (_version used in Python 3.15.2_)][unicode-17]
+-  [Unicode 17 (_phiên bản dùng trong Python 3.15.2_)][unicode-17]
 -  [Unicode DB][unicode-db]
 
 
-While it is _possible_ to solve this in earlier versions of Python, it is very difficult to do so without a third party library.
+Mặc dù _có thể_ giải bài tập này ở các phiên bản Python cũ hơn, nhưng việc đó rất khó nếu không dùng thư viện bên thứ ba.
 
-Should you want to take on the challenge of manual parsing without using 3rd-party libraries or Python `3.15.2`, the following resources might be helpful:
+Nếu bạn muốn thử thách tự phân tích thủ công mà không dùng thư viện bên thứ ba hay Python `3.15.2`, các tài nguyên sau có thể hữu ích:
 
 - [Unicode Text Segmentation][unicode-text-segmentation]
 - [Let's Stop Ascribing Meaning to Code Points][no-meaning-codepoints]

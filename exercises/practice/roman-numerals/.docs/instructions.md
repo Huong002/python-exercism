@@ -1,12 +1,13 @@
-# Instructions
+<a id="instructions"></a>
+# Hướng dẫn
 
-Your task is to convert a number from Arabic numerals to Roman numerals.
+Nhiệm vụ của bạn là chuyển đổi một số từ chữ số Ả Rập sang chữ số La Mã.
 
-For this exercise, we are only concerned about traditional Roman numerals, in which the largest number is MMMCMXCIX (or 3,999).
+Trong bài tập này, chúng ta chỉ quan tâm đến chữ số La Mã truyền thống, trong đó số lớn nhất là MMMCMXCIX (tức 3.999).
 
 ~~~~exercism/note
-There are lots of different ways to convert between Arabic and Roman numerals.
-We recommend taking a naive approach first to familiarise yourself with the concept of Roman numerals and then search for more efficient methods.
+Có rất nhiều cách khác nhau để chuyển đổi giữa chữ số Ả Rập và chữ số La Mã.
+Chúng tôi khuyến nghị bạn thử cách tiếp cận đơn giản trước để làm quen với khái niệm chữ số La Mã rồi mới tìm những phương pháp hiệu quả hơn.
 
-Make sure to check out our Deep Dive video at the end to explore the different approaches you can take!
+Đừng quên xem video Deep Dive ở cuối để khám phá các hướng tiếp cận khác nhau mà bạn có thể áp dụng!
 ~~~~

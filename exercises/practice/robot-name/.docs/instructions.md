@@ -1,14 +1,15 @@
-# Instructions
+<a id="instructions"></a>
+# Hướng dẫn
 
-Manage robot factory settings.
+Quản lý cài đặt xuất xưởng của robot.
 
-When a robot comes off the factory floor, it has no name.
+Khi một robot mới xuất xưởng, nó chưa có tên.
 
-The first time you turn on a robot, a random name is generated in the format of two uppercase letters followed by three digits, such as RX837 or BC811.
+Lần đầu tiên bạn bật robot lên, một tên ngẫu nhiên sẽ được tạo theo định dạng gồm hai chữ cái in hoa theo sau là ba chữ số, chẳng hạn như RX837 hoặc BC811.
 
-Every once in a while we need to reset a robot to its factory settings, which means that its name gets wiped.
-The next time you ask, that robot will respond with a new random name.
+Thỉnh thoảng chúng ta cần đặt lại robot về cài đặt gốc, nghĩa là tên của nó sẽ bị xoá.
+Lần tiếp theo bạn hỏi, robot đó sẽ phản hồi bằng một tên ngẫu nhiên mới.
 
-The names must be random: they should not follow a predictable sequence.
-Using random names means a risk of collisions.
-Your solution must ensure that every existing robot has a unique name.
+Các tên phải ngẫu nhiên: chúng không được tuân theo một trình tự có thể dự đoán trước.
+Dùng tên ngẫu nhiên đồng nghĩa với việc có nguy cơ trùng lặp.
+Giải pháp của bạn phải đảm bảo rằng mỗi robot hiện có đều có một tên duy nhất.
