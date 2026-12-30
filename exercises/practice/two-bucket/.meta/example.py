@@ -1,7 +1,7 @@
 '''
-    This solution implements a breadth-first search of the graph
-    of possible valid states for the two buckets until it reaches a state
-    in which one of the two buckets contains the goal amount
+    Lời giải này cài đặt thuật toán tìm kiếm theo chiều rộng trên đồ thị
+    các trạng thái hợp lệ có thể có của hai thùng nước cho đến khi đạt trạng thái
+    mà một trong hai thùng chứa đúng lượng nước mục tiêu.
 '''
 
 

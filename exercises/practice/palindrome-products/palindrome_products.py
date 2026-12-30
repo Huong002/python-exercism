@@ -1,24 +1,24 @@
 def largest(min_factor, max_factor):
-    """Given a range of numbers, find the largest palindromes which
-       are products of two numbers within that range.
+    """Cho một khoảng số, tìm các số palindrome lớn nhất là tích của hai số
+       trong khoảng đó.
 
-    :param min_factor: int with a default value of 0
+    :param min_factor: int có giá trị mặc định là 0
     :param max_factor: int
-    :return: tuple of (palindrome, iterable).
-             Iterable should contain both factors of the palindrome in an arbitrary order.
+    :return: tuple gồm (palindrome, iterable).
+             Iterable cần chứa cả hai thừa số của palindrome theo thứ tự tuỳ ý.
     """
 
     pass
 
 
 def smallest(min_factor, max_factor):
-    """Given a range of numbers, find the smallest palindromes which
-    are products of two numbers within that range.
+    """Cho một khoảng số, tìm các số palindrome nhỏ nhất là tích của hai số
+    trong khoảng đó.
 
-    :param min_factor: int with a default value of 0
+    :param min_factor: int có giá trị mặc định là 0
     :param max_factor: int
-    :return: tuple of (palindrome, iterable).
-    Iterable should contain both factors of the palindrome in an arbitrary order.
+    :return: tuple gồm (palindrome, iterable).
+    Iterable cần chứa cả hai thừa số của palindrome theo thứ tự tuỳ ý.
     """
 
     pass

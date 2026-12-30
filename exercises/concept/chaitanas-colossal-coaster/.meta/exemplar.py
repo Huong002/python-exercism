@@ -1,17 +1,17 @@
-"""Functions to manage and organize queues at Chaitana's roller coaster."""
+"""Các hàm để quản lý và sắp xếp hàng đợi tại tàu lượn siêu tốc của Chaitana."""
 
 
 def add_me_to_the_queue(express_queue, normal_queue, ticket_type, person_name):
-    """Add a person to the 'express' or 'normal' queue depending on the ticket number.
+    """Thêm một người vào hàng đợi 'express' hoặc 'normal' tuỳ theo loại vé.
 
     Parameters:
-        express_queue (list): The names in the Fast-track queue.
-        normal_queue (list): The names in the normal queue.
-        ticket_type (int): Type of ticket. 1 = express, 0 = normal.
-        person_name (str): The name of person to add to a queue.
+        express_queue (list): Danh sách tên trong hàng đợi nhanh (Fast-track).
+        normal_queue (list): Danh sách tên trong hàng đợi thường.
+        ticket_type (int): Loại vé. 1 = express, 0 = normal.
+        person_name (str): Tên của người cần thêm vào hàng đợi.
 
     Returns:
-        list: The (updated) queue the name was added to.
+        list: Hàng đợi (đã cập nhật) mà tên đã được thêm vào.
     """
 
     result = express_queue if ticket_type == 1 else normal_queue
@@ -20,29 +20,29 @@ def add_me_to_the_queue(express_queue, normal_queue, ticket_type, person_name):
 
 
 def find_my_friend(queue, friend_name):
-    """Search the queue for a name and return their queue position (index).
+    """Tìm kiếm một tên trong hàng đợi và trả về vị trí (chỉ số) của người đó.
 
     Parameters:
-        queue (list): The names in the queue.
-        friend_name (str): The name of friend to find.
+        queue (list): Danh sách tên trong hàng đợi.
+        friend_name (str): Tên người bạn cần tìm.
 
     Returns:
-        int: The index at which the friends name was found.
+        int: Chỉ số nơi tìm thấy tên người bạn.
     """
 
     return queue.index(friend_name)
 
 
 def add_me_with_my_friends(queue, index, person_name):
-    """Insert the late arrival's name at a specific index of the queue.
+    """Chèn tên người đến muộn vào một chỉ số cụ thể trong hàng đợi.
 
     Parameters:
-        queue (list): The names in the queue.
-        index (int): The index at which to add the new name.
-        person_name (str): The name to add.
+        queue (list): Danh sách tên trong hàng đợi.
+        index (int): Chỉ số nơi cần thêm tên mới.
+        person_name (str): Tên cần thêm.
 
     Returns:
-        list: The queue updated with new name.
+        list: Hàng đợi đã cập nhật với tên mới.
     """
 
     queue.insert(index, person_name)
@@ -50,14 +50,14 @@ def add_me_with_my_friends(queue, index, person_name):
 
 
 def remove_the_mean_person(queue, person_name):
-    """Remove the mean person from the queue by the provided name.
+    """Xoá người xấu tính khỏi hàng đợi theo tên đã cung cấp.
 
     Parameters:
-        queue (list): The names in the queue.
-        person_name (str): The name of mean person.
+        queue (list): Danh sách tên trong hàng đợi.
+        person_name (str): Tên của người xấu tính.
 
     Returns:
-        list: The queue updated with the mean persons name removed.
+        list: Hàng đợi đã cập nhật sau khi xoá tên người xấu tính.
     """
 
     queue.remove(person_name)
@@ -65,40 +65,40 @@ def remove_the_mean_person(queue, person_name):
 
 
 def how_many_namefellows(queue, person_name):
-    """Count how many times the provided name appears in the queue.
+    """Đếm số lần tên đã cung cấp xuất hiện trong hàng đợi.
 
     Parameters:
-        queue (list): The names in the queue.
-        person_name (str): The name you wish to count or track.
+        queue (list): Danh sách tên trong hàng đợi.
+        person_name (str): Tên bạn muốn đếm hoặc theo dõi.
 
     Returns:
-        int: The number of times the name appears in the queue.
+        int: Số lần tên đó xuất hiện trong hàng đợi.
     """
 
     return queue.count(person_name)
 
 
 def remove_the_last_person(queue):
-    """Remove the person in the last index from the queue and return their name.
+    """Xoá người ở chỉ số cuối cùng khỏi hàng đợi và trả về tên của họ.
 
     Parameters:
-        queue (list): The names in the queue.
+        queue (list): Danh sách tên trong hàng đợi.
 
     Returns:
-        str: The name that has been removed from the end of the queue.
+        str: Tên đã bị xoá khỏi cuối hàng đợi.
     """
 
     return queue.pop()
 
 
 def sorted_names(queue):
-    """Sort the names in the queue in alphabetical order and return the result.
+    """Sắp xếp các tên trong hàng đợi theo thứ tự bảng chữ cái và trả về kết quả.
 
     Parameters:
-        queue (list): The names in the queue.
+        queue (list): Danh sách tên trong hàng đợi.
 
     Returns:
-        list: A copy of the queue in alphabetical order.
+        list: Một bản sao của hàng đợi đã được sắp xếp theo thứ tự bảng chữ cái.
     """
 
     new_queue = queue[:]

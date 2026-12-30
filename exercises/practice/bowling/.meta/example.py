@@ -8,7 +8,7 @@ class Frame:
 
     @property
     def total_pins(self):
-        """Total pins knocked down in a frame."""
+        """Tổng số pin bị đánh ngã trong một frame."""
         return sum(self.throws)
 
     def is_strike(self):
@@ -21,7 +21,7 @@ class Frame:
         return self.total_pins < 10 and len(self.throws) == 2
 
     def is_closed(self):
-        """Return whether a frame is over."""
+        """Trả về việc một frame đã kết thúc hay chưa."""
         return self.total_pins == 10 or len(self.throws) == 2
 
     def throw(self, pins):
@@ -49,7 +49,7 @@ class BowlingGame:
         return self.frames[self.current_frame_idx]
 
     def next_throws(self, frame_idx):
-        """Return a frame's next throws in the form of a list."""
+        """Trả về các lượt ném tiếp theo của một frame dưới dạng một list."""
         throws = []
         for idx in range(frame_idx + 1, MAX_FRAME):
             throws.extend(self.frames[idx].throws)

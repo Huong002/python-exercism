@@ -1,15 +1,15 @@
-"""Functions for implementing the rules of the classic arcade game Pac-Man."""
+"""Các hàm để cài đặt luật chơi của trò chơi arcade kinh điển Pac-Man."""
 
 
 def eat_ghost(power_pellet_active, touching_ghost):
-    """Verify that Pac-Man can eat a ghost if he is empowered by a power pellet.
+    """Xác minh rằng Pac-Man có thể ăn ma nếu đang được tăng sức mạnh nhờ viên sức mạnh.
 
     Parameters:
-        power_pellet_active (bool): Does the player have an active power pellet?
-        touching_ghost (bool): Is the player touching a ghost?
+        power_pellet_active (bool): Người chơi có đang sở hữu viên sức mạnh còn hiệu lực không?
+        touching_ghost (bool): Người chơi có đang chạm vào ma không?
 
     Returns:
-        bool: Can a ghost be eaten?
+        bool: Có thể ăn ma hay không?
 
     """
 
@@ -17,14 +17,14 @@ def eat_ghost(power_pellet_active, touching_ghost):
 
 
 def score(touching_power_pellet, touching_dot):
-    """Verify that Pac-Man has scored when a power pellet or dot has been eaten.
+    """Xác minh rằng Pac-Man đã ghi điểm khi ăn một viên sức mạnh hoặc một chấm.
 
     Parameters:
-        touching_power_pellet (bool): Is the player touching a power pellet?
-        touching_dot (bool): Is the player touching a dot?
+        touching_power_pellet (bool): Người chơi có đang chạm vào viên sức mạnh không?
+        touching_dot (bool): Người chơi có đang chạm vào chấm không?
 
     Returns:
-        bool: Has the player scored or not?
+        bool: Người chơi đã ghi điểm hay chưa?
 
     """
 
@@ -32,29 +32,29 @@ def score(touching_power_pellet, touching_dot):
 
 
 def lose(power_pellet_active, touching_ghost):
-    """Trigger the game loop to end (GAME OVER) when Pac-Man touches a ghost without his power pellet.
+    """Kích hoạt kết thúc vòng lặp trò chơi (GAME OVER) khi Pac-Man chạm vào ma mà không có viên sức mạnh.
 
     Parameters:
-        power_pellet_active (bool): Does the player have an active power pellet?
-        touching_ghost (bool): Is the player touching a ghost?
+        power_pellet_active (bool): Người chơi có đang sở hữu viên sức mạnh còn hiệu lực không?
+        touching_ghost (bool): Người chơi có đang chạm vào ma không?
 
     Returns:
-        bool: Has the player lost the game?
+        bool: Người chơi đã thua trò chơi chưa?
     """
 
     pass
 
 
 def win(has_eaten_all_dots, power_pellet_active, touching_ghost):
-    """Trigger the victory event when all dots have been eaten.
+    """Kích hoạt sự kiện chiến thắng khi tất cả các chấm đã được ăn hết.
 
     Parameters:
-        has_eaten_all_dots (bool): Has the player "eaten" all the dots?
-        power_pellet_active (bool): Does the player have an active power pellet?
-        touching_ghost (bool): Is the player touching a ghost?
+        has_eaten_all_dots (bool): Người chơi đã "ăn" hết tất cả các chấm chưa?
+        power_pellet_active (bool): Người chơi có đang sở hữu viên sức mạnh còn hiệu lực không?
+        touching_ghost (bool): Người chơi có đang chạm vào ma không?
 
     Returns:
-        bool: Has the player won the game?
+        bool: Người chơi đã thắng trò chơi chưa?
     """
 
     pass

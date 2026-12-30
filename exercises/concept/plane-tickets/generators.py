@@ -1,19 +1,19 @@
-"""Functions to automate Conda airlines ticketing system."""
+"""Các hàm tự động hoá hệ thống bán vé của hãng hàng không Conda."""
 
 
 def generate_seat_letters(number):
-    """Generate a series of letters for airline seats.
+    """Tạo một chuỗi chữ cái cho ghế ngồi trên máy bay.
 
     Parameters:
-        number (int): Total number of seat letters to be generated.
+        number (int): Tổng số chữ cái ghế cần tạo.
 
     Returns:
-        generator: A generator that yields seat letters.
+        generator: Một generator trả về từng chữ cái ghế ngồi.
 
     Note:
-        Seat letters are generated from A to D.
-        After D the sequence starts again with A.
-        For example: A, B, C, D, A, B
+        Chữ cái ghế được tạo từ A đến D.
+        Sau D, dãy lặp lại bắt đầu từ A.
+        Ví dụ: A, B, C, D, A, B
 
     """
 
@@ -21,20 +21,20 @@ def generate_seat_letters(number):
 
 
 def generate_seats(number):
-    """Generate a series of identifiers for airline seats.
+    """Tạo một chuỗi mã định danh cho ghế ngồi trên máy bay.
 
     Parameters:
-        number (int): The total number of seats to be generated.
+        number (int): Tổng số ghế cần tạo.
 
     Returns:
-        generator: A generator that yields seat numbers.
+        generator: Một generator trả về từng số ghế.
 
     Note:
-        A seat number consists of the row number and the seat letter.
-        There is no row 13, and each row has 4 seats.
+        Mỗi số ghế gồm số hàng và chữ cái ghế.
+        Không có hàng 13, và mỗi hàng có 4 ghế.
 
-        Seats should be sorted from low to high.
-        For example: 3C, 3D, 4A, 4B
+        Các ghế nên được sắp xếp từ thấp đến cao.
+        Ví dụ: 3C, 3D, 4A, 4B
 
     """
 
@@ -42,14 +42,14 @@ def generate_seats(number):
 
 
 def assign_seats(passengers):
-    """Assign seats to passengers.
+    """Phân ghế cho hành khách.
 
     Parameters:
-        passengers (list[str]): A list of strings containing names of passengers.
+        passengers (list[str]): Một list các chuỗi chứa tên hành khách.
 
     Returns:
-        dict: With passenger names as keys and seat numbers as values.
-        Example output: {"Adele": "1A", "Björk": "1B"}
+        dict: Với tên hành khách làm khoá và số ghế làm giá trị.
+        Ví dụ đầu ra: {"Adele": "1A", "Björk": "1B"}
 
     """
 
@@ -57,14 +57,14 @@ def assign_seats(passengers):
 
 
 def generate_codes(seat_numbers, flight_id):
-    """Generate codes for a ticket.
+    """Tạo mã cho vé máy bay.
 
     Parameters:
-        seat_numbers (list[str]): A list of seat numbers.
-        flight_id (str): A string containing the flight identifier.
+        seat_numbers (list[str]): Một list các số ghế.
+        flight_id (str): Một chuỗi chứa mã chuyến bay.
 
     Returns:
-        generator: A generator that yields 12 character long ticket codes.
+        generator: Một generator trả về các mã vé dài 12 ký tự.
 
     """
 

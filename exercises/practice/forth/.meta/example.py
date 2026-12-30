@@ -1,6 +1,6 @@
 class StackUnderflowError(Exception):
-    """Exception raised when Stack is not full.
-       message: explanation of the error.
+    """Ngoại lệ được raise khi stack không đủ phần tử.
+       message: lời giải thích về lỗi.
     """
     def __init__(self, message):
         self.message = message

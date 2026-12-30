@@ -1,55 +1,55 @@
-"""Functions to help Azara and Rui locate pirate treasure."""
+"""Các hàm giúp Azara và Rui tìm kho báu cướp biển."""
 
 
 def get_coordinate(record):
-    """Return coordinate value from a tuple containing the treasure name, and treasure coordinate.
+    """Trả về giá trị toạ độ từ một tuple chứa tên kho báu và toạ độ kho báu.
 
     Parameters:
-        record (tuple): A (treasure, coordinate) pair.
+        record (tuple): Một cặp (treasure, coordinate).
 
     Returns:
-        str: The extracted map coordinate.
+        str: Toạ độ bản đồ được trích xuất.
     """
 
     return record[1]
 
 
 def convert_coordinate(coordinate):
-    """Split the given coordinate into tuple containing its individual components.
+    """Tách toạ độ đã cho thành tuple chứa từng thành phần riêng lẻ.
 
     Parameters:
-        coordinate (str): A string map coordinate.
+        coordinate (str): Một chuỗi toạ độ bản đồ.
 
     Returns:
-        tuple: The string coordinate split into its individual components.
+        tuple: Chuỗi toạ độ được tách thành từng thành phần riêng lẻ.
     """
 
     return tuple(coordinate)
 
 
 def compare_records(azara_record, rui_record):
-    """Compare two record types and determine if their coordinates match.
+    """So sánh hai loại bản ghi và xác định xem toạ độ của chúng có khớp nhau không.
 
     Parameters:
-        azara_record (tuple): A (treasure, coordinate) pair.
-        rui_record (tuple): A (location, tuple(coordinate_1, coordinate_2), quadrant) trio.
+        azara_record (tuple): Một cặp (treasure, coordinate).
+        rui_record (tuple): Một bộ ba (location, tuple(coordinate_1, coordinate_2), quadrant).
 
     Returns:
-        bool: Do the coordinates match?
+        bool: Các toạ độ có khớp nhau không?
     """
 
     return convert_coordinate(azara_record[1]) in rui_record
 
 
 def create_record(azara_record, rui_record):
-    """Combine the two record types (if possible) and create a combined record group.
+    """Kết hợp hai loại bản ghi (nếu có thể) và tạo một nhóm bản ghi kết hợp.
 
     Parameters:
-        azara_record (tuple): A (treasure, coordinate) pair.
-        rui_record (tuple): A (location, coordinate, quadrant) trio.
+        azara_record (tuple): Một cặp (treasure, coordinate).
+        rui_record (tuple): Một bộ ba (location, coordinate, quadrant).
 
     Returns:
-        tuple or str: The combined record (if compatible), or the string "not a match" (if incompatible).
+        tuple or str: Bản ghi kết hợp (nếu tương thích), hoặc chuỗi "not a match" (nếu không tương thích).
     """
 
     result = "not a match"
@@ -61,17 +61,17 @@ def create_record(azara_record, rui_record):
 
 
 def clean_up(combined_record_group):
-    """Clean up a combined record group into a multi-line string of single records.
+    """Làm sạch một nhóm bản ghi kết hợp thành chuỗi nhiều dòng gồm các bản ghi đơn.
 
     Parameters:
-        combined_record_group (tuple): Everything from both participants.
+        combined_record_group (tuple): Mọi thứ từ cả hai người tham gia.
 
     Returns:
-        str: Everything "cleaned", excess coordinates and information are removed.
+        str: Mọi thứ đã được "làm sạch", các toạ độ và thông tin thừa đã được loại bỏ.
 
     Note:
-        The return statement is a multi-lined string with items separated by newlines.
-        (see HINTS.md for an example).
+        Giá trị trả về là một chuỗi nhiều dòng với các mục phân cách bằng ký tự xuống dòng.
+        (xem HINTS.md để biết ví dụ).
 
     """
 

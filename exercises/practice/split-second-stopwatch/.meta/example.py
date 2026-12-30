@@ -1,4 +1,4 @@
-"""An object-oriented stopwatch with an injectable seconds clock."""
+"""Đồng hồ bấm giờ hướng đối tượng với đồng hồ tính theo giây có thể truyền vào."""
 from time import perf_counter
 
 

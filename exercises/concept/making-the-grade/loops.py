@@ -1,57 +1,57 @@
-"""Functions for organizing and calculating student exam scores."""
+"""Các hàm tổ chức và tính toán điểm thi của học sinh."""
 
 
 def round_scores(student_scores):
-    """Round all provided student scores.
+    """Làm tròn tất cả điểm học sinh được cung cấp.
 
     Parameters:
-        student_scores (list[float]): Student exam scores.
+        student_scores (list[float]): Điểm thi của học sinh.
 
     Returns:
-        list[int]: Student scores *rounded* to the nearest integer value.
+        list[int]: Điểm học sinh đã được *làm tròn* đến giá trị số nguyên gần nhất.
     """
 
     pass
 
 
 def count_failed_students(student_scores):
-    """Count the number of failing students out of the group provided.
+    """Đếm số học sinh trượt trong nhóm được cung cấp.
 
     Parameters:
-        student_scores (list[int]): Student scores as ints.
+        student_scores (list[int]): Điểm học sinh dưới dạng int.
 
     Returns:
-        int: The count of student scores at or below 40.
+        int: Số lượng điểm học sinh từ 40 trở xuống.
     """
 
     pass
 
 
 def above_threshold(student_scores, threshold):
-    """Determine how many of the provided student scores were 'the best' based on the provided threshold.
+    """Xác định có bao nhiêu điểm học sinh được cung cấp thuộc nhóm 'tốt nhất' dựa trên ngưỡng đã cho.
 
     Parameters:
-        student_scores (list[int]): Integer scores.
-        threshold (int): The threshold to cross to be the "best" score.
+        student_scores (list[int]): Điểm số nguyên.
+        threshold (int): Ngưỡng cần vượt qua để được xem là điểm "tốt nhất".
 
     Returns:
-        list[int]: Integer scores that are at or above the "best" threshold.
+        list[int]: Các điểm số nguyên bằng hoặc cao hơn ngưỡng "tốt nhất".
     """
 
     pass
 
 
 def letter_grades(highest):
-    """Create a list of grade thresholds based on the provided highest grade.
+    """Tạo một list các ngưỡng điểm dựa trên điểm cao nhất được cung cấp.
 
     Parameters:
-        highest (int): The value of the highest exam score.
+        highest (int): Giá trị của điểm thi cao nhất.
 
     Returns:
-        list[int]: Lower threshold scores for each D-A letter grade interval.
+        list[int]: Điểm ngưỡng dưới cho mỗi khoảng điểm chữ từ D đến A.
 
-        For example, where the highest score is 100, and failing is <= 40,
-        The result would be [41, 56, 71, 86]:
+        Ví dụ, khi điểm cao nhất là 100 và điểm trượt là <= 40,
+        kết quả sẽ là [41, 56, 71, 86]:
             41 <= "D" <= 55
             56 <= "C" <= 70
             71 <= "B" <= 85
@@ -62,27 +62,27 @@ def letter_grades(highest):
 
 
 def student_ranking(student_scores, student_names):
-    """Organize the student's rank, name, and grade information in descending order.
+    """Sắp xếp thông tin thứ hạng, tên và điểm của học sinh theo thứ tự giảm dần.
 
     Parameters:
-        student_scores (list): Scores in descending order.
-        student_names (list[str]): Student names by exam score in descending order.
+        student_scores (list): Điểm số theo thứ tự giảm dần.
+        student_names (list[str]): Tên học sinh theo điểm thi giảm dần.
 
     Returns:
-        list[str]: Strings in format ["<rank>. <student name>: <score>"].
+        list[str]: Các chuỗi theo định dạng ["<rank>. <student name>: <score>"].
     """
 
     pass
 
 
 def perfect_score(student_info):
-    """Create a list that contains the name and grade of the first student to make a perfect score on the exam.
+    """Tạo một list chứa tên và điểm của học sinh đầu tiên đạt điểm tuyệt đối trong kỳ thi.
 
     Parameters:
-        student_info (list[list[str, int]]): List of [<student name>, <score>] lists.
+        student_info (list[list[str, int]]): List gồm các list [<student name>, <score>].
 
     Returns:
-        list: First `[<student name>, 100]` found OR `[]` if no student score of 100 is found.
+        list: Phần tử `[<student name>, 100]` đầu tiên tìm thấy HOẶC `[]` nếu không có học sinh nào đạt 100 điểm.
     """
 
     pass

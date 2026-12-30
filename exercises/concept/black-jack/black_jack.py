@@ -1,104 +1,104 @@
-"""Functions to help play and score a game of blackjack.
+"""Các hàm hỗ trợ chơi và tính điểm trò chơi Blackjack.
 
-How to play blackjack:    https://bicyclecards.com/how-to-play/blackjack/
-"Standard" playing cards: https://en.wikipedia.org/wiki/Standard_52-card_deck
+Cách chơi Blackjack:    https://bicyclecards.com/how-to-play/blackjack/
+Bộ bài "tiêu chuẩn":    https://en.wikipedia.org/wiki/Standard_52-card_deck
 """
 
 
 def value_of_card(card):
-    """Determine the scoring value of a card.
+    """Xác định giá trị điểm của một lá bài.
 
     Parameters:
-        card (str): The given card.
+        card (str): Lá bài đã cho.
 
     Returns:
-        int: The value of a given card.  See below for values.
+        int: Giá trị của lá bài đã cho. Xem các giá trị bên dưới.
 
-        1.  'J', 'Q', or 'K' (otherwise known as "face cards") = 10
-        2.  'A' (ace card) = 1
-        3.  '2' - '10' = numerical value.
+        1.  'J', 'Q', hoặc 'K' (còn gọi là "lá bài hình") = 10
+        2.  'A' (lá át) = 1
+        3.  '2' - '10' = giá trị số tương ứng.
     """
 
     pass
 
 
 def higher_card(card_one, card_two):
-    """Determine which card has a higher value in the hand.
+    """Xác định lá bài nào có giá trị cao hơn trên tay.
 
     Parameters:
-        card_one (str): First card dealt in the hand.  See below for values.
-        card_two (str): Second card dealt in the hand. See below for values.
+        card_one (str): Lá bài đầu tiên được chia trên tay. Xem các giá trị bên dưới.
+        card_two (str): Lá bài thứ hai được chia trên tay. Xem các giá trị bên dưới.
 
-        1.  'J', 'Q', or 'K' (otherwise known as "face cards") = 10
-        2.  'A' (ace card) = 1
-        3.  '2' - '10' = numerical value.
+        1.  'J', 'Q', hoặc 'K' (còn gọi là "lá bài hình") = 10
+        2.  'A' (lá át) = 1
+        3.  '2' - '10' = giá trị số tương ứng.
 
     Returns:
-        str or tuple: The resulting tuple contains both cards if they are of equal value.
+        str or tuple: Tuple kết quả chứa cả hai lá bài nếu chúng có giá trị bằng nhau.
     """
 
     pass
 
 
 def value_of_ace(card_one, card_two):
-    """Calculate the most advantageous value for an upcoming ace card.
+    """Tính giá trị có lợi nhất cho lá át sắp tới.
 
     Parameters:
-        card_one (str): First card dealt in the hand.  See below for values.
-        card_two (str): Second card dealt in the hand. See below for values.
+        card_one (str): Lá bài đầu tiên được chia trên tay. Xem các giá trị bên dưới.
+        card_two (str): Lá bài thứ hai được chia trên tay. Xem các giá trị bên dưới.
 
-        1.  'J', 'Q', or 'K' (otherwise known as "face cards") = 10
-        2.  'A' (ace card) = 11 (if already in hand)
-        3.  '2' - '10' = numerical value.
+        1.  'J', 'Q', hoặc 'K' (còn gọi là "lá bài hình") = 10
+        2.  'A' (lá át) = 11 (nếu đã có sẵn trên tay)
+        3.  '2' - '10' = giá trị số tương ứng.
 
     Returns:
-        int: Either 1 or 11, which is the value of the upcoming ace card.
+        int: Hoặc 1 hoặc 11, là giá trị của lá át sắp tới.
     """
 
     pass
 
 
 def is_blackjack(card_one, card_two):
-    """Determine if the hand is a 'natural' or 'blackjack'.
+    """Xác định xem bài trên tay có phải là 'natural' hay 'blackjack' không.
 
     Parameters:
-        card_one (str): First card dealt in the hand.  See below for values.
-        card_two (str): Second card dealt in the hand. See below for values.
+        card_one (str): Lá bài đầu tiên được chia trên tay. Xem các giá trị bên dưới.
+        card_two (str): Lá bài thứ hai được chia trên tay. Xem các giá trị bên dưới.
 
-        1.  'J', 'Q', or 'K' (otherwise known as "face cards") = 10
-        2.  'A' (ace card) = 11 (if already in hand)
-        3.  '2' - '10' = numerical value.
+        1.  'J', 'Q', hoặc 'K' (còn gọi là "lá bài hình") = 10
+        2.  'A' (lá át) = 11 (nếu đã có sẵn trên tay)
+        3.  '2' - '10' = giá trị số tương ứng.
 
     Returns:
-        bool: Is the hand is a blackjack (two cards worth 21).
+        bool: Bài trên tay có phải là blackjack (hai lá có tổng 21) hay không.
     """
 
     pass
 
 
 def can_split_pairs(card_one, card_two):
-    """Determine if a player can split their hand into two hands.
+    """Xác định xem người chơi có thể tách bài trên tay thành hai tụ hay không.
 
     Parameters:
-        card_one (str): First card in the hand.
-        card_two (str): Second card in the hand.
+        card_one (str): Lá bài thứ nhất trên tay.
+        card_two (str): Lá bài thứ hai trên tay.
 
    Returns:
-        bool: Can the hand be split into two pairs? (i.e. cards are of the same value).
+        bool: Có thể tách bài thành hai tụ không? (tức là hai lá có cùng giá trị).
     """
 
     pass
 
 
 def can_double_down(card_one, card_two):
-    """Determine if a blackjack player can place a double down bet.
+    """Xác định xem người chơi Blackjack có thể cược gấp đôi (double down) hay không.
 
     Parameters:
-        card_one (str): First card in the hand.
-        card_two (str): Second card in the hand.
+        card_one (str): Lá bài thứ nhất trên tay.
+        card_two (str): Lá bài thứ hai trên tay.
 
     Returns:
-        bool: Can the hand can be doubled down? (i.e. totals 9, 10 or 11 points).
+        bool: Có thể cược gấp đôi bài trên tay không? (tức là tổng điểm bằng 9, 10 hoặc 11).
     """
 
     pass

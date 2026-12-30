@@ -66,9 +66,9 @@ class LinkedList:
 
 
 class EmptyListException(Exception):
-    """Exception raised when the linked list is empty.
+    """Ngoại lệ được raise khi danh sách liên kết rỗng.
 
-    message: explanation of the error.
+    message: lời giải thích về lỗi.
 
     """
 

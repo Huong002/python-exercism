@@ -1,55 +1,55 @@
-"""Functions to help edit essay homework using string manipulation."""
+"""Các hàm hỗ trợ chỉnh sửa bài tập viết luận bằng cách thao tác chuỗi."""
 
 
 def capitalize_title(title):
-    """Convert the first letter of each word in the title to uppercase if needed.
+    """Chuyển chữ cái đầu tiên của mỗi từ trong tiêu đề sang chữ hoa nếu cần.
 
     Parameters:
-        title (str): Essay title that needs title casing.
+        title (str): Tiêu đề bài luận cần viết hoa chữ cái đầu mỗi từ.
 
     Returns:
-        str: The title string in title case (first letters capitalized).
+        str: Chuỗi tiêu đề ở dạng title case (các chữ cái đầu được viết hoa).
     """
 
     pass
 
 
 def check_sentence_ending(sentence):
-    """Check the ending of the sentence to verify that a period is present.
+    """Kiểm tra phần kết thúc của câu để xác minh có dấu chấm hay không.
 
     Parameters:
-        sentence (str): A sentence to check.
+        sentence (str): Câu cần kiểm tra.
 
     Returns:
-        bool: Is the sentence punctuated correctly?
+        bool: Câu có được đặt dấu câu đúng hay không?
     """
 
     pass
 
 
 def clean_up_spacing(sentence):
-    """Trim any leading or trailing whitespace from the sentence.
+    """Xoá mọi khoảng trắng ở đầu và cuối câu.
 
     Parameters:
-        sentence (str): A sentence to clean of leading and trailing space characters.
+        sentence (str): Câu cần xoá các ký tự khoảng trắng ở đầu và cuối.
 
     Returns:
-        str: A sentence that has been cleaned of leading and trailing space characters.
+        str: Câu đã được xoá các ký tự khoảng trắng ở đầu và cuối.
     """
 
     pass
 
 
 def replace_word_choice(sentence, old_word, new_word):
-    """Replace a word in the provided sentence with a new one.
+    """Thay thế một từ trong câu đã cho bằng một từ mới.
 
     Parameters:
-        sentence (str): A sentence to replace words in.
-        old_word (str): The word to replace.
-        new_word (str): The replacement word.
+        sentence (str): Câu cần thay thế từ.
+        old_word (str): Từ cần thay thế.
+        new_word (str): Từ thay thế mới.
 
     Returns:
-        str: Input sentence with new words in place of old words.
+        str: Câu đầu vào với các từ mới thay cho các từ cũ.
     """
 
     pass

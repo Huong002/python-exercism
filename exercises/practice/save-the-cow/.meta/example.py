@@ -5,7 +5,7 @@ GameStatus =  Enum('GameStatus', [('WIN', 'win'), ('LOSE', 'lose'), ('ONGOING', 
 
 
 class GameOverError(RuntimeError):
-    """Exception raised when you try to guess but the game is over."""
+    """Ngoại lệ được raise khi bạn thử đoán nhưng trò chơi đã kết thúc."""
 
 
 class SaveTheCow:

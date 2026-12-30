@@ -2,7 +2,7 @@ from enum import Enum
 
 
 class LogLevel(Enum):
-    """Represent different log levels by their verbose codes."""
+    """Biểu diễn các mức độ log khác nhau bằng mã đầy đủ."""
 
     TRACE = 'TRC'
     DEBUG = 'DBG'
@@ -15,7 +15,7 @@ class LogLevel(Enum):
 
 
 class LogLevelInt(Enum):
-    """Represent different log levels by their short codes."""
+    """Biểu diễn các mức độ log khác nhau bằng mã ngắn."""
 
     TRACE = 0
     DEBUG = 1
@@ -28,10 +28,10 @@ class LogLevelInt(Enum):
 
 
 def parse_log_level(message):
-    """Return level enum for log message.
+    """Trả về enum mức độ cho thông điệp log.
 
-    :param message: log message (string)
-    :return: enum - 'LogLevel.<level>'.  Return 'LogLevel.Unknown' if an unknown severity is passed.
+    :param message: thông điệp log (chuỗi)
+    :return: enum - 'LogLevel.<level>'. Trả về 'LogLevel.Unknown' nếu mức độ không xác định được truyền vào.
     """
 
     str_split = message.split(':')
@@ -42,18 +42,18 @@ def parse_log_level(message):
 
 
 def convert_to_short_log(log_level, message):
-    """Convert a log message to its shorter format.
+    """Chuyển đổi thông điệp log sang định dạng ngắn hơn.
 
-    :param log_level: enum - 'LogLevel.<level>'  e.g.  'LogLevel.Error'
-    :param message: str - log message
-    :return: enum -  'LogLevelInt.<value>` e.g. 'LogLevelInt.5'
+    :param log_level: enum - 'LogLevel.<level>' ví dụ: 'LogLevel.Error'
+    :param message: str - thông điệp log
+    :return: enum - 'LogLevelInt.<value>' ví dụ: 'LogLevelInt.5'
     """
 
     return f'{LogLevelInt[log_level.name].value}:{message}'
 
 
 def get_warn_alias():
-    """Returns the enum for LogLevel.Warning.
+    """Trả về enum cho LogLevel.Warning.
 
     :return: enum - 'LogLevel'.<alias>'
     """
@@ -62,9 +62,9 @@ def get_warn_alias():
 
 
 def get_members():
-    """Return all members of the enum.
+    """Trả về tất cả các thành viên của enum.
 
-    :return: list of tuples -  [(name1, value1), (name2, value2)]
+    :return: list các tuple - [(name1, value1), (name2, value2)]
     """
 
     out_list = []

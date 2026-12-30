@@ -1,10 +1,10 @@
 import math
 
 def divisor_generator(number):
-    """Returns an unordered list of divisors for n (1 < number).
+    """Trả về một list không có thứ tự chứa các ước số của n (1 < number).
 
-    :param number: int a positive integer
-    :return: list of int divisors
+    :param number: int một số nguyên dương
+    :return: list các ước số kiểu int
     """
 
     for index in range(2, int(math.sqrt(number)) + 1):
@@ -15,10 +15,10 @@ def divisor_generator(number):
 
 
 def classify(number):
-    """ A perfect number equals the sum of its positive divisors.
+    """Một số hoàn hảo bằng tổng các ước số dương của nó.
 
-    :param number: int a positive integer
-    :return: str the classification of the input integer
+    :param number: int một số nguyên dương
+    :return: str phân loại của số nguyên đầu vào
     """
 
     if number <= 0:

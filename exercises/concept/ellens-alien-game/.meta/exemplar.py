@@ -1,40 +1,40 @@
-"""Exemplar solution to Ellen's Alien Game exercise."""
+"""Lời giải mẫu cho bài tập Ellen's Alien Game."""
 
 
 class Alien:
-    """Create an Alien object with location x_coordinate and y_coordinate.
+    """Tạo một đối tượng Alien với vị trí x_coordinate và y_coordinate.
 
     Attributes:
-        (class) total_aliens_created (int): Total number of Alien instances.
-        x_coordinate (int): Position on the x-axis.
-        y_coordinate (int): Position on the y-axis.
-        health (int): Number of health points.
+        (class) total_aliens_created (int): Tổng số thực thể Alien đã tạo.
+        x_coordinate (int): Vị trí trên trục x.
+        y_coordinate (int): Vị trí trên trục y.
+        health (int): Số điểm máu.
 
     Methods:
-        hit(): Decrement Alien health by one point.
-        is_alive(): Return a boolean for if Alien is alive (if health is > 0).
-        teleport(new_x_coordinate, new_y_coordinate): Move Alien object to new coordinates.
-        collision_detection(other): Implementation TBD.
+        hit(): Giảm máu của Alien đi một điểm.
+        is_alive(): Trả về giá trị bool cho biết Alien còn sống không (nếu health > 0).
+        teleport(new_x_coordinate, new_y_coordinate): Di chuyển đối tượng Alien đến toạ độ mới.
+        collision_detection(other): Phần triển khai chưa xác định.
 
     """
 
     total_aliens_created = 0
 
     def __init__(self, x_coordinate, y_coordinate):
-        """Initialize a new Alien object and increment total_aliens_created by 1.
+        """Khởi tạo một đối tượng Alien mới và tăng total_aliens_created thêm 1.
 
         Parameters:
-            x_coordinate (int):  Position on the x-axis.
-            y_coordinate (int): Position on the y-axis.
-            health (int):  Number of health points.
+            x_coordinate (int): Vị trí trên trục x.
+            y_coordinate (int): Vị trí trên trục y.
+            health (int): Số điểm máu.
 
         Attributes:
-            x_coordinate (int): Position on the x-axis.
-            y_coordinate (int): Position on the y-axis.
-            health (int): Number of health points. Defaults to 3.
+            x_coordinate (int): Vị trí trên trục x.
+            y_coordinate (int): Vị trí trên trục y.
+            health (int): Số điểm máu. Mặc định là 3.
 
         Returns:
-            Alien (Alien Object): New Alien.
+            Alien (Alien Object): Alien mới.
         """
 
         Alien.total_aliens_created += 1
@@ -44,7 +44,7 @@ class Alien:
         self.health = 3
 
     def hit(self):
-        """Decrement Alien health by 1.
+        """Giảm máu của Alien đi 1.
 
         Returns:
             None
@@ -56,20 +56,20 @@ class Alien:
         self.health -= 1
 
     def is_alive(self):
-        """Return if the Alien is alive.
+        """Trả về trạng thái Alien còn sống hay không.
 
         Returns:
-            bool: Is the Alien Alive?
+            bool: Alien còn sống không?
         """
 
         return self.health > 0
 
     def teleport(self, new_x_coordinate, new_y_coordinate):
-        """Change Alien location.
+        """Thay đổi vị trí của Alien.
 
         Parameters:
-            new_x_coordinate (int): New location on x-axis.
-            new_y_coordinate (int): New location on y-axis.
+            new_x_coordinate (int): Vị trí mới trên trục x.
+            new_y_coordinate (int): Vị trí mới trên trục y.
 
         Returns:
             None
@@ -79,10 +79,10 @@ class Alien:
         self.y_coordinate = new_y_coordinate
 
     def collision_detection(self, other):
-        """Detect collisions with another Alien.
+        """Phát hiện va chạm với một Alien khác.
 
         Parameters:
-            other (object): Other Alien object.
+            other (object): Đối tượng Alien khác.
 
         Returns:
             None
@@ -92,13 +92,13 @@ class Alien:
 
 
 def new_aliens_collection(positions):
-    """Create a list of Alien instances from a list of coordinate tuples.
+    """Tạo một list các thực thể Alien từ một list các tuple toạ độ.
 
     Parameters:
-        positions (list[tuple]): List of (x, y) coordinates in tuples.
+        positions (list[tuple]): list các toạ độ (x, y) dạng tuple.
 
     Returns:
-        list[object]: List of Alien objects.
+        list[object]: list các đối tượng Alien.
      """
 
     return [Alien(position[0], position[1]) for position in positions]

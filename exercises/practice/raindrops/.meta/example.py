@@ -1,6 +1,6 @@
 def convert(number):
     """
-    Converts a number to a string according to the raindrop sounds.
+    Chuyển đổi một số thành chuỗi tương ứng với âm thanh giọt mưa.
     """
 
     result = ''

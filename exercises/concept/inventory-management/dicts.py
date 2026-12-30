@@ -1,69 +1,69 @@
-"""Functions to keep track and alter inventory."""
+"""Các hàm theo dõi và thay đổi tồn kho."""
 
 
 def create_inventory(items):
-    """Create a dict that tracks the amount (count) of each element on the `items` list.
+    """Tạo một dict để theo dõi số lượng (count) của từng phần tử trong list `items`.
 
     Parameters:
-        items (list): Items to create an inventory from.
+        items (list): Các mục để tạo tồn kho.
 
     Returns:
-        dict: The inventory dictionary.
+        dict: Từ điển tồn kho.
     """
 
     pass
 
 
 def add_items(inventory, items):
-    """Add or increment items in inventory using elements from the items `list`.
+    """Thêm hoặc tăng số lượng mục trong tồn kho bằng các phần tử từ `list` items.
 
     Parameters:
-        inventory (dict): Dictionary of existing inventory.
-        items (list): List of items to update the inventory with.
+        inventory (dict): Từ điển tồn kho hiện có.
+        items (list): List các mục cần cập nhật vào tồn kho.
 
     Returns:
-        dict: The inventory updated with the new items.
+        dict: Tồn kho đã được cập nhật với các mục mới.
     """
 
     pass
 
 
 def decrement_items(inventory, items):
-    """Decrement items in inventory using elements from the `items` list.
+    """Giảm số lượng mục trong tồn kho bằng các phần tử từ list `items`.
 
     Parameters:
-        inventory (dict): Inventory dictionary.
-        items (list): List of items to decrement from the inventory.
+        inventory (dict): Từ điển tồn kho.
+        items (list): List các mục cần giảm số lượng khỏi tồn kho.
 
     Returns:
-        dict: Updated inventory with items decremented.
+        dict: Tồn kho đã được cập nhật sau khi giảm số lượng mục.
     """
 
     pass
 
 
 def remove_item(inventory, item):
-    """Remove item from inventory if it matches `item` string.
+    """Xoá mục khỏi tồn kho nếu nó khớp với chuỗi `item`.
 
     Parameters:
-        inventory (dict): Inventory dictionary.
-        item (str): Item to remove from the inventory.
+        inventory (dict): Từ điển tồn kho.
+        item (str): Mục cần xoá khỏi tồn kho.
 
     Returns:
-        dict: Updated inventory with item removed. Current inventory if item does not match.
+        dict: Tồn kho đã được cập nhật sau khi xoá mục. Trả về tồn kho hiện tại nếu mục không khớp.
     """
 
     pass
 
 
 def list_inventory(inventory):
-    """Create a list containing only available (item_name, item_count > 0) pairs in inventory.
+    """Tạo một list chỉ chứa các cặp còn hàng (item_name, item_count > 0) trong tồn kho.
 
     Parameters:
-        inventory (dict): An inventory dictionary.
+        inventory (dict): Một từ điển tồn kho.
 
     Returns:
-        list[tuple]: List of key, value tuples from the inventory dictionary.
+        list[tuple]: List các tuple (key, value) từ từ điển tồn kho.
     """
 
     pass

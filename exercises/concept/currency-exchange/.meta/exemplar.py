@@ -1,19 +1,19 @@
-"""Functions for calculating steps in exchaning currency.
+"""Các hàm để tính toán các bước quy đổi tiền tệ.
 
-Python numbers documentation: https://docs.python.org/3/library/stdtypes.html#numeric-types-int-float-complex
+Tài liệu về số trong Python: https://docs.python.org/3/library/stdtypes.html#numeric-types-int-float-complex
 
-Overview of exchanging currency when travelling: https://www.compareremit.com/money-transfer-tips/guide-to-exchanging-currency-for-overseas-travel/
+Tổng quan về đổi tiền khi đi du lịch: https://www.compareremit.com/money-transfer-tips/guide-to-exchanging-currency-for-overseas-travel/
 """
 
 def exchange_money(budget, exchange_rate):
-    """Calculate estimated value after exchange.
+    """Tính giá trị ước tính sau khi đổi tiền.
 
     Parameters:
-        budget (float): Tthe amount of money you are planning to exchange.
-        exchange_rate (float): The unit value of the foreign currency.
+        budget (float): Số tiền bạn dự định đổi.
+        exchange_rate (float): Giá trị đơn vị của ngoại tệ.
 
     Returns:
-        float: The exchanged value of the foreign currency you can receive.
+        float: Giá trị ngoại tệ sau khi quy đổi mà bạn có thể nhận được.
 
     Examples:
         >>> exchange_money(127.5, 1.2)
@@ -22,7 +22,7 @@ def exchange_money(budget, exchange_rate):
         >>> exchange_money(200, 1.10)
         181.82
 
-    This function calculates and returns the (estimated) value of the exchanged currency.
+    Hàm này tính và trả về giá trị (ước tính) của số tiền ngoại tệ đã quy đổi.
 
     """
 
@@ -30,14 +30,14 @@ def exchange_money(budget, exchange_rate):
 
 
 def get_change(budget, exchanging_value):
-    """Calculate currency left after an exchange.
+    """Tính số tiền còn lại sau khi đổi tiền.
 
     Parameters:
-        budget (float): The amount of money you own.
-        exchanging_value (float): The amount of your money you want to exchange now.
+        budget (float): Số tiền bạn đang có.
+        exchanging_value (float): Số tiền bạn muốn đổi ngay bây giờ.
 
     Returns:
-        float: The amount left of your starting currency after the exchange
+        float: Số tiền còn lại từ đồng tiền ban đầu sau khi đổi.
 
     Examples:
         >>> get_change(127.5, 120.0)
@@ -46,8 +46,8 @@ def get_change(budget, exchanging_value):
         >>> get_change(300.75, 150.25)
         150.50
 
-    This function calcultes and returns the amount of money left over from the budget
-    after an exchange.
+    Hàm này tính và trả về số tiền còn dư lại từ ngân sách
+    sau khi thực hiện đổi tiền.
 
     """
 
@@ -55,14 +55,14 @@ def get_change(budget, exchanging_value):
 
 
 def get_value_of_bills(denomination, number_of_bills):
-    """Calculate the total value of currency at current denomination.
+    """Tính tổng giá trị tiền tệ theo mệnh giá hiện tại.
 
     Parameters:
-        denomination (int): The value of a single unit (bill).
-        number_of_bills (int): The total number of units (bills).
+        denomination (int): Giá trị của một đơn vị (tờ tiền).
+        number_of_bills (int): Tổng số đơn vị (tờ tiền).
 
     Returns:
-        int: Calculated value of the units (bills).
+        int: Giá trị đã tính của các đơn vị (tờ tiền).
 
     Examples:
         >>> get_value_of_bills(5, 128)
@@ -71,7 +71,7 @@ def get_value_of_bills(denomination, number_of_bills):
         >>> get_value_of_bills(15.13, 16)
         242
 
-    This function calculates and returns the total value of the bills (excluding fractionaal amounts).
+    Hàm này tính và trả về tổng giá trị của các tờ tiền (không tính phần lẻ).
 
     """
 
@@ -79,14 +79,14 @@ def get_value_of_bills(denomination, number_of_bills):
 
 
 def get_number_of_bills(amount, denomination):
-    """Calculate the number of currency units (bills) within the amount.
+    """Tính số lượng đơn vị tiền tệ (tờ tiền) nằm trong tổng số tiền.
 
     Parameters:
-        amount (float): The total starting value.
-        denomination (int): The value of a single unit (bill).
+        amount (float): Tổng giá trị ban đầu.
+        denomination (int): Giá trị của một đơn vị (tờ tiền).
 
     Returns:
-        int: The number of units (bills) that can be obtained from the amount.
+        int: Số lượng đơn vị (tờ tiền) có thể nhận được từ tổng số tiền.
 
     Examples:
         >>> get_number_of_bills(127.5, 5)
@@ -95,8 +95,8 @@ def get_number_of_bills(amount, denomination):
         >>> get_number_of_bills(35.16, 10)
         3
 
-    This function calcluates and returns the number pf currency units (bills) that can
-    be obtained from the given amount. Whole bills only - no fractioal amounts.
+    Hàm này tính và trả về số lượng đơn vị tiền tệ (tờ tiền) có thể
+    nhận được từ số tiền đã cho. Chỉ tính tờ nguyên - không tính phần lẻ.
 
     """
 
@@ -104,14 +104,14 @@ def get_number_of_bills(amount, denomination):
 
 
 def get_leftover_of_bills(amount, denomination):
-    """Calculate leftover amount after exchanging into bills.
+    """Tính số tiền còn dư sau khi quy đổi sang các tờ tiền.
 
     Parameters:
-        amount (float): The total starting value.
-        denomination (int): The value of a single unit (bill).
+        amount (float): Tổng giá trị ban đầu.
+        denomination (int): Giá trị của một đơn vị (tờ tiền).
 
     Returns:
-        float: The amount that is "leftover", given the current denomination.
+        float: Số tiền "còn dư" với mệnh giá hiện tại.
 
     Examples:
         >>> get_leftover_of_bills(127.5, 20)
@@ -120,8 +120,8 @@ def get_leftover_of_bills(amount, denomination):
         >>> get_leftover_of_bills(153.2, 10)
         3.20
 
-    This function calculates and returns the leftover amount that cannot be
-    returned from starting amount, due to the currency denomination.
+    Hàm này tính và trả về số tiền còn dư không thể
+    trả lại từ số tiền ban đầu do mệnh giá tiền tệ.
 
     """
 
@@ -129,16 +129,16 @@ def get_leftover_of_bills(amount, denomination):
 
 
 def exchangeable_value(budget, exchange_rate, spread, denomination):
-    """Calculate the maximum value of the new currency.
+    """Tính giá trị tối đa có thể nhận được của đồng tiền mới.
 
     Parameters:
-        budget (float): The amount of your money you are planning to exchange.
-        exchange_rate (float): The unit value of the foreign currency.
-        spread (int): The percentage that is taken as an exchange fee.
-        denomination (int) The value of a single unit (bill).
+        budget (float): Số tiền bạn dự định đổi.
+        exchange_rate (float): Giá trị đơn vị của ngoại tệ.
+        spread (int): Tỷ lệ phần trăm được thu làm phí đổi tiền.
+        denomination (int): Giá trị của một đơn vị (tờ tiền).
 
     Returns:
-        int: The maximum value you can get in the new currency.
+        int: Giá trị tối đa bạn có thể nhận được bằng đồng tiền mới.
 
     Examples:
         >>> exchangeable_value(127.25, 1.20, 10, 20)
@@ -148,10 +148,10 @@ def exchangeable_value(budget, exchange_rate, spread, denomination):
         95
 
     Note:
-        The currency denomination is a whole number and cannot be sub-divided.
+        Mệnh giá tiền tệ là một số nguyên và không thể chia nhỏ.
 
-    This function calculates and returns the maximum value of the new currency after
-    determining the exchange rate plus the spread.
+    Hàm này tính và trả về giá trị tối đa của đồng tiền mới sau khi
+    xác định tỷ giá hối đoái cộng với phí chênh lệch (spread).
     """
 
     exchange_fee = (exchange_rate / 100) * spread

@@ -25,9 +25,9 @@ def _choice(week):
 
 
 class MeetupDayException(ValueError):
-    """Exception raised when the Meetup weekday and count do not result in a valid date.
+    """Ngoại lệ được raise khi thứ trong tuần và số thứ tự của buổi Meetup không tạo thành ngày hợp lệ.
 
-    message: explanation of the error.
+    message: lời giải thích về lỗi.
 
     """
     def __init__(self, message):

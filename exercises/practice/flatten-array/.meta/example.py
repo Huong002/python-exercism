@@ -8,7 +8,7 @@ def is_iterable(thing):
 
 
 def flatten(iterable):
-    """Flatten a list of lists."""
+    """Làm phẳng một list chứa các list."""
     flattened = []
     for item in iterable:
         if is_iterable(item) and not isinstance(item, (str, bytes)):

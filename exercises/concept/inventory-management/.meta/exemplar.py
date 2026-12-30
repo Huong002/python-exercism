@@ -1,14 +1,14 @@
-"""Functions to keep track and alter inventory."""
+"""Các hàm theo dõi và cập nhật hàng tồn kho."""
 
 
 def create_inventory(items):
-    """Create a dict that tracks the amount (count) of each element on the `items` list.
+    """Tạo một dict theo dõi số lượng (count) của từng phần tử trong list `items`.
 
     Parameters:
-        items (list): Items to create an inventory from.
+        items (list): Các mặt hàng dùng để tạo kho hàng.
 
     Returns: 
-        dict: The inventory dictionary.
+        dict: dict kho hàng.
     """
 
     inventory = {}
@@ -17,14 +17,14 @@ def create_inventory(items):
 
 
 def add_items(inventory, items):
-    """Add or increment items in inventory using elements from the items `list`.
+    """Thêm hoặc tăng số lượng mặt hàng trong kho bằng các phần tử từ `list` items.
 
     Parameters:
-        inventory (dict): Dictionary of existing inventory.
-        items (list): List of items to update the inventory with.
+        inventory (dict): dict kho hàng hiện có.
+        items (list): list các mặt hàng dùng để cập nhật kho hàng.
 
     Returns: 
-        dict: The inventory updated with the new items.
+        dict: Kho hàng đã được cập nhật với các mặt hàng mới.
     """
 
     for item in items:
@@ -34,14 +34,14 @@ def add_items(inventory, items):
 
 
 def decrement_items(inventory, items):
-    """Decrement items in inventory using elements from the `items` list.
+    """Giảm số lượng mặt hàng trong kho bằng các phần tử từ list `items`.
 
     Parameters:
-        inventory (dict): Inventory dictionary.
-        items (list): List of items to decrement from the inventory.
+        inventory (dict): dict kho hàng.
+        items (list): list các mặt hàng cần giảm số lượng trong kho.
 
     Returns: 
-        dict: Updated inventory with items decremented.
+        dict: Kho hàng đã được cập nhật sau khi giảm số lượng mặt hàng.
     """
 
     for item in items:
@@ -51,14 +51,14 @@ def decrement_items(inventory, items):
 
 
 def remove_item(inventory, item):
-    """Remove item from inventory if it matches `item` string.
+    """Xoá mặt hàng khỏi kho nếu khớp với chuỗi `item`.
 
     Parameters:
-        inventory (dict): Inventory dictionary.
-        item (str): Item to remove from the inventory.
+        inventory (dict): dict kho hàng.
+        item (str): Mặt hàng cần xoá khỏi kho.
 
     Returns: 
-        dict: Updated inventory with item removed. Current inventory if item does not match.
+        dict: Kho hàng đã được cập nhật sau khi xoá mặt hàng. Trả về kho hàng hiện tại nếu mặt hàng không khớp.
     """
 
     if item in inventory:
@@ -67,13 +67,13 @@ def remove_item(inventory, item):
 
 
 def list_inventory(inventory):
-    """Create a list containing only available (item_name, item_count > 0) pairs in inventory.
+    """Tạo một list chỉ chứa các cặp (item_name, item_count > 0) hiện có trong kho.
 
     Parameters:
-        inventory (dict): An inventory dictionary.
+        inventory (dict): Một dict kho hàng.
 
     Returns: 
-        list[tuple]: List of key, value tuples from the inventory dictionary.
+        list[tuple]: list các tuple khoá, giá trị từ dict kho hàng.
     """
 
     output = []

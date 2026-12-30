@@ -31,9 +31,9 @@ def euclidian_coprimes(limit):
 
 
 def primitive_triplets(limit):
-    """See Euclid's formula
+    """Xem công thức Euclid
     (https://en.wikipedia.org/wiki/Pythagorean_triple#Generating_a_triple)
-    for more information
+    để biết thêm thông tin
     """
     for member_1, member_2 in euclidian_coprimes(limit):
         calc_1 = member_1 ** 2

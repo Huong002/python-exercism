@@ -1,5 +1,5 @@
-"""This solution for the Zebra Puzzle is adapted from a solution
-by Peter Norvig for the course "Design of Computer Programs" on Udacity.
+"""Lời giải này cho bài toán Zebra Puzzle được chuyển thể từ lời giải
+của Peter Norvig trong khoá học "Design of Computer Programs" trên Udacity.
 https://www.udacity.com/course/cs212
 """
 

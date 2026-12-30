@@ -1,4 +1,4 @@
-"""Parse an SGF tree."""
+"""Phân tích cú pháp cây SGF."""
 from __future__ import annotations
 
 import collections
@@ -8,14 +8,14 @@ import string
 
 @dataclasses.dataclass
 class SgfTree:
-    """SGF Node."""
+    """Nút SGF."""
 
     properties: dict[str, str] = dataclasses.field(default_factory=dict)
     children: list[SgfTree] = dataclasses.field(default_factory=list)
 
 
 def parse_property_vals(sgf: str, idx: int) -> tuple[int, list[str]]:
-    """Parse property values, returning the next index and values."""
+    """Phân tích cú pháp giá trị thuộc tính, trả về chỉ số tiếp theo và danh sách giá trị."""
     values = []
     while idx < len(sgf):
         if sgf[idx] != "[":
@@ -53,7 +53,7 @@ def parse_property_vals(sgf: str, idx: int) -> tuple[int, list[str]]:
 
 
 def parse_node(sgf: str) -> SgfTree:
-    """Parse and return a Node."""
+    """Phân tích cú pháp và trả về một nút."""
     if not sgf.startswith(";"):
         raise ValueError("node must start with ';'")
 
@@ -106,7 +106,7 @@ def parse_node(sgf: str) -> SgfTree:
 
 
 def parse(sgf: str) -> SgfTree:
-    """Parse an SGF tree."""
+    """Phân tích cú pháp cây SGF."""
     if not sgf.startswith("(") and not sgf.endswith(")"):
         raise ValueError('tree missing')
     if not sgf.startswith("(;"):

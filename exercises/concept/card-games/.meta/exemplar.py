@@ -1,71 +1,71 @@
-"""Functions for tracking poker hands and assorted card tasks.
+"""Các hàm để theo dõi bài poker và các tác vụ liên quan đến bài tây.
 
-Python list documentation: https://docs.python.org/3/tutorial/datastructures.html
+Tài liệu về list trong Python: https://docs.python.org/3/tutorial/datastructures.html
 """
 
 
 def get_rounds(number):
-    """Create a list containing the current and next two round numbers.
+    """Tạo một list chứa số vòng hiện tại và hai vòng tiếp theo.
 
     Parameters:
-        number (int): The current round number.
+        number (int): Số vòng hiện tại.
 
     Returns:
-        list: The current round number and the two that follow.
+        list: Số vòng hiện tại và hai vòng kế tiếp.
     """
 
     return [number, number + 1, number + 2]
 
 
 def concatenate_rounds(rounds_1, rounds_2):
-    """Concatenate two lists of round numbers.
+    """Nối hai list chứa các số vòng chơi.
 
     Parameters:
-        rounds_1 (list): The first rounds played.
-        rounds_2 (list): The second group of rounds played.
+        rounds_1 (list): Các vòng đầu tiên đã chơi.
+        rounds_2 (list): Nhóm vòng thứ hai đã chơi.
 
     Returns:
-        list:  All rounds played.
+        list: Toàn bộ các vòng đã chơi.
     """
 
     return rounds_1 + rounds_2
 
 
 def list_contains_round(rounds, number):
-    """Check if the list of rounds contains the specified number.
+    """Kiểm tra xem list các vòng chơi có chứa số vòng chỉ định hay không.
 
     Parameters:
-        rounds (list): The rounds played.
-        number (int): The round number.
+        rounds (list): Các vòng đã chơi.
+        number (int): Số vòng.
 
     Returns:
-        bool: Was the round played?
+        bool: Vòng đó đã được chơi hay chưa?
     """
 
     return number in rounds
 
 
 def card_average(hand):
-    """Calculate and returns the average card value from the list.
+    """Tính và trả về giá trị trung bình của các lá bài trong list.
 
     Parameters:
-        hand (list): The cards in the hand.
+        hand (list): Các lá bài trên tay.
 
     Returns:
-        float: The average value of the cards in the hand.
+        float: Giá trị trung bình của các lá bài trên tay.
     """
 
     return sum(hand) / len(hand)
 
 
 def approx_average_is_average(hand):
-    """Return if the (average of first and last card values) OR ('middle' card) == calculated average.
+    """Trả về việc (trung bình của lá đầu và lá cuối) HOẶC (lá 'ở giữa') == giá trị trung bình đã tính hay không.
 
     Parameters:
-        hand (list): The cards in the hand.
+        hand (list): Các lá bài trên tay.
 
     Returns:
-        bool: Does one of the approximate averages equal the `true average`?
+        bool: Có giá trị trung bình xấp xỉ nào bằng `true average` không?
     """
 
     real_average = card_average(hand)
@@ -81,26 +81,26 @@ def approx_average_is_average(hand):
 
 
 def average_even_is_average_odd(hand):
-    """Return if the (average of even indexed card values) == (average of odd indexed card values).
+    """Trả về việc (trung bình các lá bài ở chỉ số chẵn) == (trung bình các lá bài ở chỉ số lẻ) hay không.
 
     Parameters:
-        hand (list): The cards in the hand.
+        hand (list): Các lá bài trên tay.
 
     Returns:
-        bool: Are the even and odd averages equal?
+        bool: Trung bình các chỉ số chẵn và lẻ có bằng nhau không?
     """
 
     return card_average(hand[::2]) == card_average(hand[1::2])
 
 
 def maybe_double_last(hand):
-    """Multiply a Jack card value in the last index position by 2.
+    """Nhân đôi giá trị lá Jack ở vị trí chỉ số cuối cùng.
 
     Parameters:
-        hand (list): The cards in the hand.
+        hand (list): Các lá bài trên tay.
 
     Returns:
-        list: The hand with Jacks (if present) value doubled.
+        list: Bài trên tay với giá trị lá Jack (nếu có) được nhân đôi.
     """
 
     if hand[-1] == 11:

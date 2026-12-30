@@ -1,30 +1,30 @@
-"""Functions for creating, transforming, and adding prefixes to strings."""
+"""Các hàm để tạo, biến đổi và thêm tiền tố cho chuỗi."""
 
 
 def add_prefix_un(word):
-    """Take the given word and add the 'un' prefix.
+    """Lấy từ đã cho và thêm tiền tố 'un'.
 
     Parameters:
-        word (str): The root word.
+        word (str): Từ gốc.
 
     Returns:
-        str: Root word prepended with 'un'.
+        str: Từ gốc được thêm tiền tố 'un' ở đầu.
     """
 
     pass
 
 
 def make_word_groups(vocab_words):
-    """Transform a list containing a prefix and words.
+    """Biến đổi một list chứa tiền tố và các từ.
 
     Parameters:
-        vocab_words (list[str]): Vocabulary words with prefix at first index.
+        vocab_words (list[str]): Các từ vựng với tiền tố ở chỉ số đầu tiên.
 
     Returns:
-        str: Prefix followed by vocabulary words with prefix applied.
+        str: Tiền tố theo sau là các từ vựng đã được áp dụng tiền tố.
 
-    This function takes a `vocab_words` list of strings and returns a string
-    with the prefix and the words with prefix applied, separated by ' :: '.
+    Hàm này nhận một list chuỗi `vocab_words` và trả về một chuỗi
+    gồm tiền tố và các từ đã áp dụng tiền tố, phân tách bởi ' :: '.
 
     Examples:
         >>> list('en', 'close', 'joy', 'lighten')
@@ -36,13 +36,13 @@ def make_word_groups(vocab_words):
 
 
 def remove_suffix_ness(word):
-    """Remove the suffix from the word while keeping spelling in mind.
+    """Xoá hậu tố khỏi từ đồng thời lưu ý quy tắc chính tả.
 
     Parameters:
-        word (str): Word to remove suffix from.
+        word (str): Từ cần xoá hậu tố.
 
     Returns:
-        str: Word with suffix removed & spelling adjusted.
+        str: Từ đã xoá hậu tố & được điều chỉnh chính tả.
 
     Examples:
         >>> remove_suffix_ness('heaviness')
@@ -57,14 +57,14 @@ def remove_suffix_ness(word):
 
 
 def adjective_to_verb(sentence, index):
-    """Change the adjective within the sentence to a verb.
+    """Chuyển tính từ trong câu thành động từ.
 
     Parameters:
-        sentence (str): The word used in a sentence as an adjective.
-        index (int): Index of the adjective to remove and transform.
+        sentence (str): Câu chứa từ được dùng như tính từ.
+        index (int): Chỉ số của tính từ cần trích xuất và biến đổi.
 
     Returns:
-        str: The extracted adjective in verb form.
+        str: Tính từ đã trích xuất ở dạng động từ.
 
     Examples:
         >>> adjective_to_verb('It got dark as the sun set.', 2)

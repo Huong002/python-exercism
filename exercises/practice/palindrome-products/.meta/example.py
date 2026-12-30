@@ -42,11 +42,11 @@ def num_digits(number):
 
 
 def palindromes(max_factor, min_factor, reverse=False):
-    """Generates all palindromes between `min_factor`**2 and max_factor`**2
-    If `reverse` is True, will produce the palindromes in decreasing order,
-    from `max_factor`**2 down to `min_factor`**2. This is needed for
-    `largest_palindrome`, since it won't have to iterate through a
-    most of the palindromes just to find the one it needs.
+    """Tạo ra tất cả các số palindrome giữa `min_factor`**2 và `max_factor`**2.
+    Nếu `reverse` là True, các số palindrome sẽ được tạo theo thứ tự giảm dần,
+    từ `max_factor`**2 về `min_factor`**2. Điều này cần thiết cho
+    `largest_palindrome`, vì hàm sẽ không phải duyệt qua
+    phần lớn các số palindrome chỉ để tìm số cần tìm.
     """
     if max_factor < min_factor:
         raise ValueError('min must be <= max')
@@ -55,10 +55,10 @@ def palindromes(max_factor, min_factor, reverse=False):
     maximum = max_factor ** 2
 
     def gen_palindromes_of_length(digit_count, reverse=reverse):
-        """Generates all palindromes with `nd` number of digits that are
-        within the desired range.
-        Again, if `reverse` is True, the palindromes are generated in
-        reverse order.
+        """Tạo ra tất cả các số palindrome có `nd` chữ số và nằm
+        trong khoảng mong muốn.
+        Tương tự, nếu `reverse` là True, các số palindrome được tạo theo
+        thứ tự đảo ngược.
         """
         even_nd = (digit_count % 2 == 0)
 

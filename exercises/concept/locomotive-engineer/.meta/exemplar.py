@@ -1,28 +1,28 @@
-"""Functions which helps the locomotive engineer to keep track of the train."""
+"""Các hàm giúp người lái đầu máy theo dõi đoàn tàu."""
 
 
 def get_list_of_wagons(*args):
-    """Return a list of wagons, given an arbitrary amount of wagon numbers.
+    """Trả về một list các toa tàu từ số lượng tuỳ ý các mã toa.
 
     Parameters:
-        An arbitrary number of wagon numbers, unpacked.
+        Số lượng tuỳ ý các mã toa tàu, đã được unpacking.
 
     Returns:
-        list: A list of wagon numbers.
+        list: Một list các mã toa tàu.
     """
 
     return list(args)
 
 
 def fix_list_of_wagons(each_wagons_id, missing_wagons):
-    """Fix the list of wagons.
+    """Sửa lại list các toa tàu.
 
     Parameters:
-        each_wagons_id (list[int]): The list of wagons.
-        missing_wagons (list[int]): The list of missing wagons.
+        each_wagons_id (list[int]): list các toa tàu.
+        missing_wagons (list[int]): list các toa tàu còn thiếu.
 
     Returns:
-        list[int]: The corrected list of wagons.
+        list[int]: list các toa tàu đã được sửa đúng.
     """
 
     first, second, locomotive, *rest = each_wagons_id
@@ -31,41 +31,41 @@ def fix_list_of_wagons(each_wagons_id, missing_wagons):
 
 
 def add_missing_stops(route, **kwargs):
-    """Add missing stops to route dict.
+    """Thêm các điểm dừng còn thiếu vào dict tuyến đường.
 
     Parameters:
-        route (dict): The dict of routing information.
-        (dict): An arbitrary number of stops.
+        route (dict): dict thông tin tuyến đường.
+        (dict): Số lượng tuỳ ý các điểm dừng.
 
     Returns:
-        dict: The updated route dictionary.
+        dict: dict tuyến đường đã được cập nhật.
     """
 
     return {**route, "stops": list(kwargs.values())}
 
 
 def extend_route_information(route, more_route_information):
-    """Extend route information with more_route_information.
+    """Mở rộng thông tin tuyến đường bằng more_route_information.
 
     Parameters:
-        route (dict): The route information.
-        more_route_information (dict): The extra route information.
+        route (dict): Thông tin tuyến đường.
+        more_route_information (dict): Thông tin tuyến đường bổ sung.
 
     Returns:
-        dict: The extended route information.
+        dict: Thông tin tuyến đường đã được mở rộng.
     """
 
     return {**route, **more_route_information}
 
 
 def fix_wagon_depot(wagons_rows):
-    """Fix the list of rows of wagons.
+    """Sửa lại list các hàng toa tàu.
 
     Parameters:
-        wagons_rows (list[list[tuple]]): The list of rows of wagons.
+        wagons_rows (list[list[tuple]]): list các hàng toa tàu.
 
     Returns:
-        list[list[tuple]]: the list of rows of wagons.
+        list[list[tuple]]: list các hàng toa tàu.
     """
 
     [*row_one], [*row_two], [*row_three] = zip(*wagons_rows)

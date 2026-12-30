@@ -1,6 +1,6 @@
-"""Functions used in preparing Guido's gorgeous lasagna.
+"""Các hàm được dùng để chuẩn bị món lasagna tuyệt hảo của Guido.
 
-Learn about Guido, the creator of the Python language: https://en.wikipedia.org/wiki/Guido_van_Rossum
+Tìm hiểu về Guido, người tạo ra ngôn ngữ Python: https://en.wikipedia.org/wiki/Guido_van_Rossum
 """
 
 # time the lasagna should be in the oven according to the cookbook.
@@ -9,33 +9,33 @@ PREPARATION_TIME = 2
 
 
 def bake_time_remaining(elapsed_bake_time):
-    """Calculate the bake time remaining.
+    """Tính thời gian nướng còn lại.
 
     Parameters:
-        elapsed_bake_time (int): The baking time already elapsed.
+        elapsed_bake_time (int): Thời gian nướng đã trôi qua.
 
     Returns:
-        int: The remaining bake time (in minutes) derived from 'EXPECTED_BAKE_TIME'.
+        int: Thời gian nướng còn lại (tính bằng phút) được suy ra từ 'EXPECTED_BAKE_TIME'.
 
-    Function that takes the actual minutes the lasagna has been in the oven as
-    an argument and returns how many minutes the lasagna still needs to bake
-    based on the `EXPECTED_BAKE_TIME`.
+    Hàm nhận số phút thực tế mà món lasagna đã ở trong lò làm
+    đối số (*argument*) và trả về số phút món lasagna còn cần nướng thêm
+    dựa trên `EXPECTED_BAKE_TIME`.
     """
 
     return EXPECTED_BAKE_TIME - elapsed_bake_time
 
 
 def preparation_time_in_minutes(number_of_layers):
-    """Calculate the preparation time.
+    """Tính thời gian chuẩn bị.
 
     Parameters:
-        number_of_layers(int): The number of lasagna layers made.
+        number_of_layers(int): Số lớp lasagna đã làm.
 
     Returns:
-        int: Amount of prep time (in minutes), based on 2 minutes per layer added.
+        int: Tổng thời gian chuẩn bị (tính bằng phút), dựa trên 2 phút cho mỗi lớp được thêm vào.
 
-    This function takes an integer representing the number of layers added to the dish,
-    calculating preparation time using a time of 2 minutes per layer added.
+    Hàm này nhận một số nguyên biểu diễn số lớp được thêm vào món ăn,
+    và tính thời gian chuẩn bị theo mức 2 phút cho mỗi lớp.
 
     """
 
@@ -43,18 +43,18 @@ def preparation_time_in_minutes(number_of_layers):
 
 
 def elapsed_time_in_minutes(number_of_layers, elapsed_bake_time):
-    """Calculate the elapsed time.
+    """Tính tổng thời gian đã trôi qua.
 
     Parameters:
-        number_of_layers (int): The number of layers in the lasagna.
-        elapsed_bake_time (int): Elapsed cooking time.
+        number_of_layers (int): Số lớp trong món lasagna.
+        elapsed_bake_time (int): Thời gian nướng đã trôi qua.
 
     Returns:
-        int: Total time elapsed (in minutes) preparing + cooking.
+        int: Tổng thời gian đã trôi qua (tính bằng phút) gồm chuẩn bị + nướng.
 
-    This function takes two integers representing the number of lasagna layers and the
-    time already spent baking and calculates the total elapsed minutes spent cooking the
-    lasagna.
+    Hàm này nhận hai số nguyên biểu diễn số lớp lasagna và
+    thời gian đã nướng, rồi tính tổng số phút đã trôi qua khi chế biến
+    món lasagna.
 
     """
 

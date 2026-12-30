@@ -1,61 +1,61 @@
 def new_seating_chart(size=22):
-    """Create a new seating chart.
+    """Tạo sơ đồ chỗ ngồi mới.
 
-    :param size: int - number if seats in the seating chart. Default is 22.
-    :return: dict - with number of seats specified, and placeholder values.
+    :param size: int - số lượng chỗ ngồi trong sơ đồ. Mặc định là 22.
+    :return: dict - chứa số chỗ ngồi được chỉ định cùng các giá trị giữ chỗ.
     """
 
     pass
 
 
 def arrange_reservations(guest_list):
-    """Assign guests to seats.
+    """Xếp khách vào chỗ ngồi.
 
-    :param guest_list: list - list of guest names for reservations.
-    :return: dict - Default sized dictionary with guests assigned seats,
-             and placeholders for empty seats.
+    :param guest_list: list - danh sách tên khách đã đặt chỗ.
+    :return: dict - dict có kích thước mặc định với khách đã được xếp chỗ
+             và các giá trị giữ chỗ cho những chỗ còn trống.
     """
 
     pass
 
 
 def find_all_available_seats(seats):
-    """Find and return seat numbers that are unassigned.
+    """Tìm và trả về số thứ tự của các chỗ ngồi chưa được xếp khách.
 
-    :param seats: dict - seating chart.
-    :return: list - list of seat numbers available for reserving..
+    :param seats: dict - sơ đồ chỗ ngồi.
+    :return: list - danh sách số thứ tự chỗ ngồi còn trống có thể đặt.
     """
 
     pass
 
 
 def current_empty_seat_capacity(seats):
-    """Find the number of seats that are currently empty.
+    """Tìm số lượng chỗ ngồi hiện đang trống.
 
-    :param seats: dict - dictionary of reserved seats.
-    :return: int - number of seats empty.
+    :param seats: dict - dict các chỗ ngồi đã đặt.
+    :return: int - số lượng chỗ ngồi đang trống.
     """
 
     pass
 
 
 def accommodate_waiting_guests(seats, guests):
-    """Asses if guest can be accommodated.  Update seating if they can be.
+    """Kiểm tra xem có thể sắp xếp chỗ cho khách hay không. Cập nhật sơ đồ chỗ ngồi nếu có thể.
 
-    :param seats: dict - seating chart dictionary.
-    :param guests: list - walk-in guests
-    :return: dict - updated seating chart with available spaces filled.
+    :param seats: dict - dict sơ đồ chỗ ngồi.
+    :param guests: list - danh sách khách vãng lai.
+    :return: dict - sơ đồ chỗ ngồi đã cập nhật sau khi điền vào các chỗ trống.
     """
 
     pass
 
 
 def empty_seats(seats, seat_numbers):
-    """Empty listed seats of their previous reservations.
+    """Xoá thông tin đặt chỗ trước đó của các chỗ ngồi được liệt kê.
 
-    :param seats: dict - seating chart dictionary.
-    :param seat_numbers: list - list of seat numbers to free up or empty.
-    :return: updated seating chart dictionary.
+    :param seats: dict - dict sơ đồ chỗ ngồi.
+    :param seat_numbers: list - danh sách số thứ tự chỗ ngồi cần giải phóng hoặc làm trống.
+    :return: dict sơ đồ chỗ ngồi đã được cập nhật.
     """
 
     pass

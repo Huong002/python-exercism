@@ -1,13 +1,13 @@
 """
-This exercise stub and the test suite contain several enumerated constants.
+Tệp khung bài tập này và bộ kiểm thử chứa một số hằng số kiểu liệt kê.
 
-Enumerated constants can be done with a NAME assigned to an arbitrary,
-but unique value. An integer is traditionally used because it’s memory
-efficient.
-It is a common practice to export both constants and functions that work with
-those constants (ex. the constants in the os, subprocess and re modules).
+Các hằng số kiểu liệt kê có thể được tạo bằng cách gán một NAME cho một giá trị
+tuỳ ý nhưng duy nhất. Theo truyền thống, người ta thường dùng số nguyên vì nó tiết kiệm
+bộ nhớ.
+Một thông lệ phổ biến là xuất cả các hằng số và các hàm làm việc với
+những hằng số đó (ví dụ: các hằng số trong các module os, subprocess và re).
 
-You can learn more here: https://en.wikipedia.org/wiki/Enumerated_type
+Bạn có thể tìm hiểu thêm tại đây: https://en.wikipedia.org/wiki/Enumerated_type
 """
 
 # Possible sublist categories.

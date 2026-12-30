@@ -1,10 +1,10 @@
-"""Functions used in preparing Guido's gorgeous lasagna.
+"""Các hàm dùng để chuẩn bị món lasagna tuyệt ngon của Guido.
 
-Learn about Guido, the creator of the Python language:
+Tìm hiểu về Guido, người tạo ra ngôn ngữ Python:
 https://en.wikipedia.org/wiki/Guido_van_Rossum
 
-This is a module docstring, used to describe the functionality
-of a module and its functions and/or classes.
+Đây là một module docstring, dùng để mô tả chức năng
+của một module cùng các hàm và/hoặc lớp bên trong nó.
 """
 
 
@@ -13,17 +13,17 @@ of a module and its functions and/or classes.
 
 #TODO (student): Remove 'pass' and complete the 'bake_time_remaining()' function below.
 def bake_time_remaining():
-    """Calculate the bake time remaining.
+    """Tính thời gian nướng còn lại.
 
     Parameters:
-        elapsed_bake_time (int): The baking time already elapsed.
+        elapsed_bake_time (int): Thời gian nướng đã trôi qua.
 
     Returns:
-        int: The remaining bake time (in minutes) derived from 'EXPECTED_BAKE_TIME'.
+        int: Thời gian nướng còn lại (tính bằng phút) dựa trên 'EXPECTED_BAKE_TIME'.
 
-    Function that takes the actual minutes the lasagna has been in the oven as
-    an argument and returns how many minutes the lasagna still needs to bake
-    based on the `EXPECTED_BAKE_TIME`.
+    Hàm nhận số phút thực tế món lasagna đã ở trong lò làm đối số (*argument*)
+    và trả về số phút món lasagna vẫn cần nướng thêm
+    dựa trên `EXPECTED_BAKE_TIME`.
     """
 
     pass

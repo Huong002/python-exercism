@@ -11,7 +11,7 @@ def cipher_text(plain_text):
 
 
 def _cleanse(text):
-    """Lowercase a string and remove punctuation and whitespace
+    """Chuyển chuỗi thành chữ thường và xoá dấu câu cùng khoảng trắng
     """
     return ''.join([character for character in text
                     if character.isalnum()]).lower()

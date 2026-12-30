@@ -1,7 +1,7 @@
 class BufferFullException(BufferError):
-    """Exception raised when CircularBuffer is full.
+    """Ngoại lệ được phát sinh khi CircularBuffer đã đầy.
 
-    message: explanation of the error.
+    message: lời giải thích cho lỗi.
 
     """
     def __init__(self, message):
@@ -9,9 +9,9 @@ class BufferFullException(BufferError):
 
 
 class BufferEmptyException(BufferError):
-    """Exception raised when CircularBuffer is empty.
+    """Ngoại lệ được phát sinh khi CircularBuffer rỗng.
 
-    message: explanation of the error.
+    message: lời giải thích cho lỗi.
 
     """
     def __init__(self, message):

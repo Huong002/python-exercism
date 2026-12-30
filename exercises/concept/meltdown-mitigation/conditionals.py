@@ -1,21 +1,21 @@
-"""Functions to prevent a nuclear meltdown."""
+"""Các hàm giúp ngăn chặn sự cố tan chảy hạt nhân."""
 
 
 def is_criticality_balanced(temperature, neutrons_emitted):
-    """Verify criticality is balanced.
+    """Xác minh trạng thái tới hạn có cân bằng hay không.
 
     Parameters:
-        temperature (int or float): The temperature value in kelvin.
-        neutrons_emitted (int or float): The number of neutrons emitted per second.
+        temperature (int or float): Giá trị nhiệt độ tính bằng kelvin.
+        neutrons_emitted (int or float): Số lượng neutron phát ra mỗi giây.
 
     Returns:
-        bool: Is criticality balanced?
+        bool: Trạng thái tới hạn có cân bằng không?
 
     Note:
-        A reactor is said to be balanced in criticality if it satisfies the following conditions:
-            - The temperature is less than 800 K.
-            - The number of neutrons emitted per second is greater than 500.
-            - The product of temperature and neutrons emitted per second is less than 500000.
+        Một lò phản ứng được coi là cân bằng tới hạn nếu thoả mãn các điều kiện sau:
+            - Nhiệt độ nhỏ hơn 800 K.
+            - Số lượng neutron phát ra mỗi giây lớn hơn 500.
+            - Tích của nhiệt độ và số neutron phát ra mỗi giây nhỏ hơn 500000.
 
     """
 
@@ -23,46 +23,46 @@ def is_criticality_balanced(temperature, neutrons_emitted):
 
 
 def reactor_efficiency(voltage, current, theoretical_max_power):
-    """Assess reactor efficiency zone.
+    """Đánh giá vùng hiệu suất của lò phản ứng.
 
     Parameters:
-        voltage (int or float): Voltage value.
-        current (int or float): Current value.
-        theoretical_max_power (int or float): The power level that corresponds to a 100% efficiency.
+        voltage (int or float): Giá trị điện áp.
+        current (int or float): Giá trị cường độ dòng điện.
+        theoretical_max_power (int or float): Mức công suất tương ứng với hiệu suất 100%.
 
     Returns:
-        str: One of ('green', 'orange', 'red', or 'black').
+        str: Một trong ('green', 'orange', 'red', hoặc 'black').
 
     Note:
-        Efficiency can be grouped into 4 bands:
-            1. green -> efficiency of 80% or more,
-            2. orange -> efficiency of less than 80% but at least 60%,
-            3. red -> efficiency below 60%, but still 30% or more,
-            4. black ->  less than 30% efficient.
+        Hiệu suất có thể được chia thành 4 mức:
+            1. green -> hiệu suất từ 80% trở lên,
+            2. orange -> hiệu suất nhỏ hơn 80% nhưng ít nhất 60%,
+            3. red -> hiệu suất dưới 60%, nhưng vẫn từ 30% trở lên,
+            4. black -> hiệu suất nhỏ hơn 30%.
 
-        The percentage value is calculated as
-        (generated power/ theoretical max power)*100
-        where generated power = voltage * current
+        Giá trị phần trăm được tính theo công thức
+        (công suất phát ra / công suất tối đa lý thuyết)*100
+        trong đó công suất phát ra = điện áp * dòng điện
     """
 
     pass
 
 
 def fail_safe(temperature, neutrons_produced_per_second, threshold):
-    """Assess and return status code for the reactor.
+    """Đánh giá và trả về mã trạng thái cho lò phản ứng.
 
     Parameters:
-        temperature (int or float): The value of the temperature in kelvin.
-        neutrons_produced_per_second (int or float): The neutron flux.
-        threshold (int or float): The threshold for the category.
+        temperature (int or float): Giá trị nhiệt độ tính bằng kelvin.
+        neutrons_produced_per_second (int or float): Thông lượng neutron.
+        threshold (int or float): Ngưỡng cho từng mức phân loại.
 
     Returns:
-        str: One of ('LOW', 'NORMAL', 'DANGER').
+        str: Một trong ('LOW', 'NORMAL', 'DANGER').
 
     Note:
-        1. 'LOW' -> `temperature * neutrons per second` < 90% of `threshold`
-        2. 'NORMAL' -> `temperature * neutrons per second` +/- 10% of `threshold`
-        3. 'DANGER' -> `temperature * neutrons per second` is not in the above-stated ranges
+        1. 'LOW' -> `temperature * neutrons per second` < 90% của `threshold`
+        2. 'NORMAL' -> `temperature * neutrons per second` +/- 10% của `threshold`
+        3. 'DANGER' -> `temperature * neutrons per second` không nằm trong các khoảng nêu trên
     """
 
     pass

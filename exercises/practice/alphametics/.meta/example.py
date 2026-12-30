@@ -1,20 +1,20 @@
 """
-This solution will first parse the alphametic expression
-grouping and counting letters buy digit ranks
-then trace recursively all possible permutations starting from
-the lowest rank and genrating additional permutations for new digits
-at higer ranks as necessary.
-This will allow to avoid unnecessarily large permutations to scan.
-Also leading letters in words will be treated as non-zero digits only
-to reduce the number of permutations
+Lời giải này trước tiên sẽ phân tích cú pháp biểu thức alphametic,
+gom nhóm và đếm các chữ cái theo hàng chữ số,
+sau đó duyệt đệ quy mọi hoán vị có thể bắt đầu từ
+hàng thấp nhất và sinh thêm các hoán vị cho những chữ số mới
+ở các hàng cao hơn khi cần thiết.
+Cách này giúp tránh phải quét những hoán vị lớn không cần thiết.
+Ngoài ra, các chữ cái đứng đầu mỗi từ sẽ chỉ được xem là chữ số khác 0
+để giảm số lượng hoán vị.
 """
 
 from itertools import permutations, chain, product
 
 
 def dig_perms(digit_set, non_zero_chars, ok_zero_chars):
-    """This function creates permutations given the set of digits,
-       letters not alllowed to be 0, and letters allowed to be 0
+    """Hàm này tạo các hoán vị dựa trên tập chữ số,
+       các chữ cái không được phép bằng 0 và các chữ cái được phép bằng 0.
     """
     non_zero_count = len(non_zero_chars)  # How many letters are non-0
     ok_zero_count = len(ok_zero_chars)  # How many letters are allowed 0
@@ -50,10 +50,10 @@ def dig_perms(digit_set, non_zero_chars, ok_zero_chars):
 
 
 def check_rec(eqparams, trace_combo=({}, 0, set(range(10))), power=0):
-    """This function recursively traces a parsed expression from lowest
-       digits to highest, generating additional digits when necessary
-       checking the digit sum is divisible by 10, carrying the multiple of 10
-       up to the next level
+    """Hàm này duyệt đệ quy biểu thức đã phân tích từ các chữ số
+       thấp nhất đến cao nhất, sinh thêm chữ số khi cần thiết,
+       kiểm tra tổng chữ số có chia hết cho 10 không và nhớ bội số của 10
+       lên bậc tiếp theo.
     """
     # Basic parameters of the equation,
     # maximal digit rank
@@ -117,7 +117,7 @@ def check_rec(eqparams, trace_combo=({}, 0, set(range(10))), power=0):
 
 
 def solve(puzzle):
-    """A function to solve the alphametics problem
+    """Hàm giải bài toán alphametics.
     """
     # First, split the expresion into left and right parts by ==
     # split each part into words by +

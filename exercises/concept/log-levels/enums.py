@@ -2,34 +2,34 @@ from enum import Enum
 
 
 class LogLevel(Enum):
-    """Represent different log levels by their verbose codes."""
+    """Biểu diễn các mức độ log khác nhau bằng mã đầy đủ của chúng."""
 
     pass
 
 
 def parse_log_level(message):
-    """Returns level enum for log message.
+    """Trả về enum mức độ cho thông điệp log.
 
-    :param message: log message (string)
-    :return: enum - 'LogLevel.<level>'.  Return 'LogLevel.Unknown' if an unknown severity is passed.
+    :param message: thông điệp log (chuỗi)
+    :return: enum - 'LogLevel.<level>'. Trả về 'LogLevel.Unknown' nếu mức độ nghiêm trọng không xác định được truyền vào.
     """
 
     pass
 
 
 def convert_to_short_log(log_level, message):
-    """Convert a log message to its shorter format.
+    """Chuyển đổi một thông điệp log sang định dạng ngắn hơn của nó.
 
-    :param log_level: enum - 'LogLevel.<level>'  e.g.  'LogLevel.Error'
-    :param message: str - log message
-    :return: enum -  'LogLevelInt.<value>` e.g. 'LogLevelInt.5'
+    :param log_level: enum - 'LogLevel.<level>' ví dụ 'LogLevel.Error'
+    :param message: str - thông điệp log
+    :return: enum - 'LogLevelInt.<value>` ví dụ 'LogLevelInt.5'
     """
 
     pass
 
 
 def get_warn_alias():
-    """Return the enum for LogLevel.Warning.
+    """Trả về enum cho LogLevel.Warning.
 
     :return: enum - 'LogLevel'.<alias>'
     """
@@ -38,9 +38,9 @@ def get_warn_alias():
 
 
 def get_members():
-    """Return all members of the enum.
+    """Trả về tất cả các thành viên của enum.
 
-    :return: list of tuples -  [(name1, value1), (name2, value2)]
+    :return: list of tuples - [(name1, value1), (name2, value2)]
     """
 
     pass

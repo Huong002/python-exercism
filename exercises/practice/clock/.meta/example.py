@@ -1,5 +1,5 @@
 class Clock:
-    """Clock that displays 24 hour clock that rollsover properly"""
+    """Đồng hồ hiển thị định dạng 24 giờ và tự động quay vòng đúng cách."""
 
     def __init__(self, hour, minute):
         self.hour = hour

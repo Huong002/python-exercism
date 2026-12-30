@@ -1,7 +1,7 @@
 def classify(number):
-    """ A perfect number equals the sum of its positive divisors.
+    """Một số hoàn hảo bằng tổng các ước dương của nó.
 
-    :param number: int a positive integer
-    :return: str the classification of the input integer
+    :param number: int một số nguyên dương
+    :return: str phân loại của số nguyên đầu vào
     """
     pass

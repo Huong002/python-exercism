@@ -1,39 +1,39 @@
 
 class Board:
-    """Count territories of each player in a Go game
+    """Đếm lãnh thổ của mỗi người chơi trong trò chơi cờ vây Go
 
     Args:
-        board (list[str]): A two-dimensional Go board
+        board (list[str]): Bàn cờ Go hai chiều
     """
 
     def __init__(self, board):
         pass
 
     def territory(self, x, y):
-        """Find the owner and the territories given a coordinate on
-           the board
+        """Tìm chủ sở hữu và các lãnh thổ khi cho một toạ độ trên
+           bàn cờ
 
         Args:
-            x (int): Column on the board
-            y (int): Row on the board
+            x (int): Cột trên bàn cờ
+            y (int): Hàng trên bàn cờ
 
         Returns:
-            (str, set): A tuple, the first element being the owner
-                        of that area.  One of "W", "B", "".  The
-                        second being a set of coordinates, representing
-                        the owner's territories.
+            (str, set): Một tuple, phần tử đầu tiên là chủ sở hữu
+                        của vùng đó. Một trong "W", "B", "". Phần tử
+                        thứ hai là một set các toạ độ biểu diễn
+                        lãnh thổ của chủ sở hữu.
         """
         pass
 
     def territories(self):
-        """Find the owners and the territories of the whole board
+        """Tìm chủ sở hữu và các lãnh thổ trên toàn bộ bàn cờ
 
         Args:
             none
 
         Returns:
-            dict(str, set): A dictionary whose key being the owner
-                        , i.e. "W", "B", "".  The value being a set
-                        of coordinates owned by the owner.
+            dict(str, set): Một dict có khoá là chủ sở hữu,
+                        tức là "W", "B", "". Giá trị là một set
+                        các toạ độ thuộc quyền sở hữu của người chơi đó.
         """
         pass

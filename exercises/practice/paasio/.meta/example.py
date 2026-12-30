@@ -2,7 +2,7 @@ import io
 
 
 class MeteredFile(io.BufferedRandom):
-    """Implement using a subclassing model."""
+    """Cài đặt theo mô hình thừa kế lớp con."""
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -58,7 +58,7 @@ class MeteredFile(io.BufferedRandom):
 
 
 class MeteredSocket:
-    """Implement using a delegation model."""
+    """Cài đặt theo mô hình uỷ quyền."""
 
     def __init__(self, socket):
         self._socket = socket
