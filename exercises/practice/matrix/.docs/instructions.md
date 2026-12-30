@@ -1,8 +1,8 @@
-# Instructions
+# Hướng dẫn
 
-Given a string representing a matrix of numbers, return the rows and columns of that matrix.
+Cho một chuỗi biểu diễn ma trận các số, hãy trả về các hàng và cột của ma trận đó.
 
-So given a string with embedded newlines like:
+Vì vậy, với một chuỗi chứa các ký tự xuống dòng như:
 
 ```text
 9 8 7
@@ -10,7 +10,7 @@ So given a string with embedded newlines like:
 6 6 7
 ```
 
-representing this matrix:
+biểu diễn ma trận này:
 
 ```text
     1  2  3
@@ -20,18 +20,18 @@ representing this matrix:
 3 | 6  6  7
 ```
 
-your code should be able to spit out:
+mã của bạn cần xuất ra được:
 
-- A list of the rows, reading each row left-to-right while moving top-to-bottom across the rows,
-- A list of the columns, reading each column top-to-bottom while moving from left-to-right.
+- Một danh sách các hàng, đọc từng hàng từ trái sang phải khi đi từ trên xuống dưới qua các hàng,
+- Một danh sách các cột, đọc từng cột từ trên xuống dưới khi đi từ trái sang phải.
 
-The rows for our example matrix:
+Các hàng của ma trận ví dụ:
 
 - 9, 8, 7
 - 5, 3, 2
 - 6, 6, 7
 
-And its columns:
+Và các cột của nó:
 
 - 9, 5, 6
 - 8, 3, 6

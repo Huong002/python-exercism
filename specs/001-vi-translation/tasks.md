@@ -94,7 +94,7 @@ description: "Danh sách tác vụ triển khai dịch python-exercism sang ti�
 **Independent Test**: Toàn bộ **289 file Tier B** đạt `validated` trong `translation/manifest.json`, 0 lỗi validator kép, 0 file `.py` bị chỉnh sửa
 
 - [X] T021 [US3] Bật `wave-3-practice` (`Wave.enabled = true`) trong `translation/manifest.json` và tuỳ chọn ưu tiên lát cắt bài tập đầu tiên (`w3-001`..`w3-012`) theo nhịp quota thực đo từ `translation/pilot-quota-report.md`
-- [ ] T022 [US3] Điều phối `wave-3-practice` Phần 1 (~18 batch đầu của `exercises/practice/*/.docs/*.md`) theo từng sub-wave 3–4 worker `Gemini Helium (Low)` (fallback `Gemini Hydrogen (Low)`), kiểm tra `/usage` giữa các sub-wave và commit checkpoint vào nhánh `001-vi-translation`
+- [X] T022 [US3] Điều phối `wave-3-practice` Phần 1 (~18 batch đầu của `exercises/practice/*/.docs/*.md`) theo từng sub-wave 3–4 worker `Gemini Helium (Low)` (fallback `Gemini Hydrogen (Low)`), kiểm tra `/usage` giữa các sub-wave và commit checkpoint vào nhánh `001-vi-translation`
 - [ ] T023 [US3] Điều phối `wave-3-practice` Phần 2 (~19 batch còn lại của `exercises/practice/*/.docs/*.md`) bằng worker `Gemini Helium (Low)` (fallback `Gemini Hydrogen (Low)`), cập nhật `translation/manifest.json` và commit checkpoint sau mỗi sub-wave
 - [ ] T024 [US3] Xử lý retry các batch Tier B `failed` (nếu có) bằng `Gemini Hydrogen (Low/Medium)` và chạy `translation/validate_exercism_vi.py` trên đủ 289 file Tier B
 - [ ] T025 [US3] Xác nhận toàn vẹn Tier A+B (501 file `validated` trong `translation/manifest.json`, 0 file `.py` thay đổi so với `main`) và tạo `git commit` cột mốc hoàn tất Tier B

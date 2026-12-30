@@ -1,21 +1,26 @@
-# Instructions append
+# Phần bổ sung hướng dẫn
 
-## How this Exercise is Structured in Python
+## Cách bài tập này được tổ chức trong Python
 
-We have added an additional week descriptor (`fifth`) for the fifth weekday of the month, if there is one.  
-If there is not a fifth weekday in a month, you should raise an exception.
+Chúng ta đã thêm một mô tả tuần bổ sung (`fifth`) cho ngày trong tuần thứ năm của tháng, nếu có.
+Nếu tháng đó không có ngày trong tuần thứ năm, bạn nên ném ra một ngoại lệ (*exception*).
 
-## Customizing and Raising Exceptions
+## Tuỳ chỉnh và ném ngoại lệ
 
-Sometimes it is necessary to both [customize](https://docs.python.org/3/tutorial/errors.html#user-defined-exceptions) and [`raise`](https://docs.python.org/3/tutorial/errors.html#raising-exceptions) exceptions in your code. When you do this, you should always include a **meaningful error message** to indicate what the source of the error is. This makes your code more readable and helps significantly with debugging.
+Đôi khi bạn cần vừa [tuỳ chỉnh](https://docs.python.org/3/tutorial/errors.html#user-defined-exceptions) vừa [`raise`](https://docs.python.org/3/tutorial/errors.html#raising-exceptions) các ngoại lệ trong mã của mình.
+Khi làm vậy, bạn nên luôn kèm theo một **thông báo lỗi có ý nghĩa** để chỉ rõ nguồn gốc của lỗi.
+Điều này giúp mã của bạn dễ đọc hơn và hỗ trợ đáng kể cho việc debug.
 
-Custom exceptions can be created through new exception classes (see [`classes`](https://docs.python.org/3/tutorial/classes.html#tut-classes) for more detail.) that are typically subclasses of [`Exception`](https://docs.python.org/3/library/exceptions.html#Exception).
+Các ngoại lệ tuỳ chỉnh có thể được tạo thông qua các lớp ngoại lệ mới (xem [`classes`](https://docs.python.org/3/tutorial/classes.html#tut-classes) để biết thêm chi tiết) thường là lớp con của [`Exception`](https://docs.python.org/3/library/exceptions.html#Exception).
 
-For situations where you know the error source will be a derivative of a certain exception type, you can choose to inherit from one of the [`built in error types`](https://docs.python.org/3/library/exceptions.html#base-classes) under the _Exception_ class. When raising the error, you should still include a meaningful message.
+Với những tình huống bạn biết nguồn lỗi xuất phát từ một kiểu ngoại lệ cụ thể, bạn có thể chọn thừa kế (*inheritance*) từ một trong các [`built in error types`](https://docs.python.org/3/library/exceptions.html#base-classes) bên dưới lớp _Exception_.
+Khi ném lỗi, bạn vẫn nên kèm theo một thông báo có ý nghĩa.
 
-This particular exercise requires that you create a _custom exception_ to be [raised](https://docs.python.org/3/reference/simple_stmts.html#the-raise-statement)/"thrown" when your `meetup()` function is given a weekday name and number combination that is invalid. The tests will only pass if you customize appropriate exceptions, `raise` those exceptions, and include appropriate error messages.
+Bài tập cụ thể này yêu cầu bạn tạo một _ngoại lệ tuỳ chỉnh_ để được [ném](https://docs.python.org/3/reference/simple_stmts.html#the-raise-statement)/"thrown" khi hàm `meetup()` của bạn nhận vào sự kết hợp giữa tên thứ và số tuần không hợp lệ.
+Các bài kiểm thử sẽ chỉ vượt qua nếu bạn tuỳ chỉnh đúng ngoại lệ, `raise` các ngoại lệ đó và kèm theo thông báo lỗi phù hợp.
 
-To customize a `built-in exception`, create a `class` that inherits from that exception. When raising the custom exception with a message, write the message as an argument to the `exception` type:
+Để tuỳ chỉnh một `built-in exception`, hãy tạo một `class` thừa kế từ ngoại lệ đó.
+Khi ném ngoại lệ tuỳ chỉnh kèm thông báo, hãy truyền thông báo làm đối số (*argument*) cho kiểu `exception`:
 
 ```python
 # subclassing the built-in ValueError to create MeetupDayException

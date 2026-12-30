@@ -1,13 +1,13 @@
-# Instructions
+# Hướng dẫn
 
-Your task is to add the mine counts to empty squares in a completed Minesweeper board.
-The board itself is a rectangle composed of squares that are either empty (`' '`) or a mine (`'*'`).
+Nhiệm vụ của bạn là thêm số lượng mìn vào các ô trống trên một bàn cờ Minesweeper đã hoàn chỉnh.
+Bản thân bàn cờ là một hình chữ nhật gồm các ô trống (`' '`) hoặc có mìn (`'*'`).
 
-For each empty square, count the number of mines adjacent to it (horizontally, vertically, diagonally).
-If the empty square has no adjacent mines, leave it empty.
-Otherwise replace it with the adjacent mines count.
+Với mỗi ô trống, hãy đếm số lượng mìn nằm liền kề với nó (theo chiều ngang, chiều dọc, đường chéo).
+Nếu ô trống không có mìn liền kề, hãy giữ nguyên ô đó trống.
+Ngược lại, hãy thay thế ô đó bằng số lượng mìn liền kề.
 
-For example, you may receive a 5 x 4 board like this (empty spaces are represented here with the '·' character for display on screen):
+Ví dụ, bạn có thể nhận được một bàn cờ 5 x 4 như sau (các ô trống ở đây được biểu diễn bằng ký tự '·' để hiển thị trên màn hình):
 
 ```text
 ·*·*·
@@ -16,7 +16,7 @@ For example, you may receive a 5 x 4 board like this (empty spaces are represent
 ·····
 ```
 
-Which your code should transform into this:
+Mã nguồn của bạn cần chuyển đổi nó thành:
 
 ```text
 1*3*1

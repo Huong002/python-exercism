@@ -1,8 +1,8 @@
-# Instructions
+# Hướng dẫn
 
-Your task is to figure out if a sentence is a pangram.
+Nhiệm vụ của bạn là xác định xem một câu có phải là câu toàn tự (pangram) hay không.
 
-A pangram is a sentence using every letter of the alphabet at least once.
-It is case insensitive, so it doesn't matter if a letter is lower-case (e.g. `k`) or upper-case (e.g. `K`).
+Câu toàn tự là một câu sử dụng mọi chữ cái trong bảng chữ cái ít nhất một lần.
+Nó không phân biệt chữ hoa chữ thường, nên không quan trọng một chữ cái là chữ thường (ví dụ `k`) hay chữ hoa (ví dụ `K`).
 
-For this exercise, a sentence is a pangram if it contains each of the 26 letters in the English alphabet.
+Trong bài tập này, một câu là câu toàn tự nếu nó chứa đầy đủ cả 26 chữ cái trong bảng chữ cái tiếng Anh.

@@ -1,12 +1,16 @@
-# Instructions append
+# Phần bổ sung hướng dẫn
 
-## Exception messages
+## Thông báo ngoại lệ
 
-Sometimes it is necessary to [raise an exception](https://docs.python.org/3/tutorial/errors.html#raising-exceptions). When you do this, you should always include a **meaningful error message** to indicate what the source of the error is. This makes your code more readable and helps significantly with debugging. For situations where you know that the error source will be a certain type, you can choose to raise one of the [built in error types](https://docs.python.org/3/library/exceptions.html#base-classes), but should still include a meaningful message.
+Đôi khi bạn cần [ném một ngoại lệ (*exception*)](https://docs.python.org/3/tutorial/errors.html#raising-exceptions).
+Khi làm vậy, bạn nên luôn kèm theo một **thông báo lỗi có ý nghĩa** để chỉ rõ nguyên nhân gây lỗi.
+Điều này giúp mã nguồn dễ đọc hơn và hỗ trợ rất nhiều cho việc debug.
+Với những tình huống bạn đã biết nguyên nhân lỗi thuộc một kiểu cụ thể, bạn có thể chọn `raise` một trong các [kiểu lỗi có sẵn (*built-in error types*)](https://docs.python.org/3/library/exceptions.html#base-classes), nhưng vẫn nên kèm theo thông báo có ý nghĩa.
 
-This particular exercise requires that you use the [raise statement](https://docs.python.org/3/reference/simple_stmts.html#the-raise-statement) to "throw" a `ValueError` when the `board()` function receives malformed input. The tests will only pass if you both `raise` the `exception` and include a message with it.
+Bài tập này yêu cầu bạn dùng [câu lệnh `raise`](https://docs.python.org/3/reference/simple_stmts.html#the-raise-statement) để "ném" một `ValueError` khi hàm `board()` nhận đầu vào không hợp lệ.
+Các bài kiểm thử sẽ chỉ vượt qua nếu bạn vừa `raise` đúng `exception` vừa kèm theo thông báo.
 
-To raise a `ValueError` with a message, write the message as an argument to the `exception` type:
+Để `raise` một `ValueError` kèm thông báo, hãy truyền thông báo làm đối số (*argument*) cho kiểu `exception`:
 
 ```python
 # when the board receives malformed input

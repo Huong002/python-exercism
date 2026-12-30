@@ -1,21 +1,21 @@
-# Instructions
+# Hướng dẫn
 
-Each of us inherits from our biological parents a set of chemical instructions known as DNA that influence how our bodies are constructed.
-All known life depends on DNA!
+Mỗi chúng ta đều thừa hưởng từ cha mẹ sinh học một tập hợp các chỉ dẫn hóa học gọi là DNA, thứ ảnh hưởng đến cách cơ thể chúng ta được cấu tạo.
+Mọi sự sống được biết đến đều phụ thuộc vào DNA!
 
-> Note: You do not need to understand anything about nucleotides or DNA to complete this exercise.
+> Lưu ý: Bạn không cần phải hiểu gì về nucleotide hay DNA để hoàn thành bài tập này.
 
-DNA is a long chain of other chemicals and the most important are the four nucleotides, adenine, cytosine, guanine and thymine.
-A single DNA chain can contain billions of these four nucleotides and the order in which they occur is important!
-We call the order of these nucleotides in a bit of DNA a "DNA sequence".
+DNA là một chuỗi (*string*) dài gồm các chất hóa học khác và quan trọng nhất là bốn nucleotide: adenine, cytosine, guanine và thymine.
+Một chuỗi DNA duy nhất có thể chứa hàng tỷ nucleotide trong số bốn loại này và thứ tự xuất hiện của chúng rất quan trọng!
+Chúng ta gọi thứ tự các nucleotide này trong một đoạn DNA là một "trình tự DNA".
 
-We represent a DNA sequence as an ordered collection of these four nucleotides and a common way to do that is with a string of characters such as "ATTACG" for a DNA sequence of 6 nucleotides.
-'A' for adenine, 'C' for cytosine, 'G' for guanine, and 'T' for thymine.
+Chúng ta biểu diễn một trình tự DNA như một tập hợp có thứ tự gồm bốn nucleotide này, và cách phổ biến để làm điều đó là dùng một chuỗi các ký tự chẳng hạn như "ATTACG" cho một trình tự DNA gồm 6 nucleotide.
+'A' đại diện cho adenine, 'C' đại diện cho cytosine, 'G' đại diện cho guanine và 'T' đại diện cho thymine.
 
-Given a string representing a DNA sequence, count how many of each nucleotide is present.
-If the string contains characters that aren't A, C, G, or T then it is invalid and you should signal an error.
+Cho một chuỗi biểu diễn một trình tự DNA, hãy đếm số lượng từng loại nucleotide có mặt.
+Nếu chuỗi chứa các ký tự không phải A, C, G hoặc T thì nó không hợp lệ và bạn cần báo lỗi.
 
-For example:
+Ví dụ:
 
 ```text
 "GATTACA" -> 'A': 3, 'C': 1, 'G': 1, 'T': 2

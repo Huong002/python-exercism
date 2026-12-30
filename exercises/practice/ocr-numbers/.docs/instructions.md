@@ -1,22 +1,22 @@
-# Instructions
+# Hướng dẫn
 
-Optical Character Recognition or OCR is software that converts images of text into machine-readable text.
-Given a grid of characters representing some digits, convert the grid to a string of digits.
-If the grid has multiple rows of cells, the rows should be separated in the output with a `","`.
+Nhận dạng ký tự quang học hay OCR là phần mềm chuyển đổi hình ảnh chứa văn bản thành văn bản mà máy có thể đọc được.
+Cho một lưới các ký tự biểu diễn một vài chữ số, hãy chuyển đổi lưới đó thành một chuỗi (*string*) các chữ số.
+Nếu lưới có nhiều hàng ô, các hàng cần được phân tách trong đầu ra bằng dấu `","`.
 
-- The grid is made of one or more lines of cells.
-- Each line of the grid is made of one or more cells.
-- Each cell is three columns wide and four rows high (3x4) and represents one digit.
-- Digits are drawn using pipes (`"|"`), underscores (`"_"`), and spaces (`" "`).
+- Lưới được tạo thành từ một hoặc nhiều dòng ô.
+- Mỗi dòng của lưới được tạo thành từ một hoặc nhiều ô.
+- Mỗi ô rộng ba cột và cao bốn hàng (3x4), biểu diễn một chữ số.
+- Các chữ số được vẽ bằng dấu gạch đứng (`"|"`), dấu gạch dưới (`"_"`) và dấu cách (`" "`).
 
-## Edge cases
+## Các trường hợp biên
 
-- If the input is not a valid size, your program should indicate there is an error.
-- If the input is the correct size, but a cell is not recognizable, your program should output a `"?"` for that character.
+- Nếu đầu vào không có kích thước hợp lệ, chương trình của bạn cần báo lỗi.
+- Nếu đầu vào có kích thước đúng nhưng một ô không thể nhận dạng, chương trình của bạn cần xuất ra `"?"` cho ký tự đó.
 
-## Examples
+## Ví dụ
 
-The following input (without the comments) is converted to `"1234567890"`.
+Đầu vào sau đây (không bao gồm phần chú thích) được chuyển đổi thành `"1234567890"`.
 
 ```text
       _  _     _  _  _  _  _  _  #
@@ -25,7 +25,7 @@ The following input (without the comments) is converted to `"1234567890"`.
                                  # The fourth line is always blank.
 ```
 
-The following input is converted to `"123,456,789"`.
+Đầu vào sau đây được chuyển đổi thành `"123,456,789"`.
 
 <!-- prettier-ignore-start -->
 

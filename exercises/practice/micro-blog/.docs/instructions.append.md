@@ -1,28 +1,28 @@
-# Instructions append
+# Phần bổ sung hướng dẫn
 
 
-## How this Exercise is Implemented in Python
+## Cách bài tập này được triển khai trong Python
 
-Microblog asks you to truncate input strings to 5 characters.
-But there is a [difference between what human readers _interpret_ as 5 characters, and what computers interpret as the elements of a string][how-unicode-actually-works].
-In this version, we ask that you truncate the input string into 5 **_user perceived_** characters, and trim any trailing whitespace.
-However, spaces _between words_ should count toward the character limit, and whether whitespace is considered "trailing" depends on how it is displayed (i.e., it differs based on whether the language is left-to-right or right-to-left).
+Microblog yêu cầu bạn cắt ngắn các chuỗi đầu vào còn 5 ký tự.
+Nhưng có một [sự khác biệt giữa những gì người đọc _hiểu_ là 5 ký tự và những gì máy tính hiểu là các phần tử của một chuỗi][how-unicode-actually-works].
+Trong phiên bản này, chúng tôi yêu cầu bạn cắt ngắn chuỗi đầu vào thành 5 ký tự **_người dùng nhìn thấy_**, và cắt bỏ mọi khoảng trắng thừa ở cuối.
+Tuy nhiên, khoảng trắng _giữa các từ_ vẫn tính vào giới hạn ký tự, và việc khoảng trắng có được coi là "ở cuối" hay không còn phụ thuộc vào cách nó được hiển thị (tức là khác nhau tuỳ ngôn ngữ viết từ trái sang phải hay từ phải sang trái).
 
 
-This exercise uses features introduced in [`Python 3.15.2`][whats-new-in-3.15.2].
-In particular, changes to the [unicodedata module][unicodedata] and the Unicode database included with core Python.
-For additional information, see:
+Bài tập này sử dụng các tính năng được giới thiệu trong [`Python 3.15.2`][whats-new-in-3.15.2].
+Đặc biệt là các thay đổi đối với [module unicodedata][unicodedata] và cơ sở dữ liệu Unicode đi kèm với Python lõi.
+Để biết thêm thông tin, xem:
 
 - [Short Introduction to Unicode and UTF-8][short-intro-to-unicode-utf8]
 - [Unicode Facts You Should Know][unicode-facts]
 - [Unicode How-To from the Python Docs][how-to-unicode]
-- [Unicode 17 (_version used in Python 3.15.2_)][unicode-17]
+- [Unicode 17 (_phiên bản dùng trong Python 3.15.2_)][unicode-17]
 - [Unicode DB][unicode-db]
 
 
-While it is _possible_ to solve this in earlier versions of Python, it is very  difficult to do so without a third party library.
+Dù _có thể_ giải bài tập này ở các phiên bản Python cũ hơn, việc đó rất khó nếu không dùng thư viện bên thứ ba.
 
-Should you want to take on the challenge of manual parsing without using 3rd-party libraries or Python `3.15.2`, the following resources might be helpful:
+Nếu bạn muốn thử sức với việc phân tích thủ công mà không dùng thư viện bên thứ ba hay Python `3.15.2`, các tài nguyên sau có thể hữu ích:
 
 - [Unicode Text Segmentation][unicode-text-segmentation]
 - [Let's Stop Ascribing Meaning to Code Points][no-meaning-codepoints]

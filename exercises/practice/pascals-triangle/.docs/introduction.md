@@ -1,22 +1,22 @@
-# Introduction
+# Giới thiệu
 
-With the weather being great, you're not looking forward to spending an hour in a classroom.
-Annoyed, you enter the classroom, where you notice a strangely satisfying triangle shape on the blackboard.
-Whilst waiting for your math teacher to arrive, you can't help but notice some patterns in the triangle: the outer values are all ones, each subsequent row has one more value than its previous row and the triangle is symmetrical.
-Weird!
+Trời đẹp như vậy nên bạn chẳng hề mong chờ việc phải ngồi trong lớp học cả tiếng đồng hồ.
+Bực bội, bạn bước vào lớp và nhận thấy một hình tam giác trông thật hài hoà trên bảng đen.
+Trong lúc chờ giáo viên toán tới, bạn không thể không chú ý đến vài quy luật trong tam giác đó: các giá trị bên ngoài đều là số một, mỗi hàng sau có nhiều hơn hàng trước một giá trị và tam giác này có tính đối xứng.
+Kỳ lạ thật!
 
-Not long after you sit down, your teacher enters the room and explains that this triangle is the famous [Pascal's triangle][wikipedia].
+Không lâu sau khi bạn ngồi xuống, giáo viên bước vào phòng và giải thích rằng đây chính là [tam giác Pascal][wikipedia] nổi tiếng.
 
-Over the next hour, your teacher reveals some amazing things hidden in this triangle:
+Trong suốt một giờ tiếp theo, giáo viên tiết lộ những điều tuyệt vời ẩn giấu trong tam giác này:
 
-- It can be used to compute how many ways you can pick K elements from N values.
-- It contains the Fibonacci sequence.
-- If you color odd and even numbers differently, you get a beautiful pattern called the [Sierpiński triangle][wikipedia-sierpinski-triangle].
+- Nó có thể dùng để tính có bao nhiêu cách chọn K phần tử từ N giá trị.
+- Nó chứa dãy Fibonacci.
+- Nếu bạn tô màu khác nhau cho số lẻ và số chẵn, bạn sẽ có một hoạ tiết tuyệt đẹp gọi là [tam giác Sierpiński][wikipedia-sierpinski-triangle].
 
-The teacher implores you and your classmates to look up other uses, and assures you that there are lots more!
-At that moment, the school bell rings.
-You realize that for the past hour, you were completely absorbed in learning about Pascal's triangle.
-You quickly grab your laptop from your bag and go outside, ready to enjoy both the sunshine _and_ the wonders of Pascal's triangle.
+Giáo viên khuyến khích bạn và các bạn cùng lớp tìm hiểu thêm những ứng dụng khác, và khẳng định rằng còn rất nhiều điều thú vị!
+Đúng lúc đó, chuông trường reo lên.
+Bạn nhận ra suốt một giờ qua mình đã hoàn toàn say mê tìm hiểu về tam giác Pascal.
+Bạn nhanh chóng lấy chiếc laptop từ trong cặp rồi bước ra ngoài, sẵn sàng tận hưởng cả ánh nắng _lẫn_ những điều kỳ diệu của tam giác Pascal.
 
 [wikipedia]: https://en.wikipedia.org/wiki/Pascal%27s_triangle
 [wikipedia-sierpinski-triangle]: https://en.wikipedia.org/wiki/Sierpi%C5%84ski_triangle

@@ -1,23 +1,25 @@
-# Instructions append
+# Hướng dẫn bổ sung
 
-## Notes regarding the implementation of `smallest` and `largest`:
+## Lưu ý về việc cài đặt `smallest` và `largest`:
 
-Both functions must take two keyword arguments:
+Cả hai hàm phải nhận hai đối số (*argument*) theo từ khoá:
 - `max_factor`: int
-- `min_factor`: int, default 0
+- `min_factor`: int, mặc định là 0
 
-Their return value must be a `tuple -- (value, factors)` where `value` is the
-palindrome itself, and `factors` is an `iterable` containing both factors of the
-palindrome in arbitrary order.
+Giá trị trả về của chúng phải là một `tuple -- (value, factors)`, trong đó `value` chính là số đối xứng (palindrome) đó, và `factors` là một `iterable` chứa cả hai thừa số của số đối xứng theo thứ tự bất kỳ.
 
 
-## Exception messages
+## Thông báo ngoại lệ
 
-Sometimes it is necessary to [raise an exception](https://docs.python.org/3/tutorial/errors.html#raising-exceptions). When you do this, you should always include a **meaningful error message** to indicate what the source of the error is. This makes your code more readable and helps significantly with debugging. For situations where you know that the error source will be a certain type, you can choose to raise one of the [built in error types](https://docs.python.org/3/library/exceptions.html#base-classes), but should still include a meaningful message.
+Đôi khi bạn cần phải [phát sinh một ngoại lệ](https://docs.python.org/3/tutorial/errors.html#raising-exceptions) (*exception*).
+Khi làm vậy, bạn luôn nên kèm theo một **thông báo lỗi có ý nghĩa** để chỉ rõ nguyên nhân gây lỗi.
+Điều này giúp mã nguồn của bạn dễ đọc hơn và hỗ trợ rất nhiều cho việc debug.
+Với những tình huống mà bạn biết trước nguồn lỗi thuộc một kiểu cụ thể, bạn có thể chọn phát sinh một trong các [kiểu lỗi có sẵn](https://docs.python.org/3/library/exceptions.html#base-classes), nhưng vẫn nên kèm theo một thông báo có ý nghĩa.
 
-This particular exercise requires that you use the [raise statement](https://docs.python.org/3/reference/simple_stmts.html#the-raise-statement) to "throw" a `ValueError` when the `largest()` or `smallest()` function receives a pair of factors that are not in the correct range. The tests will only pass if you both `raise` the `exception` and include a message with it.
+Bài tập này yêu cầu bạn sử dụng [câu lệnh `raise`](https://docs.python.org/3/reference/simple_stmts.html#the-raise-statement) (*statement*) để "ném" ra một `ValueError` khi hàm `largest()` hoặc `smallest()` nhận một cặp thừa số không nằm trong khoảng hợp lệ.
+Các bài kiểm thử sẽ chỉ vượt qua nếu bạn vừa `raise` phần `exception` vừa kèm theo một thông báo cho nó.
 
-To raise a `ValueError` with a message, write the message as an argument to the `exception` type:
+Để phát sinh một `ValueError` kèm thông báo, hãy viết thông báo đó làm đối số cho kiểu `exception`:
 
 ```python
 # if the max_factor is less than the min_factor

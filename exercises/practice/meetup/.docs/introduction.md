@@ -1,29 +1,29 @@
-# Introduction
+# Giới thiệu
 
-Every month, your partner meets up with their best friend.
-Both of them have very busy schedules, making it challenging to find a suitable date!
-Given your own busy schedule, your partner always double-checks potential meetup dates with you:
+Hằng tháng, người yêu của bạn đều gặp người bạn thân nhất của họ.
+Cả hai đều có lịch trình rất bận rộn, nên việc tìm một ngày phù hợp khá khó khăn!
+Vì lịch trình của bạn cũng bận, người yêu của bạn luôn kiểm tra lại những ngày gặp mặt dự kiến với bạn:
 
-- "Can I meet up on the first Friday of next month?"
-- "What about the third Wednesday?"
-- "Maybe the last Sunday?"
+- "Tôi có thể gặp vào thứ Sáu đầu tiên của tháng sau không?"
+- "Còn thứ Tư thứ ba thì sao?"
+- "Hay là Chủ Nhật cuối cùng?"
 
-In this month's call, your partner asked you this question:
+Trong cuộc gọi tháng này, người yêu của bạn hỏi câu này:
 
-- "I'd like to meet up on the teenth Thursday; is that okay?"
+- "Tôi muốn gặp vào thứ Năm teenth; có được không?"
 
-Confused, you ask what a "teenth" day is.
-Your partner explains that a teenth day, a concept they made up, refers to the days in a month that end in '-teenth':
+Bối rối, bạn hỏi ngày "teenth" là gì.
+Người yêu của bạn giải thích rằng ngày teenth, một khái niệm họ tự nghĩ ra, dùng để chỉ những ngày trong tháng kết thúc bằng '-teenth':
 
-- 13th (thirteenth)
-- 14th (fourteenth)
-- 15th (fifteenth)
-- 16th (sixteenth)
-- 17th (seventeenth)
-- 18th (eighteenth)
-- 19th (nineteenth)
+- ngày 13 (thirteenth)
+- ngày 14 (fourteenth)
+- ngày 15 (fifteenth)
+- ngày 16 (sixteenth)
+- ngày 17 (seventeenth)
+- ngày 18 (eighteenth)
+- ngày 19 (nineteenth)
 
-As there are also seven weekdays, it is guaranteed that each day of the week has _exactly one_ teenth day each month.
+Vì cũng có bảy ngày trong tuần, mỗi thứ chắc chắn có _đúng một_ ngày teenth mỗi tháng.
 
-Now that you understand the concept of a teenth day, you check your calendar.
-You don't have anything planned on the teenth Thursday, so you happily confirm the date with your partner.
+Giờ đã hiểu khái niệm ngày teenth, bạn kiểm tra lịch của mình.
+Bạn không có lịch gì vào thứ Năm teenth, nên bạn vui vẻ xác nhận ngày đó với người yêu.

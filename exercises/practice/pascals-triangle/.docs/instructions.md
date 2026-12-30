@@ -1,20 +1,20 @@
-# Instructions
+# Hướng dẫn
 
-Your task is to output the first N rows of Pascal's triangle.
+Nhiệm vụ của bạn là xuất ra N hàng đầu tiên của tam giác Pascal.
 
-[Pascal's triangle][wikipedia] is a triangular array of positive integers.
+[Tam giác Pascal][wikipedia] là một mảng hình tam giác gồm các số nguyên dương.
 
-In Pascal's triangle, the number of values in a row is equal to its row number (which starts at one).
-Therefore, the first row has one value, the second row has two values, and so on.
+Trong tam giác Pascal, số lượng giá trị ở mỗi hàng bằng với số thứ tự của hàng đó (bắt đầu từ một).
+Do đó, hàng đầu tiên có một giá trị, hàng thứ hai có hai giá trị, và cứ tiếp tục như vậy.
 
-The first (topmost) row has a single value: `1`.
-Subsequent rows' values are computed by adding the numbers directly to the right and left of the current position in the previous row.
+Hàng đầu tiên (trên cùng) có một giá trị duy nhất: `1`.
+Giá trị của các hàng tiếp theo được tính bằng cách cộng các số nằm ngay bên phải và bên trái vị trí hiện tại ở hàng liền trước.
 
-If the previous row does _not_ have a value to the left or right of the current position (which only happens for the leftmost and rightmost positions), treat that position's value as zero (effectively "ignoring" it in the summation).
+Nếu hàng liền trước _không_ có giá trị ở bên trái hoặc bên phải vị trí hiện tại (điều này chỉ xảy ra ở các vị trí ngoài cùng bên trái và ngoài cùng bên phải), hãy coi giá trị tại vị trí đó là không (thực chất là "bỏ qua" nó trong phép cộng).
 
-## Example
+## Ví dụ
 
-Let's look at the first 5 rows of Pascal's Triangle:
+Hãy xem 5 hàng đầu tiên của tam giác Pascal:
 
 ```text
     1
@@ -24,12 +24,12 @@ Let's look at the first 5 rows of Pascal's Triangle:
 1 4 6 4 1
 ```
 
-The topmost row has one value, which is `1`.
+Hàng trên cùng có một giá trị là `1`.
 
-The leftmost and rightmost values have only one preceding position to consider, which is the position to its right respectively to its left.
-With the topmost value being `1`, it follows from this that all the leftmost and rightmost values are also `1`.
+Các giá trị ngoài cùng bên trái và ngoài cùng bên phải chỉ có một vị trí liền trước cần xét, lần lượt là vị trí bên phải và vị trí bên trái của nó.
+Vì giá trị trên cùng là `1`, suy ra tất cả các giá trị ngoài cùng bên trái và ngoài cùng bên phải cũng đều là `1`.
 
-The other values all have two positions to consider.
-For example, the fifth row's (`1 4 6 4 1`) middle value is `6`, as the values to its left and right in the preceding row are `3` and `3`.
+Tất cả các giá trị còn lại đều có hai vị trí cần xét.
+Ví dụ, giá trị ở giữa của hàng thứ năm (`1 4 6 4 1`) là `6`, vì hai giá trị bên trái và bên phải của nó ở hàng liền trước là `3` và `3`.
 
 [wikipedia]: https://en.wikipedia.org/wiki/Pascal%27s_triangle

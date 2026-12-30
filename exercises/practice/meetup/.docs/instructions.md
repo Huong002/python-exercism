@@ -1,24 +1,24 @@
-# Instructions
+# Hướng dẫn
 
-Your task is to find the exact date of a meetup, given a month, year, weekday and week.
+Nhiệm vụ của bạn là tìm ngày chính xác của một buổi gặp mặt khi biết tháng, năm, thứ trong tuần và tuần.
 
-There are six week values to consider: `first`, `second`, `third`, `fourth`, `last`, `teenth`.
+Có sáu giá trị tuần cần xét: `first`, `second`, `third`, `fourth`, `last`, `teenth`.
 
-For example, you might be asked to find the date for the meetup on the first Monday in January 2018 (January 1, 2018).
+Ví dụ, bạn có thể được yêu cầu tìm ngày của buổi gặp mặt vào thứ Hai đầu tiên trong tháng 1 năm 2018 (1 tháng 1 năm 2018).
 
-Similarly, you might be asked to find:
+Tương tự, bạn có thể được yêu cầu tìm:
 
-- the third Tuesday of August 2019 (August 20, 2019)
-- the teenth Wednesday of May 2020 (May 13, 2020)
-- the fourth Sunday of July 2021 (July 25, 2021)
-- the last Thursday of November 2022 (November 24, 2022)
-- the teenth Saturday of August 1953 (August 15, 1953)
+- thứ Ba thứ ba của tháng 8 năm 2019 (20 tháng 8 năm 2019)
+- thứ Tư teenth của tháng 5 năm 2020 (13 tháng 5 năm 2020)
+- Chủ Nhật thứ tư của tháng 7 năm 2021 (25 tháng 7 năm 2021)
+- thứ Năm cuối cùng của tháng 11 năm 2022 (24 tháng 11 năm 2022)
+- thứ Bảy teenth của tháng 8 năm 1953 (15 tháng 8 năm 1953)
 
 ## Teenth
 
-The teenth week refers to the seven days in a month that end in '-teenth' (13th, 14th, 15th, 16th, 17th, 18th and 19th).
+Tuần teenth chỉ bảy ngày trong một tháng có tên tiếng Anh kết thúc bằng '-teenth' (13, 14, 15, 16, 17, 18 và 19).
 
-If asked to find the teenth Saturday of August, 1953, we check its calendar:
+Nếu được yêu cầu tìm thứ Bảy teenth của tháng 8 năm 1953, chúng ta kiểm tra lịch của tháng đó:
 
 ```plaintext
     August 1953
@@ -31,4 +31,4 @@ Su Mo Tu We Th Fr Sa
 30 31
 ```
 
-From this we find that the teenth Saturday is August 15, 1953.
+Từ đây ta thấy thứ Bảy teenth là ngày 15 tháng 8 năm 1953.

@@ -1,12 +1,17 @@
-# Instructions append
+# Hướng dẫn bổ sung
 
-## Exception messages
+## Thông báo ngoại lệ
 
-Sometimes it is necessary to [raise an exception](https://docs.python.org/3/tutorial/errors.html#raising-exceptions). When you do this, you should always include a **meaningful error message** to indicate what the source of the error is. This makes your code more readable and helps significantly with debugging. For situations where you know that the error source will be a certain type, you can choose to raise one of the [built in error types](https://docs.python.org/3/library/exceptions.html#base-classes), but should still include a meaningful message.
+Đôi khi bạn cần [kích hoạt một ngoại lệ](https://docs.python.org/3/tutorial/errors.html#raising-exceptions) (*exception*).
+Khi làm vậy, bạn nên luôn kèm theo một **thông báo lỗi có ý nghĩa** để chỉ ra nguyên nhân gây lỗi.
+Điều này giúp mã nguồn dễ đọc hơn và hỗ trợ đáng kể khi debug.
+Với những tình huống bạn biết rõ nguyên nhân lỗi thuộc một kiểu cụ thể, bạn có thể chọn `raise` một trong các [kiểu lỗi tích hợp sẵn](https://docs.python.org/3/library/exceptions.html#base-classes), nhưng vẫn nên kèm theo thông báo có ý nghĩa.
 
-This particular exercise requires that you use the [raise statement](https://docs.python.org/3/reference/simple_stmts.html#the-raise-statement) to "throw" multiple `ValueErrors` if the `PhoneNumber()` class constructor is passed a number that is not a _valid phone number_.  This includes errors for when area code or exchange codes are invalid, when the number has too many (or too few) digits, and for when punctuation or letters are given as input. The tests will only pass if you both `raise` the `exception` and include a message with it.
+Bài tập cụ thể này yêu cầu bạn dùng [câu lệnh raise](https://docs.python.org/3/reference/simple_stmts.html#the-raise-statement) (*statement*) để "ném" nhiều `ValueErrors` nếu hàm khởi tạo của lớp `PhoneNumber()` được truyền vào một số không phải là _số điện thoại hợp lệ_.
+Điều này bao gồm các lỗi khi mã vùng hoặc mã tổng đài không hợp lệ, khi số có quá nhiều (hoặc quá ít) chữ số, và khi đầu vào chứa dấu câu hoặc chữ cái.
+Các bài kiểm thử sẽ chỉ đạt nếu bạn vừa `raise` `exception` vừa kèm theo một thông báo lỗi.
 
-To raise a `ValueError` with a message, write the message as an argument to the `exception` type:
+Để `raise` một `ValueError` kèm thông báo, hãy viết thông báo đó làm đối số (*argument*) cho kiểu `exception`:
 
 ```python
 # if a phone number has less than 10 digits.

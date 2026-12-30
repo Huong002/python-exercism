@@ -1,30 +1,29 @@
-# Instructions
+# Hướng dẫn
 
-Convert an octal number, represented as a string (e.g. '1735263'), to its decimal equivalent using first principles (i.e. no, you may not use built-in or external libraries to accomplish the conversion).
+Chuyển đổi một số hệ bát phân (octal), được biểu diễn dưới dạng chuỗi (ví dụ `'1735263'`), sang giá trị thập phân tương đương từ những nguyên lý cơ bản (nghĩa là không được dùng thư viện có sẵn hoặc thư viện bên ngoài để thực hiện việc chuyển đổi).
 
-Implement octal to decimal conversion.
-Given an octal input string, your program should produce a decimal output.
+Hãy cài đặt phép chuyển đổi từ hệ bát phân sang hệ thập phân.
+Với một chuỗi đầu vào ở hệ bát phân, chương trình của bạn cần trả về kết quả ở hệ thập phân.
 
-## Note
+## Lưu ý
 
-- Implement the conversion yourself.
-  Do not use something else to perform the conversion for you.
-- Treat invalid input as octal 0.
+- Tự cài đặt thuật toán chuyển đổi.
+  Không sử dụng công cụ khác để chuyển đổi thay cho bạn.
+- Coi đầu vào không hợp lệ là số bát phân 0.
 
-## About Octal (Base-8)
+## Về hệ bát phân (Cơ số 8)
 
-Decimal is a base-10 system.
+Hệ thập phân là hệ cơ số 10.
 
-A number 233 in base 10 notation can be understood
-as a linear combination of powers of 10:
+Một số 233 trong ký pháp cơ số 10 có thể được hiểu là tổ hợp tuyến tính của các luỹ thừa của 10:
 
-- The rightmost digit gets multiplied by 10^0 = 1
-- The next number gets multiplied by 10^1 = 10
+- Chữ số ngoài cùng bên phải được nhân với 10^0 = 1
+- Chữ số tiếp theo được nhân với 10^1 = 10
 - ...
-- The *n*th number gets multiplied by 10^*(n-1)*.
-- All these values are summed.
+- Chữ số thứ *n* được nhân với 10^*(n-1)*.
+- Toàn bộ các giá trị này được cộng lại với nhau.
 
-So:
+Do đó:
 
 ```text
    233 # decimal
@@ -32,9 +31,9 @@ So:
  = 2*100  + 3*10   + 3*1
 ```
 
-Octal is similar, but uses powers of 8 rather than powers of 10.
+Hệ bát phân cũng tương tự, nhưng dùng luỹ thừa của 8 thay vì luỹ thừa của 10.
 
-So:
+Do đó:
 
 ```text
    233 # octal

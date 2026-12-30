@@ -1,34 +1,34 @@
-# Instructions
+# Hướng dẫn
 
-Clean up phone numbers so that they can be sent SMS messages.
+Làm sạch các số điện thoại để có thể gửi tin nhắn SMS cho chúng.
 
-The **North American Numbering Plan (NANP)** is a telephone numbering system used by many countries in North America like the United States, Canada or Bermuda.
-All NANP-countries share the same international country code: `1`.
+**Kế hoạch đánh số Bắc Mỹ (NANP)** là hệ thống đánh số điện thoại được nhiều quốc gia ở Bắc Mỹ sử dụng như Hoa Kỳ, Canada hoặc Bermuda.
+Tất cả các quốc gia dùng NANP đều có chung mã quốc gia quốc tế: `1`.
 
-NANP numbers are ten-digit numbers consisting of a three-digit Numbering Plan Area code, commonly known as _area code_, followed by a seven-digit local number.
-The first three digits of the local number represent the _exchange code_, followed by the unique four-digit number which is the _subscriber number_.
+Số NANP gồm mười chữ số, bao gồm mã vùng Kế hoạch đánh số (Numbering Plan Area) dài ba chữ số, thường gọi là _mã vùng_, theo sau là số nội hạt dài bảy chữ số.
+Ba chữ số đầu của số nội hạt là _mã tổng đài_, theo sau là bốn chữ số duy nhất gọi là _số thuê bao_.
 
-The format is usually represented as
+Định dạng này thường được biểu diễn là
 
 ```text
 NXX NXX-XXXX
 ```
 
-where `N` is any digit from 2 through 9 and `X` is any digit from 0 through 9.
+trong đó `N` là bất kỳ chữ số nào từ 2 đến 9 và `X` là bất kỳ chữ số nào từ 0 đến 9.
 
-Sometimes they also have the country code (represented as `1` or `+1`) prefixed.
+Đôi khi chúng còn có tiền tố mã quốc gia (được biểu diễn là `1` hoặc `+1`).
 
-Your task is to clean up differently formatted telephone numbers by removing punctuation and the country code if present.
+Nhiệm vụ của bạn là làm sạch các số điện thoại có định dạng khác nhau bằng cách xoá dấu câu và mã quốc gia nếu có.
 
-For example, the inputs
+Ví dụ, các đầu vào
 
 - `+1 (613)-995-0253`
 - `613-995-0253`
 - `1 613 995 0253`
 - `613.995.0253`
 
-should all produce the output
+đều phải tạo ra đầu ra
 
 `6139950253`
 
-**Note:** As this exercise only deals with telephone numbers used in NANP-countries, only 1 is considered a valid country code.
+**Lưu ý:** Vì bài tập này chỉ xử lý các số điện thoại dùng ở các quốc gia thuộc NANP, chỉ 1 được xem là mã quốc gia hợp lệ.
