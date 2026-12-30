@@ -1,8 +1,8 @@
-# Instructions
+# Hướng dẫn
 
-Implement various kinds of error handling and resource management.
+Triển khai nhiều cách xử lý lỗi và quản lý tài nguyên khác nhau.
 
-An important point of programming is how to handle errors and close resources even if errors occur.
+Một điểm quan trọng trong lập trình là cách xử lý lỗi và đóng các tài nguyên ngay cả khi lỗi xảy ra.
 
-This exercise requires you to handle various errors.
-Because error handling is rather programming language specific you'll have to refer to the tests for your track to see what's exactly required.
+Bài tập này yêu cầu bạn xử lý nhiều loại lỗi khác nhau.
+Vì việc xử lý lỗi phụ thuộc khá nhiều vào từng ngôn ngữ lập trình, bạn cần xem các bài kiểm thử của track mình để biết chính xác yêu cầu là gì.

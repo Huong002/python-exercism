@@ -1,16 +1,22 @@
-# Instructions append
+# Hướng dẫn bổ sung
 
-## Customizing and Raising Exceptions
+## Tuỳ chỉnh và phát sinh ngoại lệ
 
-Sometimes it is necessary to both [customize](https://docs.python.org/3/tutorial/errors.html#user-defined-exceptions) and [`raise`](https://docs.python.org/3/tutorial/errors.html#raising-exceptions) exceptions in your code. When you do this, you should always include a **meaningful error message** to indicate what the source of the error is. This makes your code more readable and helps significantly with debugging. 
+Đôi khi bạn cần cả [tuỳ chỉnh](https://docs.python.org/3/tutorial/errors.html#user-defined-exceptions) lẫn [`raise`](https://docs.python.org/3/tutorial/errors.html#raising-exceptions) các ngoại lệ (*exception*) trong code của mình.
+Khi làm vậy, bạn nên luôn kèm theo một **thông báo lỗi có ý nghĩa** để chỉ rõ nguyên nhân gây lỗi.
+Điều này giúp code dễ đọc hơn và hỗ trợ rất nhiều cho việc debug.
 
-Custom exceptions can be created through new exception classes (see [`classes`](https://docs.python.org/3/tutorial/classes.html#tut-classes) for more detail.) that are typically subclasses of [`Exception`](https://docs.python.org/3/library/exceptions.html#Exception).
+Bạn có thể tạo các ngoại lệ tuỳ chỉnh thông qua những lớp ngoại lệ mới (xem [`classes`](https://docs.python.org/3/tutorial/classes.html#tut-classes) để biết thêm chi tiết) thường kế thừa từ [`Exception`](https://docs.python.org/3/library/exceptions.html#Exception).
 
-For situations where you know the error source will be a derivative of a certain exception type, you can choose to inherit from one of the [`built in error types`](https://docs.python.org/3/library/exceptions.html#base-classes) under the _Exception_ class. When raising the error, you should still include a meaningful message.
+Trong những tình huống biết trước nguyên nhân lỗi sẽ là một dạng dẫn xuất từ một kiểu ngoại lệ nhất định, bạn có thể chọn kế thừa từ một trong các [`built in error types`](https://docs.python.org/3/library/exceptions.html#base-classes) thuộc lớp _Exception_.
+Khi phát sinh lỗi, bạn vẫn nên kèm theo một thông báo có ý nghĩa.
 
-This particular exercise requires that you create two _custom exceptions_.  One exception to be [raised](https://docs.python.org/3/reference/simple_stmts.html#the-raise-statement)/"thrown" when your circular buffer is **full**, and one for when it is **empty**. The tests will only pass if you customize appropriate exceptions, `raise` those exceptions, and include appropriate error messages.
+Bài tập này yêu cầu bạn tạo hai _ngoại lệ tuỳ chỉnh_.
+Một ngoại lệ được [phát sinh](https://docs.python.org/3/reference/simple_stmts.html#the-raise-statement)/"ném" khi bộ đệm vòng (*circular buffer*) của bạn đã **đầy**, và một ngoại lệ khi nó **trống**.
+Các bài kiểm thử sẽ chỉ vượt qua nếu bạn tuỳ chỉnh đúng các ngoại lệ phù hợp, `raise` các ngoại lệ đó và kèm theo thông báo lỗi phù hợp.
 
-To customize a `built-in exception`, create a `class` that inherits from that exception. When raising the custom exception with a message, write the message as an argument to the `exception` type:
+Để tuỳ chỉnh một `built-in exception`, hãy tạo một `class` kế thừa từ ngoại lệ đó.
+Khi phát sinh ngoại lệ tuỳ chỉnh kèm thông báo, hãy viết thông báo đó làm đối số (*argument*) cho kiểu `exception`:
 
 ```python
 # subclassing the built-in BufferError to create BufferFullException

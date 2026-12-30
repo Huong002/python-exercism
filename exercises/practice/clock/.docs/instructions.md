@@ -1,7 +1,7 @@
-# Instructions
+# Hướng dẫn
 
-Implement a clock that handles times without dates.
+Hãy cài đặt một chiếc đồng hồ xử lý thời gian không kèm ngày tháng.
 
-You should be able to add and subtract minutes to it.
+Bạn cần có khả năng cộng và trừ số phút cho nó.
 
-Two clocks that represent the same time should be equal to each other.
+Hai chiếc đồng hồ biểu diễn cùng một thời điểm phải bằng nhau.

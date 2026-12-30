@@ -1,17 +1,17 @@
-# Instructions
+# Hướng dẫn
 
-Compute the result for a game of Hex / Polygon.
+Tính kết quả cho một ván cờ Hex / Polygon.
 
-The abstract boardgame known as [Hex][hex] / Polygon / CON-TAC-TIX is quite simple in rules, though complex in practice.
-Two players place stones on a parallelogram with hexagonal fields.
-The player to connect his/her stones to the opposite side first wins.
-The four sides of the parallelogram are divided between the two players (i.e. one player gets assigned a side and the side directly opposite it and the other player gets assigned the two other sides).
+Trò chơi bàn cờ trừu tượng mang tên [Hex][hex] / Polygon / CON-TAC-TIX có luật chơi khá đơn giản, dù phức tạp trong thực tế.
+Hai người chơi đặt quân cờ lên một hình bình hành gồm các ô lục giác.
+Người chơi nào nối được các quân cờ của mình sang cạnh đối diện trước sẽ thắng.
+Bốn cạnh của hình bình hành được chia đều cho hai người chơi (tức là một người được giao một cạnh và cạnh đối diện trực tiếp với nó, còn người kia được giao hai cạnh còn lại).
 
-Your goal is to build a program that given a simple representation of a board computes the winner (or lack thereof).
-Note that all games need not be "fair".
-(For example, players may have mismatched piece counts or the game's board might have a different width and height.)
+Mục tiêu của bạn là xây dựng một chương trình nhận vào biểu diễn đơn giản của bàn cờ và tính ra người thắng cuộc (hoặc chưa có ai thắng).
+Lưu ý rằng không phải mọi ván chơi đều cần "công bằng".
+(Ví dụ, hai người chơi có thể có số quân không bằng nhau hoặc bàn cờ có chiều rộng và chiều cao khác nhau.)
 
-The boards look like this:
+Bàn cờ trông như sau:
 
 ```text
 . O . X .
@@ -21,7 +21,7 @@ The boards look like this:
     X O O O X
 ```
 
-"Player `O`" plays from top to bottom, "Player `X`" plays from left to right.
-In the above example `O` has made a connection from left to right but nobody has won since `O` didn't connect top and bottom.
+"Người chơi `O`" đi từ trên xuống dưới, "Người chơi `X`" đi từ trái sang phải.
+Trong ví dụ trên, `O` đã tạo được đường nối từ trái sang phải nhưng chưa ai thắng vì `O` không nối được cạnh trên và cạnh dưới.
 
 [hex]: https://en.wikipedia.org/wiki/Hex_%28board_game%29

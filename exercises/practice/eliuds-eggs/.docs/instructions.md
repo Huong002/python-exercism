@@ -1,8 +1,8 @@
-# Instructions
+# Hướng dẫn
 
-Your task is to count the number of 1 bits in the binary representation of a number.
+Nhiệm vụ của bạn là đếm số lượng bit 1 trong biểu diễn nhị phân của một số.
 
-## Restrictions
+## Ràng buộc
 
-Keep your hands off that bit-count functionality provided by your standard library!
-Solve this one yourself using other basic tools instead.
+Không được dùng hàm đếm bit do thư viện chuẩn (*standard library*) cung cấp!
+Hãy tự giải bài này bằng các công cụ cơ bản khác.

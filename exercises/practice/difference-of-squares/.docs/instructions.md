@@ -1,14 +1,14 @@
-# Instructions
+# Hướng dẫn
 
-Find the difference between the square of the sum and the sum of the squares of the first N natural numbers.
+Tìm hiệu giữa bình phương của tổng và tổng các bình phương của N số tự nhiên đầu tiên.
 
-The square of the sum of the first ten natural numbers is
+Bình phương của tổng mười số tự nhiên đầu tiên là
 (1 + 2 + ... + 10)² = 55² = 3025.
 
-The sum of the squares of the first ten natural numbers is
+Tổng các bình phương của mười số tự nhiên đầu tiên là
 1² + 2² + ... + 10² = 385.
 
-Hence the difference between the square of the sum of the first ten natural numbers and the sum of the squares of the first ten natural numbers is 3025 - 385 = 2640.
+Do đó, hiệu giữa bình phương của tổng mười số tự nhiên đầu tiên và tổng các bình phương của mười số tự nhiên đầu tiên là 3025 - 385 = 2640.
 
-You are not expected to discover an efficient solution to this yourself from first principles; research is allowed, indeed, encouraged.
-Finding the best algorithm for the problem is a key skill in software engineering.
+Bạn không cần phải tự nghĩ ra giải pháp hiệu quả từ những nguyên lý cơ bản; việc tra cứu là được phép và thậm chí còn được khuyến khích.
+Tìm ra thuật toán tốt nhất cho bài toán là một kỹ năng quan trọng trong kỹ thuật phần mềm.

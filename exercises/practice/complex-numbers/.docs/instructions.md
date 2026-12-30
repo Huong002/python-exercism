@@ -1,76 +1,76 @@
-# Instructions
+# Hướng dẫn
 
-A **complex number** is expressed in the form `z = a + b * i`, where:
+Một **số phức** được biểu diễn dưới dạng `z = a + b * i`, trong đó:
 
-- `a` is the **real part** (a real number),
+- `a` là **phần thực** (một số thực),
 
-- `b` is the **imaginary part** (also a real number), and
+- `b` là **phần ảo** (cũng là một số thực), và
 
-- `i` is the **imaginary unit** satisfying `i^2 = -1`.
+- `i` là **đơn vị ảo** thoả mãn `i^2 = -1`.
 
-## Operations on Complex Numbers
+## Các phép toán trên số phức
 
-### Conjugate
+### Số phức liên hợp
 
-The conjugate of the complex number `z = a + b * i` is given by:
+Số phức liên hợp của số phức `z = a + b * i` được cho bởi:
 
 ```text
 zc = a - b * i
 ```
 
-### Absolute Value
+### Giá trị tuyệt đối
 
-The absolute value (or modulus) of `z` is defined as:
+Giá trị tuyệt đối (hoặc mô-đun) của `z` được định nghĩa là:
 
 ```text
 |z| = sqrt(a^2 + b^2)
 ```
 
-The square of the absolute value is computed as the product of `z` and its conjugate `zc`:
+Bình phương của giá trị tuyệt đối được tính bằng tích của `z` và số phức liên hợp `zc` của nó:
 
 ```text
 |z|^2 = z * zc = a^2 + b^2
 ```
 
-### Addition
+### Phép cộng
 
-The sum of two complex numbers `z1 = a + b * i` and `z2 = c + d * i` is computed by adding their real and imaginary parts separately:
+Tổng của hai số phức `z1 = a + b * i` và `z2 = c + d * i` được tính bằng cách cộng riêng phần thực và phần ảo của chúng:
 
 ```text
 z1 + z2 = (a + b * i) + (c + d * i)
         = (a + c) + (b + d) * i
 ```
 
-### Subtraction
+### Phép trừ
 
-The difference of two complex numbers is obtained by subtracting their respective parts:
+Hiệu của hai số phức thu được bằng cách trừ lần lượt các phần tương ứng của chúng:
 
 ```text
 z1 - z2 = (a + b * i) - (c + d * i)
         = (a - c) + (b - d) * i
 ```
 
-### Multiplication
+### Phép nhân
 
-The product of two complex numbers is defined as:
+Tích của hai số phức được định nghĩa là:
 
 ```text
 z1 * z2 = (a + b * i) * (c + d * i)
         = (a * c - b * d) + (b * c + a * d) * i
 ```
 
-### Reciprocal
+### Nghịch đảo
 
-The reciprocal of a non-zero complex number is given by:
+Nghịch đảo của một số phức khác 0 được cho bởi:
 
 ```text
 1 / z = 1 / (a + b * i)
       = a / (a^2 + b^2) - b / (a^2 + b^2) * i
 ```
 
-### Division
+### Phép chia
 
-The division of one complex number by another is given by:
+Phép chia một số phức cho một số phức khác được cho bởi:
 
 ```text
 z1 / z2 = z1 * (1 / z2)
@@ -78,23 +78,23 @@ z1 / z2 = z1 * (1 / z2)
         = (a * c + b * d) / (c^2 + d^2) + (b * c - a * d) / (c^2 + d^2) * i
 ```
 
-### Exponentiation
+### Luỹ thừa
 
-Raising _e_ (the base of the natural logarithm) to a complex exponent can be expressed using Euler's formula:
+Luỹ thừa của _e_ (cơ số của logarit tự nhiên) với số mũ phức có thể được biểu diễn bằng công thức Euler:
 
 ```text
 e^(a + b * i) = e^a * e^(b * i)
               = e^a * (cos(b) + i * sin(b))
 ```
 
-## Implementation Requirements
+## Yêu cầu triển khai
 
-Given that you should not use built-in support for complex numbers, implement the following operations:
+Do bạn không được dùng hỗ trợ tích hợp sẵn cho số phức, hãy triển khai các phép toán sau:
 
-- **addition** of two complex numbers
-- **subtraction** of two complex numbers
-- **multiplication** of two complex numbers
-- **division** of two complex numbers
-- **conjugate** of a complex number
-- **absolute value** of a complex number
-- **exponentiation** of _e_ (the base of the natural logarithm) to a complex number
+- **phép cộng** hai số phức
+- **phép trừ** hai số phức
+- **phép nhân** hai số phức
+- **phép chia** hai số phức
+- **số phức liên hợp** của một số phức
+- **giá trị tuyệt đối** của một số phức
+- **luỹ thừa** của _e_ (cơ số của logarit tự nhiên) với một số phức

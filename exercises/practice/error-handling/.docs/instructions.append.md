@@ -1,11 +1,10 @@
-# Instructions append
+# Phụ lục hướng dẫn
 
-## Some hints
+## Một vài gợi ý
 
-For the `filelike_objects_are_closed_on_exception` function, the `filelike_object`
-will be an instance of a custom `FileLike` class defined in the test suite.
-This class implements the following methods:
+Đối với hàm `filelike_objects_are_closed_on_exception`, tham số `filelike_object` sẽ là một thể hiện của lớp `FileLike` tuỳ chỉnh được định nghĩa trong bộ kiểm thử.
+Lớp này triển khai các method sau:
 
-- `open` and `close`, for explicit opening and closing.
-- `__enter__` and `__exit__`, for implicit opening and closing.
-- `do_something`, which may or may not throw an `Exception`.
+- `open` và `close`, để mở và đóng tường minh.
+- `__enter__` và `__exit__`, để mở và đóng ngầm định.
+- `do_something`, có thể ném hoặc không ném ra một `Exception`.

@@ -1,7 +1,7 @@
-# Instructions
+# Hướng dẫn
 
-Create a custom set type.
+Tạo một kiểu tập hợp (*set*) tuỳ chỉnh.
 
-Sometimes it is necessary to define a custom data structure of some type, like a set.
-In this exercise you will define your own set.
-How it works internally doesn't matter, as long as it behaves like a set of unique elements.
+Đôi khi chúng ta cần định nghĩa một cấu trúc dữ liệu tuỳ chỉnh cho một kiểu nào đó, chẳng hạn như tập hợp.
+Trong bài tập này, bạn sẽ tự định nghĩa kiểu `set` của riêng mình.
+Cách hoạt động bên trong của nó không quan trọng, miễn là nó hành xử giống một tập hợp gồm các phần tử duy nhất.

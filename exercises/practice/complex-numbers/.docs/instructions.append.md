@@ -1,7 +1,7 @@
-# Instructions append
+# Hướng dẫn bổ sung
 
-##  Building a Numeric Type
+## Xây dựng một kiểu số
 
-See [Emulating numeric types][emulating-numeric-types] for help on operator overloading and customization.
+Xem [Mô phỏng các kiểu số][emulating-numeric-types] để được hướng dẫn về nạp chồng toán tử và tuỳ chỉnh.
 
 [emulating-numeric-types]: https://docs.python.org/3/reference/datamodel.html#emulating-numeric-types

@@ -1,10 +1,10 @@
-# Introduction
+# Giới thiệu
 
-After weeks of anticipation, you and your friends get together for your very first game of [Dungeons & Dragons][dnd] (D&D).
-Since this is the first session of the game, each player has to generate a character to play with.
-The character's abilities are determined by rolling 6-sided dice, but where _are_ the dice?
-With a shock, you realize that your friends are waiting for _you_ to produce the dice; after all it was your idea to play D&D!
-Panicking, you realize you forgot to bring the dice, which would mean no D&D game.
-As you have some basic coding skills, you quickly come up with a solution: you'll write a program to simulate dice rolls.
+Sau nhiều tuần mong chờ, bạn và bạn bè tụ tập cho ván chơi [Dungeons & Dragons][dnd] (D&D) đầu tiên.
+Vì đây là buổi chơi đầu tiên của trò chơi, mỗi người chơi phải tạo một nhân vật để chơi cùng.
+Các chỉ số năng lực của nhân vật được xác định bằng cách gieo xúc xắc 6 mặt, nhưng xúc xắc _đâu rồi_?
+Bạn giật mình nhận ra rằng bạn bè đang chờ _bạn_ lấy xúc xắc ra; xét cho cùng thì rủ chơi D&D là ý tưởng của bạn mà!
+Hoảng hốt, bạn nhận ra mình quên mang xúc xắc, nghĩa là sẽ không có ván D&D nào cả.
+Vì có một chút kỹ năng lập trình cơ bản, bạn nhanh chóng nghĩ ra một giải pháp: bạn sẽ viết một chương trình để mô phỏng việc gieo xúc xắc.
 
 [dnd]: https://en.wikipedia.org/wiki/Dungeons_%26_Dragons

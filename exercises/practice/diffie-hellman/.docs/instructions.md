@@ -1,37 +1,37 @@
-# Instructions
+# Hướng dẫn
 
-Diffie-Hellman key exchange.
+Trao đổi khoá Diffie-Hellman.
 
-Alice and Bob use Diffie-Hellman key exchange to share secrets.
-They start with prime numbers, pick private keys, generate and share public keys, and then generate a shared secret key.
+Alice và Bob sử dụng trao đổi khoá Diffie-Hellman để chia sẻ bí mật.
+Họ bắt đầu bằng các số nguyên tố, chọn khoá riêng tư, tạo và chia sẻ khoá công khai, sau đó tạo ra một khoá bí mật dùng chung.
 
-## Step 0
+## Bước 0
 
-The test program supplies prime numbers p and g.
+Chương trình kiểm thử cung cấp hai số nguyên tố p và g.
 
-## Step 1
+## Bước 1
 
-Alice picks a private key, a, greater than 1 and less than p.
-Bob does the same to pick a private key b.
+Alice chọn một khoá riêng tư a lớn hơn 1 và nhỏ hơn p.
+Bob cũng làm tương tự để chọn một khoá riêng tư b.
 
-## Step 2
+## Bước 2
 
-Alice calculates a public key A.
+Alice tính toán khoá công khai A.
 
     A = gᵃ mod p
 
-Using the same p and g, Bob similarly calculates a public key B from his private key b.
+Sử dụng cùng p và g, Bob cũng tính toán khoá công khai B từ khoá riêng tư b của mình.
 
-## Step 3
+## Bước 3
 
-Alice and Bob exchange public keys.
-Alice calculates secret key s.
+Alice và Bob trao đổi khoá công khai.
+Alice tính toán khoá bí mật s.
 
     s = Bᵃ mod p
 
-Bob calculates
+Bob tính toán
 
     s = Aᵇ mod p
 
-The calculations produce the same result!
-Alice and Bob now share secret s.
+Các phép tính cho ra cùng một kết quả!
+Alice và Bob giờ đây đã chia sẻ bí mật s.

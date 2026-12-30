@@ -1,27 +1,27 @@
-# Introduction
+# Giới thiệu
 
-Your friend Eliud inherited a farm from her grandma Tigist.
-Her granny was an inventor and had a tendency to build things in an overly complicated manner.
-The chicken coop has a digital display showing an encoded number representing the positions of all eggs that could be picked up.
+Người bạn Eliud của bạn thừa kế một trang trại từ bà ngoại Tigist.
+Bà của cô ấy là một nhà phát minh và có thói quen chế tạo mọi thứ theo cách quá mức phức tạp.
+Chuồng gà có một màn hình số hiển thị một con số được mã hoá biểu thị vị trí của tất cả những quả trứng có thể nhặt.
 
-Eliud is asking you to write a program that shows the actual number of eggs in the coop.
+Eliud nhờ bạn viết một chương trình hiển thị số lượng trứng thực tế có trong chuồng.
 
-The position information encoding is calculated as follows:
+Thông tin vị trí được mã hoá theo cách sau:
 
-1. Scan the potential egg-laying spots and mark down a `1` for an existing egg or a `0` for an empty spot.
-2. Convert the number from binary to decimal.
-3. Show the result on the display.
+1. Quét các vị trí đẻ trứng tiềm năng và đánh dấu `1` nếu có trứng hoặc `0` nếu là chỗ trống.
+2. Chuyển đổi con số từ hệ nhị phân sang hệ thập phân.
+3. Hiển thị kết quả lên màn hình.
 
-## Example 1
+## Ví dụ 1
 
-![Seven individual nest boxes arranged in a row whose first, third, fourth and seventh nests each have a single egg.](https://assets.exercism.org/images/exercises/eliuds-eggs/example-1-coop.svg)
+![Bảy ổ đẻ trứng xếp thành một hàng, trong đó các ổ thứ nhất, thứ ba, thứ tư và thứ bảy đều có một quả trứng.](https://assets.exercism.org/images/exercises/eliuds-eggs/example-1-coop.svg)
 
 ```text
  _ _ _ _ _ _ _
 |E| |E|E| | |E|
 ```
 
-### Resulting Binary
+### Số nhị phân thu được
 
 ![1011001](https://assets.exercism.org/images/exercises/eliuds-eggs/example-1-binary.svg)
 
@@ -30,24 +30,24 @@ The position information encoding is calculated as follows:
 |1|0|1|1|0|0|1|
 ```
 
-### Decimal number on the display
+### Số thập phân trên màn hình
 
 89
 
-### Actual eggs in the coop
+### Số trứng thực tế trong chuồng
 
 4
 
-## Example 2
+## Ví dụ 2
 
-![Seven individual nest boxes arranged in a row where only the fourth nest has an egg.](https://assets.exercism.org/images/exercises/eliuds-eggs/example-2-coop.svg)
+![Bảy ổ đẻ trứng xếp thành một hàng, trong đó chỉ có ổ thứ tư có trứng.](https://assets.exercism.org/images/exercises/eliuds-eggs/example-2-coop.svg)
 
 ```text
  _ _ _ _ _ _ _
 | | | |E| | | |
 ```
 
-### Resulting Binary
+### Số nhị phân thu được
 
 ![0001000](https://assets.exercism.org/images/exercises/eliuds-eggs/example-2-binary.svg)
 
@@ -56,10 +56,10 @@ The position information encoding is calculated as follows:
 |0|0|0|1|0|0|0|
 ```
 
-### Decimal number on the display
+### Số thập phân trên màn hình
 
 8
 
-### Actual eggs in the coop
+### Số trứng thực tế trong chuồng
 
 1

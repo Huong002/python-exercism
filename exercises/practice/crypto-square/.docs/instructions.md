@@ -1,36 +1,36 @@
-# Instructions
+# Hướng dẫn
 
-Implement the classic method for composing secret messages called a square code.
+Triển khai phương pháp cổ điển để tạo thông điệp bí mật có tên là mã vuông (*square code*).
 
-Given an English text, output the encoded version of that text.
+Cho một văn bản tiếng Anh, hãy xuất ra phiên bản đã mã hoá của văn bản đó.
 
-First, the input is normalized: the spaces and punctuation are removed from the English text and the message is down-cased.
+Đầu tiên, đầu vào được chuẩn hoá: khoảng trắng và dấu câu bị xoá khỏi văn bản tiếng Anh và toàn bộ thông điệp được chuyển thành chữ thường.
 
-Then, the normalized characters are broken into rows.
-These rows can be regarded as forming a rectangle when printed with intervening newlines.
+Sau đó, các ký tự đã chuẩn hoá được chia thành các hàng.
+Các hàng này có thể được xem là tạo thành một hình chữ nhật khi in kèm ký tự xuống dòng xen kẽ.
 
-For example, the sentence
+Ví dụ, câu
 
 ```text
 "If man was meant to stay on the ground, god would have given us roots."
 ```
 
-is normalized to:
+được chuẩn hoá thành:
 
 ```text
 "ifmanwasmeanttostayonthegroundgodwouldhavegivenusroots"
 ```
 
-The plaintext should be organized into a rectangle as square as possible.
-The size of the rectangle should be decided by the length of the message.
+Văn bản gốc cần được sắp xếp thành một hình chữ nhật càng gần hình vuông càng tốt.
+Kích thước của hình chữ nhật được quyết định bởi độ dài của thông điệp.
 
-If `c` is the number of columns and `r` is the number of rows, then for the rectangle `r` x `c` find the smallest possible integer `c` such that:
+Nếu `c` là số cột và `r` là số hàng, thì với hình chữ nhật `r` x `c`, hãy tìm số nguyên `c` nhỏ nhất thoả mãn:
 
 - `r * c >= length of message`,
-- and `c >= r`,
-- and `c - r <= 1`.
+- và `c >= r`,
+- và `c - r <= 1`.
 
-Our normalized text is 54 characters long, dictating a rectangle with `c = 8` and `r = 7`:
+Văn bản đã chuẩn hoá của chúng ta dài 54 ký tự, tương ứng với hình chữ nhật có `c = 8` và `r = 7`:
 
 ```text
 "ifmanwas"
@@ -42,22 +42,22 @@ Our normalized text is 54 characters long, dictating a rectangle with `c = 8` an
 "sroots  "
 ```
 
-The coded message is obtained by reading down the columns going left to right.
+Thông điệp mã hoá thu được bằng cách đọc dọc theo từng cột từ trái sang phải.
 
-The message above is coded as:
+Thông điệp trên được mã hoá thành:
 
 ```text
 "imtgdvsfearwermayoogoanouuiontnnlvtwttddesaohghnsseoau"
 ```
 
-Output the encoded text in chunks that fill perfect rectangles `(r X c)`, with `c` chunks of `r` length, separated by spaces.
-For phrases that are `n` characters short of the perfect rectangle, pad each of the last `n` chunks with a single trailing space.
+Xuất ra văn bản đã mã hoá thành các cụm tạo thành hình chữ nhật hoàn chỉnh `(r X c)`, gồm `c` cụm có độ dài `r`, phân tách nhau bằng dấu cách.
+Với những cụm ngắn hơn `n` ký tự so với hình chữ nhật hoàn chỉnh, hãy đệm thêm một dấu cách ở cuối mỗi trong `n` cụm cuối cùng.
 
 ```text
 "imtgdvs fearwer mayoogo anouuio ntnnlvt wttddes aohghn  sseoau "
 ```
 
-Notice that were we to stack these, we could visually decode the ciphertext back into the original message:
+Lưu ý rằng nếu xếp chồng các cụm này lại, chúng ta có thể giải mã trực quan bản mã về lại thông điệp ban đầu:
 
 ```text
 "imtgdvs"

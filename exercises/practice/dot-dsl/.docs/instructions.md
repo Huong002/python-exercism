@@ -1,12 +1,12 @@
-# Instructions
+# Hướng dẫn
 
-A [Domain Specific Language (DSL)][dsl] is a small language optimized for a specific domain.
-Since a DSL is targeted, it can greatly impact productivity/understanding by allowing the writer to declare _what_ they want rather than _how_.
+Một [Ngôn ngữ chuyên biệt miền (Domain Specific Language - DSL)][dsl] là một ngôn ngữ nhỏ được tối ưu cho một lĩnh vực cụ thể.
+Vì có tính chuyên biệt, DSL có thể cải thiện đáng kể năng suất và mức độ dễ hiểu bằng cách cho phép người viết khai báo _cái gì_ họ muốn thay vì _như thế nào_.
 
-One problem area where they are applied is complex customizations/configurations.
+Một lĩnh vực bài toán mà DSL thường được áp dụng là các tuỳ chỉnh và cấu hình phức tạp.
 
-For example the [DOT language][dot-language] allows you to write a textual description of a graph which is then transformed into a picture by one of the [Graphviz][graphviz] tools (such as `dot`).
-A simple graph looks like this:
+Ví dụ, [ngôn ngữ DOT][dot-language] cho phép bạn viết mô tả dạng văn bản của một đồ thị, sau đó được một trong các công cụ [Graphviz][graphviz] (như `dot`) chuyển thành hình ảnh.
+Một đồ thị đơn giản trông như sau:
 
     graph {
         graph [bgcolor="yellow"]
@@ -15,14 +15,14 @@ A simple graph looks like this:
         a -- b [color="green"]
     }
 
-Putting this in a file `example.dot` and running `dot example.dot -T png -o example.png` creates an image `example.png` with a red and a blue circle connected by a green line on a yellow background.
+Đặt nội dung này vào tệp `example.dot` và chạy `dot example.dot -T png -o example.png` sẽ tạo ra hình ảnh `example.png` gồm một hình tròn đỏ và một hình tròn xanh dương nối với nhau bằng một đường màu xanh lá trên nền vàng.
 
-Write a Domain Specific Language similar to the Graphviz dot language.
+Hãy viết một Ngôn ngữ chuyên biệt miền tương tự ngôn ngữ dot của Graphviz.
 
-Our DSL is similar to the Graphviz dot language in that our DSL will be used to create graph data structures.
-However, unlike the DOT Language, our DSL will be an internal DSL for use only in our language.
+DSL của chúng ta tương tự ngôn ngữ dot của Graphviz ở chỗ nó sẽ được dùng để tạo các cấu trúc dữ liệu đồ thị.
+Tuy nhiên, khác với ngôn ngữ DOT, DSL của chúng ta sẽ là một DSL nội bộ chỉ dùng trong ngôn ngữ của chúng ta.
 
-[Learn more about the difference between internal and external DSLs][fowler-dsl].
+[Tìm hiểu thêm về sự khác biệt giữa DSL nội bộ và DSL bên ngoài][fowler-dsl].
 
 [dsl]: https://en.wikipedia.org/wiki/Domain-specific_language
 [dot-language]: https://en.wikipedia.org/wiki/DOT_(graph_description_language)

@@ -1,3 +1,3 @@
-# Instructions
+# Hướng dẫn
 
-Given a positive integer, return the number of steps it takes to reach 1 according to the rules of the Collatz Conjecture.
+Cho một số nguyên dương, hãy trả về số bước cần thiết để đạt đến 1 theo các quy tắc của Giả thuyết Collatz.

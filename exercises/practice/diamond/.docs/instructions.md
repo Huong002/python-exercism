@@ -1,33 +1,33 @@
-# Instructions
+# Hướng dẫn
 
-The diamond kata takes as its input a letter, and outputs it in a diamond shape.
-Given a letter, it prints a diamond starting with 'A', with the supplied letter at the widest point.
+Bài toán diamond kata nhận đầu vào là một chữ cái và xuất ra hình kim cương (hình thoi).
+Cho một chữ cái, nó sẽ in ra một hình kim cương bắt đầu bằng 'A', với chữ cái được cung cấp nằm ở điểm rộng nhất.
 
-## Requirements
+## Yêu cầu
 
-- The first row contains one 'A'.
-- The last row contains one 'A'.
-- All rows, except the first and last, have exactly two identical letters.
-- All rows have as many trailing spaces as leading spaces. (This might be 0).
-- The diamond is horizontally symmetric.
-- The diamond is vertically symmetric.
-- The diamond has a square shape (width equals height).
-- The letters form a diamond shape.
-- The top half has the letters in ascending order.
-- The bottom half has the letters in descending order.
-- The four corners (containing the spaces) are triangles.
+- Hàng đầu tiên chứa một chữ 'A'.
+- Hàng cuối cùng chứa một chữ 'A'.
+- Tất cả các hàng, ngoại trừ hàng đầu tiên và hàng cuối cùng, có đúng hai chữ cái giống hệt nhau.
+- Tất cả các hàng có số khoảng trắng ở cuối bằng số khoảng trắng ở đầu. (Con số này có thể là 0).
+- Hình kim cương đối xứng theo chiều ngang.
+- Hình kim cương đối xứng theo chiều dọc.
+- Hình kim cương có dạng hình vuông (chiều rộng bằng chiều cao).
+- Các chữ cái tạo thành hình kim cương.
+- Nửa trên có các chữ cái theo thứ tự tăng dần.
+- Nửa dưới có các chữ cái theo thứ tự giảm dần.
+- Bốn góc (chứa các khoảng trắng) là các hình tam giác.
 
-## Examples
+## Ví dụ
 
-In the following examples, spaces are indicated by `·` characters.
+Trong các ví dụ sau, khoảng trắng được biểu thị bằng ký tự `·`.
 
-Diamond for letter 'A':
+Hình kim cương cho chữ cái 'A':
 
 ```text
 A
 ```
 
-Diamond for letter 'C':
+Hình kim cương cho chữ cái 'C':
 
 ```text
 ··A··
@@ -37,7 +37,7 @@ C···C
 ··A··
 ```
 
-Diamond for letter 'E':
+Hình kim cương cho chữ cái 'E':
 
 ```text
 ····A····

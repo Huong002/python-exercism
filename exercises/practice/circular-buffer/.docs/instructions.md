@@ -1,57 +1,57 @@
-# Instructions
+# Hướng dẫn
 
-A circular buffer, cyclic buffer or ring buffer is a data structure that uses a single, fixed-size buffer as if it were connected end-to-end.
+Bộ đệm vòng (*circular buffer*, *cyclic buffer* hay *ring buffer*) là một cấu trúc dữ liệu sử dụng một bộ đệm đơn có kích thước cố định như thể hai đầu của nó được nối liền với nhau.
 
-A circular buffer first starts empty and of some predefined length.
-For example, this is a 7-element buffer:
+Ban đầu, một bộ đệm vòng luôn trống và có độ dài định sẵn.
+Ví dụ, đây là một bộ đệm gồm 7 phần tử:
 
 ```text
 [ ][ ][ ][ ][ ][ ][ ]
 ```
 
-Assume that a 1 is written into the middle of the buffer (exact starting location does not matter in a circular buffer):
+Giả sử giá trị 1 được ghi vào giữa bộ đệm (vị trí bắt đầu chính xác không quan trọng trong bộ đệm vòng):
 
 ```text
 [ ][ ][ ][1][ ][ ][ ]
 ```
 
-Then assume that two more elements are added — 2 & 3 — which get appended after the 1:
+Sau đó, giả sử có hai phần tử nữa được thêm vào — 2 & 3 — nối tiếp ngay sau số 1:
 
 ```text
 [ ][ ][ ][1][2][3][ ]
 ```
 
-If two elements are then removed from the buffer, the oldest values inside the buffer are removed.
-The two elements removed, in this case, are 1 & 2, leaving the buffer with just a 3:
+Nếu tiếp theo có hai phần tử bị xoá khỏi bộ đệm, các giá trị cũ nhất bên trong bộ đệm sẽ bị loại bỏ.
+Trong trường hợp này, hai phần tử bị xoá là 1 & 2, chỉ còn lại số 3 trong bộ đệm:
 
 ```text
 [ ][ ][ ][ ][ ][3][ ]
 ```
 
-If the buffer has 7 elements then it is completely full:
+Nếu bộ đệm có 7 phần tử thì nó đã hoàn toàn đầy:
 
 ```text
 [5][6][7][8][9][3][4]
 ```
 
-When the buffer is full an error will be raised, alerting the client that further writes are blocked until a slot becomes free.
+Khi bộ đệm đầy, một lỗi sẽ được phát sinh để cảnh báo phía gọi rằng các thao tác ghi tiếp theo sẽ bị chặn cho đến khi có ô trống.
 
-When the buffer is full, the client can opt to overwrite the oldest data with a forced write.
-In this case, two more elements — A & B — are added and they overwrite the 3 & 4:
+Khi bộ đệm đầy, phía gọi có thể chọn ghi đè dữ liệu cũ nhất bằng một thao tác ghi ép buộc.
+Trong trường hợp này, hai phần tử nữa — A & B — được thêm vào và ghi đè lên 3 & 4:
 
 ```text
 [5][6][7][8][9][A][B]
 ```
 
-3 & 4 have been replaced by A & B making 5 now the oldest data in the buffer.
-Finally, if two elements are removed then what would be returned is 5 & 6 yielding the buffer:
+3 & 4 đã được thay thế bằng A & B, khiến 5 giờ đây trở thành dữ liệu cũ nhất trong bộ đệm.
+Cuối cùng, nếu hai phần tử được lấy ra thì giá trị trả về sẽ là 5 & 6, để lại bộ đệm như sau:
 
 ```text
 [ ][ ][7][8][9][A][B]
 ```
 
-Because there is space available, if the client again uses overwrite to store C & D then the space where 5 & 6 were stored previously will be used not the location of 7 & 8.
-7 is still the oldest element and the buffer is once again full.
+Vì đang có chỗ trống, nếu phía gọi tiếp tục dùng thao tác ghi đè để lưu C & D thì hai ô trống từng lưu 5 & 6 trước đó sẽ được sử dụng, chứ không phải vị trí của 7 & 8.
+7 vẫn là phần tử cũ nhất và bộ đệm một lần nữa bị đầy.
 
 ```text
 [C][D][7][8][9][A][B]

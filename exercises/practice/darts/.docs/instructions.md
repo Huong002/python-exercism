@@ -1,26 +1,26 @@
-# Instructions
+# Hướng dẫn
 
-Calculate the points scored in a single toss of a Darts game.
+Tính số điểm ghi được trong một lần ném của trò chơi Darts (ném phi tiêu).
 
-[Darts][darts] is a game where players throw darts at a [target][darts-target].
+[Darts][darts] là một trò chơi mà người chơi ném phi tiêu vào một [bia mục tiêu][darts-target].
 
-In our particular instance of the game, the target rewards 4 different amounts of points, depending on where the dart lands:
+Trong phiên bản trò chơi cụ thể của chúng ta, bia mục tiêu thưởng 4 mức điểm khác nhau, tùy thuộc vào vị trí phi tiêu rơi xuống:
 
-![Our dart scoreboard with values from a complete miss to a bullseye](https://assets.exercism.org/images/exercises/darts/darts-scoreboard.svg)
+![Bảng điểm phi tiêu của chúng ta với các giá trị từ ném trượt hoàn toàn đến trúng tâm](https://assets.exercism.org/images/exercises/darts/darts-scoreboard.svg)
 
-- If the dart lands outside the target, player earns no points (0 points).
-- If the dart lands in the outer circle of the target, player earns 1 point.
-- If the dart lands in the middle circle of the target, player earns 5 points.
-- If the dart lands in the inner circle of the target, player earns 10 points.
+- Nếu phi tiêu rơi ra ngoài bia mục tiêu, người chơi không ghi được điểm nào (0 điểm).
+- Nếu phi tiêu rơi vào vòng tròn ngoài của bia mục tiêu, người chơi ghi được 1 điểm.
+- Nếu phi tiêu rơi vào vòng tròn giữa của bia mục tiêu, người chơi ghi được 5 điểm.
+- Nếu phi tiêu rơi vào vòng tròn trong của bia mục tiêu, người chơi ghi được 10 điểm.
 
-The outer circle has a radius of 10 units (this is equivalent to the total radius for the entire target), the middle circle a radius of 5 units, and the inner circle a radius of 1.
-Of course, they are all centered at the same point — that is, the circles are [concentric][] defined by the coordinates (0, 0).
+Vòng tròn ngoài có bán kính 10 đơn vị (tương đương với tổng bán kính của toàn bộ bia mục tiêu), vòng tròn giữa có bán kính 5 đơn vị, và vòng tròn trong có bán kính 1 đơn vị.
+Tất nhiên, tất cả đều có cùng tâm — tức là các hình tròn này [đồng tâm][concentric], được xác định bởi toạ độ (0, 0).
 
-Given a point in the target (defined by its [Cartesian coordinates][cartesian-coordinates] `x` and `y`, where `x` and `y` are [real][real-numbers]), calculate the correct score earned by a dart landing at that point.
+Cho một điểm trên bia mục tiêu (được xác định bởi [toạ độ Descartes][cartesian-coordinates] `x` và `y`, trong đó `x` và `y` là [số thực][real-numbers]), hãy tính số điểm chính xác mà một mũi phi tiêu rơi tại điểm đó ghi được.
 
-## Credit
+## Ghi công
 
-The scoreboard image was created by [habere-et-dispertire][habere-et-dispertire] using [Inkscape][inkscape].
+Hình ảnh bảng điểm được tạo bởi [habere-et-dispertire][habere-et-dispertire] bằng [Inkscape][inkscape].
 
 [darts]: https://en.wikipedia.org/wiki/Darts
 [darts-target]: https://en.wikipedia.org/wiki/Darts#/media/File:Darts_in_a_dartboard.jpg

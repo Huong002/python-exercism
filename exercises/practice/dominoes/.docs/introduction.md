@@ -1,13 +1,13 @@
-# Introduction
+# Giới thiệu
 
-In Toyland, the trains are always busy delivering treasures across the city, from shiny marbles to rare building blocks.
-The tracks they run on are made of colorful domino-shaped pieces, each marked with two numbers.
-For the trains to move, the dominoes must form a perfect chain where the numbers match.
+Ở Toyland, những đoàn tàu luôn bận rộn vận chuyển kho báu khắp thành phố, từ những viên bi lấp lánh đến các khối xếp hình quý hiếm.
+Đường ray mà chúng chạy được ghép từ những mảnh hình domino đầy màu sắc, mỗi mảnh đều có hai con số.
+Để các đoàn tàu có thể lăn bánh, các quân domino phải tạo thành một chuỗi hoàn hảo với các con số khớp nhau.
 
-Today, an urgent delivery of rare toys is on hold.
-You've been handed a set of track pieces to inspect.
-If they can form a continuous chain, the train will be on its way, bringing smiles across Toyland.
-If not, the set will be discarded, and another will be tried.
+Hôm nay, một chuyến giao hàng khẩn cấp gồm những món đồ chơi quý hiếm đang bị tạm hoãn.
+Bạn được giao kiểm tra một bộ mảnh đường ray.
+Nếu chúng có thể tạo thành một chuỗi liên tục, đoàn tàu sẽ lên đường, mang lại nụ cười cho khắp Toyland.
+Nếu không, bộ mảnh đó sẽ bị loại bỏ và một bộ khác sẽ được thử thay thế.
 
-The toys are counting on you to solve this puzzle.
-Will the dominoes connect the tracks and send the train rolling, or will the set be left behind?
+Những món đồ chơi đang trông cậy vào bạn để giải câu đố này.
+Liệu các quân domino có nối liền được đường ray để đưa đoàn tàu lăn bánh, hay bộ mảnh sẽ bị bỏ lại phía sau?

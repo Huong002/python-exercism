@@ -1,26 +1,29 @@
-# Instructions append
+# Phụ lục hướng dẫn
 
-## Description of DSL
+## Mô tả về DSL
 
-A graph, in this DSL, is an object of type `Graph`.  This takes a `list` of one 
-or more tuples that describe:
+Một đồ thị trong DSL này là một đối tượng có kiểu `Graph`.
+Đối tượng này nhận vào một `list` gồm một hoặc nhiều tuple mô tả:
 
-+ attributes
-+ `Nodes`
-+ `Edges`
+- các thuộc tính (attributes)
+- các `Nodes`
+- các `Edges`
 
-The implementations of a `Node` and an `Edge` are provided in `dot_dsl.py`.
+Phần triển khai của `Node` và `Edge` đã được cung cấp sẵn trong `dot_dsl.py`.
 
-For more details on the DSL's expected design and the expected error types and messages, take a look at the test cases in `dot_dsl_test.py` 
+Để biết thêm chi tiết về thiết kế mong đợi của DSL cũng như các kiểu lỗi và thông báo lỗi cần có, hãy xem các trường hợp kiểm thử trong `dot_dsl_test.py`.
 
+## Thông báo ngoại lệ
 
-## Exception messages
+Đôi khi bạn cần [ném một ngoại lệ](https://docs.python.org/3/tutorial/errors.html#raising-exceptions).
+Khi làm vậy, bạn nên luôn kèm theo một **thông báo lỗi có ý nghĩa** để chỉ rõ nguyên nhân gây lỗi.
+Điều này giúp mã của bạn dễ đọc hơn và hỗ trợ đáng kể cho việc debug.
+Trong những trường hợp bạn biết trước kiểu lỗi nguồn, bạn có thể chọn `raise` một trong các [kiểu lỗi dựng sẵn](https://docs.python.org/3/library/exceptions.html#base-classes), nhưng vẫn nên kèm theo một thông báo có ý nghĩa.
 
-Sometimes it is necessary to [raise an exception](https://docs.python.org/3/tutorial/errors.html#raising-exceptions). When you do this, you should always include a **meaningful error message** to indicate what the source of the error is. This makes your code more readable and helps significantly with debugging. For situations where you know that the error source will be a certain type, you can choose to raise one of the [built in error types](https://docs.python.org/3/library/exceptions.html#base-classes), but should still include a meaningful message.
+Bài tập cụ thể này yêu cầu bạn dùng [câu lệnh `raise`](https://docs.python.org/3/reference/simple_stmts.html#the-raise-statement) để ném `TypeError` khi `Graph` không đúng định dạng, và `ValueError` khi `Edge`, `Node`, hoặc `attribute` không đúng định dạng.
+Các bài kiểm thử chỉ vượt qua khi bạn vừa `raise` `exception` vừa kèm theo một thông báo cho nó.
 
-This particular exercise requires that you use the [raise statement](https://docs.python.org/3/reference/simple_stmts.html#the-raise-statement) to "throw" a `TypeError` for when a `Graph` is malformed, and a `ValueError` when an `Edge`, `Node`, or `attribute` is malformed. The tests will only pass if you both `raise` the `exception` and include a message with it.
-
-To raise an error with a message, write the message as an argument to the `exception` type:
+Để `raise` một lỗi kèm thông báo, hãy truyền thông báo làm đối số (*argument*) cho kiểu `exception`:
 
 ```python
 # Graph is malformed

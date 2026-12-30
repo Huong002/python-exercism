@@ -1,26 +1,26 @@
-# Introduction
+# Giới thiệu
 
-In the mystical village of Coinholt, you stand behind the counter of your bakery, arranging a fresh batch of pastries.
-The door creaks open, and in walks Denara, a skilled merchant with a keen eye for quality goods.
-After a quick meal, she slides a shimmering coin across the counter, representing a value of 100 units.
+Tại ngôi làng huyền bí Coinholt, bạn đứng sau quầy tiệm bánh của mình, xếp lại mẻ bánh mới ra lò.
+Cánh cửa kẽo kẹt mở ra, và Denara bước vào — một thương nhân lành nghề với con mắt tinh tường đối với hàng hoá chất lượng.
+Sau bữa ăn nhanh, cô trượt qua quầy một đồng xu lấp lánh có giá trị 100 đơn vị.
 
-You smile, taking the coin, and glance at the total cost of the meal: 88 units.
-That means you need to return 12 units in change.
+Bạn mỉm cười cầm lấy đồng xu, rồi liếc nhìn tổng giá tiền bữa ăn: 88 đơn vị.
+Điều đó có nghĩa là bạn cần trả lại 12 đơn vị tiền thừa.
 
-Denara holds out her hand expectantly.
-"Just give me the fewest coins," she says with a smile.
-"My pouch is already full, and I don't want to risk losing them on the road."
+Denara chìa tay ra đầy mong đợi.
+"Cứ đưa tôi số đồng xu ít nhất thôi," cô mỉm cười nói.
+"Túi tiền của tôi đầy rồi, tôi không muốn mạo hiểm đánh rơi chúng trên đường đâu."
 
-You know you have a few options.
-"We have Lumis (worth 10 units), Viras (worth 5 units), and Zenth (worth 2 units) available for change."
+Bạn biết mình có vài lựa chọn.
+"Chúng tôi có đồng Lumis (giá trị 10 đơn vị), Viras (giá trị 5 đơn vị) và Zenth (giá trị 2 đơn vị) để trả tiền thừa."
 
-You quickly calculate the possibilities in your head:
+Bạn nhanh chóng nhẩm tính các khả năng trong đầu:
 
-- one Lumis (1 × 10 units) + one Zenth (1 × 2 units) = 2 coins total
-- two Viras (2 × 5 units) + one Zenth (1 × 2 units) = 3 coins total
-- six Zenth (6 × 2 units) = 6 coins total
+- một đồng Lumis (1 × 10 đơn vị) + một đồng Zenth (1 × 2 đơn vị) = tổng cộng 2 đồng xu
+- hai đồng Viras (2 × 5 đơn vị) + một đồng Zenth (1 × 2 đơn vị) = tổng cộng 3 đồng xu
+- sáu đồng Zenth (6 × 2 đơn vị) = tổng cộng 6 đồng xu
 
-"The best choice is two coins: one Lumis and one Zenth," you say, handing her the change.
+"Lựa chọn tốt nhất là hai đồng xu: một Lumis và một Zenth," bạn nói rồi đưa tiền thừa cho cô.
 
-Denara smiles, clearly impressed.
-"As always, you've got it right."
+Denara mỉm cười, rõ ràng là rất ấn tượng.
+"Vẫn như mọi khi, bạn tính rất chuẩn."

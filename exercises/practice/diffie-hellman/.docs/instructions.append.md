@@ -1,23 +1,17 @@
-# Instructions Append
+# Hướng dẫn bổ sung
 
-## Should I use random or secrets here?
+## Tôi nên dùng random hay secrets ở đây?
 
-As of Python 3.6, there are two different modules for producing "random" numbers:
+Kể từ Python 3.6, có hai module khác nhau để tạo số "ngẫu nhiên":
 
-The module called [`random`][random] is [_pseudo-random_][pseudo-random], meaning it **does not** generate
-true randomness, but follows an algorithm that _simulates_ randomness.
-Since these "random numbers" are generated through a known algorithm, they are not truly random.
-As a result, th `random` module is not correctly suited for cryptography and should not be used,
-precisely because it is pseudo-random.
+Module có tên [`random`][random] là [_giả ngẫu nhiên_][pseudo-random], nghĩa là nó **không** tạo ra sự ngẫu nhiên thực sự, mà tuân theo một thuật toán _mô phỏng_ sự ngẫu nhiên.
+Vì các "số ngẫu nhiên" này được tạo ra thông qua một thuật toán đã biết, nên chúng không thực sự ngẫu nhiên.
+Kết quả là, module `random` không phù hợp cho mật mã học và không nên được sử dụng, chính vì nó chỉ là giả ngẫu nhiên.
 
+Module có tên [`secrets`][secrets] tạo ra các số "ngẫu nhiên" [mạnh về mặt mật mã][crypto-strong], cung cấp mức độ bảo mật cao hơn cần thiết cho mật mã học.
+Theo nghĩa chặt chẽ nhất, chúng vẫn là giả ngẫu nhiên — nhưng chúng có sự đảm bảo rằng các số được tạo ra là hoàn toàn không thể đoán trước.
 
-The module called [`secrets`][secrets] generates
-[cryptographically strong][crypto-strong] "random" numbers that provide the greater security required for cryptography.
-They are still pseudo-random in the strictest sense — but they have guarantees that the numbers they produce are absolutely unpredictable.
-
-
-Since this is only a practice exercise, using the `random` module is fine, but note that **it would be
-very insecure if actually used for cryptography.**
+Vì đây chỉ là một bài tập thực hành, việc sử dụng module `random` là ổn, nhưng lưu ý rằng **nó sẽ rất không an toàn nếu thực sự được dùng cho mật mã học.**
 
 [crypto-strong]: https://cryptobook.nakov.com/secure-random-generators/secure-random-generators-csprng
 [pseudo-random]: https://en.wikipedia.org/wiki/Pseudorandomness
