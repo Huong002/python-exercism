@@ -1,18 +1,18 @@
-# Instructions
+# Hướng dẫn
 
-You are helping your younger sister with her English vocabulary homework, which she is finding very tedious.
- Her class is learning to create new words by adding _prefixes_ and _suffixes_.
- Given a set of words, the teacher is looking for correctly transformed words with correct spelling by adding the prefix to the beginning or the suffix to the ending.
+Bạn đang giúp em gái làm bài tập từ vựng tiếng Anh, vốn khiến em ấy thấy rất nhàm chán.
+Lớp của em ấy đang học cách tạo từ mới bằng cách thêm _tiền tố_ (*prefixes*) và _hậu tố_ (*suffixes*).
+Cho trước một tập từ, giáo viên yêu cầu biến đổi đúng các từ theo chính tả chuẩn bằng cách thêm tiền tố vào đầu hoặc hậu tố vào cuối.
 
-The assignment has four activities, each with a set of text or words to work with.
+Bài tập gồm bốn phần, mỗi phần cung cấp một tập văn bản hoặc từ ngữ để bạn xử lý.
 
 
-## 1. Add a prefix to a word
+## 1. Thêm tiền tố vào một từ
 
-One of the most common prefixes in English is `un`, meaning "not".
- In this activity, your sister needs to make negative, or "not" words by adding `un` to them.
+Một trong những tiền tố phổ biến nhất trong tiếng Anh là `un`, mang nghĩa "không".
+Trong phần này, em gái bạn cần tạo các từ phủ định bằng cách thêm `un` vào đầu từ.
 
-Implement the `add_prefix_un(<word>)` function that takes `word` as a parameter and returns a new `un` prefixed word:
+Hãy cài đặt hàm `add_prefix_un(<word>)` nhận `word` làm tham số (*parameter*) và trả về từ mới có tiền tố `un`:
 
 
 ```python
@@ -24,24 +24,24 @@ Implement the `add_prefix_un(<word>)` function that takes `word` as a parameter 
 ```
 
 
-## 2. Add prefixes to word groups
+## 2. Thêm tiền tố vào các nhóm từ
 
-There are four more common prefixes that your sister's class is studying:
- `en` (_meaning to 'put into' or 'cover with'_),
- `pre` (_meaning 'before' or 'forward'_),
- `auto` (_meaning 'self' or 'same'_),
-  and `inter` (_meaning 'between' or 'among'_).
+Có thêm bốn tiền tố phổ biến mà lớp em gái bạn đang học:
+`en` (_nghĩa là "đưa vào" hoặc "bao phủ bằng"_),
+`pre` (_nghĩa là "trước" hoặc "phía trước"_),
+`auto` (_nghĩa là "tự" hoặc "cùng"_),
+và `inter` (_nghĩa là "giữa" hoặc "trong số"_).
 
- In this exercise, the class is creating groups of vocabulary words using these prefixes, so they can be studied together.
- Each prefix comes in a list with common words it's used with.
- The students need to apply the prefix and produce a string that shows the prefix applied to all of the words.
+Trong bài tập này, cả lớp tạo các nhóm từ vựng dùng những tiền tố này để dễ học cùng nhau.
+Mỗi tiền tố nằm trong một danh sách cùng các từ thường đi kèm với nó.
+Học sinh cần áp dụng tiền tố và tạo ra một chuỗi hiển thị tiền tố đã được ghép vào tất cả các từ.
 
-Implement the `make_word_groups(<vocab_words>)` function that takes a `vocab_words` as a parameter in the following form:
- `[<prefix>, <word_1>, <word_2> .... <word_n>]`, and returns a string with the prefix applied to each word that looks like:
-  `'<prefix> :: <prefix><word_1> :: <prefix><word_2> :: <prefix><word_n>'`.
+Hãy cài đặt hàm `make_word_groups(<vocab_words>)` nhận `vocab_words` làm tham số có dạng:
+`[<prefix>, <word_1>, <word_2> .... <word_n>]`, và trả về một chuỗi đã áp dụng tiền tố cho từng từ theo dạng:
+`'<prefix> :: <prefix><word_1> :: <prefix><word_2> :: <prefix><word_n>'`.
 
-Creating a `for` or `while` loop to process the input is not needed here.
-Think carefully about which string methods (and delimiters) you could use instead.
+Bạn không cần tạo vòng lặp `for` hay `while` để xử lý đầu vào ở đây.
+Hãy cân nhắc kỹ xem bạn có thể dùng method chuỗi (và chuỗi phân tách) nào để thay thế.
 
 
 ```python
@@ -59,14 +59,14 @@ Think carefully about which string methods (and delimiters) you could use instea
 ```
 
 
-## 3. Remove a suffix from a word
+## 3. Xoá hậu tố khỏi một từ
 
-`ness` is a common suffix that means _'state of being'_.
- In this activity, your sister needs to find the original root word by removing the `ness` suffix.
-  But of course there are pesky spelling rules: If the root word originally ended in a consonant followed by a 'y', then the 'y' was changed to 'i'.
- Removing 'ness' needs to restore the 'y' in those root words. e.g. `happiness` --> `happi` --> `happy`.
+`ness` là một hậu tố phổ biến mang nghĩa _"trạng thái của việc"_.
+Trong phần này, em gái bạn cần tìm từ gốc ban đầu bằng cách xoá hậu tố `ness`.
+Nhưng tất nhiên có một quy tắc chính tả rắc rối: nếu từ gốc ban đầu kết thúc bằng một phụ âm theo sau là chữ "y", thì "y" đã được đổi thành "i".
+Khi xoá "ness", bạn cần khôi phục lại chữ "y" cho những từ gốc đó, ví dụ: `happiness` --> `happi` --> `happy`.
 
-Implement the `remove_suffix_ness(<word>)` function that takes in a `word`, and returns the root word without the `ness` suffix.
+Hãy cài đặt hàm `remove_suffix_ness(<word>)` nhận vào một `word` và trả về từ gốc không còn hậu tố `ness`.
 
 
 ```python
@@ -77,17 +77,17 @@ Implement the `remove_suffix_ness(<word>)` function that takes in a `word`, and 
 'sad'
 ```
 
-## 4. Extract and transform a word
+## 4. Trích xuất và chuyển đổi một từ
 
-Suffixes are often used to change the part of speech a word is assigned to.
- A common practice in English is "verbing" or "verbifying" -- where an adjective _becomes_ a verb by adding an `en` suffix.
+Hậu tố thường được dùng để thay đổi từ loại của một từ.
+Một cách làm phổ biến trong tiếng Anh là "động từ hoá" — biến tính từ _thành_ động từ bằng cách thêm hậu tố `en`.
 
-In this task, your sister is going to practice "verbing" words by extracting an adjective from a sentence and turning it into a verb.
- Fortunately, all the words that need to be transformed here are "regular" - they don't need spelling changes to add the suffix.
+Trong nhiệm vụ này, em gái bạn sẽ luyện tập "động từ hoá" từ bằng cách trích xuất một tính từ từ câu và biến nó thành động từ.
+May mắn là tất cả các từ cần chuyển đổi ở đây đều là từ "có quy tắc" — chúng không cần đổi chính tả khi thêm hậu tố.
 
-Implement the `adjective_to_verb(<sentence>, <index>)` function that takes two parameters.
- A `sentence` using the vocabulary word, and the `index` of the word, once that sentence is split apart.
- The function should return the extracted adjective as a verb.
+Hãy cài đặt hàm `adjective_to_verb(<sentence>, <index>)` nhận hai tham số.
+`sentence` là câu chứa từ vựng cần xử lý, còn `index` là vị trí của từ đó sau khi câu được tách ra.
+Hàm cần trả về tính từ đã trích xuất dưới dạng động từ.
 
 
 ```python

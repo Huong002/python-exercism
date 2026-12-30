@@ -1,28 +1,28 @@
-# Instructions
+# Hướng dẫn
 
-Chaitana owns a very popular theme park.
- She only has one ride in the very center of beautifully landscaped grounds: The Biggest Roller Coaster in the World(TM).
- Although there is only this one attraction, people travel from all over the world and stand in line for hours for the opportunity to ride Chaitana's hypercoaster.
+Chaitana sở hữu một công viên giải trí rất nổi tiếng.
+Cô chỉ có duy nhất một trò chơi nằm ngay trung tâm khu vườn được chăm chút tuyệt đẹp: Tàu lượn siêu tốc lớn nhất thế giới (The Biggest Roller Coaster in the World(TM)).
+Dù chỉ có một điểm tham quan duy nhất này, mọi người từ khắp nơi trên thế giới vẫn kéo đến và xếp hàng hàng giờ để có cơ hội trải nghiệm tàu lượn siêu tốc của Chaitana.
 
-There are two queues for this ride, each represented as a `list`:
+Có hai hàng đợi cho trò chơi này, mỗi hàng đợi được biểu diễn dưới dạng một `list`:
 
-1. Normal Queue
-2. Express Queue (_also known as the Fast-track_) - where people pay extra for priority access.
-
-
-You have been asked to write some code to better manage the guests at the park.
- You need to implement the following functions as soon as possible before the guests (and your boss, Chaitana!) get cranky.
- Make sure you read carefully.
- Some tasks ask that you change or update the existing queue, while others ask you to make a copy of it.
+1. Hàng đợi thường (Normal Queue)
+2. Hàng đợi nhanh (Express Queue, _còn gọi là Fast-track_) - nơi mọi người trả thêm tiền để được ưu tiên vào trước.
 
 
-## 1. Add me to the queue
+Bạn được nhờ viết một số đoạn code để quản lý khách tại công viên tốt hơn.
+Bạn cần cài đặt các hàm sau càng sớm càng tốt trước khi khách (và sếp của bạn, Chaitana!) trở nên cáu kỉnh.
+Hãy đọc kỹ yêu cầu.
+Một số tác vụ yêu cầu bạn thay đổi hoặc cập nhật hàng đợi hiện tại, trong khi một số khác yêu cầu bạn tạo một bản sao của nó.
 
-Define the `add_me_to_the_queue()` function that takes 4 parameters `<express_queue>, <normal_queue>, <ticket_type>, <person_name>` and returns the appropriate queue updated with the person's name.
+
+## 1. Thêm tôi vào hàng đợi
+
+Định nghĩa hàm `add_me_to_the_queue()` nhận 4 tham số (*parameter*) `<express_queue>, <normal_queue>, <ticket_type>, <person_name>` và trả về hàng đợi phù hợp đã được cập nhật với tên của người đó.
 
 
-1. `<ticket_type>` is an `int` with 1 == express_queue and 0 == normal_queue.
-2. `<person_name>` is the name (as a `str`) of the person to be added to the respective queue.
+1. `<ticket_type>` là một `int` với `1 == express_queue` và `0 == normal_queue`.
+2. `<person_name>` là tên (kiểu `str`) của người cần thêm vào hàng đợi tương ứng.
 
 
 ```python
@@ -35,18 +35,18 @@ Define the `add_me_to_the_queue()` function that takes 4 parameters `<express_qu
 ["RobotGuy", "WW", "HawkEye"]
 ```
 
-## 2. Where are my friends?
+## 2. Bạn bè tôi đang ở đâu?
 
-One person arrived late at the park but wants to join the queue where their friends are waiting.
- But they have no idea where their friends are standing and there isn't any phone reception to call them.
+Một người đến công viên muộn nhưng muốn nhập vào hàng đợi nơi bạn bè của họ đang chờ.
+Nhưng họ không biết bạn bè đang đứng ở đâu và cũng không có sóng điện thoại để gọi.
 
-Define the `find_my_friend()` function that takes 2 parameters `queue` and  `friend_name` and returns the position in the queue of the person's name.
+Định nghĩa hàm `find_my_friend()` nhận 2 tham số `queue` và `friend_name` và trả về vị trí trong hàng đợi của tên người bạn đó.
 
 
-1. `<queue>` is the `list` of people standing in the queue.
-2. `<friend_name>` is the name of the friend whose index (place in the queue) you need to find.
+1. `<queue>` là `list` những người đang đứng trong hàng đợi.
+2. `<friend_name>` là tên người bạn mà bạn cần tìm chỉ số (vị trí trong hàng đợi).
 
-Remember:  Indexing starts at 0 from the left, and -1 from the right.
+Lưu ý: chỉ số bắt đầu từ 0 từ bên trái, và -1 từ bên phải.
 
 
 ```python
@@ -56,17 +56,17 @@ Remember:  Indexing starts at 0 from the left, and -1 from the right.
 ```
 
 
-## 3. Can I please join them?
+## 3. Tôi có thể vào đứng cùng họ không?
 
-Now that their friends have been found (in task #2 above), the late arriver would like to join them at their place in the queue.
-Define the `add_me_with_my_friends()` function that takes 3 parameters `queue`, `index`, and  `person_name`.
+Khi đã tìm thấy bạn bè của họ (ở tác vụ #2 bên trên), người đến muộn muốn vào đứng cùng họ tại vị trí của họ trong hàng đợi.
+Định nghĩa hàm `add_me_with_my_friends()` nhận 3 tham số `queue`, `index`, và `person_name`.
 
 
-1. `<queue>` is the `list` of people standing in the queue.
-2. `<index>` is the position at which the new person should be added.
-3. `<person_name>` is the name of the person to add at the index position.
+1. `<queue>` là `list` những người đang đứng trong hàng đợi.
+2. `<index>` là vị trí cần thêm người mới vào.
+3. `<person_name>` là tên của người cần thêm tại vị trí chỉ số đó.
 
-Return the queue updated with the late arrivals name.
+Trả về hàng đợi đã được cập nhật với tên người đến muộn.
 
 
 ```python
@@ -75,19 +75,19 @@ Return the queue updated with the late arrivals name.
 ["Natasha", "Bucky", "Steve", "T'challa", "Wanda", "Rocket"]
 ```
 
-## 4. Mean person in the queue
+## 4. Kẻ xấu tính trong hàng đợi
 
-You just heard from the queue that there is a really mean person shoving, shouting, and making trouble.
- You need to throw that miscreant out for bad behavior!
-
-
-Define the `remove_the_mean_person()` function that takes 2 parameters `queue` and `person_name`.
+Bạn vừa nghe từ hàng đợi rằng có một kẻ rất xấu tính đang xô đẩy, la hét và gây rối.
+Bạn cần đuổi kẻ quấy rối đó ra ngoài vì hành vi xấu!
 
 
-1. `<queue>` is the `list` of people standing in the queue.
-2. `<person_name>` is the name of the person that needs to be kicked out.
+Định nghĩa hàm `remove_the_mean_person()` nhận 2 tham số `queue` và `person_name`.
 
-Return the queue updated without the mean person's name.
+
+1. `<queue>` là `list` những người đang đứng trong hàng đợi.
+2. `<person_name>` là tên người cần đuổi ra ngoài.
+
+Trả về hàng đợi đã được cập nhật không còn tên kẻ xấu tính.
 
 ```python
 >>> remove_the_mean_person(queue=["Natasha", "Steve", "Eltran", "Wanda", "Rocket"], person_name="Eltran")
@@ -96,19 +96,19 @@ Return the queue updated without the mean person's name.
 ```
 
 
-## 5. Namefellows
+## 5. Người trùng tên
 
-You may not have seen two unrelated people who look exactly the same, but you have _definitely_ seen unrelated people with the exact same name (_namefellows_)!
- Today, it looks like there are a lot of them in attendance.
-  You want to know how many times a particular name occurs in the queue.
+Có thể bạn chưa thấy hai người không quen biết nhau mà trông giống hệt nhau, nhưng bạn _chắc chắn_ đã thấy những người không quen biết có cùng tên y hệt (_namefellows_)!
+Hôm nay, có vẻ như có rất nhiều người trùng tên có mặt ở công viên.
+Bạn muốn biết một cái tên cụ thể xuất hiện bao nhiêu lần trong hàng đợi.
 
-Define the `how_many_namefellows()` function that takes 2 parameters `queue` and  `person_name`.
+Định nghĩa hàm `how_many_namefellows()` nhận 2 tham số `queue` và `person_name`.
 
-1. `<queue>` is the `list` of people standing in the queue.
-2. `<person_name>` is the name you think might occur more than once in the queue.
+1. `<queue>` là `list` những người đang đứng trong hàng đợi.
+2. `<person_name>` là cái tên mà bạn nghĩ có thể xuất hiện nhiều hơn một lần trong hàng đợi.
 
 
-Return the number of occurrences of `person_name`, as an `int`.
+Trả về số lần xuất hiện của `person_name`, dưới dạng `int`.
 
 
 ```python
@@ -117,12 +117,12 @@ Return the number of occurrences of `person_name`, as an `int`.
 2
 ```
 
-## 6. Remove the last person
+## 6. Loại bỏ người cuối cùng
 
-Sadly, it's overcrowded at the park today and you need to remove the last person in the normal line (_you will give them a voucher to come back in the fast-track on another day_).
- You will have to define the function `remove_the_last_person()` that takes 1 parameter `queue`, which is the list of people standing in the queue.
+Đáng tiếc là hôm nay công viên quá đông và bạn cần mời người cuối cùng trong hàng đợi thường rời đi (_bạn sẽ tặng họ một phiếu giảm giá để quay lại đi hàng đợi nhanh vào ngày khác_).
+Bạn cần định nghĩa hàm `remove_the_last_person()` nhận 1 tham số `queue`, là danh sách những người đang đứng trong hàng đợi.
 
-You should update the `list` and also `return` the name of the person who was removed, so you can write them a voucher.
+Bạn nên cập nhật `list` và đồng thời `return` tên người đã bị loại bỏ, để bạn có thể viết phiếu cho họ.
 
 
 ```python
@@ -131,12 +131,12 @@ You should update the `list` and also `return` the name of the person who was re
 'Rocket'
 ```
 
-## 7. Sort the Queue List
+## 7. Sắp xếp danh sách hàng đợi
 
-For administrative purposes, you need to get all the names in a given queue in alphabetical order.
+Vì mục đích quản trị, bạn cần lấy tất cả tên trong một hàng đợi theo thứ tự bảng chữ cái.
 
 
-Define the `sorted_names()` function that takes 1 argument,  `queue`, (the `list` of people standing in the queue), and returns a `sorted` copy of the `list`.
+Định nghĩa hàm `sorted_names()` nhận 1 đối số (*argument*) là `queue` (`list` những người đang đứng trong hàng đợi), và trả về một bản sao đã được sắp xếp bằng `sorted` của `list` đó.
 
 
 ```python

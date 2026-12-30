@@ -1,15 +1,15 @@
-# Instructions
+# Hướng dẫn
 
-Ellen is making a game where the player has to fight aliens.
-She has just learned about Object Oriented Programming (OOP) and is eager to take advantage of what using `classes` could offer her program.
+Ellen đang làm một trò chơi trong đó người chơi phải chiến đấu với người ngoài hành tinh.
+Cô ấy vừa học về Lập trình hướng đối tượng (OOP) và rất hào hứng muốn tận dụng những gì việc dùng `classes` có thể mang lại cho chương trình của mình.
 
-To Ellen's delight, you have offered to help and she has given you the task of programming the aliens that the player has to fight.
+Thật vui cho Ellen là bạn đã đề nghị giúp đỡ và cô ấy giao cho bạn nhiệm vụ lập trình các người ngoài hành tinh mà người chơi phải chiến đấu.
 
 
-## 1. Create the Alien Class
+## 1. Tạo lớp Alien
 
-Define the Alien class with a constructor that accepts two parameters `<x_coordinate>` and `<y_coordinate>`, putting them into `x_coordinate` and `y_coordinate` instance variables.
-Every alien will also start off with a health level of 3, so the `health` variable should be initialized as well.
+Định nghĩa lớp Alien với hàm khởi tạo nhận hai tham số (*parameter*) `<x_coordinate>` và `<y_coordinate>`, rồi gán chúng vào hai biến thể hiện `x_coordinate` và `y_coordinate`.
+Mỗi người ngoài hành tinh cũng bắt đầu với mức máu là 3, vì vậy biến `health` cũng cần được khởi tạo.
 
 ```python
 >>> alien = Alien(2, 0)
@@ -21,13 +21,13 @@ Every alien will also start off with a health level of 3, so the `health` variab
 3
 ```
 
-Now, each alien should be able to internally track its own position and health.
+Giờ đây, mỗi người ngoài hành tinh có thể tự theo dõi vị trí và lượng máu bên trong của riêng nó.
 
-## 2. The `hit` Method
+## 2. Phương thức `hit`
 
-Ellen would like the Alien `class` to have a `hit` method that decrements the health of an alien object by 1 when called.
-This way, she can simply call `<alien>.hit()` instead of having to manually change an alien's health.
-It is up to you if `hit()` takes healths points _to_ or _below_ zero.
+Ellen muốn `class` Alien có một `method` `hit` giúp giảm lượng máu của đối tượng (*object*) người ngoài hành tinh đi 1 mỗi khi được gọi.
+Nhờ vậy, cô ấy chỉ cần gọi `<alien>.hit()` thay vì phải tự tay thay đổi lượng máu của người ngoài hành tinh.
+Việc `hit()` đưa điểm máu _về_ hay _xuống dưới_ 0 là tuỳ bạn quyết định.
 
 ```python
 >>> alien = Alien(0, 0)
@@ -42,11 +42,11 @@ It is up to you if `hit()` takes healths points _to_ or _below_ zero.
 2
 ```
 
-## 3. The `is_alive` Method
+## 3. Phương thức `is_alive`
 
-You realize that if the health keeps decreasing, at some point it will probably hit 0 (_or even less!_).
-It would be a good idea to add an `is_alive` method that Ellen can quickly call to check if the alien is... well... alive. 😉
-`<alien>.is_alive()` should return a boolean.
+Bạn nhận ra rằng nếu lượng máu cứ giảm mãi, đến một lúc nào đó nó có thể sẽ chạm 0 (_hoặc thậm chí thấp hơn!_).
+Sẽ là một ý hay nếu thêm một `method` `is_alive` để Ellen có thể nhanh chóng gọi kiểm tra xem người ngoài hành tinh còn... à thì... sống hay không. 😉
+`<alien>.is_alive()` cần trả về một giá trị boolean.
 
 ```python
 >>> alien.health
@@ -60,10 +60,10 @@ True
 False
 ```
 
-## 4. The `teleport` Method
+## 4. Phương thức `teleport`
 
-In Ellen's game, the aliens have the ability to teleport!
-You will need to write a `teleport` method that takes new `x_coordinate` and `y_coordinate` values, and changes the alien's coordinates accordingly.
+Trong trò chơi của Ellen, người ngoài hành tinh có khả năng dịch chuyển tức thời!
+Bạn cần viết một `method` `teleport` nhận các giá trị `x_coordinate` và `y_coordinate` mới, rồi thay đổi toạ độ của người ngoài hành tinh cho tương ứng.
 
 ```python
 >>> alien.teleport(5, -4)
@@ -73,26 +73,26 @@ You will need to write a `teleport` method that takes new `x_coordinate` and `y_
 -4
 ```
 
-## 5. The `collision_detection` Method
+## 5. Phương thức `collision_detection`
 
-Obviously, if the aliens can be hit by something, then they need to be able to detect when such a collision has occurred.
-However, collision detection algorithms can be tricky, and you do not yet know how to implement one.
-Ellen has said that she will do it later, but she would still like the `collision_detection` method to appear in the class as a reminder to build out the functionality.
-It will need to take a variable of some kind (probably another object), but that's really all you know.
-You will need to make sure that putting the method definition into the class doesn't cause any errors when called:
+Rõ ràng là nếu người ngoài hành tinh có thể bị thứ gì đó đánh trúng thì chúng cần phát hiện được khi nào va chạm xảy ra.
+Tuy nhiên, các thuật toán phát hiện va chạm có thể khá phức tạp, và bạn chưa biết cách triển khai.
+Ellen nói rằng cô ấy sẽ làm phần đó sau, nhưng vẫn muốn có `method` `collision_detection` xuất hiện trong `class` để nhắc nhớ việc xây dựng chức năng này.
+Nó sẽ cần nhận một biến nào đó (có thể là một đối tượng khác), nhưng đó thực sự là tất cả những gì bạn biết.
+Bạn cần đảm bảo rằng việc đưa định nghĩa `method` này vào `class` không gây ra bất kỳ lỗi nào khi được gọi:
 
 ```python
 >>> alien.collision_detection(other_object)
 >>>
 ```
 
-## 6. Alien Counter
+## 6. Bộ đếm Alien
 
-Ellen has come back with a new request for you.
-She wants to keep track of how many aliens have been created over the game's lifetime.
-She says that it's got something to do with the scoring system.
+Ellen quay lại với một yêu cầu mới dành cho bạn.
+Cô ấy muốn theo dõi xem đã có bao nhiêu người ngoài hành tinh được tạo ra trong suốt vòng đời của trò chơi.
+Cô ấy nói rằng điều này liên quan đến hệ thống tính điểm.
 
-For example:
+Ví dụ:
 
 ```python
 >>> alien_one = Alien(5, 1)
@@ -108,12 +108,12 @@ For example:
 2
 ```
 
-## 7. Creating a List of Aliens
+## 7. Tạo một danh sách Alien
 
-Ellen loves what you've done so far, but she has one more favor to ask.
-She would like a standalone (_outside the `Alien()` class_) function that creates a `list` of `Alien()` objects, given a list of positions (as `tuples`).
+Ellen rất thích những gì bạn đã làm cho đến lúc này, nhưng cô ấy còn một nhờ vả nữa.
+Cô ấy muốn có một hàm độc lập (_nằm ngoài `class` `Alien()`_) dùng để tạo một `list` các đối tượng `Alien()` từ một danh sách các vị trí (dưới dạng `tuples`).
 
-For example:
+Ví dụ:
 
 ```python
 >>> alien_start_positions = [(4, 7), (-1, 0)]

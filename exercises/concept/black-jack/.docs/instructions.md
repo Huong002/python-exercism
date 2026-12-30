@@ -1,21 +1,21 @@
-# Instructions
+# Hướng dẫn
 
-In this exercise you are going to implement some rules of [Blackjack][blackjack],
-such as the way the game is played and scored.
+Trong bài tập này, bạn sẽ triển khai một số luật chơi của [Blackjack][blackjack],
+chẳng hạn như cách chơi và cách tính điểm.
 
-**Note** : In this exercise, _`A`_ means ace, _`J`_ means jack, _`Q`_ means queen, and _`K`_ means king.
-Jokers are discarded.
-A [standard French-suited 52-card deck][standard_deck] is assumed, but in most versions, several decks are shuffled together for play.
+**Lưu ý** : Trong bài tập này, _`A`_ là lá Át (ace), _`J`_ là lá Bồi (jack), _`Q`_ là lá Đầm (queen), và _`K`_ là lá Già (king).
+Các lá Joker được bỏ qua.
+Ta giả định dùng [bộ bài Tây chuẩn 52 lá kiểu Pháp][standard_deck], nhưng trong hầu hết phiên bản, nhiều bộ bài được xào lẫn vào nhau để chơi.
 
-## 1. Calculate the value of a card
+## 1. Tính giá trị của một lá bài
 
-In Blackjack, it is up to each individual player if an ace is worth 1 or 11 points (_more on that later_).
-Face cards (`J`, `Q`, `K`) are scored at 10 points and any other card is worth its "pip" (_numerical_) value.
+Trong Blackjack, từng người chơi tự quyết định lá Át có giá trị 1 hay 11 điểm (_sẽ nói rõ hơn ở phần sau_).
+Các lá bài hình (`J`, `Q`, `K`) được tính 10 điểm và mọi lá bài khác có giá trị theo số nút (_giá trị số_) của nó.
 
-Define the `value_of_card(<card>)` function with parameter `card`.
-The function should return the _numerical value_ of the passed-in card string.
-Since an ace can take on multiple values (1 **or** 11), this function should fix the value of an ace card at 1 for the time being.
-Later on, you will implement a function to determine the value of an ace card, given an existing hand.
+Hãy định nghĩa hàm `value_of_card(<card>)` với tham số (*parameter*) `card`.
+Hàm này cần trả về _giá trị số_ của chuỗi lá bài được truyền vào.
+Vì lá Át có thể nhận nhiều giá trị (1 **hoặc** 11), hàm này tạm thời cố định giá trị của lá Át là 1.
+Về sau, bạn sẽ triển khai một hàm khác để xác định giá trị lá Át dựa trên các lá bài hiện có trên tay.
 
 ```python
 >>> value_of_card('K')
@@ -28,13 +28,13 @@ Later on, you will implement a function to determine the value of an ace card, g
 1
 ```
 
-## 2. Determine which card has a higher value
+## 2. Xác định lá bài có giá trị cao hơn
 
-Define the `higher_card(<card_one>, <card_two>)` function having parameters `card_one` and `card_two`.
-For scoring purposes, the value of `J`, `Q` or `K` is 10.
-The function should return which card has the higher value for scoring.
-If both cards have an equal value, return both.
-Returning both cards can be done by using a comma in the `return` statement:
+Hãy định nghĩa hàm `higher_card(<card_one>, <card_two>)` với các tham số `card_one` và `card_two`.
+Để tính điểm, giá trị của `J`, `Q` hoặc `K` là 10.
+Hàm này cần trả về lá bài có giá trị cao hơn.
+Nếu cả hai lá có giá trị bằng nhau, hãy trả về cả hai.
+Bạn có thể trả về cả hai lá bằng cách dùng dấu phẩy trong câu lệnh (*statement*) `return`:
 
 ```python
 # Using a comma in a return creates a Tuple.  Tuples will be covered in a later exercise.
@@ -45,7 +45,7 @@ Returning both cards can be done by using a comma in the `return` statement:
 ('K', '3')
 ```
 
-An ace can take on multiple values, so we will fix `A` cards to a value of 1 for this task.
+Vì lá Át có thể mang nhiều giá trị, ta sẽ cố định lá `A` có giá trị là 1 cho nhiệm vụ này.
 
 ```python
 >>> higher_card('K', '10')
@@ -58,16 +58,16 @@ An ace can take on multiple values, so we will fix `A` cards to a value of 1 for
 'K'
 ```
 
-## 3. Calculate the value of an ace
+## 3. Tính giá trị của lá Át
 
-As mentioned before, an ace can be worth _either_ 1 **or** 11 points.
-Players try to get as close as possible to a score of 21, without going _over_ 21 (_going "bust"_).
+Như đã nhắc ở trên, lá Át có thể mang giá trị 1 **hoặc** 11 điểm.
+Người chơi cố gắng đạt tổng điểm càng gần 21 càng tốt, nhưng không được _vượt quá_ 21 (_bị "quắc" / "bust"_).
 
-Define the `value_of_ace(<card_one>, <card_two>)` function with parameters `card_one` and `card_two`, which are a pair of cards already in the hand _before_ getting an ace card.
-Your function will have to decide if the upcoming ace will get a value of 1 or a value of 11, and return that value.
-Remember: the value of the hand with the ace needs to be as high as possible _without_ going over 21.
+Hãy định nghĩa hàm `value_of_ace(<card_one>, <card_two>)` với tham số `card_one` và `card_two`, là hai lá bài đã có trên tay _trước khi_ rút thêm một lá Át.
+Hàm của bạn cần quyết định xem lá Át sắp tới nên mang giá trị 1 hay 11, rồi trả về giá trị đó.
+Hãy nhớ: giá trị của bộ bài kèm lá Át phải càng cao càng tốt _nhưng không_ vượt quá 21.
 
-**Hint**: if we already have an ace in hand, then the value for the upcoming ace would be 1.
+**Gợi ý**: nếu trên tay đã có sẵn một lá Át, thì giá trị của lá Át sắp tới sẽ là 1.
 
 ```python
 >>> value_of_ace('6', 'K')
@@ -77,17 +77,17 @@ Remember: the value of the hand with the ace needs to be as high as possible _wi
 11
 ```
 
-## 4. Determine a "Natural" or "Blackjack" Hand
+## 4. Xác định bài "Natural" hoặc "Blackjack"
 
-If a player is dealt an ace (`A`) and a ten-card (10, `K`, `Q`, or `J`) as their first two cards, then the player has a score of 21.
-This is known as a **blackjack** hand.
+Nếu người chơi được chia một lá Át (`A`) và một lá 10 điểm (10, `K`, `Q`, hoặc `J`) trong hai lá đầu tiên, người đó đạt 21 điểm.
+Đây gọi là bài **blackjack**.
 
 
-Define the `is_blackjack(<card_one>, <card_two>)` function with parameters `card_one` and `card_two`, which are a pair of cards.
-Determine if the two-card hand is a **blackjack**, and return the boolean `True` if it is, `False` otherwise.
+Hãy định nghĩa hàm `is_blackjack(<card_one>, <card_two>)` với tham số `card_one` và `card_two`, là một cặp lá bài.
+Xác định xem hai lá bài này có tạo thành **blackjack** hay không, và trả về giá trị boolean `True` nếu có, ngược lại trả về `False`.
 
-**Note** : The score _calculation_ can be done in many ways.
-But if possible, we'd like you to check if there is an ace and a ten-card **_in_** the hand (_or at a certain position_), as opposed to _summing_ the hand values.
+**Lưu ý** : Có nhiều cách để _tính_ điểm.
+Tuy nhiên nếu có thể, chúng tôi muốn bạn kiểm tra xem có một lá Át và một lá 10 điểm **_trong_** tay bài (_hoặc ở một vị trí nhất định_) hay không, thay vì _cộng tổng_ giá trị các lá bài.
 
 ```python
 >>> is_blackjack('A', 'K')
@@ -97,14 +97,14 @@ True
 False
 ```
 
-## 5. Splitting pairs
+## 5. Tách đôi
 
-If the first two cards in a hand are of the same value (_for example, two sixes or a `Q` and `K`_), a player may choose to treat them as two separate hands.
-This is known as "splitting pairs".
+Nếu hai lá bài đầu tiên trên tay có cùng giá trị (_ví dụ: hai lá sáu, hoặc một lá `Q` và một lá `K`_), người chơi có thể chọn tách chúng thành hai tay bài riêng biệt.
+Thao tác này gọi là "tách đôi" ("splitting pairs").
 
-Define the `can_split_pairs(<card_one>, <card_two>)` function with parameters `card_one` and `card_two`, which are a pair of cards.
-Determine if this two-card hand can be split into two pairs.
-If the hand can be split, return the boolean `True` otherwise, return `False`
+Hãy định nghĩa hàm `can_split_pairs(<card_one>, <card_two>)` với tham số `card_one` và `card_two`, là một cặp lá bài.
+Xác định xem hai lá bài này có thể tách thành hai tay bài không.
+Nếu tách được, trả về giá trị boolean `True`, ngược lại trả về `False`.
 
 ```python
 >>> can_split_pairs('Q', 'K')
@@ -114,13 +114,13 @@ True
 False
 ```
 
-## 6. Doubling down
+## 6. Cược gấp đôi
 
-When the original two cards dealt total 9, 10, or 11 points, a player can place an additional bet equal to their original bet.
-This is known as "doubling down".
+Khi hai lá bài đầu tiên được chia có tổng bằng 9, 10 hoặc 11 điểm, người chơi có thể đặt thêm một khoản cược bằng đúng mức cược ban đầu.
+Thao tác này gọi là "cược gấp đôi" ("doubling down").
 
-Define the `can_double_down(<card_one>, <card_two>)` function with parameters `card_one` and `card_two`, which are a pair of cards.
-Determine if the two-card hand can be "doubled down", and return the boolean `True` if it can, `False` otherwise.
+Hãy định nghĩa hàm `can_double_down(<card_one>, <card_two>)` với tham số `card_one` và `card_two`, là một cặp lá bài.
+Xác định xem hai lá bài này có thể "cược gấp đôi" hay không, và trả về giá trị boolean `True` nếu có, ngược lại trả về `False`.
 
 ```python
 >>> can_double_down('A', '9')

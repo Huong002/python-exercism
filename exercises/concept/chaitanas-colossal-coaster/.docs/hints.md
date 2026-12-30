@@ -1,39 +1,39 @@
-# General
+# Tổng quan
 
-- Make sure you have a good understanding of how to create and update lists.
-- The Python [documentation on `lists`][python lists] can be really helpful.
-- The Python [tutorial section on `lists`][more on lists] is also a good resource.
+- Hãy đảm bảo bạn nắm vững cách tạo và cập nhật `list`.
+- [Tài liệu Python về `lists`][python lists] có thể rất hữu ích.
+- [Phần hướng dẫn Python về `lists`][more on lists] cũng là một nguồn tham khảo tốt.
 
-## 1. Add Me to the queue
+## 1. Thêm tôi vào hàng đợi
 
-- An `if-else` statement can help you find which ticket type you are dealing with.
-- You can then `append()` the person to the queue based on the ticket type.
+- Một câu lệnh (*statement*) `if-else` có thể giúp bạn xác định loại vé đang xử lý.
+- Sau đó bạn có thể dùng `append()` để thêm người đó vào hàng đợi dựa theo loại vé.
 
-## 2. Where are my friends
+## 2. Bạn bè tôi đang ở đâu?
 
-- You need to find the `index()` of the friend name from the queue.
+- Bạn cần tìm `index()` của tên người bạn trong hàng đợi.
 
-## 3. Can I please join them?
+## 3. Tôi có thể vào đứng cùng họ không?
 
-- Since you know the `index()`, you can `insert()` the friend into the queue at that point.
+- Vì bạn đã biết `index()`, bạn có thể dùng `insert()` để chèn người đó vào hàng đợi tại vị trí đó.
 
-## 4. Mean person in the queue
+## 4. Kẻ xấu tính trong hàng đợi
 
-- You know the mean persons name, so you can `remove()` them from the queue.
+- Bạn đã biết tên kẻ xấu tính, nên bạn có thể dùng `remove()` để xoá người đó khỏi hàng đợi.
 
-## 5. Namefellows
+## 5. Người trùng tên
 
--  `count()`-ing the occurrences of the `name` in the queue could be a good strategy here.
+- Dùng `count()` để đếm số lần xuất hiện của `name` trong hàng đợi có thể là một cách hay ở đây.
 
-## 6. Remove the last person
+## 6. Loại bỏ người cuối cùng
 
-- Although you could `remove()` the person by name, `pop()`-ing them out might be quicker.
+- Dù bạn có thể dùng `remove()` để xoá người đó theo tên, nhưng dùng `pop()` để lấy họ ra có thể nhanh hơn.
 
-## 7. Sort the Queue List
+## 7. Sắp xếp danh sách hàng đợi
 
-- Don't forget that You need to avoid mutating the queue and losing its original order.
-- Once you have a `copy()`, `sort()`-ing should be straightforward.
-- We're looking for an _ascending_ sort, or _alphabetical from a-z_.
+- Đừng quên rằng bạn cần tránh làm biến đổi hàng đợi gốc và làm mất thứ tự ban đầu của nó.
+- Khi đã có bản sao từ `copy()`, việc gọi `sort()` sẽ rất đơn giản.
+- Chúng ta cần sắp xếp _tăng dần_, hay _theo thứ tự bảng chữ cái từ a-z_.
 
 [python lists]: https://docs.python.org/3.11/library/stdtypes.html#list
 [more on lists]: https://docs.python.org/3.11/tutorial/datastructures.html#more-on-lists

@@ -1,6 +1,6 @@
 <img align="left" width="90" height="90" src="https://github.com/exercism/website-icons/blob/main/tracks/python.svg">
 
-# Exercism Python Track
+# Track Python trên Exercism
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[![Python 3.15 Powered | Exercism-Built](https://img.shields.io/badge/Exercism--Built-9101FF?logo=python&logoColor=FFDF58&labelColor=3D7AAB&label=Python%203.15%20Powered)][exercism-website]
 &nbsp;&nbsp;[![Build Status](https://github.com/exercism/python/workflows/Exercises%20check/badge.svg)](https://github.com/exercism/python/actions?query=workflow%3A%22Exercises+check%22)
@@ -11,38 +11,39 @@
 <br>
 
 > [!IMPORTANT]
-> <h3><mark><b>We are not accepting community contributions at this time.</b></mark></h3>
+> <h3><mark><b>Chúng tôi hiện tạm ngừng nhận đóng góp từ cộng đồng.</b></mark></h3>
 > <img align="left" width="95" height="95" src="https://github.com/exercism/website-icons/blob/main/exercises/health-statistics.svg">
 >
-> We love our community. We're grateful you are interested in improving the Python track. \
-> But our maintainers are **not accepting community contributions at this time.** \
-> If you would like to suggest a change / discuss an issue, <mark><b>please open a [thread on the forum][exercism-forum].</b></mark>
+> Chúng tôi rất yêu mến cộng đồng của mình.
+> Chúng tôi rất trân trọng sự quan tâm của bạn trong việc cải thiện track Python. \
+> Tuy nhiên, các maintainer hiện **chưa nhận đóng góp từ cộng đồng vào thời điểm này.** \
+> Nếu bạn muốn đề xuất thay đổi hoặc thảo luận về một vấn đề, <mark><b>vui lòng mở một [chủ đề trên diễn đàn][exercism-forum].</b></mark>
 >
-> We're going to change this in the New Year - so make sure to check back!
+> Chúng tôi sẽ mở lại vào năm mới - vì vậy hãy nhớ quay lại kiểm tra nhé!
 
 <br>
 
-👋🏽 👋 **We're happy you're here.**
+👋🏽 👋 **Rất vui được chào đón bạn tại đây.**
 
 <br>
 
-This repo holds all the content & support files for Python _exercises_ currently under development or implemented & available for students on [exercism(dot)org][exercism-website].
-**`exercism/python`** is one of over 80 programming language tracks available.
+Repo này chứa toàn bộ nội dung và tệp hỗ trợ cho các _bài tập_ Python hiện đang phát triển hoặc đã triển khai và sẵn sàng cho học viên trên [exercism(dot)org][exercism-website].
+**`exercism/python`** là một trong hơn 80 track ngôn ngữ lập trình hiện có.
 
 <br>
 
-🔹 &nbsp;&nbsp;Track exercises support Python `3.11` - `3.15.2` syntax.
-&nbsp;Exceptions are noted where they occur. \
-🔹 &nbsp;&nbsp;Track tooling (_test-runner, representer, analyzer, and Continuous Integration_) runs on Python `3.15.2`.
+🔹 &nbsp;&nbsp;Các bài tập trong track hỗ trợ cú pháp Python `3.11` - `3.15.2`.
+&nbsp;Các ngoại lệ (*exceptions*) được ghi chú tại nơi phát sinh. \
+🔹 &nbsp;&nbsp;Công cụ của track (_test-runner, representer, analyzer, và Continuous Integration_) chạy trên Python `3.15.2`.
 
 
 <br>
 
-Exercises are grouped into **concept** exercises which teach the [Python syllabus][python-syllabus], and **practice** exercises, which are unlocked by progressing in the syllabus.
+Các bài tập được chia thành bài tập **khái niệm** (*concept exercises*) giúp giảng dạy [giáo trình Python][python-syllabus], và bài tập **thực hành** (*practice exercises*), được mở khoá khi bạn tiến bộ trong giáo trình.
 
-Concept exercises are constrained to a small set of language or syntax features.
-Practice exercises are open-ended, and can be used to practice concepts learned, try out new techniques, and _play_.
-These two exercise groupings can be found in the track [`config.json`][config-json], and under the [`exercises` directory][repository-exercises].
+Các bài tập khái niệm được giới hạn trong một tập nhỏ các tính năng ngôn ngữ hoặc cú pháp.
+Các bài tập thực hành có tính mở, dùng để luyện tập những khái niệm đã học, thử nghiệm kỹ thuật mới và _thoả sức sáng tạo_.
+Bạn có thể tìm thấy hai nhóm bài tập này trong tệp [`config.json`][config-json] của track và trong [thư mục `exercises`][repository-exercises].
 
 <br>
 <br>
@@ -50,55 +51,55 @@ These two exercise groupings can be found in the track [`config.json`][config-js
 <div>
 <img align="left" height="60" width="85" src="https://user-images.githubusercontent.com/5923094/204436863-2ebf34d1-4b16-486b-9e0a-add36f4c09c1.svg">
 
-<mark>Please take a moment to read our [Code of Conduct][exercism-code-of-conduct].</mark> \
-It might also be helpful to look at [Being a Good Community Member][being-a-good-community-member] & [The words that we use][the-words-that-we-use].
+<mark>Vui lòng dành chút thời gian đọc [Quy tắc ứng xử][exercism-code-of-conduct] của chúng tôi.</mark> \
+Bạn cũng có thể tham khảo [Trở thành thành viên cộng đồng tốt][being-a-good-community-member] và [Ngôn từ chúng ta sử dụng][the-words-that-we-use].
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Some defined roles in our community: [Contributors][exercism-contributors] **|** [Mentors][exercism-mentors] **|** [Maintainers][exercism-track-maintainers] **|** [Admins][exercism-admins]
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Một số vai trò trong cộng đồng: [Contributors][exercism-contributors] **|** [Mentors][exercism-mentors] **|** [Maintainers][exercism-track-maintainers] **|** [Admins][exercism-admins]
 
 </div>
 
 <br>
 <img align="left" width="90" height="85" src="https://github.com/exercism/website-icons/blob/main/exercises/health-statistics.svg">
 
-We 💛 our community. \
-<mark>**But our maintainers are not accepting community contributions at this time.**</mark> \
-Please read this [community blog post][freeing-maintainers] for details.
+Chúng tôi 💛 cộng đồng của mình. \
+<mark>**Tuy nhiên, các maintainer hiện chưa nhận đóng góp từ cộng đồng vào thời điểm này.**</mark> \
+Vui lòng đọc [bài viết blog cộng đồng][freeing-maintainers] này để biết thêm chi tiết.
 
 <br>
 <img align="left" width="95" height="90" src="https://github.com/exercism/website-icons/blob/main/exercises/boutique-suggestions.svg">
 
-Here to suggest a new feature or new exercise? **Hooray!** 🎉 \
-We'd love if you did that via our [Community Forum][exercism-forum]. \
-Please read [Suggesting Exercise Improvements][suggesting-improvements] & [Chesterton's Fence][chestertons-fence]. \
-_Thoughtful suggestions will likely result in faster & more enthusiastic responses from volunteers._
+Bạn đến để đề xuất tính năng mới hoặc bài tập mới? **Tuyệt vời!** 🎉 \
+Chúng tôi rất mong nhận được đề xuất của bạn qua [Diễn đàn Cộng đồng][exercism-forum]. \
+Vui lòng đọc [Đề xuất cải thiện bài tập][suggesting-improvements] và [Hàng rào Chesterton][chestertons-fence]. \
+_Những đề xuất chu đáo thường sẽ nhận được phản hồi nhanh hơn và nhiệt tình hơn từ các tình nguyện viên._
 
 <br>
 <img align="left" width="85" height="80" src="https://github.com/exercism/website-icons/blob/main/exercises/word-search.svg">
 
-✨ 🦄 _**Want to jump directly into Exercism specifications & detail?**_ \
-[Structure][exercism-track-structure] **|** [Tasks][exercism-tasks] **|** [Concepts][exercism-concepts] **|** [Concept Exercises][concept-exercises] **|** [Practice Exercises][practice-exercises] **|** [Presentation][exercise-presentation] \
-[Writing Style Guide][exercism-writing-style] **|** [Markdown Specification][exercism-markdown-specification] **|** [Contributing docs on exercism(dot)org][website-contributing-section]
+✨ 🦄 _**Bạn muốn đi thẳng vào các đặc tả và chi tiết của Exercism?**_ \
+[Cấu trúc][exercism-track-structure] **|** [Tasks][exercism-tasks] **|** [Concepts][exercism-concepts] **|** [Concept Exercises][concept-exercises] **|** [Practice Exercises][practice-exercises] **|** [Presentation][exercise-presentation] \
+[Writing Style Guide][exercism-writing-style] **|** [Markdown Specification][exercism-markdown-specification] **|** [Tài liệu đóng góp trên exercism(dot)org][website-contributing-section]
 
 <br>
 <br>
 
-## Python Software and Documentation
+## Phần mềm và Tài liệu Python
 
-**Copyright © 2001-2027 Python Software Foundation. All rights reserved.**
+**Bản quyền © 2001-2027 Python Software Foundation. Mọi quyền được bảo lưu.**
 
-Python software and documentation are licensed under the [PSF License Agreement][psf-license].
+Phần mềm và tài liệu Python được cấp phép theo [Thoả thuận giấy phép PSF][psf-license].
 
-Starting with `Python 3.8.6`, examples, recipes, and other code in the Python documentation are dual licensed under the [PSF License Agreement][psf-license] and the [Zero-Clause BSD license][zero-clause-bsd].
+Bắt đầu từ `Python 3.8.6`, các ví dụ, công thức và mã nguồn khác trong tài liệu Python được cấp phép kép theo [Thoả thuận giấy phép PSF][psf-license] và [Giấy phép Zero-Clause BSD][zero-clause-bsd].
 
-Some software incorporated into Python is under different licenses.
-The licenses are listed with code falling under that license.
-See [Licenses and Acknowledgements for Incorporated Software][python-otherlicenses] for an incomplete list of these licenses.
+Một số phần mềm được tích hợp vào Python sử dụng các giấy phép khác.
+Các giấy phép đó được liệt kê kèm theo mã nguồn thuộc phạm vi giấy phép tương ứng.
+Xem [Giấy phép và Ghi nhận cho Phần mềm Tích hợp][python-otherlicenses] để tham khảo danh sách chưa đầy đủ các giấy phép này.
 
 <br>
 
-## Exercism Python Track License
+## Giấy phép Track Python trên Exercism
 
-This repository uses the [MIT License][repository-license].
+Repository này sử dụng [Giấy phép MIT][repository-license].
 
 
 [being-a-good-community-member]: https://github.com/exercism/docs/tree/main/community/good-member

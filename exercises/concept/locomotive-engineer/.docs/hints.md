@@ -1,34 +1,34 @@
-# Hints
+# Gợi ý
 
-## General
+## Tổng quan
 
-- A function can be defined to take multiple arguments packaged together by using the `*args` parameter for `list` & `tuple` arguments, or the `**kwargs` parameter for dictionary/keyword-based arguments.
-- To pack or unpack use the `*` or `**` operator.
+- Một hàm có thể được định nghĩa để nhận nhiều đối số (*argument*) đóng gói cùng nhau bằng cách dùng tham số (*parameter*) `*args` cho các đối số dạng `list` và `tuple`, hoặc tham số `**kwargs` cho các đối số dạng `dict`/từ khoá.
+- Để đóng gói hoặc unpacking, hãy dùng toán tử `*` hoặc `**`.
 
-## 1. Create a list of all wagons
+## 1. Tạo danh sách tất cả các toa tàu
 
-- Multiple arguments in the function parameters can be packed with the `*args` operator.
+- Nhiều đối số trong tham số của hàm có thể được đóng gói bằng toán tử `*args`.
 
-## 2. Fix list of wagons
+## 2. Sửa danh sách toa tàu
 
-- Using unpacking with the `*` operator allows you to extract the first two elements of a `list` while keeping the rest intact.
-- To add another `list` into an existing `list`, you can use the `*` operator to "spread" the `list`.
+- Unpacking bằng toán tử `*` cho phép bạn trích xuất hai phần tử đầu tiên của một `list` trong khi vẫn giữ nguyên phần còn lại.
+- Để thêm một `list` khác vào một `list` hiện có, bạn có thể dùng toán tử `*` để trải rộng `list` đó ra.
 
-## 3. Add missing stops
+## 3. Thêm các điểm dừng còn thiếu
 
-- Using `**kwargs` as a function parameter will allow an arbitrary number of keyword arguments to be passed.
-- Using `**<dict>` as an argument will unpack a dictionary into keyword arguments.
-- You can put keyword arguments in a `{}` or `dict()`.
-- To get the values out of a dictionary, you can use the `<dict>.values()` method.
+- Dùng `**kwargs` làm tham số hàm sẽ cho phép truyền vào số lượng đối số từ khoá tuỳ ý.
+- Dùng `**<dict>` làm đối số sẽ unpacking một `dict` thành các đối số từ khoá.
+- Bạn có thể đặt các đối số từ khoá trong `{}` hoặc `dict()`.
+- Để lấy các giá trị ra khỏi một `dict`, bạn có thể dùng method `<dict>.values()`.
 
-## 4. Extend routing information
+## 4. Mở rộng thông tin tuyến đường
 
-- Using `**<dict>` as an argument will unpack a dictionary into keyword arguments.
-- You can put keyword arguments in a `{}` or `dict()`.
+- Dùng `**<dict>` làm đối số sẽ unpacking một `dict` thành các đối số từ khoá.
+- Bạn có thể đặt các đối số từ khoá trong `{}` hoặc `dict()`.
 
-## 5. Fix the wagon depot
+## 5. Sửa bãi tập kết toa tàu
 
-- `zip(*iterators)` can be used to transpose a nested `list`.
-- To extract data from zipped iterators, you can use a for loop.
-- you can also unpack zipped iterators using `*`.
-  `[*content] = zip(iterator_1, iterator_2)` will unzip the `tuple` produced by `zip()` into a `list`.
+- `zip(*iterators)` có thể được dùng để chuyển vị một `list` lồng nhau.
+- Để trích xuất dữ liệu từ các iterator đã zip, bạn có thể dùng vòng lặp `for`.
+- Bạn cũng có thể unpacking các iterator đã zip bằng `*`.
+`[*content] = zip(iterator_1, iterator_2)` sẽ giải nén `tuple` do `zip()` tạo ra thành một `list`.

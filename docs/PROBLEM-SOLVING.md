@@ -1,27 +1,27 @@
-# Problem Solving Strategies
+# Chiến lược giải quyết vấn đề
 
 
-As the first article here states, **_Problem solving is a meta-skill_**.
-We find that often, the syntax or structure of a programming language isn't the most difficult part of solving a challenge - figuring out _what to code_ or _where to start_ is.
-Developing strategies and a system to break down problems into code-able steps is a **great** skill to cultivate.
-Below are some community-sourced articles, videos, and books that can help you develop this super-skill.
+Như bài viết đầu tiên dưới đây nêu rõ, **_Giải quyết vấn đề là một siêu kỹ năng_**.
+Chúng tôi nhận thấy rằng thông thường, cú pháp hay cấu trúc của một ngôn ngữ lập trình không phải là phần khó nhất khi giải bài tập - việc xác định _nên viết gì_ hoặc _bắt đầu từ đâu_ mới là thách thức lớn nhất.
+Xây dựng chiến lược và hệ thống để chia nhỏ vấn đề thành các bước có thể lập trình được là một kỹ năng **rất đáng** trau dồi.
+Dưới đây là một số bài viết, video và sách do cộng đồng tổng hợp để giúp bạn phát triển siêu kỹ năng này.
 
 
-- Free Code Camp offers a good overview article on [How to Think Like a Programmer - Lessons in Problem-Solving][free-code-camp-think-like-a-programmer].
-- Jeremy Howard, founder of fast.ai has a nice summary of [G. Polya's Problem Solving Techniques][g-polya-how-to-solve-it-summary].
-- Originally written in 1945 as guidance for tackling complicated math problems, [G. Polya's How To Solve It][g-polya-how-to-solve-it] (full book) is still _excellent_ advice for problem-solving in general.
-- Kurtis Pykes writing for Towards Data Science has a nice [hands-on tutorial for problem-solving][Kurtis Pykes: Hands-on Tutorial - How to Improve Your Problem-Solving Skills as A Programmer].
-- Mentioned in the Free Code Camp Article, V. Anton Spraul's [Think Like a Programmer: An Introduction to Creative Problem Solving][v-anton-spraul-think-like-a-programmer] is a more modern and programming-focused take on the same general methods Polya outlines for mathematics.
-- [Felienne Hermans][felienne-hermans] is more focused on _how_ people learn the art of coding and how that maps to learning in general.
-  She has written [The Programmer's Brian][programmers-brain-free-online], with strategies for reading code better, thinking about code clearly, writing better code, and becoming a better code collaborator.
-  - You can order a physical copy of her book [here][programmers-brain-manning].
-  - She also has two interesting videos on the same topic: [How to Teach Programming (and other things)?][felienne-hermans-how-to-teach-programming] and [Programming is Writing is Programming ][felienne-hermans-programming-is-writing-is-programming].
-- [Algorithmic Thinking (Daniel Zingaro)][daniel-zingaro-algorithmic-thinking] from No Starch Press and [How to think like a programmer (Paul Vickers)][paul-vickers-how-to-think-like-a-programmer] also cover problem-solving when coding.
-- [Computational Thinking: A beginner's guide to problem-solving and programming (Karl Beecher)][beecher-computational-thinking] and [Computational Thinking for the Modern Problem-Solver (Riley and Hunt)][riley-and-hunt-computational-thinking] also offer strategies for thinking about problems and breaking them down for coding solutions.
-- [From Computing to Computational Thinking (Paul S. Wang)][wang-computational-thinking] is a bit more generalized and academic, but offers problem-solving strategies and structures that can apply to more than coding, and does not require prior programming knowledge.
+- Free Code Camp có một bài tổng quan hay về [How to Think Like a Programmer - Lessons in Problem-Solving][free-code-camp-think-like-a-programmer].
+- Jeremy Howard, nhà sáng lập fast.ai, có bản tóm tắt hay về [Các kỹ thuật giải quyết vấn đề của G. Polya][g-polya-how-to-solve-it-summary].
+- Được viết lần đầu năm 1945 như tài liệu hướng dẫn giải các bài toán phức tạp, cuốn [How To Solve It của G. Polya][g-polya-how-to-solve-it] (toàn văn) vẫn là lời khuyên _xuất sắc_ cho việc giải quyết vấn đề nói chung.
+- Kurtis Pykes viết cho Towards Data Science có một [hướng dẫn thực hành về giải quyết vấn đề][Kurtis Pykes: Hands-on Tutorial - How to Improve Your Problem-Solving Skills as A Programmer] rất hữu ích.
+- Được nhắc đến trong bài viết của Free Code Camp, cuốn [Think Like a Programmer: An Introduction to Creative Problem Solving][v-anton-spraul-think-like-a-programmer] của V. Anton Spraul là cách tiếp cận hiện đại hơn và tập trung vào lập trình dựa trên các phương pháp chung mà Polya trình bày cho toán học.
+- [Felienne Hermans][felienne-hermans] tập trung nhiều hơn vào _cách_ mọi người học nghệ thuật lập trình và mối liên hệ với việc học nói chung.
+  Bà đã viết cuốn [The Programmer's Brain][programmers-brain-free-online], đưa ra các chiến lược giúp đọc code tốt hơn, tư duy về code rõ ràng hơn, viết code tốt hơn và cộng tác hiệu quả hơn.
+  - Bạn có thể đặt mua bản in sách của bà [tại đây][programmers-brain-manning].
+  - Bà cũng có hai video thú vị về cùng chủ đề: [How to Teach Programming (and other things)?][felienne-hermans-how-to-teach-programming] và [Programming is Writing is Programming][felienne-hermans-programming-is-writing-is-programming].
+- [Algorithmic Thinking (Daniel Zingaro)][daniel-zingaro-algorithmic-thinking] từ No Starch Press và [How to think like a programmer (Paul Vickers)][paul-vickers-how-to-think-like-a-programmer] cũng đề cập đến giải quyết vấn đề trong lập trình.
+- [Computational Thinking: A beginner's guide to problem-solving and programming (Karl Beecher)][beecher-computational-thinking] và [Computational Thinking for the Modern Problem-Solver (Riley and Hunt)][riley-and-hunt-computational-thinking] cũng cung cấp các chiến lược tư duy và chia nhỏ bài toán thành lời giải lập trình.
+- [From Computing to Computational Thinking (Paul S. Wang)][wang-computational-thinking] mang tính khái quát và học thuật hơn một chút, nhưng đưa ra các chiến lược và cấu trúc giải quyết vấn đề áp dụng được ngoài phạm vi lập trình, và không yêu cầu kiến thức lập trình trước đó.
 
-Some of these books may also be read through the Association of Computing Machinery (ACM) library.
-Membership (paid) information is available at [acm(dot)org][association-for-computing-machinery].
+Một số cuốn sách này cũng có thể đọc qua thư viện Association of Computing Machinery (ACM).
+Thông tin về tư cách thành viên (có trả phí) có sẵn tại [acm(dot)org][association-for-computing-machinery].
 
 [Kurtis Pykes: Hands-on Tutorial - How to Improve Your Problem-Solving Skills as A Programmer]: https://towardsdatascience.com/hands-on-tutorial-how-to-improve-your-problem-solving-skills-as-a-programmer-83f0a8d1082f
 [association-for-computing-machinery]: https://www.acm.org/membership/membership-benefits

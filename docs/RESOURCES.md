@@ -1,18 +1,18 @@
-# Additional Resources for Python
+# Tài nguyên bổ sung cho Python
 
-- [Official Python 3 Documentation and Reference][python docs]
-- [The Python Library Reference][The Python Library Reference]
-- [The Docs on pip][pip]
-- [Tall, Snarky Canadian (_The Blog of Core Python Developer Brett Cannon_)][Tall, Snarky Canadian]
+- [Tài liệu và tham khảo Python 3 chính thức][python docs]
+- [Tham khảo thư viện Python (The Python Library Reference)][The Python Library Reference]
+- [Tài liệu về pip][pip]
+- [Tall, Snarky Canadian (_Blog của lập trình viên lõi Python Brett Cannon_)][Tall, Snarky Canadian]
 - [Practical Python][practical python]
 - [Data Structures and Information Retrieval in Python][Data Structures and Information Retrieval in Python]
-- [Fluent Python, 2nd Edition][Fluent Python 2] (_you might be able to find free access through a library or online_)
-- [Fluent Python Notebooks][fluent-notebooks] (_these are based on the first edition, but still really good_)
+- [Fluent Python, 2nd Edition][Fluent Python 2] (_bạn có thể tìm được quyền truy cập miễn phí qua thư viện hoặc trực tuyến_)
+- [Fluent Python Notebooks][fluent-notebooks] (_dựa trên ấn bản đầu tiên nhưng vẫn rất hay_)
 - [Python Patterns Repo][python-patterns]
 - [The Big Book of Small Python Projects][The Big Book of Small Python Projects]
 - [Practice Python Projects][practice python projects]
 - [Dataquest: Python Projects for Beginners][Python projects for beginners]
-- [Mouse vs Python (Mike Driscoll's blog)][mouse vs python]
+- [Mouse vs Python (Blog của Mike Driscoll)][mouse vs python]
 - [Simon Willison's Weblog][simon willison]
 
 

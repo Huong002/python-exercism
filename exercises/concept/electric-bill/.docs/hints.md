@@ -1,29 +1,29 @@
-# General
+# Tổng quan
 
-Remember that you can always reuse/call previously completed functions when writing new ones.
+Hãy nhớ rằng bạn luôn có thể tái sử dụng hoặc gọi các hàm đã hoàn thành trước đó khi viết các hàm mới.
 
-## 1. Get extra hours
+## 1. Tính số giờ dư
 
-- This is all about calculating the _remainder_ left after whole division.
-- Take a look at [`divmod()`][divmod], and look for an operator that does something similar.
+- Bài này xoay quanh việc tính _phần dư_ còn lại sau phép chia nguyên.
+- Hãy xem qua [`divmod()`][divmod] và tìm một toán tử làm việc tương tự.
 
-## 2. Get kW value
+## 2. Tính giá trị kW
 
-- Remember to give [`round()`][round] a number of _decimal places_, or you will get a whole number back as a result.
+- Hãy nhớ truyền cho [`round()`][round] số lượng _chữ số thập phân_, nếu không bạn sẽ nhận lại một số nguyên.
 
-## 3. Get kwh value
+## 3. Tính giá trị kWh
 
-- The result of dividing an `int` by a `float` is always a `float`.
-- To get only an integer value from division, use [_floor_ division][floor], which will truncate the decimal.
+- Kết quả khi chia một `int` cho một `float` luôn là một `float`.
+- Để chỉ lấy giá trị nguyên từ phép chia, hãy dùng [_phép chia lấy phần nguyên_ (floor division)][floor], phép này sẽ cắt bỏ phần thập phân.
 
-## 4. Get efficiency
+## 4. Tính hiệu suất
 
-- The result of dividing an `int` by a `float` is always a `float`.
+- Kết quả khi chia một `int` cho một `float` luôn là một `float`.
 
-## 5. Get cost
+## 5. Tính chi phí
 
-- It might be good to _reuse_ or call other functions you have already completed here.
-- The result of dividing an `int` by a `float` is always a `float`.
+- Sẽ rất tiện nếu bạn _tái sử dụng_ hoặc gọi lại các hàm khác đã hoàn thành ở đây.
+- Kết quả khi chia một `int` cho một `float` luôn là một `float`.
 
 [divmod]: https://docs.python.org/3/library/functions.html#divmod
 [floor]: https://docs.python.org/3/glossary.html#term-floor-division

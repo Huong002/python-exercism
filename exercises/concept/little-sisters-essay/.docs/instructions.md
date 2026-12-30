@@ -1,14 +1,15 @@
-# Instructions
+# Hướng dẫn
 
-In this exercise you are helping your younger sister edit her paper for school. The teacher is looking for correct punctuation, grammar, and excellent word choice.
+Trong bài tập này, bạn đang giúp em gái mình chỉnh sửa bài luận cho trường học.
+Giáo viên muốn bài viết có dấu câu chính xác, ngữ pháp chuẩn và cách chọn từ hay.
 
-You have four tasks to clean up and modify strings.
+Bạn có bốn nhiệm vụ để dọn dẹp và chỉnh sửa các chuỗi (*string*).
 
-## 1. Capitalize the title of the paper
+## 1. Viết hoa tiêu đề bài viết
 
-Any good paper needs a properly formatted title.
-Implement the function `capitalize_title(<title>)` which takes a title `str` as a parameter and capitalizes the first letter of each word.
-This function should return a `str` in title case.
+Một bài luận hay đều cần có tiêu đề được định dạng đúng cách.
+Triển khai hàm `capitalize_title(<title>)` nhận một tiêu đề kiểu `str` làm tham số (*parameter*) và viết hoa chữ cái đầu tiên của mỗi từ.
+Hàm này cần trả về một `str` ở dạng chữ hoa đầu từ (title case).
 
 
 ```python
@@ -16,10 +17,11 @@ This function should return a `str` in title case.
 "My Hobbies"
 ```
 
-## 2. Check if each sentence ends with a period
+## 2. Kiểm tra xem mỗi câu có kết thúc bằng dấu chấm hay không
 
-You want to make sure that the punctuation in the paper is perfect.
-Implement the function `check_sentence_ending()` that takes `sentence` as a parameter. This function should return a `bool`.
+Bạn muốn đảm bảo dấu câu trong bài luận thật hoàn hảo.
+Triển khai hàm `check_sentence_ending()` nhận `sentence` làm tham số.
+Hàm này cần trả về một `bool`.
 
 
 ```python
@@ -27,11 +29,11 @@ Implement the function `check_sentence_ending()` that takes `sentence` as a para
 True
 ```
 
-## 3. Clean up spacing
+## 3. Dọn dẹp khoảng trắng
 
-To make the paper look professional, unnecessary spacing needs to be removed.
-Implement the function `clean_up_spacing()` that takes  `sentence` as a parameter.
-The function should remove extra whitespace at both the beginning and the end of the sentence, returning a new, updated sentence `str`.
+Để bài luận trông chuyên nghiệp hơn, các khoảng trắng không cần thiết cần được xoá bỏ.
+Triển khai hàm `clean_up_spacing()` nhận `sentence` làm tham số.
+Hàm này cần xoá khoảng trắng thừa ở cả đầu và cuối câu, rồi trả về một chuỗi `str` câu mới đã được cập nhật.
 
 
 ```python
@@ -39,15 +41,14 @@ The function should remove extra whitespace at both the beginning and the end of
 "I like to go on hikes with my dog."
 ```
 
-## 4. Replace words with a synonym
+## 4. Thay thế từ bằng từ đồng nghĩa
 
-To make the paper _even better_, you can replace some of the adjectives with their synonyms.
-Write the function `replace_word_choice()` that takes `sentence`, `old_word`, and `new_word` as parameters.
-This function should replace all instances of the `old_word` with the `new_word`, and return a new `str` with the updated sentence.
+Để bài luận _hay hơn nữa_, bạn có thể thay thế một số tính từ bằng từ đồng nghĩa của chúng.
+Viết hàm `replace_word_choice()` nhận các tham số `sentence`, `old_word`, và `new_word`.
+Hàm này cần thay thế mọi lần xuất hiện của `old_word` bằng `new_word`, và trả về một `str` mới với câu đã được cập nhật.
 
 
 ```python
 >>> replace_word_choice("I bake good cakes.", "good", "amazing")
 "I bake amazing cakes."
 ```
-

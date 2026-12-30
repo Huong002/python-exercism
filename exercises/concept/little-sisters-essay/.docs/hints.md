@@ -1,25 +1,25 @@
-# Hints
+# Gợi ý
 
-## General
+## Chung
 
-- [Python Documentation: String Methods][string-method-docs]
-- [Python Documentation Tutorial: Text][tutorial-strings]
+- [Tài liệu Python: Các phương thức chuỗi][string-method-docs]
+- [Hướng dẫn trong tài liệu Python: Văn bản][tutorial-strings]
 
-## 1. Capitalize the title of the paper
+## 1. Viết hoa tiêu đề bài viết
 
-- You can use [string methods][title-method-docs] to capitalize the title properly.
+- Bạn có thể sử dụng các [phương thức chuỗi][title-method-docs] để viết hoa tiêu đề đúng cách.
 
-## 2. Check if each sentence ends with a period
+## 2. Kiểm tra xem mỗi câu có kết thúc bằng dấu chấm hay không
 
-- You can use [string methods][endswith-method-docs] to check the ending of a string.
+- Bạn có thể sử dụng các [phương thức chuỗi][endswith-method-docs] để kiểm tra phần kết thúc của một chuỗi.
 
-## 3. Clean up spacing
+## 3. Dọn dẹp khoảng trắng
 
-- You can use [string methods][strip-method-docs] to remove whitespace.
+- Bạn có thể sử dụng các [phương thức chuỗi][strip-method-docs] để xoá khoảng trắng thừa.
 
-## 4. Replace words with a synonym
+## 4. Thay thế từ bằng từ đồng nghĩa
 
-- You can use [string methods][replace-method-docs] to replace words.
+- Bạn có thể sử dụng các [phương thức chuỗi][replace-method-docs] để thay thế từ.
 
 [endswith-method-docs]: https://docs.python.org/3/library/stdtypes.html#str.endswith
 [replace-method-docs]: https://docs.python.org/3/library/stdtypes.html#str.replace

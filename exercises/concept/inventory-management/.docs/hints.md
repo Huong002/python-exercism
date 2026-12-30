@@ -1,40 +1,40 @@
-# Hints
+# Gợi ý
 
-## General
+## Chung
 
-- [The Python Dictionary Tutorial][dict-tutorial] can be a great place to start.
-- The Python docs on [Mapping Types - dicts][dict docs] is also pretty helpful.
+- [Hướng dẫn về Dictionary trong Python][dict-tutorial] là một điểm bắt đầu tuyệt vời.
+- Tài liệu Python về [Kiểu ánh xạ - dicts][dict docs] cũng rất hữu ích.
 
-## 1. Create an inventory based on a list
+## 1. Tạo kho hàng từ một danh sách
 
-- You need a [for loop][for-loop] to iterate the list of items, then insert each item in the dictionary if missing and increment the item count using the dictionary accessor.
-- You can use [`dict.setdefault`][dict setdefault] to make sure the value is set before incrementing the count of the item.
-- This function should [return][return-keyword] a dict.
+- Bạn cần dùng một [vòng lặp for][for-loop] để duyệt qua danh sách vật phẩm, sau đó chèn từng vật phẩm vào `dict` nếu chưa có và tăng số lượng bằng cách truy cập qua khoá của `dict`.
+- Bạn có thể sử dụng [`dict.setdefault`][dict setdefault] để đảm bảo giá trị đã được thiết lập trước khi tăng số lượng vật phẩm.
+- Hàm này cần [return][return-keyword] một `dict`.
 
-## 2. Add items from a list to an existing dictionary
+## 2. Thêm vật phẩm từ danh sách vào một dictionary đã có
 
-- You need a [for loop][for-loop] to iterate the list of items, then insert each item if not already in the dictionary and [increment][increment] the item count using the dictionary accessor.
-- You can use [`dict.setdefault`][dict setdefault] to make sure the value is set before incrementing the count of the item.
-- The function `add_items` can be used by the `create_inventory` function with an empty dictionary in parameter.
-- This function should [return][return-keyword] a dict.
+- Bạn cần dùng một [vòng lặp for][for-loop] để duyệt qua danh sách vật phẩm, sau đó chèn từng vật phẩm nếu chưa có trong `dict` và [tăng][increment] số lượng bằng cách truy cập qua khoá của `dict`.
+- Bạn có thể sử dụng [`dict.setdefault`][dict setdefault] để đảm bảo giá trị đã được thiết lập trước khi tăng số lượng vật phẩm.
+- Hàm `add_items` có thể được gọi từ hàm `create_inventory` với tham số (*parameter*) là một `dict` rỗng.
+- Hàm này cần [return][return-keyword] một `dict`.
 
-## 3. Decrement items from the inventory
+## 3. Giảm số lượng vật phẩm trong kho hàng
 
-- You need [for loop][for-loop] to iterate the list of items, if the number of items is not `0` then [decrement][decrement] the current number of items.
-- You can use the check `key in dict` that returns `True` if the key exists to make sure the value is in the dictionary before decrementing the number of items.
-- This function should [return][return-keyword] a dict.
+- Bạn cần dùng [vòng lặp for][for-loop] để duyệt qua danh sách vật phẩm, nếu số lượng vật phẩm khác `0` thì [giảm][decrement] số lượng hiện tại đi 1.
+- Bạn có thể dùng phép kiểm tra `key in dict` (trả về `True` nếu khoá tồn tại) để đảm bảo giá trị có trong `dict` trước khi giảm số lượng vật phẩm.
+- Hàm này cần [return][return-keyword] một `dict`.
 
-## 4. Remove an item entirely from the inventory
+## 4. Xoá hoàn toàn một vật phẩm khỏi kho hàng
 
-- If item is in the dictionary, [remove it][dict-pop].
-- If item is not in the dictionary, do nothing.
-- This function should [return][return-keyword] a dict.
+- Nếu vật phẩm có trong `dict`, hãy [xoá nó][dict-pop].
+- Nếu vật phẩm không có trong `dict`, không làm gì cả.
+- Hàm này cần [return][return-keyword] một `dict`.
 
-## 5. Return the inventory content
+## 5. Trả về nội dung của kho hàng
 
-- You need to use a [for loop][for-loop] on the inventory and if the number of item is greater of `0` then append the `tuple` to a `list`.
-- You can use [`dict.items()`][dict items] to iterate on both the item and the value at the same time, `items()` returns a `tuple` that you can use or deconstruct, if needed.
-- This function should [return][return-keyword] a [list][list] of [tuples][tuples].
+- Bạn cần dùng [vòng lặp for][for-loop] trên kho hàng và nếu số lượng vật phẩm lớn hơn `0` thì thêm `tuple` tương ứng vào một `list`.
+- Bạn có thể sử dụng [`dict.items()`][dict items] để duyệt đồng thời cả tên vật phẩm và giá trị, `items()` trả về một `tuple` mà bạn có thể dùng trực tiếp hoặc tách giá trị nếu cần.
+- Hàm này cần [return][return-keyword] một [list][list] các [tuple][tuples].
 
 [decrement]: https://www.w3schools.com/python/gloss_python_assignment_operators.asp
 [dict docs]: https://docs.python.org/3/library/stdtypes.html#mapping-types-dict

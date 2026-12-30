@@ -1,14 +1,17 @@
-# Instructions
+# Hướng dẫn
 
-You and your business partners operate a small catering company. You've just agreed to run an event for a local cooking club that features "club favorite" dishes. The club is inexperienced in hosting large events, and needs help with organizing, shopping, prepping and serving. You've decided to write some small Python scripts to speed the whole planning process along.
+Bạn và các cộng sự điều hành một công ty dịch vụ ăn uống nhỏ.
+Bạn vừa đồng ý tổ chức một sự kiện cho một câu lạc bộ nấu ăn địa phương với các món "tủ" của câu lạc bộ.
+Câu lạc bộ chưa có kinh nghiệm tổ chức sự kiện lớn, và cần giúp đỡ trong việc sắp xếp, mua sắm, sơ chế và phục vụ.
+Bạn quyết định viết vài đoạn script Python nhỏ để tăng tốc toàn bộ quá trình lên kế hoạch.
 
-## 1. Clean up Dish Ingredients
+## 1. Dọn dẹp nguyên liệu món ăn
 
-The event recipes were added from various sources and their ingredients appear to have duplicate (_or more_) entries — you don't want to end up purchasing excess items!
- Before the shopping and cooking can commence, each dish's ingredient list needs to be "cleaned".
+Các công thức cho sự kiện được thêm vào từ nhiều nguồn khác nhau và nguyên liệu có vẻ bị trùng lặp (_hoặc lặp nhiều lần_) — bạn không muốn mua thừa đồ đâu!
+Trước khi bắt đầu mua sắm và nấu nướng, danh sách nguyên liệu của mỗi món cần được "dọn sạch".
 
-Implement the `clean_ingredients(<dish_name>, <dish_ingredients>)` function that takes the name of a dish and a `list` of ingredients.
- This function should return a `tuple` with the name of the dish as the first item, followed by the de-duped `set` of ingredients.
+Hãy cài đặt hàm `clean_ingredients(<dish_name>, <dish_ingredients>)` nhận vào tên món ăn và một `list` các nguyên liệu.
+Hàm này cần trả về một `tuple` gồm tên món ăn ở vị trí đầu tiên, theo sau là một `set` nguyên liệu đã loại bỏ phần tử trùng lặp.
 
 
 ```python
@@ -17,14 +20,14 @@ Implement the `clean_ingredients(<dish_name>, <dish_ingredients>)` function that
 >>> ('Punjabi-Style Chole', {'garam masala', 'bay leaves', 'ground turmeric', 'ginger', 'garlic paste', 'peppercorns', 'ginger paste', 'red chili powder', 'cardamom', 'chickpeas', 'cumin powder', 'vegetable oil', 'tomatoes', 'coriander powder', 'onions', 'cilantro', 'cloves'})
 ```
 
-## 2. Cocktails and Mocktails
+## 2. Cocktail và mocktail
 
-The event is going to include both cocktails and "mocktails" - mixed drinks _without_ the alcohol.
- You need to ensure that "mocktail" drinks are truly non-alcoholic and the cocktails do indeed _include_ alcohol.
+Sự kiện sẽ có cả cocktail và "mocktail" - đồ uống pha chế _không_ có cồn.
+Bạn cần đảm bảo rằng "mocktail" thực sự không chứa cồn và cocktail thực sự _có_ chứa cồn.
 
-Implement the `check_drinks(<drink_name>, <drink_ingredients>)` function that takes the name of a drink and a `list` of ingredients.
- The function should return the name of the drink followed by "Mocktail" if the drink has no alcoholic ingredients, and drink name followed by "Cocktail" if the drink includes alcohol.
-  For the purposes of this exercise, cocktails will only include alcohols from the ALCOHOLS constant in `sets_categories_data.py`:
+Hãy cài đặt hàm `check_drinks(<drink_name>, <drink_ingredients>)` nhận vào tên đồ uống và một `list` các nguyên liệu.
+Hàm cần trả về tên đồ uống theo sau là "Mocktail" nếu đồ uống không có nguyên liệu chứa cồn, và tên đồ uống theo sau là "Cocktail" nếu đồ uống có chứa cồn.
+Trong phạm vi bài tập này, cocktail chỉ bao gồm các loại đồ uống có cồn từ hằng số ALCOHOLS trong `sets_categories_data.py`:
 
 ```python
 >>> from sets_categories_data import ALCOHOLS 
@@ -38,14 +41,14 @@ Implement the `check_drinks(<drink_name>, <drink_ingredients>)` function that ta
 'Shirley Tonic Cocktail'
 ```
 
-## 3. Categorize Dishes
+## 3. Phân loại món ăn
 
-The guest list includes diners with different dietary needs, and your staff will need to separate the dishes into Vegan, Vegetarian, Paleo, Keto, and Omnivore.
-A dish belongs to a category only if all of its ingredients appear in the category's ingredient set.
+Danh sách khách mời bao gồm những người có nhu cầu ăn uống khác nhau, và nhân viên của bạn sẽ cần phân loại món ăn thành Vegan, Vegetarian, Paleo, Keto, và Omnivore.
+Một món ăn chỉ thuộc một nhóm nếu tất cả nguyên liệu của nó đều xuất hiện trong tập nguyên liệu của nhóm đó.
 
-Implement the `categorize_dish(<dish_name>, <dish_ingredients>)` function that takes a dish name and a `set` of that dish's ingredients.
-The function should return a string with the `dish name: <CATEGORY>` (_which meal category the dish belongs to_).
-All dishes given will "fit" into one of the categories imported from `sets_categories_data.py` (VEGAN, VEGETARIAN, PALEO, KETO, or OMNIVORE).
+Hãy cài đặt hàm `categorize_dish(<dish_name>, <dish_ingredients>)` nhận vào tên món ăn và một `set` gồm các nguyên liệu của món đó.
+Hàm cần trả về một chuỗi (*string*) có dạng `dish name: <CATEGORY>` (_nhóm món ăn mà món đó thuộc về_).
+Tất cả các món ăn được cung cấp sẽ "khớp" với một trong các nhóm được import từ `sets_categories_data.py` (VEGAN, VEGETARIAN, PALEO, KETO, hoặc OMNIVORE).
 
 ```python
 >>> from sets_categories_data import VEGAN, VEGETARIAN, PALEO, KETO, OMNIVORE
@@ -60,15 +63,15 @@ All dishes given will "fit" into one of the categories imported from `sets_categ
 'Shrimp Bacon and Crispy Chickpea Tacos with Salsa de Guacamole: OMNIVORE'
 ```
 
-## 4. Label Allergens and Restricted Foods
+## 4. Gắn nhãn chất gây dị ứng và thực phẩm hạn chế
 
-Some guests have allergies and additional dietary restrictions.
-These ingredients need to be tagged/annotated for each dish so that they don't cause issues.
+Một số khách bị dị ứng và có các hạn chế ăn uống bổ sung.
+Những nguyên liệu này cần được gắn thẻ/chú thích cho từng món ăn để không gây ra sự cố.
 
-Implement the `tag_special_ingredients(<dish>)` function that takes a `tuple` with the dish name in the first position, and a `list` or `set` of ingredients for that dish in the second position.
-Return the dish name followed by the `set` of ingredients that require a special note on the dish description.
-Dish ingredients inside a `list` may or may not have duplicates.
- For the purposes of this exercise, all allergens or special ingredients that need to be labeled are in the SPECIAL_INGREDIENTS constant imported from `sets_categories_data.py`.
+Hãy cài đặt hàm `tag_special_ingredients(<dish>)` nhận vào một `tuple` gồm tên món ăn ở vị trí đầu tiên, và một `list` hoặc `set` các nguyên liệu của món đó ở vị trí thứ hai.
+Trả về tên món ăn theo sau là `set` các nguyên liệu cần lưu ý đặc biệt trong phần mô tả món ăn.
+Nguyên liệu bên trong một `list` có thể có hoặc không có phần tử trùng lặp.
+Trong phạm vi bài tập này, tất cả các chất gây dị ứng hoặc nguyên liệu đặc biệt cần gắn nhãn đều nằm trong hằng số SPECIAL_INGREDIENTS được import từ `sets_categories_data.py`.
 
 ```python
 >>> from sets_categories_data import SPECIAL_INGREDIENTS
@@ -82,12 +85,12 @@ Dish ingredients inside a `list` may or may not have duplicates.
 ('Arugula and Roasted Pork Salad', {'pork tenderloin', 'blue cheese', 'pine nuts', 'onions'})
 ```
 
-## 5. Compile a "Master List" of Ingredients
+## 5. Tổng hợp "danh sách tổng" nguyên liệu
 
-In preparation for ordering and shopping, you'll need to compile a "master list" of ingredients for everything on the menu (_quantities to be filled in later_).
+Để chuẩn bị đặt hàng và mua sắm, bạn cần tổng hợp một "danh sách tổng" các nguyên liệu cho mọi món trong thực đơn (_số lượng sẽ điền sau_).
 
-Implement the `compile_ingredients(<dishes>)` function that takes a `list` of dishes and returns a set of all ingredients in all listed dishes.
-Each individual dish is represented by its `set` of ingredients.
+Hãy cài đặt hàm `compile_ingredients(<dishes>)` nhận vào một `list` các món ăn và trả về một `set` gồm tất cả nguyên liệu trong mọi món đã liệt kê.
+Mỗi món ăn riêng lẻ được biểu diễn bằng `set` các nguyên liệu của nó.
 
 ```python
 dishes = [ {'tofu', 'soy sauce', 'ginger', 'corn starch', 'garlic', 'brown sugar', 'sesame seeds', 'lemon juice'},
@@ -100,14 +103,14 @@ dishes = [ {'tofu', 'soy sauce', 'ginger', 'corn starch', 'garlic', 'brown sugar
 {'arugula', 'brown sugar', 'honeydew', 'coconut water', 'english cucumber', 'balsamic vinegar', 'mint leaves', 'pears', 'pork tenderloin', 'ginger', 'blue cheese', 'soy sauce', 'sesame seeds', 'black pepper', 'garlic', 'lime juice', 'corn starch', 'pine nuts', 'lemon juice', 'onions', 'salt', 'tofu'}
 ```
 
-## 6. Pull out Appetizers for Passing on Trays
+## 6. Tách món khai vị để phục vụ trên khay
 
-The hosts have given you a list of dishes they'd like prepped as "bite-sized" appetizers to be served on trays.
- You need to pull these from the main list of dishes being prepared as larger servings.
+Chủ nhà đã đưa cho bạn danh sách các món họ muốn sơ chế thành món khai vị "vừa ăn" để phục vụ trên khay.
+Bạn cần tách những món này ra khỏi danh sách chính gồm các món được chuẩn bị với khẩu phần lớn hơn.
 
-Implement the `separate_appetizers(<dishes>, <appetizers>)` function that takes a `list` of dish names and a `list` of appetizer names.
-The function should return the `list` of dish names with appetizer names removed.
-Either the `<dishes>` or `<appetizers>` `list` could contain duplicates and may require de-duping.
+Hãy cài đặt hàm `separate_appetizers(<dishes>, <appetizers>)` nhận vào một `list` tên món ăn và một `list` tên món khai vị.
+Hàm cần trả về `list` tên các món ăn đã loại bỏ tên các món khai vị.
+`list` `<dishes>` hoặc `<appetizers>` đều có thể chứa phần tử trùng lặp và có thể cần loại bỏ trùng lặp.
 
 ```python
 dishes =    ['Avocado Deviled Eggs','Flank Steak with Chimichurri and Asparagus', 'Kingfish Lettuce Cups',
@@ -124,15 +127,15 @@ appetizers = ['Kingfish Lettuce Cups','Avocado Deviled Eggs','Satay Steak Skewer
  'Grilled Flank Steak with Caesar Salad']
 ```
 
-## 7. Find Ingredients Used in Only One Recipe
+## 7. Tìm nguyên liệu chỉ dùng trong một công thức
 
-Within each category (_Vegan, Vegetarian, Paleo, Keto, Omnivore_), you're going to pull out ingredients that appear in only one dish.
-These "singleton" ingredients will be assigned a special shopper to ensure they're not forgotten in the rush to get everything else done.
+Trong từng nhóm (_Vegan, Vegetarian, Paleo, Keto, Omnivore_), bạn sẽ tách ra các nguyên liệu chỉ xuất hiện trong một món ăn duy nhất.
+Những nguyên liệu "đơn lẻ" này sẽ được giao cho một người đi mua riêng để đảm bảo không bị bỏ sót khi vội chuẩn bị mọi thứ khác.
 
-Implement the `singleton_ingredients(<dishes>, <INTERSECTIONS>)` function that takes a `list` of dishes and a `<CATEGORY>_INTERSECTIONS` constant for the same category.
-Each dish is represented by a `set` of its ingredients.
-Each `<CATEGORY>_INTERSECTIONS` is a `set` of ingredients that appear in more than one dish in the category.
-Using set operations, your function should return a `set` of "singleton" ingredients (_ingredients appearing in only one dish in the category_).
+Hãy cài đặt hàm `singleton_ingredients(<dishes>, <INTERSECTIONS>)` nhận vào một `list` các món ăn và một hằng số `<CATEGORY>_INTERSECTIONS` tương ứng với cùng nhóm đó.
+Mỗi món ăn được biểu diễn bằng một `set` các nguyên liệu của nó.
+Mỗi `<CATEGORY>_INTERSECTIONS` là một `set` các nguyên liệu xuất hiện trong nhiều hơn một món ăn trong nhóm.
+Sử dụng các phép toán tập hợp, hàm của bạn cần trả về một `set` các nguyên liệu "đơn lẻ" (_các nguyên liệu chỉ xuất hiện trong một món ăn duy nhất trong nhóm_).
 
 ```python
 from sets_categories_data import example_dishes, EXAMPLE_INTERSECTION

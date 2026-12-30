@@ -1,33 +1,33 @@
-# Hints
+# Gợi ý
 
-## General
+## Tổng quan
 
-- [Python Docs: Enum](https://docs.python.org/3/library/enum.html)
+- [Tài liệu Python: Enum](https://docs.python.org/3/library/enum.html)
 
-## 1. Parse log level
+## 1. Phân tích mức log
 
-- Use [`str.split`](https://www.w3schools.com/python/ref_string_split.asp) to extract the log level from the message.
-- With the extracted part of the string, access and return the enum member using `LogLevel(string)`.
+- Dùng [`str.split`](https://www.w3schools.com/python/ref_string_split.asp) để trích xuất mức log từ thông điệp.
+- Với phần chuỗi đã trích xuất, hãy truy cập và trả về thành viên enum bằng `LogLevel(string)`.
 
-## 2. Support unknown log level
+## 2. Hỗ trợ mức log không xác định
 
-- Create a new Unknown log level member in the existing enum.
-- Check if the extracted part of the string is a value of the enum `LogLevel`.
-- If the value does not match any of the enum member values, then return the Unknown member of `LogLevel`.
+- Tạo một thành viên mức log mới tên là Unknown trong enum hiện có.
+- Kiểm tra xem phần chuỗi đã trích xuất có phải là một giá trị của enum `LogLevel` hay không.
+- Nếu giá trị không khớp với bất kỳ giá trị thành viên enum nào, hãy trả về thành viên Unknown của `LogLevel`.
 
-## 3. Convert log line to short format
+## 3. Chuyển dòng log sang định dạng ngắn
 
-- Find the code (an integer) of the log level based on the log level, multiple solutions are possible: if statements, another enum or any other solution.
-- Use string formatting to return a properly formatted code level and message.
+- Tìm mã (một số nguyên) của mức log dựa trên mức log đó; có nhiều cách giải như dùng câu lệnh (*statement*) `if`, một enum khác, hoặc bất kỳ cách nào khác.
+- Dùng định dạng chuỗi để trả về mã mức và thông điệp đúng định dạng.
 
-## 4. Create an Alias
+## 4. Tạo bí danh (*alias*)
 
-- Create the new alias member named Warn in the existing enum.
-- Return the newly created member.
+- Tạo thành viên bí danh mới tên là Warn trong enum hiện có.
+- Trả về thành viên vừa tạo.
 
-## 5. All Member Names and Values
+## 5. Tất cả tên và giá trị thành viên
 
-- Iterate on all the members of the enum and return a list of tuple.
-- The tuple can be constructed with `(item1, item2)`.
-- The name and value of the enum can be accessed with `member.name` and `member.value`.
-- Return the list containing all the tuples.
+- Lặp qua tất cả các thành viên của enum và trả về một `list` gồm các `tuple`.
+- `tuple` có thể được tạo bằng `(item1, item2)`.
+- Tên và giá trị của enum có thể được truy cập qua `member.name` và `member.value`.
+- Trả về `list` chứa tất cả các `tuple`.

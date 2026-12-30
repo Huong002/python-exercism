@@ -1,14 +1,18 @@
-# After
+# Sau khi hoàn thành
 
-In Python, a [tuple](https://github.com/exercism/v3/blob/master/languages/python/reference/concepts/builtin_types/tuple.md) is an immutable collection of items in _sequence_. Like most collections (_see the built-ins [`list`](https://github.com/exercism/v3/blob/master/languages/python/reference/concepts/builtin_types/list.md), [`dict`](https://github.com/exercism/v3/blob/master/languages/python/reference/concepts/builtin_types/dict.md) and [`set`](https://github.com/exercism/v3/blob/master/languages/python/reference/concepts/builtin_types/set.md)_), tuples can hold any (or multiple) data type(s) -- including other tuples. Like any [sequence](https://docs.python.org/3/library/stdtypes.html#sequence-types-list-tuple-range), items are referenced by 0-based index number, and can be copied in whole or in part via _slice notation_. Tuples support all [common sequence operations](https://docs.python.org/3/library/stdtypes.html#common-sequence-operations).
+Trong Python, một [tuple](https://github.com/exercism/v3/blob/master/languages/python/reference/concepts/builtin_types/tuple.md) là một tập hợp bất biến (*immutable*) gồm các phần tử xếp theo _thứ tự_.
+Giống như hầu hết các kiểu tập hợp khác (_xem các kiểu tích hợp sẵn [`list`](https://github.com/exercism/v3/blob/master/languages/python/reference/concepts/builtin_types/list.md), [`dict`](https://github.com/exercism/v3/blob/master/languages/python/reference/concepts/builtin_types/dict.md) và [`set`](https://github.com/exercism/v3/blob/master/languages/python/reference/concepts/builtin_types/set.md)_), tuple có thể chứa bất kỳ kiểu dữ liệu (*data type*) nào (hoặc nhiều kiểu khác nhau) -- bao gồm cả các tuple khác.
+Giống như mọi [kiểu tuần tự](https://docs.python.org/3/library/stdtypes.html#sequence-types-list-tuple-range), các phần tử được tham chiếu bằng chỉ số bắt đầu từ 0 và có thể sao chép toàn bộ hoặc một phần thông qua _cú pháp slice_.
+Tuple hỗ trợ mọi [thao tác tuần tự thông dụng](https://docs.python.org/3/library/stdtypes.html#common-sequence-operations).
 
-Tuples take up very little memory space compared to other collection types and have constant (_O(1)_) access time. However, they cannot be resized, sorted, or altered once created, so are less flexible when frequent changes or updates to data are needed.
+Tuple chiếm rất ít bộ nhớ so với các kiểu tập hợp khác và có thời gian truy cập không đổi (_O(1)_).
+Tuy nhiên, chúng không thể thay đổi kích thước, sắp xếp hay chỉnh sửa sau khi tạo, nên kém linh hoạt hơn khi dữ liệu cần cập nhật hoặc thay đổi thường xuyên.
 
-## Tuple Construction
+## Khởi tạo Tuple
 
-Tuples can be formed in multiple ways, using either the `tuple` class constructor or the `tuple` literal declaration.
+Tuple có thể được tạo theo nhiều cách, dùng hàm khởi tạo lớp `tuple` hoặc khai báo literal `tuple`.
 
-### Using the `tuple()` constructor empty or with an _iterable_:
+### Dùng hàm khởi tạo `tuple()` rỗng hoặc với một _khả lặp (*iterable*)_:
 
 ```python
 >>> no_elements = tuple()
@@ -47,7 +51,7 @@ because the tuple constructor only takes _iterables_ (or nothing), it is much ea
 
 ```
 
-#### Declaring a tuple as a _literal_ :
+#### Khai báo tuple dưới dạng _literal_:
 
 ```python
 >>> no_elements = ()
@@ -77,11 +81,12 @@ because the tuple constructor only takes _iterables_ (or nothing), it is much ea
 
 ```
 
-Note that generally parentheses are not _required_ to create a `tuple` literal - only commas. Parentheses are required in cases of ambiguity, such as an empty or one-item tuple or where a function takes a tuple as an argument.
+Lưu ý rằng thông thường không _bắt buộc_ phải có dấu ngoặc đơn để tạo literal `tuple` - chỉ cần dấu phẩy là đủ.
+Dấu ngoặc đơn chỉ bắt buộc trong các trường hợp có thể gây nhập nhằng, chẳng hạn tuple rỗng, tuple một phần tử hoặc khi truyền tuple làm đối số (*argument*) cho một hàm.
 
-## Tuples as related information
+## Tuple dùng để nhóm thông tin liên quan
 
-Tuples are often used as _records_ containing heterogeneous data that is _organizationally_ or _conceptually_ related and treated as a single unit of information.
+Tuple thường được dùng làm _bản ghi_ chứa dữ liệu không đồng nhất nhưng có liên quan về mặt _tổ chức_ hoặc _khái niệm_, được xử lý như một đơn vị thông tin duy nhất.
 
 ```python
 
@@ -89,9 +94,10 @@ Tuples are often used as _records_ containing heterogeneous data that is _organi
 
 ```
 
-Tuples are also used when homogeneous immutable sequences of data are needed for [`hashability`](https://docs.python.org/3/glossary.html#hashable), storage in a set, or creation of keys in a dictionary.
+Tuple cũng được dùng khi cần các chuỗi dữ liệu bất biến đồng nhất để đảm bảo tính [`hashability`](https://docs.python.org/3/glossary.html#hashable), lưu trữ trong một `set`, hoặc tạo khoá trong `dict`.
 
-Note that while tuples are in most cases _immutable_, because they can contain _any_ data structure or object they can become mutable if any of their elements is a _mutable type_. Using a mutable data type within a tuple will make the enclosing tuple un-hashable.
+Lưu ý rằng dù tuple trong hầu hết trường hợp là _bất biến_, vì chúng có thể chứa _bất kỳ_ cấu trúc dữ liệu hoặc đối tượng nào, chúng vẫn có thể bị thay đổi nếu một trong các phần tử bên trong là _kiểu khả biến (*mutable*)_.
+Việc đặt một kiểu dữ liệu khả biến vào bên trong tuple sẽ khiến tuple chứa nó không còn hashable nữa.
 
 ```python
 
@@ -119,11 +125,12 @@ TypeError: unhashable type: 'list'
 
 ```
 
-## Accessing data inside a tuple
+## Truy cập dữ liệu bên trong tuple
 
-Items inside tuples (_like the sequence types `string` and `list`_), can be accessed via 0-based index and _bracket notation_. Indexes can be from **`left`** --> **`right`** (_starting at zero_) or **`right`** --> **`left`** (_starting at -1_).
+Các phần tử bên trong tuple (_tương tự các kiểu tuần tự `string` và `list`_) có thể được truy cập bằng chỉ số bắt đầu từ 0 và _cú pháp ngoặc vuông_.
+Chỉ số có thể tính từ **`left`** --> **`right`** (_bắt đầu từ 0_) hoặc từ **`right`** --> **`left`** (_bắt đầu từ -1_).
 
-Items inside tuples can also be _iterated over_ in a loop using `for item in` syntax.
+Các phần tử bên trong tuple cũng có thể được _lặp qua_ trong vòng lặp bằng cú pháp `for item in`.
 
 ```python
 
@@ -162,6 +169,8 @@ female
 
 ```
 
-## Extended tuples and related data types
+## Tuple mở rộng và các kiểu dữ liệu liên quan
 
-Tuples are often used as _records_, but the data inside them can only be accessed via _position_/_index_. The [`namedtuple()`](https://docs.python.org/3/library/collections.html#collections.namedtuple) class in the [`collections`](https://docs.python.org/3/library/collections.html#module-collections) module extends basic tuple functionality to allow access of elements by _name_. Additionally, users can adapt a [`dataclass`](https://docs.python.org/3/library/dataclasses.html) to provide similar named attribute functionality, with a some [pros and cons](https://stackoverflow.com/questions/51671699/data-classes-vs-typing-namedtuple-primary-use-cases).
+Tuple thường được dùng làm _bản ghi_, nhưng dữ liệu bên trong chỉ truy cập được qua _vị trí_/_chỉ số_.
+Lớp [`namedtuple()`](https://docs.python.org/3/library/collections.html#collections.namedtuple) trong module [`collections`](https://docs.python.org/3/library/collections.html#module-collections) mở rộng tính năng tuple cơ bản để cho phép truy cập phần tử theo _tên_.
+Ngoài ra, bạn có thể dùng một [`dataclass`](https://docs.python.org/3/library/dataclasses.html) để có tính năng thuộc tính đặt tên tương tự, với một số [ưu và nhược điểm](https://stackoverflow.com/questions/51671699/data-classes-vs-typing-namedtuple-primary-use-cases).

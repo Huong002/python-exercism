@@ -1,40 +1,41 @@
-# Instructions
+# Hướng dẫn
 
-Elyse is really looking forward to playing some poker (and other card games) during her upcoming trip to Vegas.
- Being a big fan of "self-tracking" she wants to put together some small functions that will help her with tracking tasks and has asked for your help thinking them through.
+Elyse đang rất mong được chơi poker (và các trò chơi bài khác) trong chuyến đi Vegas sắp tới.
+Là một người rất thích "tự theo dõi", cô ấy muốn viết vài hàm nhỏ giúp ghi chép các ván chơi và nhờ bạn hỗ trợ suy nghĩ cách làm.
 
-## 1. Tracking Poker Rounds
+## 1. Theo dõi các ván Poker
 
-Elyse is especially fond of poker, and wants to track how many rounds she plays - and _which rounds_ those are.
- Every round has its own number, and every table shows the round number currently being played.
- Elyse chooses a table and sits down to play her first round. She plans on playing three rounds.
+Elyse đặc biệt thích poker và muốn theo dõi xem cô ấy đã chơi bao nhiêu ván - cũng như _đó là những ván nào_.
+Mỗi ván đều có số thứ tự riêng và mỗi bàn đều hiển thị số ván đang chơi.
+Elyse chọn một bàn và ngồi xuống chơi ván đầu tiên.
+Cô ấy dự định chơi ba ván.
 
-Implement a function `get_rounds(<round_number>)` that takes the current round number and returns a single `list` with that round and the _next two_ that are coming up:
+Hãy triển khai hàm `get_rounds(<round_number>)` nhận số thứ tự của ván hiện tại và trả về một `list` duy nhất gồm ván đó và _hai ván tiếp theo_:
 
 ```python
 >>> get_rounds(27)
 [27, 28, 29]
 ```
 
-## 2. Keeping all Rounds in the Same Place
+## 2. Gom tất cả các ván vào cùng một nơi
 
-Elyse played a few rounds at the first table, then took a break and played some more rounds at a second table ... but ended up with a different list for each table!
- She wants to put the two lists together, so she can track all of the poker rounds in the same place.
+Elyse chơi vài ván ở bàn đầu tiên, sau đó nghỉ giải lao rồi chơi thêm vài ván nữa ở bàn thứ hai ... nhưng kết quả là mỗi bàn lại có một danh sách riêng!
+Cô ấy muốn gộp hai danh sách lại để có thể theo dõi tất cả các ván poker ở cùng một nơi.
 
-Implement a function `concatenate_rounds(<rounds_1>, <rounds_2>)` that takes two lists and returns a single `list` consisting of all the rounds in the first `list`, followed by all the rounds in the second `list`:
+Hãy triển khai hàm `concatenate_rounds(<rounds_1>, <rounds_2>)` nhận hai list và trả về một `list` duy nhất gồm tất cả các ván trong `list` đầu tiên, nối tiếp bởi tất cả các ván trong `list` thứ hai:
 
 ```python
 >>> concatenate_rounds([27, 28, 29], [35, 36])
 [27, 28, 29, 35, 36]
 ```
 
-## 3. Finding Prior Rounds
+## 3. Tìm các ván trước đó
 
-Talking about some of the prior Poker rounds, another player remarks how similarly two of them played out.
- Elyse is not sure if she played those rounds or not.
+Khi nói về một số ván Poker trước đó, một người chơi khác nhận xét hai ván có diễn biến giống nhau đến lạ.
+Elyse không chắc mình có chơi những ván đó hay không.
 
-Implement a function `list_contains_round(<rounds>, <round_number>)` that takes two arguments, a list of rounds played and a round number.
- The function will return `True` if the round is in the list of rounds played, `False` if not:
+Hãy triển khai hàm `list_contains_round(<rounds>, <round_number>)` nhận hai đối số (*argument*): danh sách các ván đã chơi và số thứ tự của một ván.
+Hàm sẽ trả về `True` nếu ván đó có trong danh sách đã chơi, và `False` nếu không:
 
 ```python
 >>> list_contains_round([27, 28, 29, 35, 36], 29)
@@ -44,33 +45,34 @@ True
 False
 ```
 
-## 4. Averaging Card Values
+## 4. Tính trung bình giá trị lá bài
 
-Elyse wants to try out a new game called Black Joe.
- It's similar to Black Jack - where your goal is to have the cards in your hand add up to a target value - but in Black Joe the goal is to get the _average_ of the card values to be 7.
- The average can be found by summing up all the card values and then dividing that sum by the number of cards in the hand.
+Elyse muốn thử một trò chơi mới gọi là Black Joe.
+Trò này khá giống Black Jack - nơi mục tiêu là có tổng giá trị các lá bài đạt mức mục tiêu - nhưng trong Black Joe, mục tiêu là làm cho _giá trị trung bình_ của các lá bài bằng 7.
+Giá trị trung bình được tính bằng cách cộng tất cả giá trị lá bài rồi chia cho số lượng lá bài trên tay.
 
-Implement a function `card_average(<hand>)` that will return the average value of a hand of Black Joe.
+Hãy triển khai hàm `card_average(<hand>)` trả về giá trị trung bình của một tay bài Black Joe.
 
 ```python
 >>> card_average([5, 6, 7])
 6.0
 ```
 
-## 5. Alternate Averages
+## 5. Các cách tính trung bình khác
 
-In Black Joe, speed is important. Elyse is going to try and find a faster way of finding the average.
+Trong Black Joe, tốc độ rất quan trọng.
+Elyse muốn thử tìm cách tính giá trị trung bình nhanh hơn.
 
-She has thought of two ways of getting an _average-like_ number:
+Cô ấy nghĩ ra hai cách để lấy một con số _gần giống trung bình_:
 
-- Take the average of the _first_ and _last_ number in the hand.
-- Using the median (middle card) of the hand.
+- Lấy trung bình của lá bài _đầu tiên_ và _cuối cùng_ trên tay.
+- Dùng trung vị (lá bài nằm giữa) của tay bài.
   
-Implement the function `approx_average_is_average(<hand>)`, given `hand`, a list containing the values of the cards in your hand.
+Hãy triển khai hàm `approx_average_is_average(<hand>)`, nhận `hand` là một list chứa giá trị các lá bài trên tay bạn.
 
-Return `True` if either _one_ `or` _both_ of the, above named, strategies result in a number _equal_ to the _actual average_.
+Trả về `True` nếu _một trong hai_ `or` _cả hai_ chiến lược trên cho ra kết quả _bằng_ với _giá trị trung bình thực sự_.
 
-Note: _The length of all hands are odd, to make finding a median easier._
+Lưu ý: _Độ dài của mọi tay bài đều là số lẻ để dễ tìm trung vị._
 
 ```python
 >>> approx_average_is_average([1, 2, 3])
@@ -83,12 +85,12 @@ True
 False
 ```
 
-## 6. More Averaging Techniques
+## 6. Thêm các kỹ thuật tính trung bình
 
-Intrigued by the results of her averaging experiment, Elyse is wondering if taking the average of the cards at the _even_ positions versus the average of the cards at the _odd_ positions would give the same results.
- Time for another test function!
+Bị cuốn hút bởi kết quả thử nghiệm tính trung bình, Elyse tự hỏi liệu việc lấy trung bình các lá bài ở vị trí _chẵn_ so với trung bình các lá bài ở vị trí _lẻ_ có cho cùng kết quả hay không.
+Đến lúc viết thêm một hàm thử nghiệm rồi!
 
-Implement a function `average_even_is_average_odd(<hand>)` that returns a Boolean indicating if the average of the cards at even indexes is the same as the average of the cards at odd indexes.
+Hãy triển khai hàm `average_even_is_average_odd(<hand>)` trả về một giá trị boolean cho biết trung bình của các lá bài ở chỉ số chẵn có bằng trung bình của các lá bài ở chỉ số lẻ hay không.
 
 ```python
 >>> average_even_is_average_odd([1, 2, 3])
@@ -98,12 +100,12 @@ True
 False
 ```
 
-## 7. Bonus Round Rules
+## 7. Luật ván thưởng
 
-Every 11th hand in Black Joe is a bonus hand with a bonus rule: if the last card you draw is a Jack, you double its value.
+Cứ mỗi ván thứ 11 trong Black Joe là một ván thưởng với luật đặc biệt: nếu lá bài cuối cùng bạn rút được là lá Jack, bạn được nhân đôi giá trị của nó.
 
-Implement a function `maybe_double_last(<hand>)` that takes a hand and checks if the last card is a Jack (11).
- If the last card **is** a Jack (11), double its value before returning the hand.
+Hãy triển khai hàm `maybe_double_last(<hand>)` nhận một tay bài và kiểm tra xem lá cuối cùng có phải là Jack (11) hay không.
+Nếu lá cuối cùng **đúng là** Jack (11), hãy nhân đôi giá trị của nó trước khi trả về tay bài.
 
 ```python
 >>> hand = [5, 9, 11]

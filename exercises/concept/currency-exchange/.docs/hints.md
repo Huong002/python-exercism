@@ -1,39 +1,41 @@
-# Hints
+# Gợi ý
 
-## General
+## Tổng quan
 
-- [The Python Numbers Tutorial][python-numbers-tutorial] and [Python numeric types][python-numeric-types] can be a great introduction.
+- [Hướng dẫn Python về số][python-numbers-tutorial] và [các kiểu số trong Python][python-numeric-types] là phần giới thiệu tuyệt vời.
 
-## 1. Estimate value after exchange
+## 1. Ước tính giá trị sau khi đổi tiền
 
-- You can use the [division operator][division-operator] to get the value of exchanged currency.
+- Bạn có thể dùng [toán tử chia][division-operator] để lấy giá trị tiền tệ sau khi quy đổi.
 
-## 2. Calculate currency left after an exchange
+## 2. Tính tiền còn lại sau khi đổi tiền
 
-- You can use the [subtraction operator][subtraction-operator] to get the amount of change.
+- Bạn có thể dùng [toán tử trừ][subtraction-operator] để lấy số tiền thừa.
 
-## 3. Calculate value of bills
+## 3. Tính giá trị các tờ tiền
 
-- You can use the [multiplication operator][multiplication-operator] to get the value of bills.
+- Bạn có thể dùng [toán tử nhân][multiplication-operator] để tính tổng giá trị các tờ tiền.
 
-## 4. Calculate number of bills
+## 4. Tính số lượng tờ tiền
 
-- You need to divide `amount` into `denomination`.
-- You need to use type casting to `int` to get the exact number of bills.
-- To remove decimal places from a `float`, you can convert it to `int`.
+- Bạn cần chia `amount` cho `denomination`.
+- Bạn cần ép kiểu sang `int` để lấy chính xác số tờ tiền nguyên.
+- Để loại bỏ phần thập phân khỏi một `float`, bạn có thể chuyển nó sang `int`.
 
-  **Note:** The `//` operator also does floor division. But, if the operand has `float`, the result is still `float`.
+  **Lưu ý:** Toán tử `//` cũng thực hiện phép chia lấy phần nguyên.
+  Nhưng nếu toán hạng có kiểu `float`, kết quả vẫn sẽ là `float`.
 
-## 5. Calculate leftover after exchanging into bills
+## 5. Tính phần tiền lẻ còn lại sau khi đổi sang tờ tiền
 
-- You need to find the remainder of `amount` that does not equal a whole `denomination`.
-- The Modulo operator `%` can help find the remainder.
+- Bạn cần tìm phần dư của `amount` không đủ một tờ `denomination` nguyên vẹn.
+- Toán tử chia lấy dư (modulo) `%` có thể giúp tìm phần dư đó.
 
-## 6. Calculate value after exchange
+## 6. Tính giá trị có thể đổi được
 
-- You need to calculate `spread` percent of `exchange_rate` using multiplication operator and add it to `exchange_rate` to get the exchanged currency.
-- The actual rate needs to be computed. Remember to add exchange _rate_ and exchange _fee_.
-- You can get exchanged money affected by commission by using divide operation and type casting to `int`.
+- Bạn cần tính phần trăm `spread` của `exchange_rate` bằng toán tử nhân rồi cộng vào `exchange_rate` để có tỉ giá thực tế.
+- Tỉ giá thực tế cần được tính ra.
+  Hãy nhớ cộng cả _tỉ giá_ và _phí đổi tiền_.
+- Bạn có thể tính số tiền quy đổi chịu ảnh hưởng bởi phí hoa hồng bằng phép chia và ép kiểu sang `int`.
 
 
 [division-operator]: https://docs.python.org/3/tutorial/introduction.html#numbers

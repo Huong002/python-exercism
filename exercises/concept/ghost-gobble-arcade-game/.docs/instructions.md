@@ -1,15 +1,15 @@
-# Instructions
+# Hướng dẫn
 
-In this exercise, you need to implement some rules from [Pac-Man][Pac-Man], the classic 1980s-era arcade-game.
+Trong bài tập này, bạn cần triển khai một số luật chơi từ [Pac-Man][Pac-Man], trò chơi arcade kinh điển của thập niên 1980.
 
-You have four rules to implement, all related to the game states.
+Bạn có bốn luật cần triển khai, tất cả đều liên quan đến trạng thái trò chơi.
 
-> _Do not worry about how the arguments are derived, just focus on combining the arguments to return the intended result._
+> _Đừng lo lắng về cách các đối số (*argument*) được tính toán, chỉ cần tập trung vào việc kết hợp các đối số để trả về kết quả mong muốn._
 
-## 1. Define if Pac-Man eats a ghost
+## 1. Xác định xem Pac-Man có ăn một con ma hay không
 
-Define the `eat_ghost()` function that takes two parameters (_if Pac-Man has a power pellet active_ and _if Pac-Man is touching a ghost_) and returns a Boolean value if Pac-Man is able to eat a ghost.
- The function should return `True` only if Pac-Man has a power pellet active and is touching a ghost.
+Định nghĩa hàm `eat_ghost()` nhận hai tham số (*parameter*) (_nếu Pac-Man đang có viên năng lượng hoạt động_ và _nếu Pac-Man đang chạm vào một con ma_) và trả về một giá trị Boolean cho biết Pac-Man có thể ăn con ma hay không.
+Hàm này chỉ nên trả về `True` nếu Pac-Man đang có viên năng lượng hoạt động và đang chạm vào một con ma.
 
 ```python
 >>> eat_ghost(False, True)
@@ -17,10 +17,10 @@ Define the `eat_ghost()` function that takes two parameters (_if Pac-Man has a p
 False
 ```
 
-## 2. Define if Pac-Man scores
+## 2. Xác định xem Pac-Man có ghi điểm hay không
 
-Define the `score()` function that takes two parameters (_if Pac-Man is touching a power pellet_ and _if Pac-Man is touching a dot_) and returns a Boolean value if Pac-Man scored.
- The function should return `True` if Pac-Man is touching a power pellet or a dot.
+Định nghĩa hàm `score()` nhận hai tham số (_nếu Pac-Man đang chạm vào viên năng lượng_ và _nếu Pac-Man đang chạm vào một chấm_) và trả về một giá trị Boolean cho biết Pac-Man có ghi điểm hay không.
+Hàm này nên trả về `True` nếu Pac-Man đang chạm vào viên năng lượng hoặc một chấm.
 
 ```python
 >>> score(True, True)
@@ -28,10 +28,10 @@ Define the `score()` function that takes two parameters (_if Pac-Man is touching
 True
 ```
 
-## 3. Define if Pac-Man loses
+## 3. Xác định xem Pac-Man có thua hay không
 
-Define the `lose()` function that takes two parameters (_if Pac-Man has a power pellet active_ and _if Pac-Man is touching a ghost_) and returns a Boolean value if Pac-Man loses.
- The function should return `True` if Pac-Man is touching a ghost and does not have a power pellet active.
+Định nghĩa hàm `lose()` nhận hai tham số (_nếu Pac-Man đang có viên năng lượng hoạt động_ và _nếu Pac-Man đang chạm vào một con ma_) và trả về một giá trị Boolean cho biết Pac-Man có thua hay không.
+Hàm này nên trả về `True` nếu Pac-Man đang chạm vào một con ma và không có viên năng lượng hoạt động.
 
 ```python
 >>> lose(False, True)
@@ -39,10 +39,10 @@ Define the `lose()` function that takes two parameters (_if Pac-Man has a power 
 True
 ```
 
-## 4. Define if Pac-Man wins
+## 4. Xác định xem Pac-Man có thắng hay không
 
-Define the `win()` function that takes three parameters (_if Pac-Man has eaten all of the dots_, _if Pac-Man has a power pellet active_, and _if Pac-Man is touching a ghost_) and returns a Boolean value if Pac-Man wins.
- The function should return `True` if Pac-Man has eaten all of the dots and has not lost based on the rules defined in part 3.
+Định nghĩa hàm `win()` nhận ba tham số (_nếu Pac-Man đã ăn hết tất cả các chấm_, _nếu Pac-Man đang có viên năng lượng hoạt động_, và _nếu Pac-Man đang chạm vào một con ma_) và trả về một giá trị Boolean cho biết Pac-Man có thắng hay không.
+Hàm này nên trả về `True` nếu Pac-Man đã ăn hết tất cả các chấm và chưa thua dựa trên các luật được định nghĩa ở phần 3.
 
 ```python
 >>> win(False, True, False)

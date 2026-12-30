@@ -1,42 +1,42 @@
-# General
+# Chung
 
-[The Python comparisons tutorial][python comparisons tutorial] and [Python comparisons examples][python comparisons examples] are a great introduction covering the content of this exercise.
+[Hướng dẫn so sánh trong Python][python comparisons tutorial] và [các ví dụ so sánh trong Python][python comparisons examples] là phần giới thiệu rất tốt bao quát nội dung của bài tập này.
 
-## 1. Calculate the value of a card
+## 1. Tính giá trị của một lá bài
 
-- You can use the equality comparison operator `==` to determine if a card is an ace card: `card == 'A'`.
-- You can use the containment operator `in` to determine if a substring is contained inside a string: `'Q' in 'KJQ'`.
-- You can use the [`int` constructor][int constructor] to convert a `str` of an `int` to an `int`: `int('13')`.
+- Bạn có thể dùng toán tử so sánh bằng `==` để kiểm tra xem một lá bài có phải lá Át không: `card == 'A'`.
+- Bạn có thể dùng toán tử chứa `in` để kiểm tra xem một chuỗi con có nằm trong chuỗi lớn hơn không: `'Q' in 'KJQ'`.
+- Bạn có thể dùng [hàm khởi tạo `int`][int constructor] để chuyển đổi một `str` biểu diễn số `int` sang `int`: `int('13')`.
 
-## 2. Determine which card has a higher value
+## 2. Xác định lá bài có giá trị cao hơn
 
-- Once you have defined the `value_of_card` function, you can call it from other functions.
-- You can use the value comparison operators `>` and `<` to determine if specific cards are _greater than_ or _less than_ a given value: `3 < 12`.
-- You can use the equality comparison operator `==` to determine if two values are equal to one another.
+- Sau khi định nghĩa hàm `value_of_card`, bạn có thể gọi nó từ các hàm khác.
+- Bạn có thể dùng các toán tử so sánh giá trị `>` và `<` để xác định lá bài nào _lớn hơn_ hoặc _nhỏ hơn_ một giá trị cho trước: `3 < 12`.
+- Bạn có thể dùng toán tử so sánh bằng `==` để xác định hai giá trị có bằng nhau không.
 
-## 3. Calculate the value of an ace
+## 3. Tính giá trị của lá Át
 
-- Once you have defined the `value_of_card` function, you can call it from other functions.
-- You can use the order comparison operator `>` to decide the appropriate course of action here.
+- Sau khi định nghĩa hàm `value_of_card`, bạn có thể gọi nó từ các hàm khác.
+- Bạn có thể dùng toán tử so sánh thứ tự `>` để quyết định hướng xử lý phù hợp ở đây.
 
-## 4. Determine Blackjack
+## 4. Xác định bài Blackjack
 
-- Remember, you can use the [`if`/`elif`/`else` syntax][if syntax] to handle different combinations of cards.
-- You can chain BOTH comparison operators and boolean operators _arbitrarily_: `y < z < x` or `(y or z) and (x or z)`
-- You can reuse the already implemented `value_of_card` function.
+- Hãy nhớ rằng bạn có thể dùng [cú pháp `if`/`elif`/`else`][if syntax] để xử lý các tổ hợp lá bài khác nhau.
+- Bạn có thể nối chuỗi CẢ toán tử so sánh lẫn toán tử boolean một cách _tuỳ ý_: `y < z < x` hoặc `(y or z) and (x or z)`.
+- Bạn có thể tái sử dụng hàm `value_of_card` đã triển khai.
 
-## 5. Splitting pairs
+## 5. Tách đôi
 
-- You can reuse the already implemented `value_of_card` function.
-- You can handle the `A` case (when at least one of the cards in an ace) separately.
+- Bạn có thể tái sử dụng hàm `value_of_card` đã triển khai.
+- Bạn có thể xử lý riêng trường hợp `A` (khi có ít nhất một lá bài là Át).
 
-## 6. Doubling down
+## 6. Cược gấp đôi
 
-- An `A` scored at 11 will never allow doubling down if there are two cards in the hand.
-- Given the first point, you _should_ be able to reuse the already implemented `value_of_card` function.
-- You can chain comparison operators _arbitrarily_: `y < z < x`.
-- You can use the [conditional expression][conditional expression] (_sometimes called a "ternary operator"_)
-  to shorten simple `if`/`else` statements: `13 if letter == 'M' else 3`.
+- Một lá `A` được tính là 11 sẽ không bao giờ cho phép cược gấp đôi nếu trên tay có hai lá bài.
+- Từ điểm trên, bạn _nên_ tái sử dụng được hàm `value_of_card` đã triển khai.
+- Bạn có thể nối chuỗi các toán tử so sánh một cách _tuỳ ý_: `y < z < x`.
+- Bạn có thể dùng [biểu thức điều kiện (*conditional expression*)][conditional expression] (_đôi khi gọi là "toán tử ba ngôi"_)
+  để rút gọn các câu lệnh `if`/`else` đơn giản: `13 if letter == 'M' else 3`.
 
 [conditional expression]: https://docs.python.org/3/reference/expressions.html#conditional-expressions
 [if syntax]: https://docs.python.org/3/tutorial/controlflow.html#if-statements

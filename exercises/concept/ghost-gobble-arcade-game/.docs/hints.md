@@ -1,25 +1,25 @@
-# Hints
+# Gợi ý
 
-## General
+## Chung
 
-- For an overview, this section of the Python documentation: [Truth Value Testing][stdlib-bools] might help.
-- Don't worry about how the arguments are _derived_, focus on combining the arguments to return the intended result.
+- Để có cái nhìn tổng quan, phần này trong tài liệu Python: [Kiểm tra giá trị chân lý][stdlib-bools] có thể hữu ích.
+- Đừng lo lắng về cách các đối số (*argument*) được _tính toán_, hãy tập trung vào việc kết hợp các đối số để trả về kết quả mong muốn.
 
-## 1. Define if Pac-Man can eat a ghost
+## 1. Xác định xem Pac-Man có thể ăn một con ma hay không
 
-- You can use the [Boolean][boolean] [operators][Boolean-operators] to combine arguments for a result.
+- Bạn có thể sử dụng các [toán tử][Boolean-operators] [Boolean][boolean] để kết hợp các đối số nhằm tạo ra kết quả.
 
-## 2. Define if Pac-Man scores
+## 2. Xác định xem Pac-Man có ghi điểm hay không
 
-- You can use the [Boolean][boolean] [operators][Boolean-operators] to combine arguments for a result.
+- Bạn có thể sử dụng các [toán tử][Boolean-operators] [Boolean][boolean] để kết hợp các đối số nhằm tạo ra kết quả.
 
-## 3. Define if Pac-Man loses
+## 3. Xác định xem Pac-Man có thua hay không
 
-- You can use the [boolean][Boolean] [operators][Boolean-operators] to combine arguments for a result.
+- Bạn có thể sử dụng các [toán tử][Boolean-operators] [Boolean][boolean] để kết hợp các đối số nhằm tạo ra kết quả.
 
-## 4. Define if Pac-Man wins
+## 4. Xác định xem Pac-Man có thắng hay không
 
-- You can use the [Boolean][boolean] [operators][Boolean-operators] to combine arguments for a result.
+- Bạn có thể sử dụng các [toán tử][Boolean-operators] [Boolean][boolean] để kết hợp các đối số nhằm tạo ra kết quả.
 
 [Boolean-operators]: https://docs.python.org/3/library/stdtypes.html#boolean-operations-and-or-not
 [boolean]: https://docs.python.org/3/library/stdtypes.html#truth

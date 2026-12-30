@@ -1,44 +1,44 @@
-# Hints
+# Gợi ý
 
-## General
+## Chung
 
-## 1. Tracking Poker Rounds
+## 1. Theo dõi các ván Poker
 
-- Lists in Python may be [constructed][constructed] in multiple ways.
-- This function should [return][return] a `list`.
+- List trong Python có thể được [khởi tạo][constructed] theo nhiều cách.
+- Hàm này cần [trả về][return] một `list`.
 
-## 2. Keeping all Rounds in the Same Place
+## 2. Gom tất cả các ván vào cùng một nơi
 
-- Sequence types such as `list` support [common operations][common sequence operations].
-- This function should [return][return] a `list`.
+- Các kiểu tuần tự như `list` hỗ trợ một số [thao tác thông dụng][common sequence operations].
+- Hàm này cần [trả về][return] một `list`.
 
-## 3. Finding Prior Rounds
+## 3. Tìm các ván trước đó
 
-- Sequence types such as `list` support a few [common operations][common sequence operations].
-- This function should [return][return] a `bool`.
+- Các kiểu tuần tự như `list` hỗ trợ một số [thao tác thông dụng][common sequence operations].
+- Hàm này cần [trả về][return] một `bool`.
 
-## 4. Averaging Card Values
+## 4. Tính trung bình giá trị lá bài
 
-- To get the average, this function should count how many items are in the `list` and sum up their values. Then, return the sum divided by the count.
+- Để tính trung bình, hàm này cần đếm số phần tử có trong `list` và cộng tổng giá trị của chúng. Sau đó, trả về tổng chia cho số lượng phần tử.
 
-## 5. Alternate Averages
+## 5. Các cách tính trung bình khác
 
-- Sequence types such as `list` support a few [common operations][common sequence operations].
-- To access an element, use the square brackets (`<list>[]`) notation.
-- Remember that the first element of the `list` is at index 0 from the **left-hand** side.
-- In Python, negative indexing starts at -1 from the **right-hand** side. This means that you can find the last element of a `list` by using `<list>[-1]`.
-- Think about how you could reuse the code from the functions that you have already implemented.
+- Các kiểu tuần tự như `list` hỗ trợ một số [thao tác thông dụng][common sequence operations].
+- Để truy cập một phần tử, hãy dùng cú pháp ngoặc vuông (`<list>[]`).
+- Hãy nhớ rằng phần tử đầu tiên của `list` nằm ở chỉ số 0 tính từ bên **trái**.
+- Trong Python, chỉ số âm bắt đầu từ -1 tính từ bên **phải**. Điều này có nghĩa là bạn có thể tìm phần tử cuối cùng của `list` bằng `<list>[-1]`.
+- Hãy nghĩ xem bạn có thể tái sử dụng code từ những hàm đã triển khai hay không.
 
-## 6. More Averaging Techniques
+## 6. Thêm các kỹ thuật tính trung bình
 
-- Sequence types such as `list` already support a few [common operations][common sequence operations].
-- Think about reusing the code from the functions that you just implemented.
-- The slice syntax supports a _step value_ (`<list>[<start>:<stop>:<step>]`).
+- Các kiểu tuần tự như `list` đã hỗ trợ một số [thao tác thông dụng][common sequence operations].
+- Hãy cân nhắc tái sử dụng code từ các hàm bạn vừa triển khai.
+- Cú pháp slice hỗ trợ _giá trị bước nhảy_ (`<list>[<start>:<stop>:<step>]`).
 
-## 7. Bonus Round Rules
+## 7. Luật ván thưởng
 
-- Lists are _mutable_. Once a `list` is created, you can modify, delete or add any type of element you wish.
-- Python provides a wide range of [ways to modify `lists`][ways to modify `lists`].
+- List có tính _khả biến (*mutable*)_. Sau khi tạo một `list`, bạn có thể sửa đổi, xoá hoặc thêm bất kỳ kiểu phần tử nào tuỳ ý.
+- Python cung cấp rất nhiều [cách để sửa đổi `lists`][ways to modify `lists`].
 
 
 [common sequence operations]: https://docs.python.org/3/library/stdtypes.html#sequence-types-list-tuple-range

@@ -1,36 +1,42 @@
-# Hints
+# Gợi ý
 
-## General
+## Tổng quan
 
-- The Python Docs [Tutorial for strings][python-str-doc] has an overview of the Python `str` type.
-- String methods [`str.join()`][str-join] and [`str.split()`][str-split] ar very helpful when processing strings.
-- The Python Docs on [Sequence Types][common sequence operations] has a rundown of operations common to all sequences, including `strings`, `lists`, `tuples`, and `ranges`.
+- Tài liệu Python [Hướng dẫn về chuỗi][python-str-doc] cung cấp tổng quan về kiểu `str` trong Python.
+- Các method chuỗi [`str.join()`][str-join] và [`str.split()`][str-split] rất hữu ích khi xử lý chuỗi.
+- Tài liệu Python về [Kiểu dãy (*Sequence Types*)][common sequence operations] tóm tắt các thao tác chung cho mọi dãy, bao gồm `strings`, `lists`, `tuples`, và `ranges`.
 
-There's four activities in the assignment, each with a set of text or words to work with.
+Bài tập gồm bốn phần, mỗi phần cung cấp một tập văn bản hoặc từ ngữ để bạn xử lý.
 
-## 1. Add a prefix to a word
+## 1. Thêm tiền tố vào một từ
 
-- Small strings can be concatenated with the `+` operator.
+- Các chuỗi nhỏ có thể được nối với nhau bằng toán tử `+`.
 
-## 2. Add prefixes to word groups
+## 2. Thêm tiền tố vào các nhóm từ
 
-- Believe it or not, [`str.join()`][str-join] is all you need here.  **A loop is not required**.
-- The tests will be feeding your function a `list`.  There will be no need to alter this `list` if you can figure out a good delimiter string.
-- Remember that delimiter strings go between elements and "glue" them together into a single string. Delimiters are inserted _without_ space, although you can include space characters within them.
-- Like [`str.split()`][str-split], `str.join()` can process an arbitrary-length string, made up of any unicode code points. _Unlike_ `str.split()`, it can also process arbitrary-length iterables like `list`, `tuple`, and `set`.
+- Dù tin hay không, [`str.join()`][str-join] là tất cả những gì bạn cần ở đây.
+**Không cần dùng vòng lặp**.
+- Các bài kiểm thử sẽ truyền vào hàm của bạn một `list`.
+Bạn không cần thay đổi `list` này nếu tìm được chuỗi phân tách phù hợp.
+- Hãy nhớ rằng chuỗi phân tách nằm giữa các phần tử và "dán" chúng lại thành một chuỗi duy nhất.
+Chuỗi phân tách được chèn _không kèm_ khoảng trắng, mặc dù bạn có thể đưa ký tự khoảng trắng vào bên trong nó.
+- Giống như [`str.split()`][str-split], `str.join()` có thể xử lý chuỗi có độ dài tuỳ ý gồm bất kỳ mã Unicode nào.
+_Khác với_ `str.split()`, nó còn có thể xử lý các đối tượng khả lặp (*iterable*) có độ dài tuỳ ý như `list`, `tuple`, và `set`.
 
-## 3. Remove a suffix from a word
+## 3. Xoá hậu tố khỏi một từ
 
-- Strings can be indexed or sliced from either the left (starting at 0) or the right (starting at -1).
-- If you want the last code point of an arbitrary-length string, you can use `[-1]`.
-- The last three letters in a string can be "sliced off" using a negative index. e.g. `beautiful'[:-3] == 'beauti`
+- Chuỗi có thể được đánh chỉ số hoặc lấy `slice` từ bên trái (bắt đầu từ 0) hoặc từ bên phải (bắt đầu từ -1).
+- Nếu bạn muốn lấy mã ký tự cuối cùng của một chuỗi có độ dài tuỳ ý, bạn có thể dùng `[-1]`.
+- Ba chữ cái cuối cùng trong chuỗi có thể được tách ra bằng chỉ số âm.
+Ví dụ: `beautiful'[:-3] == 'beauti`.
 
-## 4. Extract and transform a word
+## 4. Trích xuất và chuyển đổi một từ
 
-- Using [`str.split()`][str-split] returns a `list` of strings broken on white space.
-- `lists` are sequences, and can be indexed.
-- [`str.split()`][str-split] can be directly indexed: `'Exercism rocks!'.split()[0] == 'Exercism'`
-- Be careful of punctuation! Periods can be removed via slice: `'dark.'[:-1] == 'dark'`
+- Dùng [`str.split()`][str-split] sẽ trả về một `list` các chuỗi được tách theo khoảng trắng.
+- `lists` là kiểu dãy và có thể đánh chỉ số.
+- [`str.split()`][str-split] có thể được đánh chỉ số trực tiếp: `'Exercism rocks!'.split()[0] == 'Exercism'`.
+- Hãy cẩn thận với dấu câu!
+Dấu chấm có thể được xoá bằng `slice`: `'dark.'[:-1] == 'dark'`.
 
 
 [common sequence operations]: https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str

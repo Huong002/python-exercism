@@ -1,42 +1,42 @@
-# Hints
+# Gợi ý
 
-## 1. Create the Alien Class
+## 1. Tạo lớp Alien
 
-- Remember that `object methods` are always passed `self` as the first parameter.
-- Remember the double underscores on _both_ sides of `__init__()`.
-- Instance variables are unique to the `class` instance (_object_) that possesses them.
-- Class variables are the same across all instances of a `class`.
+- Hãy nhớ rằng `object methods` luôn nhận `self` làm tham số (*parameter*) đầu tiên.
+- Hãy nhớ đặt hai dấu gạch dưới ở _cả hai_ bên của `__init__()`.
+- Biến thể hiện (instance variable) là duy nhất đối với từng thể hiện `class` (_đối tượng_) sở hữu nó.
+- Biến lớp (class variable) dùng chung cho tất cả các thể hiện của một `class`.
 
-## 2. The `hit` Method
+## 2. Phương thức `hit`
 
-- Remember that `object methods` are always passed `self` as the first parameter.
-- You can choose to allow the Alien's health to fall below zero, or require that it does not.
+- Hãy nhớ rằng `object methods` luôn nhận `self` làm tham số đầu tiên.
+- Bạn có thể chọn cho phép lượng máu của người ngoài hành tinh giảm xuống dưới 0 hoặc giữ cho nó không xuống dưới 0.
 
-## 3. The `is_alive` Method
+## 3. Phương thức `is_alive`
 
-- Remember that `object methods` are always passed `self` as the first parameter.
-- 0 may not be the only 'dead' condition, depending on how `hit()` is implemented.
+- Hãy nhớ rằng `object methods` luôn nhận `self` làm tham số đầu tiên.
+- 0 có thể không phải là điều kiện "chết" duy nhất, tuỳ thuộc vào cách bạn triển khai `hit()`.
 
-## 4. The `teleport` Method
+## 4. Phương thức `teleport`
 
-- Remember that `object methods` are always passed `self` as the first parameter.
-- Instance attributes can be updated from a method by using `self.<attribute> = <new attribute value>`.
+- Hãy nhớ rằng `object methods` luôn nhận `self` làm tham số đầu tiên.
+- Bạn có thể cập nhật các `attribute` của thể hiện từ bên trong một `method` bằng cú pháp `self.<attribute> = <new attribute value>`.
 
-## 5. The `collision_detection` Method
+## 5. Phương thức `collision_detection`
 
-- Remember that `object methods` are always passed `self` as the first parameter.
-- This method seems like an excellent place to use some kind of placeholder…
+- Hãy nhớ rằng `object methods` luôn nhận `self` làm tham số đầu tiên.
+- `method` này có vẻ là nơi tuyệt vời để dùng một kiểu giữ chỗ nào đó…
 
-## 6. Alien Counter
+## 6. Bộ đếm Alien
 
-- Class attributes are the same across all instances of a `class`.
-- Ideally, this counter would increment whenever someone _made an new Alien_.
-- Class attributes can be changed from an instance method by using the _class name_:  `Alien.<class attribute name>`.
-- `__init__()` is considered an instance method since it _initializes a new object_.
+- Các `attribute` của lớp dùng chung cho tất cả các thể hiện của một `class`.
+- Lý tưởng nhất là bộ đếm này sẽ tăng lên mỗi khi ai đó _tạo một Alien mới_.
+- Bạn có thể thay đổi `attribute` của lớp từ một `method` thể hiện bằng cách dùng _tên lớp_: `Alien.<class attribute name>`.
+- `__init__()` được xem là một `method` thể hiện vì nó _khởi tạo một đối tượng mới_.
 
-## 7. Object Creation
+## 7. Tạo đối tượng
 
-- A `tuple` would be a _single_ parameter.
-- The Alien constructor takes _2 parameters_.
-- Unpacking what is _inside_ the tuple would yield two parameters.
-- The standalone function is outside of the `class`.
+- Một `tuple` sẽ là một tham số _đơn_.
+- Hàm khởi tạo Alien nhận _2 tham số_.
+- `unpacking` những gì ở _bên trong_ `tuple` sẽ cho ra hai tham số.
+- Hàm độc lập nằm ở bên ngoài `class`.

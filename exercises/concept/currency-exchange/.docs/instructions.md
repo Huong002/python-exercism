@@ -1,92 +1,95 @@
-# Instructions
+# Hướng dẫn
 
-Your friend Chandler plans to visit exotic countries all around the world. Sadly, Chandler's math skills aren't good. He's pretty worried about being scammed by currency exchanges during his trip - and he wants you to make a currency calculator for him. Here are his specifications for the app:
+Người bạn Chandler của bạn dự định đi du lịch đến nhiều quốc gia thú vị trên thế giới.
+Đáng tiếc là kỹ năng toán của Chandler không tốt lắm.
+Cậu ấy khá lo lắng về việc bị lừa tại các quầy đổi tiền trong chuyến đi - và muốn bạn viết giúp một máy tính đổi tiền.
+Dưới đây là các yêu cầu của cậu ấy cho ứng dụng:
 
-## 1. Estimate value after exchange
+## 1. Ước tính giá trị sau khi đổi tiền
 
-Create the `exchange_money()` function, taking 2 parameters:
+Tạo hàm `exchange_money()` nhận 2 tham số (*parameter*):
 
-1. `budget` : The amount of money you are planning to exchange.
-2. `exchange_rate` : The amount of domestic currency equal to one unit of foreign currency.
+1. `budget`: Số tiền bạn dự định mang đi đổi.
+2. `exchange_rate`: Số tiền nội tệ tương đương với một đơn vị ngoại tệ.
 
-This function should return the value of the exchanged currency.
+Hàm này cần trả về giá trị số tiền sau khi quy đổi.
 
-**Note:** If your currency is USD and you want to exchange USD for EUR with an exchange rate of `1.20`, then `1.20 USD == 1 EUR`.
+**Lưu ý:** Nếu tiền của bạn là USD và bạn muốn đổi USD sang EUR với tỉ giá `1.20`, thì `1.20 USD == 1 EUR`.
 
 ```python
 >>> exchange_money(127.5, 1.2)
 106.25
 ```
 
-## 2. Calculate currency left after an exchange
+## 2. Tính tiền còn lại sau khi đổi tiền
 
-Create the `get_change()` function, taking 2 parameters:
+Tạo hàm `get_change()` nhận 2 tham số:
 
-1. `budget` : Amount of money before exchange.
-2. `exchanging_value` : Amount of money that is *taken* from the budget to be exchanged.
+1. `budget`: Số tiền ban đầu trước khi đổi.
+2. `exchanging_value`: Số tiền được *rút* từ ngân sách để đem đi đổi.
 
-This function should return the amount of money that *is left* from the budget.
+Hàm này cần trả về số tiền *còn lại* trong ngân sách.
 
 ```python
 >>> get_change(127.5, 120)
 7.5
 ```
 
-## 3. Calculate value of bills
+## 3. Tính giá trị các tờ tiền
 
-Create the `get_value_of_bills()` function, taking 2 parameters:
+Tạo hàm `get_value_of_bills()` nhận 2 tham số:
 
-1. `denomination` : The value of a single bill.
-2. `number_of_bills` : The total number of bills.
+1. `denomination`: Mệnh giá của một tờ tiền.
+2. `number_of_bills`: Tổng số tờ tiền.
 
-This exchanging booth only deals in cash of certain increments.
-The total you receive must be divisible by the value of one "bill" or unit, which can leave behind a fraction or remainder.
-Your function should return only the total value of the bills (_excluding fractional amounts_) the booth would give back.
-Unfortunately, the booth gets to keep the remainder/change as an added bonus.
+Quầy đổi tiền này chỉ giao dịch tiền mặt theo các mệnh giá nhất định.
+Tổng số tiền bạn nhận được phải chia hết cho giá trị của một "tờ tiền" hoặc đơn vị, do đó có thể để lại một phần lẻ hoặc phần dư.
+Hàm của bạn chỉ cần trả về tổng giá trị các tờ tiền (_không tính phần lẻ_) mà quầy sẽ trả lại.
+Không may là quầy đổi tiền sẽ giữ lại phần dư/tiền lẻ như một khoản phụ thu.
 
 ```python
 >>> get_value_of_bills(5, 128)
 640
 ```
 
-## 4. Calculate number of bills
+## 4. Tính số lượng tờ tiền
 
-Create the `get_number_of_bills()` function, taking `amount` and `denomination`.
+Tạo hàm `get_number_of_bills()` nhận `amount` và `denomination`.
 
-This function should return the _number of currency bills_ that you can receive within the given _amount_.
-In other words:  How many _whole bills_ of currency fit into the starting amount?
-Remember -- you can only receive _whole bills_, not fractions of bills, so remember to divide accordingly.
-Effectively, you are rounding _down_ to the nearest whole bill/denomination.
+Hàm này cần trả về _số lượng tờ tiền_ mà bạn có thể nhận được trong phạm vi _số tiền_ đã cho.
+Nói cách khác: có bao nhiêu _tờ tiền nguyên vẹn_ vừa với số tiền ban đầu?
+Hãy nhớ — bạn chỉ có thể nhận được _tờ tiền nguyên vẹn_, không phải một phần của tờ tiền, vì vậy hãy chia cho phù hợp.
+Thực chất, bạn đang làm tròn _xuống_ đến tờ tiền/mệnh giá nguyên gần nhất.
 
 ```python
 >>> get_number_of_bills(127.5, 5)
 25
 ```
 
-## 5. Calculate leftover after exchanging into bills
+## 5. Tính phần tiền lẻ còn lại sau khi đổi sang tờ tiền
 
-Create the `get_leftover_of_bills()` function, taking `amount` and `denomination`.
+Tạo hàm `get_leftover_of_bills()` nhận `amount` và `denomination`.
 
-This function should return the _leftover amount_ that cannot be returned from your starting _amount_ given the denomination of bills.
-It is very important to know exactly how much the booth gets to keep.
+Hàm này cần trả về _số tiền lẻ còn lại_ không thể trả lại từ _số tiền_ ban đầu với mệnh giá tờ tiền đã cho.
+Điều rất quan trọng là phải biết chính xác quầy đổi tiền sẽ giữ lại bao nhiêu.
 
 ```python
 >>> get_leftover_of_bills(127.5, 20)
 7.5
 ```
 
-## 6. Calculate value after exchange
+## 6. Tính giá trị có thể đổi được
 
-Create the `exchangeable_value()` function, taking `budget`, `exchange_rate`, `spread`, and `denomination`.
+Tạo hàm `exchangeable_value()` nhận `budget`, `exchange_rate`, `spread`, và `denomination`.
 
-Parameter `spread` is the *percentage taken* as an exchange fee, written as an integer.
-It needs to be converted to decimal by dividing it by 100.
-If `1.00 EUR == 1.20 USD` and the *spread* is `10`, the actual exchange rate will be: `1.00 EUR == 1.32 USD` because 10% of 1.20 is 0.12, and this additional fee is added to the exchange.
+Tham số `spread` là *phần trăm phí đổi tiền*, được viết dưới dạng số nguyên.
+Cần chuyển đổi nó sang số thập phân bằng cách chia cho 100.
+Nếu `1.00 EUR == 1.20 USD` và *spread* là `10`, tỉ giá thực tế sẽ là: `1.00 EUR == 1.32 USD` vì 10% của 1.20 là 0.12, và khoản phí bổ sung này được cộng vào tỉ giá.
 
-This function should return the maximum value of the new currency after calculating the *exchange rate* plus the *spread*.
-Remember that the currency *denomination* is a whole number, and cannot be sub-divided.
+Hàm này cần trả về giá trị tối đa của loại tiền mới sau khi tính *tỉ giá* cộng với *spread*.
+Hãy nhớ rằng *mệnh giá* tiền tệ là một số nguyên và không thể chia nhỏ.
 
-**Note:** Returned value should be `int` type.
+**Lưu ý:** Giá trị trả về phải có kiểu `int`.
 
 ```python
 >>> exchangeable_value(127.25, 1.20, 10, 20)

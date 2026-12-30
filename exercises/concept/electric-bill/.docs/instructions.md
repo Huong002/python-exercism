@@ -1,78 +1,78 @@
-# Instructions
+# Hướng dẫn
 
-The company you work for wants to reduce their carbon footprint, so they want you to write a program to calculate the power usage and cost of running their electronics.
+Công ty nơi bạn làm việc muốn giảm lượng khí thải carbon, vì vậy họ nhờ bạn viết một chương trình để tính mức tiêu thụ điện và chi phí vận hành các thiết bị điện tử.
 
-## 1. Get extra hours
+## 1. Tính số giờ dư
 
-Your employer has a program that calculates the time it takes to run different electronics.
-Currently, the time is stored in hours.
-When your employer added the hours, they noticed that the time duration was not correct.
-They want you to add 3 extra hours to the time data.
-They would also like to know how many "extra" hours there are after converting the data to "full" days (a day is 24 hours).
-The time to convert may not be in full days.
+Sếp của bạn có một chương trình tính thời gian chạy của các thiết bị điện tử khác nhau.
+Hiện tại, thời gian được lưu theo giờ.
+Khi cộng các giờ lại, sếp bạn nhận thấy khoảng thời gian không chính xác.
+Họ muốn bạn cộng thêm 3 giờ nữa vào dữ liệu thời gian.
+Họ cũng muốn biết có bao nhiêu giờ "dư" sau khi quy đổi dữ liệu sang các ngày "trọn vẹn" (một ngày có 24 giờ).
+Thời gian cần quy đổi có thể không phải là số ngày chẵn.
 
-Implement a function `get_extra_hours()` that accepts an integer which holds the number of hours.
-The function should make the appropriate "extra hours" adjustment, and then `return` an integer representing how many hours needs to be removed from the total to get the time in "full" days.
+Hãy cài đặt hàm `get_extra_hours()` nhận vào một số nguyên lưu số giờ.
+Hàm cần thực hiện điều chỉnh "giờ dư" phù hợp, rồi `return` một số nguyên biểu diễn số giờ cần trừ bớt khỏi tổng số để được thời gian tính bằng các ngày "trọn vẹn".
 
 ```python
 >>> get_extra_hours(25)
 4
 ```
 
-## 2. Get kW value
+## 2. Tính giá trị kW
 
-Your employer wants to know the power usage of the different electronics in kW.
-kW stands for kilowatt, where watts are a unit of power.
-Kilo in the unit name is a prefix in the metric system meaning 1000.
-One kilowatt == 1000 watts.
+Sếp của bạn muốn biết mức tiêu thụ điện của các thiết bị điện tử theo đơn vị kW.
+kW là viết tắt của kilowatt, trong đó watt là đơn vị công suất.
+Tiền tố kilo trong hệ mét có nghĩa là 1.000.
+Một kilowatt == 1.000 watt.
 
-Implement a function `get_kW_value()` that accepts an integer which holds the number of watts.
-The function should then `return` the watts as kilowatts rounded to 1 decimal place.
+Hãy cài đặt hàm `get_kW_value()` nhận vào một số nguyên lưu số watt.
+Sau đó hàm cần `return` số watt dưới dạng kilowatt, làm tròn đến 1 chữ số thập phân.
 
 ```python
 >>> get_kW_value(1150)
 1.2
 ```
 
-## 3. Get kWh value
+## 3. Tính giá trị kWh
 
-To be able to calculate the cost of running the electronics, your employer needs to know the power usage in kWh.
-kWh stands for kilowatt-hour, where hour is a unit of time.
-One kilowatt-hour == 1000 watts used for 1 hour.
-An hour is made up of 60 minutes and a minute is made up of 60 seconds.
-One hour is equal to 3600 seconds.
-To calculate the kWh value, you must convert watts to kW, and then floor-divide the result by 3600.
+Để có thể tính chi phí vận hành các thiết bị điện tử, sếp bạn cần biết mức tiêu thụ điện theo đơn vị kWh.
+kWh là viết tắt của kilowatt-giờ, trong đó giờ là đơn vị thời gian.
+Một kilowatt-giờ == 1.000 watt sử dụng trong 1 giờ.
+Một giờ gồm 60 phút và một phút gồm 60 giây.
+Một giờ bằng 3.600 giây.
+Để tính giá trị kWh, bạn phải đổi watt sang kW, rồi chia lấy phần nguyên (floor-divide) kết quả cho 3.600.
 
-Implement a function `get_kWh_value()` that accepts an integer which holds the number of watts.
-The function should then `return` the kilowatt-hours as an integer.
+Hãy cài đặt hàm `get_kWh_value()` nhận vào một số nguyên lưu số watt.
+Sau đó hàm cần `return` số kilowatt-giờ dưới dạng một số nguyên.
 
 ```python
 >>> get_kWh_value(5000000)
 1
 ```
 
-## 4. Get efficiency
+## 4. Tính hiệu suất
 
-Electronics are not 100% efficient.
-Therefore, your employer wants you to calculate the _efficiency_ of the electronics.
-To get efficiency, you must divide the power factor (_a float between 0 and 100_) by 100.
+Các thiết bị điện tử không đạt hiệu suất 100%.
+Do đó, sếp bạn muốn bạn tính _hiệu suất_ của thiết bị điện tử.
+Để tính hiệu suất, bạn phải chia hệ số công suất (_một số `float` từ 0 đến 100_) cho 100.
 
-Implement a function `get_efficiency()` that accepts a float that holds the power factor.
-The function should then `return` the calculated efficiency as a float.
+Hãy cài đặt hàm `get_efficiency()` nhận vào một `float` lưu hệ số công suất.
+Sau đó hàm cần `return` hiệu suất đã tính dưới dạng `float`.
 
 ```python
 >>> get_efficiency(80)
 0.8
 ```
 
-## 5. Get cost
+## 5. Tính chi phí
 
-Your employer wants to know the cost of running the electronics.
-The cost of running the electronics is the power used multiplied by the cost per kWh.
-The power used is the power given divided by the calculated efficiency.
+Sếp bạn muốn biết chi phí vận hành các thiết bị điện tử.
+Chi phí vận hành bằng lượng điện tiêu thụ nhân với giá mỗi kWh.
+Lượng điện tiêu thụ bằng công suất đã cho chia cho hiệu suất đã tính.
 
-Implement a function `get_cost(<watts>,<power_factor>,<price>)` that accepts an integer that holds the number of watts, a float that has the power factor, and a float that holds the cost per kWh.
-The function should then `return` the cost of running the electronics as a float.
+Hãy cài đặt hàm `get_cost(<watts>,<power_factor>,<price>)` nhận vào một số nguyên lưu số watt, một `float` lưu hệ số công suất, và một `float` lưu giá mỗi kWh.
+Sau đó hàm cần `return` chi phí vận hành thiết bị điện tử dưới dạng `float`.
 
 ```python
 >>> get_cost(5000000, 80, 0.25)
