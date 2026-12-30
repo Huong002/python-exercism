@@ -106,7 +106,7 @@
       "wave_id": "wave-3-practice",
       "tier": "B",
       "enabled": true,
-      "status": "in_progress",
+      "status": "completed",
       "batch_ids": [
         "w3-001",
         "w3-002",
@@ -154,7 +154,8 @@
         "04095da9",
         "6c8f1ef8",
         "c962a297",
-        "ff19002b"
+        "ff19002b",
+        "082ce093"
       ]
     },
     {
@@ -1685,9 +1686,9 @@
         "exercises/practice/zipper/.docs/instructions.md"
       ],
       "est_en_tokens": 366,
-      "status": "pending",
+      "status": "validated",
       "worker_conversation_id": null,
-      "error_summary": null
+      "error_summary": "1/1 passed exit 0."
     },
     {
       "batch_id": "w4-001",
@@ -12947,11 +12948,11 @@
       "en_chars": 1392,
       "est_en_tokens": 366,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T08:10:00.093051Z"
     },
     {
       "path": "exercises/shared/.docs/help.md",
