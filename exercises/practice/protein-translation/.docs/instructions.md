@@ -1,16 +1,17 @@
-# Instructions
+<a id="instructions"></a>
+# Hướng dẫn
 
-Your job is to translate RNA sequences into proteins.
+Nhiệm vụ của bạn là dịch các trình tự RNA thành protein.
 
-RNA strands are made up of three-nucleotide sequences called **codons**.
-Each codon translates to an **amino acid**.
-When joined together, those amino acids make a protein.
+Các mạch RNA được cấu tạo từ những bộ ba nucleotide gọi là **codon**.
+Mỗi codon dịch thành một **axit amin**.
+Khi nối lại với nhau, các axit amin đó tạo thành một protein.
 
-In the real world, there are 64 codons, which in turn correspond to 20 amino acids.
-However, for this exercise, you’ll only use a few of the possible 64.
-They are listed below:
+Trong thực tế, có 64 codon tương ứng với 20 axit amin.
+Tuy nhiên, trong bài tập này bạn chỉ cần dùng một vài codon trong số 64 codon có thể có.
+Chúng được liệt kê bên dưới:
 
-| Codon              | Amino Acid    |
+| Codon              | Axit amin     |
 | ------------------ | ------------- |
 | AUG                | Methionine    |
 | UUU, UUC           | Phenylalanine |
@@ -21,18 +22,19 @@ They are listed below:
 | UGG                | Tryptophan    |
 | UAA, UAG, UGA      | STOP          |
 
-For example, the RNA string “AUGUUUUCU” has three codons: “AUG”, “UUU” and “UCU”.
-These map to Methionine, Phenylalanine, and Serine.
+Ví dụ, chuỗi RNA “AUGUUUUCU” có ba codon: “AUG”, “UUU” và “UCU”.
+Chúng lần lượt ánh xạ tới Methionine, Phenylalanine, và Serine.
 
-## “STOP” Codons
+<a id="stop-codons"></a>
+## Các codon “STOP”
 
-You’ll note from the table above that there are three **“STOP” codons**.
-If you encounter any of these codons, ignore the rest of the sequence — the protein is complete.
+Bạn sẽ thấy trong bảng trên có ba **codon “STOP”**.
+Nếu gặp bất kỳ codon nào trong số này, hãy bỏ qua phần còn lại của trình tự — protein đã hoàn thành.
 
-For example, “AUGUUUUCUUAAAUG” contains a STOP codon (“UAA”).
-Once we reach that point, we stop processing.
-We therefore only consider the part before it (i.e. “AUGUUUUCU”), not any further codons after it (i.e. “AUG”).
+Ví dụ, “AUGUUUUCUUAAAUG” chứa một codon STOP (“UAA”).
+Ngay khi tới điểm đó, chúng ta dừng xử lý.
+Do đó chúng ta chỉ xét phần đứng trước nó (tức là “AUGUUUUCU”), không xét các codon tiếp theo sau nó (tức là “AUG”).
 
-Learn more about [protein translation on Wikipedia][protein-translation].
+Tìm hiểu thêm về [dịch mã protein trên Wikipedia][protein-translation].
 
 [protein-translation]: https://en.wikipedia.org/wiki/Translation_(biology)

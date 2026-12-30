@@ -1,42 +1,42 @@
-# Instructions
+# Hướng dẫn
 
-A rational number is defined as the quotient of two integers `a` and `b`, called the numerator and denominator, respectively, where `b != 0`.
+Một số hữu tỉ được định nghĩa là thương của hai số nguyên `a` và `b`, lần lượt được gọi là tử số và mẫu số, trong đó `b != 0`.
 
 ~~~~exercism/note
-Note that mathematically, the denominator can't be zero.
-However in many implementations of rational numbers, you will find that the denominator is allowed to be zero with behaviour similar to positive or negative infinity in floating point numbers.
-In those cases, the denominator and numerator generally still can't both be zero at once.
+Lưu ý rằng về mặt toán học, mẫu số không thể bằng không.
+Tuy nhiên, trong nhiều cách triển khai số hữu tỉ, bạn sẽ thấy mẫu số được phép bằng không với hành vi tương tự dương vô cực hoặc âm vô cực trong số dấu phẩy động.
+Trong những trường hợp đó, tử số và mẫu số nhìn chung vẫn không thể đồng thời bằng không.
 ~~~~
 
-The absolute value `|r|` of the rational number `r = a/b` is equal to `|a|/|b|`.
+Giá trị tuyệt đối `|r|` của số hữu tỉ `r = a/b` bằng `|a|/|b|`.
 
-The sum of two rational numbers `r₁ = a₁/b₁` and `r₂ = a₂/b₂` is `r₁ + r₂ = a₁/b₁ + a₂/b₂ = (a₁ * b₂ + a₂ * b₁) / (b₁ * b₂)`.
+Tổng của hai số hữu tỉ `r₁ = a₁/b₁` và `r₂ = a₂/b₂` là `r₁ + r₂ = a₁/b₁ + a₂/b₂ = (a₁ * b₂ + a₂ * b₁) / (b₁ * b₂)`.
 
-The difference of two rational numbers `r₁ = a₁/b₁` and `r₂ = a₂/b₂` is `r₁ - r₂ = a₁/b₁ - a₂/b₂ = (a₁ * b₂ - a₂ * b₁) / (b₁ * b₂)`.
+Hiệu của hai số hữu tỉ `r₁ = a₁/b₁` và `r₂ = a₂/b₂` là `r₁ - r₂ = a₁/b₁ - a₂/b₂ = (a₁ * b₂ - a₂ * b₁) / (b₁ * b₂)`.
 
-The product (multiplication) of two rational numbers `r₁ = a₁/b₁` and `r₂ = a₂/b₂` is `r₁ * r₂ = (a₁ * a₂) / (b₁ * b₂)`.
+Tích (phép nhân) của hai số hữu tỉ `r₁ = a₁/b₁` và `r₂ = a₂/b₂` là `r₁ * r₂ = (a₁ * a₂) / (b₁ * b₂)`.
 
-Dividing a rational number `r₁ = a₁/b₁` by another `r₂ = a₂/b₂` is `r₁ / r₂ = (a₁ * b₂) / (a₂ * b₁)` if `a₂` is not zero.
+Phép chia một số hữu tỉ `r₁ = a₁/b₁` cho một số hữu tỉ khác `r₂ = a₂/b₂` là `r₁ / r₂ = (a₁ * b₂) / (a₂ * b₁)` nếu `a₂` khác không.
 
-Exponentiation of a rational number `r = a/b` to a non-negative integer power `n` is `r^n = (a^n)/(b^n)`.
+Luỹ thừa của một số hữu tỉ `r = a/b` với số mũ nguyên không âm `n` là `r^n = (a^n)/(b^n)`.
 
-Exponentiation of a rational number `r = a/b` to a negative integer power `n` is `r^n = (b^m)/(a^m)`, where `m = |n|`.
+Luỹ thừa của một số hữu tỉ `r = a/b` với số mũ nguyên âm `n` là `r^n = (b^m)/(a^m)`, trong đó `m = |n|`.
 
-Exponentiation of a rational number `r = a/b` to a real (floating-point) number `x` is the quotient `(a^x)/(b^x)`, which is a real number.
+Luỹ thừa của một số hữu tỉ `r = a/b` với một số thực (dấu phẩy động) `x` là thương `(a^x)/(b^x)`, là một số thực.
 
-Exponentiation of a real number `x` to a rational number `r = a/b` is `x^(a/b) = root(x^a, b)`, where `root(p, q)` is the `q`th root of `p`.
+Luỹ thừa của một số thực `x` với một số hữu tỉ `r = a/b` là `x^(a/b) = root(x^a, b)`, trong đó `root(p, q)` là căn bậc `q` của `p`.
 
-Implement the following operations:
+Hãy triển khai các phép toán sau:
 
-- addition, subtraction, multiplication and division of two rational numbers,
-- absolute value, exponentiation of a given rational number to an integer power, exponentiation of a given rational number to a real (floating-point) power, exponentiation of a real number to a rational number.
+- phép cộng, phép trừ, phép nhân và phép chia hai số hữu tỉ,
+- giá trị tuyệt đối, luỹ thừa của một số hữu tỉ cho trước với số mũ nguyên, luỹ thừa của một số hữu tỉ cho trước với số mũ thực (dấu phẩy động), luỹ thừa của một số thực với một số hữu tỉ.
 
-Your implementation of rational numbers should always be reduced to lowest terms.
-For example, `4/4` should reduce to `1/1`, `30/60` should reduce to `1/2`, `12/8` should reduce to `3/2`, etc.
-To reduce a rational number `r = a/b`, divide `a` and `b` by the greatest common divisor (gcd) of `a` and `b`.
-So, for example, `gcd(12, 8) = 4`, so `r = 12/8` can be reduced to `(12/4)/(8/4) = 3/2`.
-The reduced form of a rational number should be in "standard form" (the denominator should always be a positive integer).
-If a denominator with a negative integer is present, multiply both numerator and denominator by `-1` to ensure standard form is reached.
-For example, `3/-4` should be reduced to `-3/4`.
+Bản triển khai số hữu tỉ của bạn luôn phải được rút gọn về dạng tối giản.
+Ví dụ, `4/4` phải rút gọn thành `1/1`, `30/60` phải rút gọn thành `1/2`, `12/8` phải rút gọn thành `3/2`, v.v.
+Để rút gọn một số hữu tỉ `r = a/b`, hãy chia `a` và `b` cho ước chung lớn nhất (gcd) của `a` và `b`.
+Ví dụ, `gcd(12, 8) = 4`, nên `r = 12/8` có thể rút gọn thành `(12/4)/(8/4) = 3/2`.
+Dạng rút gọn của một số hữu tỉ phải ở "dạng chuẩn" (mẫu số luôn phải là số nguyên dương).
+Nếu mẫu số là số nguyên âm, hãy nhân cả tử số và mẫu số với `-1` để đảm bảo đạt dạng chuẩn.
+Ví dụ, `3/-4` phải được rút gọn thành `-3/4`.
 
-Assume that the programming language you are using does not have an implementation of rational numbers.
+Giả sử ngôn ngữ lập trình bạn đang dùng không có sẵn bản triển khai số hữu tỉ.

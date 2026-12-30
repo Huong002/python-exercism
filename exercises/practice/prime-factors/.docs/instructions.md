@@ -1,31 +1,33 @@
-# Instructions
+<a id="instructions"></a>
+# Hướng dẫn
 
-Compute the prime factors of a given natural number.
+Tính các thừa số nguyên tố của một số tự nhiên cho trước.
 
-A prime number is only evenly divisible by itself and 1.
+Một số nguyên tố chỉ chia hết cho chính nó và 1.
 
-Note that 1 is not a prime number.
+Lưu ý rằng 1 không phải là số nguyên tố.
 
-## Example
+<a id="example"></a>
+## Ví dụ
 
-What are the prime factors of 60?
+Các thừa số nguyên tố của 60 là gì?
 
-- Our first divisor is 2.
-  2 goes into 60, leaving 30.
-- 2 goes into 30, leaving 15.
-  - 2 doesn't go cleanly into 15.
-    So let's move on to our next divisor, 3.
-- 3 goes cleanly into 15, leaving 5.
-  - 3 does not go cleanly into 5.
-    The next possible factor is 4.
-  - 4 does not go cleanly into 5.
-    The next possible factor is 5.
-- 5 does go cleanly into 5.
-- We're left only with 1, so now, we're done.
+- Ước đầu tiên của chúng ta là 2.
+  60 chia hết cho 2, còn lại 30.
+- 30 chia hết cho 2, còn lại 15.
+  - 15 không chia hết cho 2.
+    Vì vậy, hãy chuyển sang ước tiếp theo là 3.
+- 15 chia hết cho 3, còn lại 5.
+  - 5 không chia hết cho 3.
+    Thừa số có thể tiếp theo là 4.
+  - 5 không chia hết cho 4.
+    Thừa số có thể tiếp theo là 5.
+- 5 chia hết cho 5.
+- Chúng ta chỉ còn lại 1, vậy là xong.
 
-Our successful divisors in that computation represent the list of prime factors of 60: 2, 2, 3, and 5.
+Các ước chia hết trong phép tính đó tạo thành danh sách các thừa số nguyên tố của 60: 2, 2, 3, và 5.
 
-You can check this yourself:
+Bạn có thể tự kiểm tra lại:
 
 ```text
 2 * 2 * 3 * 5
@@ -33,4 +35,4 @@ You can check this yourself:
 = 60
 ```
 
-Success!
+Thành công!

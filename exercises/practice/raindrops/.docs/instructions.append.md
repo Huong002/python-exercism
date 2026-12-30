@@ -1,17 +1,17 @@
 # Instructions append
 
-## How this Exercise is Structured in Python
+## Cách cấu trúc bài tập này trong Python
 
-This exercise is best solved with Python's `%` ([modulo][modulo]) operator, which returns the remainder of positive integer division.
-It has a method equivalent, `operator.mod()` in the [operator module][operator-mod].
+Bài tập này được giải tốt nhất bằng toán tử `%` ([modulo][modulo]) của Python, vốn trả về phần dư của phép chia số nguyên dương.
+Nó có một method tương đương là `operator.mod()` trong [module `operator`][operator-mod].
 
 
-Python also offers additional 'remainder' methods in the [math module][math-module].
-[`math.fmod()`][fmod] behaves like `%`, but operates on floats.
-[`math.remainder()`][remainder] implements a "step closest to zero" algorithm for the remainder of division.
-While we encourage you to get familiar with these methods, neither of these will exactly match the result of `%`, and are not recommended for use with this exercise.
+Python cũng cung cấp các method tính 'phần dư' bổ sung trong [module `math`][math-module].
+[`math.fmod()`][fmod] hoạt động giống `%`, nhưng áp dụng trên số thực (float).
+[`math.remainder()`][remainder] triển khai thuật toán "bước gần nhất về 0" cho phần dư của phép chia.
+Mặc dù chúng tôi khuyến khích bạn làm quen với các method này, nhưng không method nào trong số chúng cho kết quả khớp chính xác với `%`, và không được khuyến nghị sử dụng cho bài tập này.
 
-The built-in function [`divmod()`][divmod] will also give a remainder than matches `%` if used with two positive integers, but returns a `tuple` that needs to be unpacked.
+Hàm tích hợp sẵn [`divmod()`][divmod] cũng sẽ trả về phần dư khớp với `%` nếu được dùng với hai số nguyên dương, nhưng lại trả về một `tuple` cần phải unpacking.
 
 [divmod]: https://docs.python.org/3/library/functions.html#divmod
 [fmod]: https://docs.python.org/3/library/math.html#math.fmod

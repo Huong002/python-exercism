@@ -1,46 +1,46 @@
-# Instructions
+# Hướng dẫn
 
-Your task is to translate text from English to Pig Latin.
-The translation is defined using four rules, which look at the pattern of vowels and consonants at the beginning of a word.
-These rules look at each word's use of vowels and consonants:
+Nhiệm vụ của bạn là dịch văn bản từ tiếng Anh sang Pig Latin.
+Quy tắc dịch được định nghĩa bằng bốn quy tắc dựa trên mẫu nguyên âm và phụ âm ở đầu một từ.
+Các quy tắc này xét đến cách mỗi từ sử dụng nguyên âm và phụ âm:
 
-- vowels: the letters `a`, `e`, `i`, `o`, and `u`
-- consonants: the other 21 letters of the English alphabet
+- nguyên âm: các chữ cái `a`, `e`, `i`, `o`, và `u`
+- phụ âm: 21 chữ cái còn lại trong bảng chữ cái tiếng Anh
 
-## Rule 1
+## Quy tắc 1
 
-If a word begins with a vowel, or starts with `"xr"` or `"yt"`, add an `"ay"` sound to the end of the word.
+Nếu một từ bắt đầu bằng một nguyên âm, hoặc bắt đầu bằng `"xr"` hoặc `"yt"`, hãy thêm âm `"ay"` vào cuối từ.
 
-For example:
+Ví dụ:
 
-- `"apple"` -> `"appleay"` (starts with vowel)
-- `"xray"` -> `"xrayay"` (starts with `"xr"`)
-- `"yttria"` -> `"yttriaay"` (starts with `"yt"`)
+- `"apple"` -> `"appleay"` (bắt đầu bằng nguyên âm)
+- `"xray"` -> `"xrayay"` (bắt đầu bằng `"xr"`)
+- `"yttria"` -> `"yttriaay"` (bắt đầu bằng `"yt"`)
 
-## Rule 2
+## Quy tắc 2
 
-If a word begins with one or more consonants, first move those consonants to the end of the word and then add an `"ay"` sound to the end of the word.
+Nếu một từ bắt đầu bằng một hoặc nhiều phụ âm, trước tiên hãy chuyển các phụ âm đó ra cuối từ rồi thêm âm `"ay"` vào cuối từ.
 
-For example:
+Ví dụ:
 
-- `"pig"` -> `"igp"` -> `"igpay"` (starts with single consonant)
-- `"chair"` -> `"airch"` -> `"airchay"` (starts with multiple consonants)
-- `"thrush"` -> `"ushthr"` -> `"ushthray"` (starts with multiple consonants)
+- `"pig"` -> `"igp"` -> `"igpay"` (bắt đầu bằng một phụ âm)
+- `"chair"` -> `"airch"` -> `"airchay"` (bắt đầu bằng nhiều phụ âm)
+- `"thrush"` -> `"ushthr"` -> `"ushthray"` (bắt đầu bằng nhiều phụ âm)
 
-## Rule 3
+## Quy tắc 3
 
-If a word starts with zero or more consonants followed by `"qu"`, first move those consonants (if any) and the `"qu"` part to the end of the word, and then add an `"ay"` sound to the end of the word.
+Nếu một từ bắt đầu bằng không hoặc nhiều phụ âm theo sau bởi `"qu"`, trước tiên hãy chuyển các phụ âm đó (nếu có) cùng phần `"qu"` ra cuối từ, rồi thêm âm `"ay"` vào cuối từ.
 
-For example:
+Ví dụ:
 
-- `"quick"` -> `"ickqu"` -> `"ickquay"` (starts with `"qu"`, no preceding consonants)
-- `"square"` -> `"aresqu"` -> `"aresquay"` (starts with one consonant followed by `"qu"`)
+- `"quick"` -> `"ickqu"` -> `"ickquay"` (bắt đầu bằng `"qu"`, không có phụ âm đứng trước)
+- `"square"` -> `"aresqu"` -> `"aresquay"` (bắt đầu bằng một phụ âm theo sau bởi `"qu"`)
 
-## Rule 4
+## Quy tắc 4
 
-If a word starts with one or more consonants followed by `"y"`, first move the consonants preceding the `"y"` to the end of the word, and then add an `"ay"` sound to the end of the word.
+Nếu một từ bắt đầu bằng một hoặc nhiều phụ âm theo sau bởi `"y"`, trước tiên hãy chuyển các phụ âm đứng trước `"y"` ra cuối từ, rồi thêm âm `"ay"` vào cuối từ.
 
-Some examples:
+Một vài ví dụ:
 
-- `"my"` -> `"ym"` -> `"ymay"` (starts with single consonant followed by `"y"`)
-- `"rhythm"` -> `"ythmrh"` -> `"ythmrhay"` (starts with multiple consonants followed by `"y"`)
+- `"my"` -> `"ym"` -> `"ymay"` (bắt đầu bằng một phụ âm theo sau bởi `"y"`)
+- `"rhythm"` -> `"ythmrh"` -> `"ythmrhay"` (bắt đầu bằng nhiều phụ âm theo sau bởi `"y"`)

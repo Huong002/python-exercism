@@ -1,3 +1,3 @@
-# Introduction
+# Giới thiệu
 
-Raindrops is a slightly more complex version of the FizzBuzz challenge, a classic interview question.
+Raindrops là một phiên bản phức tạp hơn một chút của thử thách FizzBuzz, một câu hỏi phỏng vấn kinh điển.

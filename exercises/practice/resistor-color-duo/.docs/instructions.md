@@ -1,21 +1,21 @@
-# Instructions
+# Hướng dẫn
 
-If you want to build something using a Raspberry Pi, you'll probably use _resistors_.
-For this exercise, you need to know two things about them:
+Nếu muốn chế tạo thứ gì đó bằng Raspberry Pi, có lẽ bạn sẽ dùng đến _điện trở_.
+Đối với bài tập này, bạn cần biết hai điều về chúng:
 
-- Each resistor has a resistance value.
-- Resistors are small - so small in fact that if you printed the resistance value on them, it would be hard to read.
+- Mỗi điện trở có một giá trị điện trở.
+- Điện trở rất nhỏ - nhỏ đến mức nếu in giá trị điện trở lên chúng thì sẽ rất khó đọc.
 
-To get around this problem, manufacturers print color-coded bands onto the resistors to denote their resistance values.
-Each band has a position and a numeric value.
+Để khắc phục vấn đề này, các nhà sản xuất in các vạch màu lên điện trở để biểu thị giá trị điện trở của chúng.
+Mỗi vạch có một vị trí và một giá trị số.
 
-The first 2 bands of a resistor have a simple encoding scheme: each color maps to a single number.
-For example, if they printed a brown band (value 1) followed by a green band (value 5), it would translate to the number 15.
+2 vạch đầu tiên của điện trở có cách mã hoá đơn giản: mỗi màu ánh xạ tới một chữ số duy nhất.
+Ví dụ, nếu họ in một vạch màu nâu (giá trị 1) tiếp theo là một vạch màu xanh lá (giá trị 5), nó sẽ tương ứng với số 15.
 
-In this exercise you are going to create a helpful program so that you don't have to remember the values of the bands.
-The program will take color names as input and output a two digit number, even if the input is more than two colors!
+Trong bài tập này, bạn sẽ tạo một chương trình hữu ích để không phải ghi nhớ giá trị của các vạch màu.
+Chương trình sẽ nhận đầu vào là các tên màu và xuất ra một số có hai chữ số, ngay cả khi đầu vào có nhiều hơn hai màu!
 
-The band colors are encoded as follows:
+Màu của các vạch được mã hoá như sau:
 
 - black: 0
 - brown: 1
@@ -28,6 +28,6 @@ The band colors are encoded as follows:
 - grey: 8
 - white: 9
 
-From the example above:
-brown-green should return 15, and
-brown-green-violet should return 15 too, ignoring the third color.
+Từ ví dụ trên:
+brown-green phải trả về 15, và
+brown-green-violet cũng phải trả về 15, bỏ qua màu thứ ba.

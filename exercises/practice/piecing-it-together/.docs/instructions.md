@@ -1,47 +1,47 @@
-# Instructions
+# Hướng dẫn
 
-Given partial information about a jigsaw puzzle, add the missing pieces.
+Cho một phần thông tin về một trò chơi ghép hình, hãy bổ sung các phần còn thiếu.
 
-If the information is insufficient to complete the details, or if given parts are in contradiction, the user should be notified.
+Nếu thông tin không đủ để hoàn thiện các chi tiết, hoặc nếu các phần đã cho mâu thuẫn với nhau, bạn cần thông báo cho người dùng.
 
-The full information about the jigsaw puzzle contains the following parts:
+Thông tin đầy đủ về trò chơi ghép hình bao gồm các phần sau:
 
-- `pieces`: Total number of pieces
-- `border`: Number of border pieces
-- `inside`: Number of inside (non-border) pieces
-- `rows`: Number of rows
-- `columns`: Number of columns
-- `aspect_ratio`: Aspect ratio of columns to rows
-- `format`: Puzzle format, which can be `portrait`, `square`, or `landscape`
+- `pieces`: Tổng số mảnh ghép
+- `border`: Số mảnh ghép ở viền
+- `inside`: Số mảnh ghép bên trong (không nằm ở viền)
+- `rows`: Số hàng
+- `columns`: Số cột
+- `aspect_ratio`: Tỉ lệ khung hình giữa số cột và số hàng
+- `format`: Định dạng của trò chơi ghép hình, có thể là `portrait`, `square`, hoặc `landscape`
 
-For this exercise, you may assume square pieces, so that the format can be derived from the aspect ratio:
+Trong bài tập này, bạn có thể giả định các mảnh ghép hình vuông, nhờ đó có thể suy ra định dạng từ tỉ lệ khung hình:
 
-- If the aspect ratio is less than 1, it's `portrait`
-- If it is equal to 1, it's `square`
-- If it is greater than 1, it's `landscape`
+- Nếu tỉ lệ khung hình nhỏ hơn 1, định dạng là `portrait`
+- Nếu tỉ lệ khung hình bằng 1, định dạng là `square`
+- Nếu tỉ lệ khung hình lớn hơn 1, định dạng là `landscape`
 
-## Three examples
+## Ba ví dụ
 
-### Portrait
+### Dọc (Portrait)
 
-A portrait jigsaw puzzle with 6 pieces, all of which are border pieces and none are inside pieces.
-It has 2 columns and 3 rows.
-The aspect ratio is 0.666666... (2/3).
+Một trò chơi ghép hình dọc với 6 mảnh ghép, tất cả đều là mảnh ghép ở viền và không có mảnh ghép bên trong.
+Nó có 2 cột và 3 hàng.
+Tỉ lệ khung hình là 0.666666... (2/3).
 
-![A 2 by 3 jigsaw puzzle](https://assets.exercism.org/images/exercises/piecing-it-together/jigsaw-puzzle-2x3.svg)
+![Một trò chơi ghép hình 2 x 3](https://assets.exercism.org/images/exercises/piecing-it-together/jigsaw-puzzle-2x3.svg)
 
-### Square
+### Vuông (Square)
 
-A square jigsaw puzzle with 9 pieces, all of which are border pieces except for the one in the center, which is an inside piece.
-It has 3 columns and 3 rows.
-The aspect ratio is 1.0 (3/3).
+Một trò chơi ghép hình vuông với 9 mảnh ghép, tất cả đều là mảnh ghép ở viền ngoại trừ mảnh ở chính giữa là mảnh ghép bên trong.
+Nó có 3 cột và 3 hàng.
+Tỉ lệ khung hình là 1.0 (3/3).
 
-![A 3 by 3 jigsaw puzzle](https://assets.exercism.org/images/exercises/piecing-it-together/jigsaw-puzzle-3x3.svg)
+![Một trò chơi ghép hình 3 x 3](https://assets.exercism.org/images/exercises/piecing-it-together/jigsaw-puzzle-3x3.svg)
 
-### Landscape
+### Ngang (Landscape)
 
-A landscape jigsaw puzzle with 12 pieces, 10 of which are border pieces and 2 are inside pieces.
-It has 4 columns and 3 rows.
-The aspect ratio is 1.333333... (4/3).
+Một trò chơi ghép hình ngang với 12 mảnh ghép, trong đó có 10 mảnh ghép ở viền và 2 mảnh ghép bên trong.
+Nó có 4 cột và 3 hàng.
+Tỉ lệ khung hình là 1.333333... (4/3).
 
-![A 4 by 3 jigsaw puzzle](https://assets.exercism.org/images/exercises/piecing-it-together/jigsaw-puzzle-4x3.svg)
+![Một trò chơi ghép hình 4 x 3](https://assets.exercism.org/images/exercises/piecing-it-together/jigsaw-puzzle-4x3.svg)

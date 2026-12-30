@@ -1,34 +1,34 @@
-# Instructions Append
+# Bổ sung hướng dẫn
 
-## How this Exercise is Implemented in Python
+## Cách bài tập này được triển khai trong Python
 
-`jigsaw_data(puzzle)` should accept a `dict` containing the known puzzle details and return a `dict` containing all seven fields listed above.
-Use the key `aspect_ratio` for aspect ratio, which is represented as a **_floating-point number_**.
-Missing fields will be omitted from the input `dict`.
+`jigsaw_data(puzzle)` nên nhận vào một `dict` chứa các thông tin đã biết về trò chơi ghép hình và trả về một `dict` chứa đầy đủ cả bảy trường được liệt kê ở trên.
+Hãy dùng khoá `aspect_ratio` cho tỉ lệ khung hình, được biểu diễn dưới dạng **_số dấu phẩy động_**.
+Các trường còn thiếu sẽ được lược bỏ khỏi `dict` đầu vào.
 
-For example:
+Ví dụ:
 
 ```python
 >>> jigsaw_data({"rows": 3, "columns": 4})
 {'pieces': 12, 'border': 10, 'inside': 2, 'rows': 3, 'columns': 4, 'aspect_ratio': 1.3333333333333333, 'format': 'landscape'}
 ```
 
-The order of the `dict`'s fields does not matter.
-The tests allow an absolute difference of up to `0.0000001` in the aspect ratio.
+Thứ tự các trường trong `dict` không quan trọng.
+Các bài kiểm thử cho phép độ lệch tuyệt đối tối đa là `0.0000001` đối với tỉ lệ khung hình.
 
-## Exception Messages
+## Thông báo ngoại lệ
 
-You should [raise a `ValueError`][value-error] with a **meaningful message** when the supplied details do not determine a unique puzzle:
+Bạn nên [ném ngoại lệ (*exception*) `ValueError`][value-error] kèm theo **thông báo có ý nghĩa** khi các thông tin được cung cấp không xác định được một trò chơi ghép hình duy nhất:
 
-- If more than one puzzle fits the supplied details, raise `ValueError("Insufficient data")`.
-- If no puzzle fits all the supplied details, raise `ValueError("Contradictory data")`.
+- Nếu có nhiều hơn một trò chơi ghép hình khớp với thông tin được cung cấp, hãy ném `ValueError("Insufficient data")`.
+- Nếu không có trò chơi ghép hình nào khớp với tất cả thông tin được cung cấp, hãy ném `ValueError("Contradictory data")`.
 
-For example, a puzzle cannot have three rows, four columns, and thirteen pieces:
+Ví dụ, một trò chơi ghép hình không thể có ba hàng, bốn cột và mười ba mảnh ghép:
 
 ```python
 raise ValueError("Contradictory data")
 ```
 
-The tests will check exact error messages, so review the expected results carefully.
+Các bài kiểm thử sẽ kiểm tra chính xác thông báo lỗi, vì vậy hãy xem kỹ kết quả mong đợi.
 
 [value-error]: https://docs.python.org/3/library/exceptions.html#ValueError

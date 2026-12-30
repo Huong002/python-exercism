@@ -2,11 +2,11 @@
 
 ~~~~exercism/note
 
-The description above mentions [_mathematical sets_][math-sets], but also that a Pythagorean Triplet {a, b, c} _**must**_ be ordered such that a < b < c (_ascending order_). 
+Phần mô tả ở trên có nhắc đến [_tập hợp toán học_][math-sets], nhưng đồng thời cũng nêu rõ rằng một bộ ba Pythagoras {a, b, c} _**phải**_ được sắp thứ tự sao cho a < b < c (_thứ tự tăng dần_).
 
-This makes Python's [`set` type][python-sets] unsuited to this exercise, since it is inherently _unordered_. 
-You should return a [`list`][python-list] of `list`s instead (_e.g. `[[a, b, c]]`_). 
-You can generate the triplets themselves in whichever order you would like, as the enclosing `list`'s order will be ignored in the tests. 
+Điều này khiến [kiểu `set`][python-sets] của Python không phù hợp cho bài tập này, vì về bản chất nó _không có thứ tự_.
+Thay vào đó, bạn nên trả về một [`list`][python-list] gồm các `list` (_ví dụ: `[[a, b, c]]`_).
+Bạn có thể sinh các bộ ba theo bất kỳ thứ tự nào bạn muốn, vì thứ tự của `list` bao ngoài sẽ bị bỏ qua trong các bài test.
 
 [math-sets]: https://en.wikipedia.org/wiki/Set_(mathematics)
 [python-sets]: https://docs.python.org/3/tutorial/datastructures.html#sets

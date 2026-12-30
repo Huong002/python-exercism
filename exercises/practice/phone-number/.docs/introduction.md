@@ -1,12 +1,12 @@
-# Introduction
+# Giới thiệu
 
-You've joined LinkLine, a leading communications company working to ensure reliable connections for everyone.
-The team faces a big challenge: users submit phone numbers in all sorts of formats — dashes, spaces, dots, parentheses, and even prefixes.
-Some numbers are valid, while others are impossible to use.
+Bạn vừa gia nhập LinkLine, một công ty viễn thông hàng đầu luôn nỗ lực đảm bảo kết nối ổn định cho mọi người.
+Đội ngũ đang đối mặt với một thử thách lớn: người dùng gửi số điện thoại theo đủ mọi định dạng — dấu gạch ngang, khoảng trắng, dấu chấm, dấu ngoặc đơn, và thậm chí cả tiền tố.
+Một số số điện thoại hợp lệ, trong khi những số khác không thể sử dụng được.
 
-Your mission is to turn this chaos into order.
-You'll clean up valid numbers, formatting them appropriately for use in the system.
-At the same time, you'll identify and filter out any invalid entries.
+Nhiệm vụ của bạn là biến sự hỗn loạn này thành trật tự.
+Bạn sẽ làm sạch các số hợp lệ và định dạng chúng cho phù hợp để sử dụng trong hệ thống.
+Đồng thời, bạn sẽ xác định và lọc bỏ mọi mục không hợp lệ.
 
-The success of LinkLine's operations depends on your ability to separate the useful from the unusable.
-Are you ready to take on the challenge and keep the connections running smoothly?
+Thành công trong hoạt động của LinkLine phụ thuộc vào khả năng phân tách dữ liệu hữu ích và dữ liệu không thể dùng được của bạn.
+Bạn đã sẵn sàng đón nhận thử thách và giữ cho các kết nối luôn thông suốt chưa?

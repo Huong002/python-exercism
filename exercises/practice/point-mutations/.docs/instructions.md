@@ -1,35 +1,27 @@
-# Instructions
+# Hướng dẫn
 
-Calculate the Hamming difference between two DNA strands.
+Hãy tính khoảng cách Hamming giữa hai chuỗi DNA.
 
-A mutation is simply a mistake that occurs during the creation or
-copying of a nucleic acid, in particular DNA. Because nucleic acids are
-vital to cellular functions, mutations tend to cause a ripple effect
-throughout the cell. Although mutations are technically mistakes, a very
-rare mutation may equip the cell with a beneficial attribute. In fact,
-the macro effects of evolution are attributable by the accumulated
-result of beneficial microscopic mutations over many generations.
+Đột biến đơn giản là một sai sót xảy ra trong quá trình tạo hoặc sao chép axit nucleic, đặc biệt là DNA.
+Vì axit nucleic đóng vai trò thiết yếu đối với các chức năng của tế bào, đột biến thường gây ra hiệu ứng dây chuyền trong toàn bộ tế bào.
+Mặc dù về mặt kỹ thuật đột biến là sai sót, một đột biến cực kỳ hiếm có thể trang bị cho tế bào một thuộc tính có lợi.
+Trên thực tế, các tác động vĩ mô của quá trình tiến hoá bắt nguồn từ kết quả tích luỹ của những đột biến vi mô có lợi qua nhiều thế hệ.
 
-The simplest and most common type of nucleic acid mutation is a point
-mutation, which replaces one base with another at a single nucleotide.
+Loại đột biến axit nucleic đơn giản và phổ biến nhất là đột biến điểm, thay thế một bazơ này bằng một bazơ khác tại một nuclêôtit duy nhất.
 
-By counting the number of differences between two homologous DNA strands
-taken from different genomes with a common ancestor, we get a measure of
-the minimum number of point mutations that could have occurred on the
-evolutionary path between the two strands.
+Bằng cách đếm số lượng khác biệt giữa hai chuỗi DNA tương đồng được lấy từ các hệ gen khác nhau có chung tổ tiên, chúng ta có được thước đo số lượng đột biến điểm tối thiểu có thể đã xảy ra trên con đường tiến hoá giữa hai chuỗi.
 
-This is called the 'Hamming distance'
+Con số này được gọi là 'khoảng cách Hamming'
 
     GAGCCTACTAACGGGAT
     CATCGTAATGACGGCCT
     ^ ^ ^  ^ ^    ^^
 
-The Hamming distance between these two DNA strands is 7.
+Khoảng cách Hamming giữa hai chuỗi DNA này là 7.
 
-## Implementation notes
+## Ghi chú triển khai
 
-The Hamming distance is only defined for sequences of equal length. Hence you
-may assume that only sequences of equal length will be passed to your hamming
-distance function.
+Khoảng cách Hamming chỉ được định nghĩa cho các chuỗi có cùng độ dài.
+Do đó bạn có thể giả định rằng chỉ những chuỗi có cùng độ dài mới được truyền vào hàm tính khoảng cách Hamming của bạn.
 
-**Note: This problem is deprecated, replaced by the one called `hamming`.**
+**Lưu ý: Bài toán này đã lỗi thời và được thay thế bằng bài toán có tên `hamming`.**

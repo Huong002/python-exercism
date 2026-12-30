@@ -1,12 +1,13 @@
-# Instructions
+<a id="instructions"></a>
+# Hướng dẫn
 
-Reparent a tree on a selected node.
+Đổi gốc một cây sang một nút được chọn.
 
-A [tree][wiki-tree] is a special type of [graph][wiki-graph] where all nodes are connected but there are no cycles.
-That means, there is exactly one path to get from one node to another for any pair of nodes.
+Một [cây][wiki-tree] là một loại [đồ thị][wiki-graph] đặc biệt, trong đó mọi nút đều liên thông với nhau nhưng không có chu trình.
+Điều đó có nghĩa là luôn có đúng một đường đi từ nút này sang nút khác với mọi cặp nút.
 
-This exercise is all about re-orientating a tree to see things from a different point of view.
-For example family trees are usually presented from the ancestor's perspective:
+Bài tập này xoay quanh việc đổi hướng một cây để nhìn mọi thứ từ một góc độ khác.
+Ví dụ, cây gia phả thường được trình bày từ góc nhìn của tổ tiên:
 
 ```text
     +------0------+
@@ -16,9 +17,9 @@ For example family trees are usually presented from the ancestor's perspective:
   4   5  6   7  8   9
 ```
 
-But there is no inherent direction in a tree.
-The same information can be presented from the perspective of any other node in the tree, by pulling it up to the root and dragging its relationships along with it.
-So the same tree from 6's perspective would look like:
+Tuy nhiên, một cây không có hướng cố định sẵn.
+Cùng thông tin đó có thể được trình bày từ góc nhìn của bất kỳ nút nào khác trong cây, bằng cách kéo nút đó lên làm gốc và kéo theo toàn bộ các mối quan hệ của nó.
+Vì vậy, cùng cây đó nhìn từ góc độ của nút 6 sẽ trông như sau:
 
 ```text
         6
@@ -32,10 +33,10 @@ So the same tree from 6's perspective would look like:
       4   5       8   9
 ```
 
-This lets us more simply describe the paths between two nodes.
-So for example the path from 6-9 (which in the first tree goes up to the root and then down to a different leaf node) can be seen to follow the path 6-2-0-3-9.
+Điều này giúp chúng ta mô tả đường đi giữa hai nút đơn giản hơn.
+Ví dụ, đường đi từ 6-9 (trong cây đầu tiên phải đi ngược lên gốc rồi đi xuống một nút lá khác) có thể thấy rõ là đi theo đường 6-2-0-3-9.
 
-This exercise involves taking an input tree and re-orientating it from the point of view of one of the nodes.
+Bài tập này yêu cầu bạn nhận một cây đầu vào và đổi hướng cây đó từ góc nhìn của một trong các nút.
 
 [wiki-graph]: https://en.wikipedia.org/wiki/Graph_(discrete_mathematics)
 [wiki-tree]: https://en.wikipedia.org/wiki/Tree_(graph_theory)

@@ -1,19 +1,19 @@
-# Introduction
+# Giới thiệu
 
-You are an accomplished problem-solver, known for your ability to tackle the most challenging mathematical puzzles.
-One evening, you receive an urgent letter from an inventor called the Triangle Tinkerer, who is working on a groundbreaking new project.
-The letter reads:
+Bạn là một người giải quyết vấn đề tài giỏi, nổi tiếng với khả năng chinh phục những câu đố toán học khó nhất.
+Một buổi tối nọ, bạn nhận được một bức thư khẩn cấp từ một nhà phát minh có tên là Triangle Tinkerer, người đang thực hiện một dự án mới mang tính đột phá.
+Bức thư viết:
 
-> Dear Mathematician,
+> Gửi Nhà toán học thân mến,
 >
-> I need your help.
-> I am designing a device that relies on the unique properties of Pythagorean triplets — sets of three integers that satisfy the equation a² + b² = c².
-> This device will revolutionize navigation, but for it to work, I must program it with every possible triplet where the sum of a, b, and c equals a specific number, N.
-> Calculating these triplets by hand would take me years, but I hear you are more than up to the task.
+> Tôi cần sự giúp đỡ của bạn.
+> Tôi đang thiết kế một thiết bị dựa trên những tính chất độc đáo của bộ ba Pythagoras — những tập hợp gồm ba số nguyên thoả mãn phương trình a² + b² = c².
+> Thiết bị này sẽ cách mạng hoá việc điều hướng, nhưng để nó hoạt động, tôi phải lập trình cho nó mọi bộ ba có thể sao cho tổng của a, b và c bằng một con số cụ thể N.
+> Tính toán các bộ ba này bằng tay sẽ mất hàng năm trời, nhưng tôi nghe nói bạn hoàn toàn đủ sức đảm đương nhiệm vụ này.
 >
-> Time is of the essence.
-> The future of my invention — and perhaps even the future of mathematical innovation — rests on your ability to solve this problem.
+> Thời gian đang cạn dần.
+> Tương lai của phát minh của tôi — và có lẽ cả tương lai của những đổi mới toán học — phụ thuộc vào khả năng giải quyết bài toán này của bạn.
 
-Motivated by the importance of the task, you set out to find all Pythagorean triplets that satisfy the condition.
-Your work could have far-reaching implications, unlocking new possibilities in science and engineering.
-Can you rise to the challenge and make history?
+Được thúc đẩy bởi tầm quan trọng của nhiệm vụ, bạn bắt tay vào tìm tất cả các bộ ba Pythagoras thoả mãn điều kiện.
+Công việc của bạn có thể mang lại những tác động sâu rộng, mở ra những khả năng mới trong khoa học và kỹ thuật.
+Bạn có thể vượt qua thử thách và làm nên lịch sử không?

@@ -1,7 +1,7 @@
-# Instructions
+# Hướng dẫn
 
-Pick the best hand(s) from a list of poker hands.
+Hãy chọn ra tay bài mạnh nhất (các tay bài mạnh nhất) từ một danh sách các tay bài poker.
 
-See [Wikipedia][poker-hands] for an overview of poker hands.
+Xem [Wikipedia][poker-hands] để có cái nhìn tổng quan về các tay bài poker.
 
 [poker-hands]: https://en.wikipedia.org/wiki/List_of_poker_hands

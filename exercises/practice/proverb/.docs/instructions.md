@@ -1,9 +1,10 @@
-# Instructions
+<a id="instructions"></a>
+# Hướng dẫn
 
-For want of a horseshoe nail, a kingdom was lost, or so the saying goes.
+Vì thiếu một chiếc đinh móng ngựa, một vương quốc đã sụp đổ — người xưa vẫn thường nói như vậy.
 
-Given a list of inputs, generate the relevant proverb.
-For example, given the list `["nail", "shoe", "horse", "rider", "message", "battle", "kingdom"]`, you will output the full text of this proverbial rhyme:
+Cho một danh sách các mục đầu vào, hãy tạo ra bài vè liên hoàn tương ứng.
+Ví dụ, với danh sách `["nail", "shoe", "horse", "rider", "message", "battle", "kingdom"]`, bạn sẽ xuất ra toàn bộ nội dung của bài vè sau:
 
 ```text
 For want of a nail the shoe was lost.
@@ -15,5 +16,5 @@ For want of a battle the kingdom was lost.
 And all for the want of a nail.
 ```
 
-Note that the list of inputs may vary; your solution should be able to handle lists of arbitrary length and content.
-No line of the output text should be a static, unchanging string; all should vary according to the input given.
+Lưu ý rằng danh sách đầu vào có thể thay đổi; lời giải của bạn cần xử lý được các danh sách có độ dài và nội dung tuỳ ý.
+Không dòng nào trong văn bản đầu ra được là một chuỗi tĩnh cố định; tất cả phải thay đổi theo đầu vào được truyền vào.

@@ -1,17 +1,17 @@
-# Instructions
+# Hướng dẫn
 
-Your task is to determine the degree of separation between two individuals in a family tree.
-This is similar to the pop culture idea that every Hollywood actor is [within six degrees of Kevin Bacon][six-bacons].
+Nhiệm vụ của bạn là xác định bậc quan hệ (*degree of separation*) giữa hai cá nhân trong một cây phả hệ.
+Điều này tương tự với ý tưởng văn hoá đại chúng rằng mọi diễn viên Hollywood đều [cách Kevin Bacon không quá sáu bậc][six-bacons].
 
-- You will be given an input, with all parent names and their children.
-- Each name is unique, a child _can_ have one or two parents.
-- The degree of separation is defined as the shortest number of connections from one person to another.
-- If two individuals are not connected, return a value that represents "no known relationship."
-  Please see the test cases for the actual implementation.
+- Bạn sẽ được cung cấp một đầu vào gồm tên của tất cả cha mẹ và con cái của họ.
+- Mỗi tên là duy nhất, một người con _có thể_ có một hoặc hai cha mẹ.
+- Bậc quan hệ được định nghĩa là số kết nối ngắn nhất từ một người đến người khác.
+- Nếu hai cá nhân không có kết nối, hãy trả về giá trị biểu thị "không có mối quan hệ nào được biết đến."
+  Vui lòng xem các trường hợp kiểm thử để biết cách triển khai thực tế.
 
-## Example
+## Ví dụ
 
-Given the following family tree:
+Cho cây phả hệ sau:
 
 ```text
       ┌──────────┐            ┌──────────┐     ┌───────────┐
@@ -27,13 +27,13 @@ Given the following family tree:
 └─────────┘      └────────┘
 ```
 
-The degree of separation between Tariq and Uma is 2 (Tariq → Isla → Uma).
-There's no known relationship between Isla and Kevin, as there is no connection in the given data.
-The degree of separation between Uma and Isla is 1.
+Bậc quan hệ giữa Tariq và Uma là 2 (Tariq → Isla → Uma).
+Không có mối quan hệ nào được biết đến giữa Isla và Kevin, vì không có kết nối nào trong dữ liệu đã cho.
+Bậc quan hệ giữa Uma và Isla là 1.
 
 ~~~~exercism/note
-Isla and Tariq are siblings and have a separation of 1.
-Similarly, this implementation would report a separation of 2 from you to your father's brother.
+Isla và Tariq là anh chị em ruột và có bậc quan hệ là 1.
+Tương tự, bản triển khai này sẽ trả về bậc quan hệ là 2 giữa bạn và anh em trai của cha bạn.
 ~~~~
 
 [six-bacons]: https://en.wikipedia.org/wiki/Six_Degrees_of_Kevin_Bacon

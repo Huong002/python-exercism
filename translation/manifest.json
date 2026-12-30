@@ -150,7 +150,8 @@
         "c6176ddf",
         "d8b53a0c",
         "0aaac3c7",
-        "89083922"
+        "89083922",
+        "04095da9"
       ]
     },
     {
@@ -1336,9 +1337,9 @@
         "exercises/practice/poker/.docs/instructions.md"
       ],
       "est_en_tokens": 2217,
-      "status": "pending",
+      "status": "validated",
       "worker_conversation_id": null,
-      "error_summary": null
+      "error_summary": "8/8 passed exit 0."
     },
     {
       "batch_id": "w3-022",
@@ -1358,9 +1359,9 @@
         "exercises/practice/proverb/.docs/instructions.md"
       ],
       "est_en_tokens": 2229,
-      "status": "pending",
+      "status": "validated",
       "worker_conversation_id": null,
-      "error_summary": null
+      "error_summary": "8/8 passed exit 0."
     },
     {
       "batch_id": "w3-023",
@@ -1380,9 +1381,9 @@
         "exercises/practice/raindrops/.docs/instructions.md"
       ],
       "est_en_tokens": 2413,
-      "status": "pending",
+      "status": "validated",
       "worker_conversation_id": null,
-      "error_summary": null
+      "error_summary": "8/8 passed exit 0."
     },
     {
       "batch_id": "w3-024",
@@ -1402,9 +1403,9 @@
         "exercises/practice/resistor-color-duo/.docs/instructions.md"
       ],
       "est_en_tokens": 2912,
-      "status": "pending",
+      "status": "validated",
       "worker_conversation_id": null,
-      "error_summary": null
+      "error_summary": "8/8 passed exit 0."
     },
     {
       "batch_id": "w3-025",
@@ -9703,11 +9704,11 @@
       "en_chars": 713,
       "est_en_tokens": 188,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T08:05:26.026769Z"
     },
     {
       "path": "exercises/practice/piecing-it-together/.docs/instructions.append.md",
@@ -9718,11 +9719,11 @@
       "en_chars": 1340,
       "est_en_tokens": 353,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T08:05:26.026769Z"
     },
     {
       "path": "exercises/practice/piecing-it-together/.docs/instructions.md",
@@ -9733,11 +9734,11 @@
       "en_chars": 1771,
       "est_en_tokens": 466,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T08:05:26.026769Z"
     },
     {
       "path": "exercises/practice/piecing-it-together/.docs/introduction.md",
@@ -9748,11 +9749,11 @@
       "en_chars": 688,
       "est_en_tokens": 181,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T08:05:26.026769Z"
     },
     {
       "path": "exercises/practice/pig-latin/.approaches/introduction.md",
@@ -9793,11 +9794,11 @@
       "en_chars": 1835,
       "est_en_tokens": 483,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T08:05:26.026769Z"
     },
     {
       "path": "exercises/practice/pig-latin/.docs/introduction.md",
@@ -9808,11 +9809,11 @@
       "en_chars": 479,
       "est_en_tokens": 126,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T08:05:26.026769Z"
     },
     {
       "path": "exercises/practice/point-mutations/.docs/instructions.md",
@@ -9823,11 +9824,11 @@
       "en_chars": 1402,
       "est_en_tokens": 369,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T08:05:26.026769Z"
     },
     {
       "path": "exercises/practice/poker/.docs/instructions.md",
@@ -9838,11 +9839,11 @@
       "en_chars": 194,
       "est_en_tokens": 51,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T08:05:26.026769Z"
     },
     {
       "path": "exercises/practice/pov/.docs/instructions.append.md",
@@ -9853,11 +9854,11 @@
       "en_chars": 1098,
       "est_en_tokens": 289,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T08:05:27.428004Z"
     },
     {
       "path": "exercises/practice/pov/.docs/instructions.md",
@@ -9868,11 +9869,11 @@
       "en_chars": 1477,
       "est_en_tokens": 389,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T08:05:27.428004Z"
     },
     {
       "path": "exercises/practice/prime-factors/.docs/instructions.md",
@@ -9883,11 +9884,11 @@
       "en_chars": 810,
       "est_en_tokens": 213,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T08:05:27.428004Z"
     },
     {
       "path": "exercises/practice/prism/.docs/instructions.md",
@@ -9898,11 +9899,11 @@
       "en_chars": 1688,
       "est_en_tokens": 444,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T08:05:27.428004Z"
     },
     {
       "path": "exercises/practice/prism/.docs/introduction.md",
@@ -9913,11 +9914,11 @@
       "en_chars": 475,
       "est_en_tokens": 125,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T08:05:27.428004Z"
     },
     {
       "path": "exercises/practice/protein-translation/.docs/instructions.md",
@@ -9928,11 +9929,11 @@
       "en_chars": 1509,
       "est_en_tokens": 397,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T08:05:27.428004Z"
     },
     {
       "path": "exercises/practice/proverb/.docs/instructions.append.md",
@@ -9943,11 +9944,11 @@
       "en_chars": 592,
       "est_en_tokens": 156,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T08:05:27.428004Z"
     },
     {
       "path": "exercises/practice/proverb/.docs/instructions.md",
@@ -9958,11 +9959,11 @@
       "en_chars": 819,
       "est_en_tokens": 216,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T08:05:27.428004Z"
     },
     {
       "path": "exercises/practice/pythagorean-triplet/.approaches/cubic/content.md",
@@ -10063,11 +10064,11 @@
       "en_chars": 779,
       "est_en_tokens": 205,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T08:05:29.036135Z"
     },
     {
       "path": "exercises/practice/pythagorean-triplet/.docs/instructions.md",
@@ -10078,11 +10079,11 @@
       "en_chars": 403,
       "est_en_tokens": 106,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T08:05:29.036135Z"
     },
     {
       "path": "exercises/practice/pythagorean-triplet/.docs/introduction.md",
@@ -10093,11 +10094,11 @@
       "en_chars": 1184,
       "est_en_tokens": 312,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T08:05:29.036135Z"
     },
     {
       "path": "exercises/practice/queen-attack/.docs/instructions.append.md",
@@ -10108,11 +10109,11 @@
       "en_chars": 1670,
       "est_en_tokens": 439,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T08:05:29.036135Z"
     },
     {
       "path": "exercises/practice/queen-attack/.docs/instructions.md",
@@ -10123,11 +10124,11 @@
       "en_chars": 1171,
       "est_en_tokens": 308,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T08:05:29.036135Z"
     },
     {
       "path": "exercises/practice/rail-fence-cipher/.docs/instructions.md",
@@ -10138,11 +10139,11 @@
       "en_chars": 1726,
       "est_en_tokens": 454,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T08:05:29.036135Z"
     },
     {
       "path": "exercises/practice/raindrops/.approaches/dict-and-join/content.md",
@@ -10303,11 +10304,11 @@
       "en_chars": 1300,
       "est_en_tokens": 342,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T08:05:29.036135Z"
     },
     {
       "path": "exercises/practice/raindrops/.docs/instructions.md",
@@ -10318,11 +10319,11 @@
       "en_chars": 937,
       "est_en_tokens": 247,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T08:05:29.036135Z"
     },
     {
       "path": "exercises/practice/raindrops/.docs/introduction.md",
@@ -10333,11 +10334,11 @@
       "en_chars": 118,
       "est_en_tokens": 31,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T08:05:30.465207Z"
     },
     {
       "path": "exercises/practice/rational-numbers/.docs/instructions.md",
@@ -10348,11 +10349,11 @@
       "en_chars": 2753,
       "est_en_tokens": 724,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T08:05:30.465207Z"
     },
     {
       "path": "exercises/practice/react/.docs/instructions.md",
@@ -10363,11 +10364,11 @@
       "en_chars": 728,
       "est_en_tokens": 192,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T08:05:30.465207Z"
     },
     {
       "path": "exercises/practice/rectangles/.docs/instructions.md",
@@ -10378,11 +10379,11 @@
       "en_chars": 533,
       "est_en_tokens": 140,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T08:05:30.465207Z"
     },
     {
       "path": "exercises/practice/relative-distance/.docs/instructions.append.md",
@@ -10393,11 +10394,11 @@
       "en_chars": 3283,
       "est_en_tokens": 864,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T08:05:30.465207Z"
     },
     {
       "path": "exercises/practice/relative-distance/.docs/instructions.md",
@@ -10408,11 +10409,11 @@
       "en_chars": 1654,
       "est_en_tokens": 435,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T08:05:30.465207Z"
     },
     {
       "path": "exercises/practice/relative-distance/.docs/introduction.md",
@@ -10423,11 +10424,11 @@
       "en_chars": 774,
       "est_en_tokens": 204,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T08:05:30.465207Z"
     },
     {
       "path": "exercises/practice/resistor-color-duo/.docs/instructions.md",
@@ -10438,11 +10439,11 @@
       "en_chars": 1225,
       "est_en_tokens": 322,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T08:05:30.465207Z"
     },
     {
       "path": "exercises/practice/resistor-color-expert/.docs/instructions.md",

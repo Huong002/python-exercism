@@ -1,12 +1,12 @@
-# Introduction
+# Giới thiệu
 
-You've been hired to develop **Noble Knots**, the hottest new dating app for nobility!
-With centuries of royal intermarriage, things have gotten… _complicated_.
-To avoid any _oops-we're-twins_ situations, your job is to build a system that checks how closely two people are related.
+Bạn vừa được thuê để phát triển **Noble Knots**, ứng dụng hẹn hò nóng nhất dành cho giới quý tộc!
+Qua hàng thế kỷ kết hôn chéo trong hoàng tộc, mọi thứ đã trở nên… _phức tạp_.
+Để tránh những tình huống _ôi-không-chúng-ta-là-anh-em-sinh-đôi_, công việc của bạn là xây dựng một hệ thống kiểm tra mức độ họ hàng gần giữa hai người.
 
-Noble Knots is inspired by Iceland's "[Islendinga-App][islendiga-app]," which is backed up by a database that traces all known family connections between Icelanders from the time of the settlement of Iceland.
-Your algorithm will determine the **degree of separation** between two individuals in the royal family tree.
+Noble Knots lấy cảm hứng từ "[Islendinga-App][islendiga-app]" của Iceland, vốn được hỗ trợ bởi một cơ sở dữ liệu truy vết toàn bộ mối liên hệ gia đình được biết đến giữa người Iceland kể từ thời định cư ở Iceland.
+Thuật toán của bạn sẽ xác định **bậc quan hệ** (*degree of separation*) giữa hai cá nhân trong cây phả hệ hoàng gia.
 
-Will your app help crown a perfect match?
+Liệu ứng dụng của bạn có giúp se duyên một cặp đôi hoàn hảo không?
 
 [islendiga-app]: https://web.archive.org/web/20250816223614/http://www.islendingaapp.is/information-in-english/

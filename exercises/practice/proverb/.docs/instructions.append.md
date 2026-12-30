@@ -1,9 +1,11 @@
-# Instructions append
+<a id="instructions-append"></a>
+# Bổ sung hướng dẫn
 
-In [concept:python/unpacking-and-multiple-assignment](https://github.com/exercism/python/tree/main/concepts/unpacking-and-multiple-assignment), you learned multiple techniques for working with `lists`/`tuples` of arbitrary length as well as function arguments of arbitrary length.
-This exercise would be a great place to practice those techniques.
+Trong [concept:python/unpacking-and-multiple-assignment](https://github.com/exercism/python/tree/main/concepts/unpacking-and-multiple-assignment), bạn đã học nhiều kỹ thuật làm việc với `lists`/`tuples` có độ dài tuỳ ý cũng như các đối số (*argument*) của hàm có độ dài tuỳ ý.
+Bài tập này là một nơi tuyệt vời để thực hành các kỹ thuật đó.
 
-## How this exercise is implemented for Python
+<a id="how-this-exercise-is-implemented-for-python"></a>
+## Cách bài tập này được triển khai trong Python
 
-The test cases for this track add an additional keyword argument called `qualifier`.
-You should use this keyword arguments value to modify the final verse of your Proverb.
+Các ca kiểm thử cho lộ trình này bổ sung một đối số từ khoá gọi là `qualifier`.
+Bạn nên dùng giá trị của đối số từ khoá này để chỉnh sửa câu kết của bài ca dao (Proverb).

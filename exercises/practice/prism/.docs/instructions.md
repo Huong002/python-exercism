@@ -1,10 +1,12 @@
-# Instructions
+<a id="instructions"></a>
+# Hướng dẫn
 
-Before activating the laser array, you must predict the exact order in which crystals will be hit, identified by their sample IDs.
+Trước khi kích hoạt dàn laser, bạn phải dự đoán chính xác thứ tự các tinh thể sẽ bị tia laser chiếu trúng, được xác định bằng mã mẫu của chúng.
 
-## Example Test Case
+<a id="example-test-case"></a>
+## Ca kiểm thử ví dụ
 
-Consider this crystal array configuration:
+Xét cấu hình dàn tinh thể sau:
 
 ```json
 {
@@ -18,21 +20,22 @@ Consider this crystal array configuration:
 }
 ```
 
-## What's Happening
+<a id="whats-happening"></a>
+## Điều gì đang diễn ra
 
-The laser starts at the origin `(0, 0)` and fires horizontally to the right at angle 0°.
-Here's the step-by-step beam path:
+Tia laser bắt đầu tại gốc toạ độ `(0, 0)` và bắn theo phương ngang sang phải ở góc 0°.
+Dưới đây là đường đi từng bước của tia laser:
 
-**Step 1**: The beam travels along the x-axis (y = 0) and first encounters **Crystal #2** at position `(10, 0)`.
-This crystal has a refraction angle of 90°, which means it bends the beam perpendicular to its current path.
-The beam, originally traveling at 0°, is now redirected to 90° (straight up).
+**Bước 1**: Tia laser đi dọc theo trục x (y = 0) và đầu tiên gặp **Tinh thể #2** tại vị trí `(10, 0)`.
+Tinh thể này có góc khúc xạ 90°, nghĩa là nó bẻ tia laser vuông góc với đường đi hiện tại.
+Tia laser vốn đang đi ở góc 0°, nay được chuyển hướng sang 90° (thẳng đứng hướng lên).
 
-**Step 2**: The beam now travels vertically upward from position `(10, 0)` and strikes **Crystal #1** at position `(10, 10)`.
-This crystal has a refraction angle of -90°, bending the beam by -90° relative to its current direction.
-The beam was traveling at 90°, so after refraction it's now at 0° (90° + (-90°) = 0°), traveling horizontally to the right again.
+**Bước 2**: Tia laser nay đi thẳng đứng hướng lên từ vị trí `(10, 0)` và chiếu trúng **Tinh thể #1** tại vị trí `(10, 10)`.
+Tinh thể này có góc khúc xạ -90°, bẻ tia laser một góc -90° so với hướng hiện tại của nó.
+Tia laser đang đi ở góc 90°, nên sau khi khúc xạ nó trở về 0° (90° + (-90°) = 0°), lại đi theo phương ngang sang phải.
 
-**Step 3**: From position `(10, 10)`, the beam travels horizontally and encounters **Crystal #3** at position `(30, 10)`.
-This crystal refracts the beam by 45°, changing its direction to 45°.
-The beam continues into empty space beyond the array.
+**Bước 3**: Từ vị trí `(10, 10)`, tia laser đi theo phương ngang và gặp **Tinh thể #3** tại vị trí `(30, 10)`.
+Tinh thể này khúc xạ tia laser một góc 45°, đổi hướng của nó sang 45°.
+Tia laser tiếp tục đi ra khoảng không ngoài dàn tinh thể.
 
-!["A graph showing the path of a laser beam refracted through three prisms."](https://assets.exercism.org/images/exercises/prism/laser_path-light.svg)
+!["Biểu đồ thể hiện đường đi của tia laser khúc xạ qua ba lăng kính."](https://assets.exercism.org/images/exercises/prism/laser_path-light.svg)
