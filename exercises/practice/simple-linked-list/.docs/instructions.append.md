@@ -70,9 +70,9 @@ Khi phát sinh ngoại lệ tuỳ chỉnh kèm thông báo, hãy viết thông b
 ```python
 # subclassing Exception to create EmptyListException
 class EmptyListException(Exception):
-    """Exception raised when the linked list is empty.
+    """Ngoại lệ được phát sinh khi linked list rỗng.
 
-    message: explanation of the error.
+    message: lời giải thích cho lỗi.
 
     """
     def __init__(self, message):

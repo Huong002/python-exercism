@@ -57,7 +57,7 @@ Hãy tạo hàm `letter_grades(highest)` nhận điểm "cao nhất" trong kỳ 
 
 
 ```python
-"""Where the highest score is 100, and failing is <= 40.
+"""Khi điểm cao nhất là 100 và điểm trượt là <= 40.
        "F" <= 40
  41 <= "D" <= 55
  56 <= "C" <= 70
@@ -69,7 +69,7 @@ Hãy tạo hàm `letter_grades(highest)` nhận điểm "cao nhất" trong kỳ 
 [41, 56, 71, 86]
 
 
-"""Where the highest score is 88, and failing is <= 40.
+"""Khi điểm cao nhất là 88 và điểm trượt là <= 40.
        "F" <= 40
  41 <= "D" <= 52
  53 <= "C" <= 64

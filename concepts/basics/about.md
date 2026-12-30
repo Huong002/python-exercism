@@ -278,11 +278,11 @@ Docstring được khai báo bằng cặp ba dấu ngoặc kép (`"""`) và th�
 # https://www.sphinx-doc.org/en/master/usage/extensions/napoleon.html#getting-started
 
 def complex(real=0.0, imag=0.0):
-    """Form a complex number.
+    """Tạo một số phức.
 
     Keyword Arguments:
-        real (float): The real part of the number (default 0.0)
-        imag (float): The imaginary part of the number (default 0.0)
+        real (float): Phần thực của số (mặc định 0.0)
+        imag (float): Phần ảo của số (mặc định 0.0)
         
     """
 
@@ -302,16 +302,16 @@ Kiểm thử và `doctest` sẽ được trình bày trong một khái niệm sa
 ```python
 # An example on a user-defined function using a Google style docstring. 
 >>> def raise_to_power(number, power):
-    """Raise a number to an arbitrary power.
+    """Nâng một số lên luỹ thừa bất kỳ.
 
     Parameters:
-        number (int): The base number.
-        power (int): The power to raise the base number to.
+        number (int): Cơ số.
+        power (int): Số mũ cần nâng cơ số lên.
     
     Returns:
-        int: The number raised to the specified power.
+        int: Kết quả sau khi nâng cơ số lên số mũ đã chỉ định.
     
-    Takes a number and raises it to the specified power, returning the result.
+    Nhận một số và nâng số đó lên số mũ đã chỉ định, rồi trả về kết quả.
 
     """
 
@@ -320,16 +320,16 @@ Kiểm thử và `doctest` sẽ được trình bày trong một khái niệm sa
 
 # Calling the .__doc__ attribute of the function and printing the result.
 >>> print(raise_to_power.__doc__)
-Raise a number to an arbitrary power.
+Nâng một số lên luỹ thừa bất kỳ.
 
 Parameters:
-    number (int): The base number.
-    power (int): The power to raise the base number to.
+    number (int): Cơ số.
+    power (int): Số mũ cần nâng cơ số lên.
 
 Returns:
-    int: The number raised to the specified power.
+    int: Kết quả sau khi nâng cơ số lên số mũ đã chỉ định.
 
-Takes a number and raises it to the specified power, returning the result.
+Nhận một số và nâng số đó lên số mũ đã chỉ định, rồi trả về kết quả.
 
 ...
 

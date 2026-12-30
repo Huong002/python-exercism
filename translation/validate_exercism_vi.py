@@ -66,6 +66,60 @@ def strip_inline_code(line: str) -> str:
     return INLINE_CODE_RE.sub(" ", line)
 
 
+PYTHON_LANGS = {"python", "py", "pycon", "python3"}
+REPL_PREFIX_RE = re.compile(r"^((?:>>>|\.\.\.)\s+)(.*)$")
+PRINT_DOC_RE = re.compile(r"^>>>\s+print\([^)]*\.__doc__\s*\)\s*$")
+
+
+def python_docstring_skeleton(body: str) -> list[str]:
+    """Normalize standalone triple-double-quoted docstrings and `print(...__doc__)` output.
+
+    Every other line (Python code, # comments, identifiers, data strings, indentation,
+    REPL prompts, and #=> markers) is kept 100% verbatim.
+    """
+    skeleton: list[str] = []
+    in_doc = False
+    in_doc_output = False
+
+    for raw_line in body.splitlines():
+        if in_doc:
+            if '"""' in raw_line:
+                in_doc = False
+            continue
+
+        if in_doc_output:
+            stripped = raw_line.lstrip(" \t")
+            if stripped.startswith("...") or stripped.startswith(">>>"):
+                in_doc_output = False
+            else:
+                continue
+
+        indent_len = len(raw_line) - len(raw_line.lstrip(" \t"))
+        indent = raw_line[:indent_len]
+        rest = raw_line[indent_len:]
+        repl_prefix = ""
+        rm = REPL_PREFIX_RE.match(rest)
+        if rm:
+            repl_prefix = rm.group(1)
+            rest = rm.group(2)
+
+        if rest.startswith('"""'):
+            skeleton.append(f"{indent}{repl_prefix}<DOCSTRING>")
+            if '"""' not in rest[3:]:
+                in_doc = True
+            continue
+
+        if PRINT_DOC_RE.match(raw_line.strip()):
+            skeleton.append(raw_line.rstrip())
+            skeleton.append("<DOC_OUTPUT>")
+            in_doc_output = True
+            continue
+
+        skeleton.append(raw_line.rstrip())
+
+    return skeleton
+
+
 def strip_inline_code_outside_brackets(line: str) -> str:
     """Replace inline code spans with spaces ONLY when not inside [...]."""
     out: list[str] = []
@@ -377,13 +431,33 @@ def validate_one(
                     }
                 )
             if sb != tb:
-                errors.append(
-                    {
-                        "rule": "EX-FENCE-001",
-                        "line": 0,
-                        "message": f"Fence #{idx} ({si or 'plain'}) body differs from source.",
-                    }
-                )
+                lang = si.split()[0].lower() if si.strip() else ""
+                if lang in PYTHON_LANGS:
+                    src_skel = python_docstring_skeleton(sb)
+                    tgt_skel = python_docstring_skeleton(tb)
+                    if src_skel != tgt_skel:
+                        diff_msg = ""
+                        for li in range(max(len(src_skel), len(tgt_skel))):
+                            s_l = src_skel[li] if li < len(src_skel) else "<EOF>"
+                            t_l = tgt_skel[li] if li < len(tgt_skel) else "<EOF>"
+                            if s_l != t_l:
+                                diff_msg = f" First diff: '{s_l}' -> '{t_l}'."
+                                break
+                        errors.append(
+                            {
+                                "rule": "EX-FENCE-001",
+                                "line": 0,
+                                "message": f"Fence #{idx} ({si}) non-docstring content differs from source.{diff_msg}",
+                            }
+                        )
+                else:
+                    errors.append(
+                        {
+                            "rule": "EX-FENCE-001",
+                            "line": 0,
+                            "message": f"Fence #{idx} ({si or 'plain'}) body differs from source.",
+                        }
+                    )
 
     # EX-ADM-001
     if src.admonitions != tgt.admonitions:

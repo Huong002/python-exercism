@@ -132,7 +132,7 @@ Việc debug diễn ra tương tự như ở bài tập thực hành.
 
 ```python
 def reactor_efficiency(voltage, current, theoretical_max_power):
-    """Assess reactor efficiency zone."""
+    """Đánh giá vùng hiệu suất của lò phản ứng."""
     
     generated_power = voltage * current
     percentage_range = (generated_power / theoretical_max_power) * 100

@@ -30,9 +30,9 @@ Tuple có thể được tạo theo nhiều cách, dùng hàm khởi tạo lớp
 
 
 """
-The iteration default for dictionaries is over the keys.
-To include both keys and values in a tuple made from a dictionary, use dict.items(),
-which returns a list of (key, value) tuples.
+Mặc định, vòng lặp trên dictionary sẽ duyệt qua các key.
+Để đưa cả key lẫn value vào một tuple tạo từ dictionary, hãy dùng dict.items(),
+phương thức trả về danh sách các tuple (key, value).
 """
 source_data = {"fish": "gold", "monkey": "brown"}
 >>> multiple_elements_dict_1 = tuple(source_data)
@@ -43,8 +43,8 @@ source_data = {"fish": "gold", "monkey": "brown"}
 
 
 """
-because the tuple constructor only takes _iterables_ (or nothing), it is much easier to create
- a one-tuple via the literal method.
+Vì constructor của tuple chỉ nhận _iterable_ (hoặc không nhận đối số nào), nên cách dễ hơn nhiều
+là tạo tuple một phần tử bằng cú pháp literal.
 """
 >>> one_element = tuple([16])
 (16,)

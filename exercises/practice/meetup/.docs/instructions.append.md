@@ -25,9 +25,9 @@ Khi ném ngoại lệ tuỳ chỉnh kèm thông báo, hãy truyền thông báo 
 ```python
 # subclassing the built-in ValueError to create MeetupDayException
 class MeetupDayException(ValueError):
-    """Exception raised when the Meetup weekday and count do not result in a valid date.
+    """Ngoại lệ được phát sinh khi thứ trong tuần và số thứ tự của Meetup không tạo thành ngày hợp lệ.
 
-    message: explanation of the error.
+    message: lời giải thích cho lỗi.
 
     """
     def __init__(self, message):

@@ -18,8 +18,8 @@ Các bài kiểm thử chỉ vượt qua nếu bạn tuỳ chỉnh đúng ngoạ
 ```python
 # subclassing the Exception to create a StackUnderflowError
 class StackUnderflowError(Exception):
-    """Exception raised when Stack is not full.
-       message: explanation of the error.
+    """Ngoại lệ được phát sinh khi Stack không đầy.
+       message: lời giải thích cho lỗi.
     """
     def __init__(self, message):
         self.message = message

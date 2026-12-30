@@ -167,11 +167,11 @@ Docstring được khai báo bằng ba dấu ngoặc kép (""") thụt lề cùn
 # Some additional details can be found in the Sphinx documentation:
 # https://www.sphinx-doc.org/en/master/usage/extensions/napoleon.html#getting-started
 def complex(real=0.0, imag=0.0):
-    """Form a complex number.
+    """Tạo một số phức.
 
     Keyword Arguments:
-        real (float): The real part of the number (default 0.0)
-        imag (float): The imaginary part of the number (default 0.0)
+        real (float): Phần thực của số (mặc định 0.0)
+        imag (float): Phần ảo của số (mặc định 0.0)
         
     """
 

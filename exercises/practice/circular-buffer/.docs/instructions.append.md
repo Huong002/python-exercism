@@ -21,9 +21,9 @@ Khi phát sinh ngoại lệ tuỳ chỉnh kèm thông báo, hãy viết thông b
 ```python
 # subclassing the built-in BufferError to create BufferFullException
 class BufferFullException(BufferError):
-    """Exception raised when CircularBuffer is full.
+    """Ngoại lệ được phát sinh khi CircularBuffer đã đầy.
 
-    message: explanation of the error.
+    message: lời giải thích cho lỗi.
 
     """
     def __init__(self, message):

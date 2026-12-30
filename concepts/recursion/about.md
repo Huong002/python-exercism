@@ -52,15 +52,15 @@ from datetime import date
 
 
 def paydates_for_year(year, weekday, ordinal):
-    """Returns a list of the matching weekday dates.
+    """Trả về một list gồm các ngày khớp với thứ trong tuần đã cho.
     
     Arguments:
-        year (int): The year (e.g. 2022).
-        weekday (int): The weekday number (e.g. 3 for Wednesday).
-        ordinal (int): Which weekday of the month (e.g. 2 for the second day).
+        year (int): Năm (ví dụ: 2022).
+        weekday (int): Số thứ tự ngày trong tuần (ví dụ: 3 cho Thứ Tư).
+        ordinal (int): Lần xuất hiện thứ mấy của thứ đó trong tháng (ví dụ: 2 cho lần thứ hai).
     
     Returns:
-        output (list): Matching weekday dates.
+        output (list): Các ngày khớp với thứ trong tuần đã cho.
     """
     
     output = []
@@ -89,17 +89,17 @@ from datetime import date
 
 
 def paydates_for_year_rec(year, weekday, ordinal, month, day_num, output):
-    """Returns a list of the matching weekday dates
+    """Trả về một list gồm các ngày khớp với thứ trong tuần đã cho
     
     Arguments:
-        year (int): The year (e.g. 2022).
-        weekday (int): The weekday number (e.g. 3 for Wednesday).
-        ordinal (int): Which weekday of the month (e.g. 2 for the second day).
-        month (int): The month number currently being processed.
-        day_num (int): The day number of the month currently being processed.
+        year (int): Năm (ví dụ: 2022).
+        weekday (int): Số thứ tự ngày trong tuần (ví dụ: 3 cho Thứ Tư).
+        ordinal (int): Lần xuất hiện thứ mấy của thứ đó trong tháng (ví dụ: 2 cho lần thứ hai).
+        month (int): Số thứ tự của tháng đang được xử lý.
+        day_num (int): Số thứ tự của ngày trong tháng đang được xử lý.
     
     Returns:
-        output (list): Matching weekday dates.
+        output (list): Các ngày khớp với thứ trong tuần đã cho.
     """
     
     if month == 13:

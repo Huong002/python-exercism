@@ -76,18 +76,17 @@ Quay lại công thức và bổ sung các "ghi chú" dưới dạng [docstring 
 
 ```python
 def elapsed_time_in_minutes(number_of_layers, elapsed_bake_time):
-    """Calculate the elapsed cooking time.
+    """Tính tổng thời gian nấu đã trôi qua.
     
     Parameters:
-        number_of_layers (int): The number of layers in the lasagna.
-        elapsed_bake_time (int): Time the lasagna has been baking in the oven.
+        number_of_layers (int): Số lớp của món lasagna.
+        elapsed_bake_time (int): Thời gian món lasagna đã nướng trong lò.
     
     Returns:
-        int: The total time elapsed (in minutes) preparing and baking.
+        int: Tổng thời gian đã trôi qua (tính bằng phút) cho việc chuẩn bị và nướng.
 
-    This function takes two integers representing the number of lasagna 
-    layers and the time already spent baking the lasagna. It calculates 
-    the total elapsed minutes spent cooking (preparing + baking).
+    Hàm này nhận hai số nguyên biểu diễn số lớp lasagna và thời gian đã
+    nướng lasagna. Hàm tính tổng số phút đã trôi qua để nấu (chuẩn bị + nướng).
     
     """
 ```

@@ -28,9 +28,9 @@ Khi ném ngoại lệ tùy chỉnh kèm thông báo, hãy viết thông báo đ�
 ```python
 # subclassing the built-in RuntimeError to create GameOverError
 class GameOverError(RuntimeError):
-    """Exception raised when you try to guess but the game is over.
+    """Ngoại lệ được phát sinh khi bạn thử đoán nhưng trò chơi đã kết thúc.
 
-    message: explanation of the error.
+    message: lời giải thích cho lỗi.
 
     """
 
