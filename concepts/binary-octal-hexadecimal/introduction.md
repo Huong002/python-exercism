@@ -1,11 +1,12 @@
-# Binary, Octal, Hexadecimal
+<a id="binary-octal-hexadecimal"></a>
+# Hệ nhị phân, bát phân, thập lục phân
 
-Binary, octal, and hexadecimal (_also known as hex_) are different [numeral systems][numeral-systems] with different bases.
-Binary is base 2, octal is base 8, and hexadecimal is base 16.
-Normal integers are base 10 in python.
-Binary, octal, and hexadecimal literals are all considered `int` subtypes and Python automatically converts between them.
-This means that they can only represent zero, positive, and negative numbers that do not have a fractional or decimal part.
-Binary, octal, and hexadecimal numbers support all integer operations.
-However, division (_as with ints_) will return a `float`.
+Hệ nhị phân, bát phân và thập lục phân (_còn gọi là hex_) là các [hệ đếm][numeral-systems] khác nhau với các cơ số khác nhau.
+Hệ nhị phân là cơ số 2, hệ bát phân là cơ số 8 và hệ thập lục phân là cơ số 16.
+Số nguyên thông thường trong Python dùng cơ số 10.
+Các giá trị literal nhị phân, bát phân và thập lục phân đều được xem là kiểu con của `int` và Python tự động chuyển đổi qua lại giữa chúng.
+Điều này có nghĩa là chúng chỉ có thể biểu diễn số không, số dương và số âm không có phần phân số hay phần thập phân.
+Số nhị phân, bát phân và thập lục phân hỗ trợ mọi phép toán số nguyên.
+Tuy nhiên, phép chia (_giống như với `int`_) sẽ trả về một `float`.
 
 [numeral-systems]: https://en.wikipedia.org/wiki/Numeral_system

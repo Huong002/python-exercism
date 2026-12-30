@@ -1,1 +1,1 @@
-#TODO: Add introduction for this concept.
+#TODO: Thêm phần giới thiệu cho khái niệm này.

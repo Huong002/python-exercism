@@ -1,13 +1,13 @@
-# Introduction
+# Giới thiệu
 
-A [`function`][function] is a way to compartmentalize code so it can be called by name from one or more places in the program.
-Functions are used to perform specific and repetitive tasks.
+[`function`][function] là cách đóng gói code để có thể gọi theo tên từ một hoặc nhiều nơi trong chương trình.
+Hàm được dùng để thực hiện các tác vụ cụ thể và lặp đi lặp lại.
 
-More formally: a function is any Python object to which the [`function call`][calls] operation can be applied.
-A function may be used to [`return`][return] one or more values as a result of some operation(s), or it may be used for one or more [`side effects`][side effects].
-If a function does not specify a return value it will still return `None`.
+Chặt chẽ hơn: hàm là bất kỳ đối tượng (*object*) Python nào có thể áp dụng thao tác [`function call`][calls] (gọi hàm).
+Một hàm có thể được dùng để [`return`][return] một hoặc nhiều giá trị từ kết quả của các phép toán, hoặc dùng cho một hay nhiều [`side effects`][side effects] (tác dụng phụ).
+Nếu một hàm không chỉ định giá trị trả về, nó vẫn sẽ trả về `None`.
 
-Following is an example of a function with a side effect:
+Dưới đây là ví dụ về một hàm có tác dụng phụ:
 
 ```python
 >>> def hello():
@@ -18,20 +18,20 @@ Hello
 
 ```
 
-In the example above, the [`def`][def] keyword is used to signal the beginning of the function definition.
-`hello` is the name of the function.
-The empty parentheses represent that no values are being passed to the function.
-The body of the function is the single `print("Hello")` statement.
-`print` is also a function.
-The `"Hello"`  in the `print` function's parentheses is known as an [`argument`][arguments].
-The argument is used by the `print` function to know what to print.
-Note that the body of the function is indented.
-The indentation is important because Python relies on it to know where that block of code ends.
-The function body ends at either the end of the program or just before the next line of code that is _not_ indented.
-Since `hello()` does not specify a `return` value, it executes its side effect - which is calling `print()` - and then returns `None`.
-Finally, we call the function by using its name and the parentheses - which signals to the Python interpreter that this is a _callable_ name.
+Trong ví dụ trên, từ khoá [`def`][def] được dùng để báo hiệu phần bắt đầu định nghĩa hàm.
+`hello` là tên hàm.
+Cặp ngoặc đơn trống biểu thị rằng không có giá trị nào được truyền vào hàm.
+Thân hàm chỉ gồm một câu lệnh (*statement*) `print("Hello")`.
+`print` cũng là một hàm.
+`"Hello"` trong cặp ngoặc đơn của hàm `print` được gọi là một đối số ([`argument`][arguments]).
+Hàm `print` dùng đối số đó để biết cần in gì.
+Lưu ý rằng thân hàm được thụt lề (*indentation*).
+Thụt lề rất quan trọng vì Python dựa vào đó để biết khối code kết thúc ở đâu.
+Thân hàm kết thúc ở cuối chương trình hoặc ngay trước dòng code tiếp theo _không_ được thụt lề.
+Vì `hello()` không chỉ định giá trị `return`, nó thực thi tác dụng phụ là gọi `print()`, rồi trả về `None`.
+Cuối cùng, chúng ta gọi hàm bằng tên hàm kèm cặp ngoặc đơn để báo cho trình thông dịch (*interpreter*) Python rằng đây là một tên có thể _gọi được_.
 
-Following is an example of a function with a return value:
+Dưới đây là ví dụ về một hàm có giá trị trả về:
 
 ```python
 >>> def hello():
@@ -42,20 +42,21 @@ Hello
 
 ```
 
-The body of this function has been changed from _calling_ `print` to _returning_  the `string` "Hello".
-In the end, the code still prints `"Hello"`, but the side effect takes place in the _calling code_ instead of in the `hello` function.
-If the parentheses were left off from  calling the `hello` function (e.g. `print(hello)`), then `print` would output something like
+Thân của hàm này đã được đổi từ _gọi_ `print` sang _trả về_ `string` "Hello".
+Cuối cùng, code vẫn in ra `"Hello"`, nhưng tác dụng phụ xảy ra ở _nơi gọi hàm_ thay vì bên trong hàm `hello`.
+Nếu bỏ cặp ngoặc đơn khi gọi hàm `hello` (ví dụ: `print(hello)`), thì `print` sẽ xuất ra nội dung dạng như:
 
 ```
 <function hello at 0x0000026E18E93E20>
 ```
 
-It's important that, even if a function accepts no arguments (_i.e. has no parameters_), the empty parentheses must be used to _call_ it correctly.
-This is different from a language such as Ruby which does not require empty parentheses for calling a function without any arguments.
+Điều quan trọng là ngay cả khi hàm không nhận đối số nào (_tức là không có tham số_), bạn vẫn phải dùng cặp ngoặc đơn trống để _gọi_ đúng cách.
+Điều này khác với ngôn ngữ như Ruby, nơi không bắt buộc phải có ngoặc đơn trống khi gọi hàm không đối số.
 
-A function can define zero or more [`parameters`][parameters]. A parameter defines what argument(s) the function accepts.
+Một hàm có thể định nghĩa không hoặc nhiều tham số ([`parameters`][parameters]).
+Tham số định nghĩa những đối số nào mà hàm chấp nhận.
 
-Following is an example of a function which accepts an argument:
+Dưới đây là ví dụ về một hàm nhận một đối số:
 
 ```python
 >>> def hello(name):
@@ -66,12 +67,12 @@ Hello, Bob
 
 ```
 
-The parameter is defined as `name`.
-`"Bob"` is the argument which the program passes to the `hello` function.
-The function _returns_ the `string` "Hello, Bob".
+Tham số được định nghĩa là `name`.
+`"Bob"` là đối số mà chương trình truyền vào hàm `hello`.
+Hàm _trả về_ `string` "Hello, Bob".
 
-What if someone calls `hello` without passing an argument?
-The program throws an error:
+Điều gì xảy ra nếu ai đó gọi `hello` mà không truyền đối số?
+Chương trình sẽ ném lỗi:
 
 ```python
 print(hello())
@@ -83,10 +84,10 @@ Traceback (most recent call last):
 TypeError: hello() missing 1 required positional argument: 'name'
 ```
 
-If we don't want the program to error with no argument (_but want to allow the calling code to not supply one_), we can define a [default argument][default arguments].
-A default argument defines what value to use if the argument is missing when the function is called.
+Nếu không muốn chương trình báo lỗi khi thiếu đối số (_mà muốn cho phép nơi gọi không cần truyền_), chúng ta có thể định nghĩa [đối số mặc định][default arguments].
+Đối số mặc định xác định giá trị sẽ dùng nếu thiếu đối số khi gọi hàm.
 
-Following is an example of a function with a default argument:
+Dưới đây là ví dụ về một hàm có đối số mặc định:
 
 ```python
 >>> def hello(name="you"):
@@ -97,9 +98,9 @@ Hello, you
 
 ```
 
-The `name` parameter is given the default argument of `"you"`, so the program outputs `Hello, you`, if not passed a `name` argument.
+Tham số `name` được gán đối số mặc định là `"you"`, nên chương trình xuất ra `Hello, you` nếu không được truyền đối số `name`.
 
-For more about function arguments, please see the [function arguments][function arguments] concept.
+Để tìm hiểu thêm về đối số của hàm, hãy xem khái niệm [function arguments][function arguments].
 
 
 [arguments]: https://www.w3schools.com/python/gloss_python_function_arguments.asp

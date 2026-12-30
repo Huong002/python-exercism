@@ -1,13 +1,13 @@
-# Introduction
+# Giới thiệu
 
-The [`fractions`][fractions] module allows us to create and work with [`rational numbers`][rational]: fractions with an integer numerator divided by an integer denominator.
-For example, we can store `2/3` as an exact fraction instead of the approximate `float` value `0.6666...`.
+Module [`fractions`][fractions] cho phép chúng ta tạo và làm việc với [`rational numbers`][rational] (số hữu tỉ): các phân số có tử số nguyên chia cho mẫu số nguyên.
+Ví dụ, chúng ta có thể lưu `2/3` dưới dạng phân số chính xác thay vì giá trị `float` xấp xỉ `0.6666...`.
 
-Unlike `int`, `float`, and `complex` numbers, fractions do not have a literal form.
-However, the fraction constructor is quite flexible.
+Khác với số `int`, `float`, và `complex`, phân số không có dạng literal.
+Tuy nhiên, hàm khởi tạo phân số khá linh hoạt.
 
-Most obviously, it can take two integers as arguments.
-Common factors are automatically removed, converting the fraction to its "lowest form" (_the smallest integers that accurately represent the fraction_):
+Dễ thấy nhất là nó có thể nhận hai số nguyên làm đối số (*argument*).
+Các thừa số chung được tự động loại bỏ, đưa phân số về dạng "tối giản" (_các số nguyên nhỏ nhất biểu diễn chính xác phân số đó_):
 
 ```python
 >>> from fractions import Fraction
@@ -24,7 +24,7 @@ Fraction(2, 3)  # automatically simplified
 True
 ```
 
-The fraction constructor can also parse a string representation:
+Hàm khởi tạo phân số cũng có thể phân tích biểu diễn chuỗi (*string*):
 
 ```python
 >>> f3 = Fraction('2/3')
@@ -32,18 +32,18 @@ The fraction constructor can also parse a string representation:
 Fraction(2, 3)
 ```
 
-Fractions can also work with `float` parameters, but this may run into problems with the approximate nature of representing the decimal value internally as binary.
-For more on this representation issue, see the [0.30000000000000004][0.30000000000000004] website, and [Floating Point Arithmetic: Issues and Limitations ][fp-issues] in the Python documentation.
+Phân số cũng có thể làm việc với tham số (*parameter*) `float`, nhưng điều này có thể gặp vấn đề do bản chất xấp xỉ khi biểu diễn giá trị thập phân dưới dạng nhị phân trong bộ nhớ.
+Để tìm hiểu thêm về vấn đề biểu diễn này, xem trang web [0.30000000000000004][0.30000000000000004] và [Floating Point Arithmetic: Issues and Limitations][fp-issues] trong tài liệu Python.
 
-For a more reliable result when using floats with fractions, there is the `<fraction>.limit_denominator()` method.
+Để có kết quả đáng tin cậy hơn khi dùng `float` với phân số, bạn có thể dùng method `<fraction>.limit_denominator()`.
 
 
-## Arithmetic with Fractions
+## Phép tính số học với phân số
 
-The usual [`arithmetic operators`][operators] `+ - * / **` will work with fractions, as with other numeric types.
+Các toán tử số học quen thuộc ([`arithmetic operators`][operators]) `+ - * / **` đều hoạt động với phân số giống như các kiểu số khác.
 
-Integers and other `Fraction`s can be included in the equation and give a `Fraction` result.
-Including a `float` in the expression results in `float` output, with a consequent (possible) loss in precision:
+Số nguyên và các đối tượng `Fraction` khác có thể tham gia vào biểu thức (*expression*) và trả về kết quả `Fraction`.
+Nếu biểu thức có chứa `float`, kết quả trả về sẽ là `float` và có khả năng bị mất độ chính xác:
 
 ```python
 >>> Fraction(2, 3) + Fraction(1, 4) # addition
@@ -62,7 +62,7 @@ Fraction(4, 5)
 Fraction(4, 9)
 ```
 
-Various standard Python numeric functions also give the result you might expect from working with `int` and `float` types:
+Nhiều hàm số học chuẩn trong Python cũng trả về kết quả giống như khi bạn làm việc với kiểu `int` và `float`:
 
 ```python
 >>> round(Fraction(11, 3))

@@ -1,17 +1,17 @@
-# Introduction
+# Giới thiệu
 
-For the basics on function arguments, please see the [function concept][function concept].
+Để nắm kiến thức cơ bản về đối số (*argument*) của hàm, hãy xem [khái niệm function][function concept].
 
-## Parameter Names
+## Tên tham số
 
-[Parameter names][parameters], like variable names, must start with a letter or underscore and may contain letters, underscores, or numbers.
-Parameter names should not contain spaces or punctuation.
+[Tên tham số (*parameter*)][parameters], giống như tên biến, phải bắt đầu bằng chữ cái hoặc dấu gạch dưới và có thể chứa chữ cái, dấu gạch dưới, hoặc chữ số.
+Tên tham số không được chứa khoảng trắng hoặc dấu câu.
 
 
-## Positional Arguments
+## Đối số theo vị trí
 
-Positional arguments are values passed to a function in the same order as the parameters which bind to them.
-They can optionally be passed by using their parameter name:
+Đối số theo vị trí là các giá trị truyền vào hàm theo đúng thứ tự của các tham số liên kết với chúng.
+Bạn cũng có thể tuỳ chọn truyền chúng bằng tên tham số:
 
 
 ```python
@@ -27,28 +27,28 @@ print(concat(name="Sally", greeting="Hello, "))
 #-> Hello, Sally
 ```
 
-The first call to concat passes the arguments by position.
-The second call to concat passes the arguments by _name_, allowing their positions to be changed.
+Lời gọi đầu tiên tới `concat` truyền đối số theo vị trí.
+Lời gọi thứ hai tới `concat` truyền đối số theo _tên_, cho phép thay đổi thứ tự của chúng.
 
-Note that positional arguments cannot follow arguments passed by name (_also called [keyword arguments][keyword-arguments]. **Not** to be confused with var-positional parameters or [**kwargs][kwargs]_).
+Lưu ý rằng đối số theo vị trí không thể đứng sau đối số truyền theo tên (_còn gọi là [keyword arguments][keyword-arguments]. **Không** nhầm lẫn với tham số vị trí biến đổi hoặc [**kwargs][kwargs]_).
 
-This set of arguments:
+Tập đối số sau:
 
 ```python
 >>> print(concat(greeting="Hello, ", "Zed"))
 ```
 
-will result in this error:
+sẽ gây ra lỗi này:
 
 ```
 SyntaxError: positional argument follows keyword argument
 ```
 
-## Default Argument Values
+## Giá trị đối số mặc định
 
-[Default values][default arguments] for one or more arguments can be supplied in the parameter list.
-This allows the function to be called with _fewer_ arguments if needed.
-Default values can be overridden by calling the function with new arguments in place of the defaults:
+[Giá trị mặc định][default arguments] cho một hoặc nhiều đối số có thể được cung cấp trong danh sách tham số.
+Điều này cho phép gọi hàm với _ít_ đối số hơn nếu cần.
+Giá trị mặc định có thể được ghi đè bằng cách gọi hàm với các đối số mới thay cho giá trị mặc định:
 
 
 ```python
@@ -65,10 +65,10 @@ print(concat())
 #-> Hello, you
 ```
 
-## Keyword Arguments
+## Đối số từ khoá
 
-Keyword arguments use the parameter name when passing arguments to a function.
-They can optionally be referred to by position:
+Đối số từ khoá sử dụng tên tham số khi truyền đối số vào hàm.
+Bạn cũng có thể tuỳ chọn tham chiếu tới chúng theo vị trí:
 
 
 ```python

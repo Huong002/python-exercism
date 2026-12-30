@@ -1,8 +1,8 @@
-# Introduction
+# Giới thiệu
 
-In Python, [an `enum`][enum-docs] is a set of names that are bound to unique `literal`, or `constant` values.
-`Enums` are defined by inheriting from or subclassing an `Enum` class.
-Built-in `enum` types are available in the module `enum` and the class `Enum` can be imported using `from enum import Enum`.
+Trong Python, [một `enum`][enum-docs] là một tập hợp các tên được gắn với các giá trị `literal`, hoặc hằng số (`constant`) duy nhất.
+Các `Enums` được định nghĩa bằng cách thừa kế (*inheritance*) hoặc tạo lớp con từ lớp `Enum`.
+Các kiểu `enum` tích hợp sẵn nằm trong module `enum` và lớp `Enum` có thể được import bằng `from enum import Enum`.
 
 
 ```python
@@ -13,7 +13,7 @@ class Color(Enum):
     GREEN = 2
 ```
 
-Note that the values of the `enum` members can be any data types such as `str`, `tuple`, `float`, etc.
+Lưu ý rằng giá trị của các thành viên trong `enum` có thể là bất kỳ kiểu dữ liệu nào như `str`, `tuple`, `float`, v.v.
 
 ```python
 class Color(Enum):
@@ -21,7 +21,8 @@ class Color(Enum):
     GREEN = 'green'
 ```
 
-When assigning the same value to two members in an `enum`, the latter assigned member will be an alias to the former one. It is not allowed to use the same name for two different members of an `enum`.
+Khi gán cùng một giá trị cho hai thành viên trong một `enum`, thành viên được gán sau sẽ là bí danh (*aliasing*) cho thành viên trước đó.
+Không được phép dùng cùng một tên cho hai thành viên khác nhau của một `enum`.
 
 ```python
 class Color(Enum):
@@ -36,7 +37,7 @@ Color.ALIAS_OF_RED.value
 #=> 1
 ```
 
-Iterating through the members of the `enum` can be done with the standard `for member in` syntax:
+Việc lặp qua các thành viên của `enum` có thể thực hiện bằng cú pháp `for member in` tiêu chuẩn:
 
 ```python
 for member in Color:
@@ -45,7 +46,8 @@ for member in Color:
 #=> (GREEN, 2)
 ```
 
-`Enum` members can be compared using [`is` (_identity operator_)][identity-keyword] or `is not`. The `==` or `!=` (_equality operators_) work likewise:
+Các thành viên `Enum` có thể được so sánh bằng toán tử [`is` (_toán tử định danh_)][identity-keyword] hoặc `is not`.
+Các toán tử `==` hoặc `!=` (_toán tử bằng nhau_) cũng hoạt động tương tự:
 
 ```python
 a = Color.RED
@@ -57,7 +59,7 @@ a == Color.RED
 #=> True
 ```
 
-To access an `enum` member for a given value, `<EnumName>(<value>)` can be used:
+Để truy cập một thành viên `enum` từ một giá trị cho trước, bạn có thể dùng `<EnumName>(<value>)`:
 
 ```python
 g = Color(2)

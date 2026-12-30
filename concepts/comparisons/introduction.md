@@ -1,49 +1,53 @@
-# Introduction
+<a id="introduction"></a>
+# Giới thiệu
 
-A [comparison operator][comparisons] in Python (_also called a Python relational operator_), looks at the _values_ of two [operands][operand] and returns a boolean `True` or `False` if the `comparison` condition is or is not met.
+Một [toán tử so sánh][comparisons] trong Python (_còn gọi là toán tử quan hệ Python_) sẽ xem xét _giá trị_ của hai [toán hạng][operand] và trả về giá trị boolean `True` hoặc `False` tuỳ theo điều kiện `comparison` có được thoả mãn hay không.
 
-The table below shows the most common Python comparison operators:
+Bảng dưới đây liệt kê các toán tử so sánh phổ biến nhất trong Python:
 
-| Operator | Operation                  | Description                                                               |
+| Toán tử | Phép toán | Mô tả |
 | -------- | -------------------------- | ------------------------------------------------------------------------- |
-| `>`      | "greater than"             | `a > b` is `True` if `a` is **strictly** greater in value than `b`        |
-| `<`      | "less than"                | `a < b` is `True` if `a` is **strictly** less in value than `b`           |
-| `==`     | "equal to"                 | `a == b` is `True` if `a` is **strictly** equal to `b` in value           |
-| `>=`     | "greater than or equal to" | `a >= b` is `True` if `a > b` OR `a == b` in value                        |
-| `<=`     | "less than or equal to"    | `a <= b` is `True` if `a < b` or `a == b` in value                        |
-| `!=`     | "not equal to"             | `a != b` is `True` if `a == b` is `False`                                 |
-| `is`     | "identity"                 | `a is b` is `True` if **_and only if_** `a` and `b` are the same _object_ |
-| `is not` | "negated identity"         | `a is not b` is `True` if  **_and only if_** `a` and `b` are **not** the same _object_       |
-| `in`     | "containment test"         | `a in b` is `True` if `a` is member, subset, or element of `b`            |
-| `not in` | "negated containment test" | `a not in b` is `True` if `a` is not a member, subset, or element of `b`  |
+| `>` | "lớn hơn" | `a > b` là `True` nếu giá trị của `a` **lớn hơn hẳn** `b` |
+| `<` | "nhỏ hơn" | `a < b` là `True` nếu giá trị của `a` **nhỏ hơn hẳn** `b` |
+| `==` | "bằng" | `a == b` là `True` nếu giá trị của `a` **bằng đúng** giá trị của `b` |
+| `>=` | "lớn hơn hoặc bằng" | `a >= b` là `True` nếu giá trị của `a > b` HOẶC `a == b` |
+| `<=` | "nhỏ hơn hoặc bằng" | `a <= b` là `True` nếu giá trị của `a < b` hoặc `a == b` |
+| `!=` | "không bằng" | `a != b` là `True` nếu `a == b` là `False` |
+| `is` | "đồng nhất" | `a is b` là `True` **_khi và chỉ khi_** `a` và `b` là cùng một _đối tượng_ |
+| `is not` | "phủ định đồng nhất" | `a is not b` là `True` **_khi và chỉ khi_** `a` và `b` **không** phải là cùng một _đối tượng_ |
+| `in` | "kiểm tra phần tử thuộc" | `a in b` là `True` nếu `a` là thành viên, tập con hoặc phần tử của `b` |
+| `not in` | "phủ định kiểm tra thuộc" | `a not in b` là `True` nếu `a` không phải là thành viên, tập con hoặc phần tử của `b` |
 
-They all have the same priority (_which is higher than that of [Boolean operations][boolean operations], but lower than that of arithmetic or bitwise operations_).
+Tất cả chúng đều có cùng độ ưu tiên (_cao hơn [các phép toán Boolean][boolean operations], nhưng thấp hơn các phép toán số học hoặc thao tác bit_).
 
-## Comparison between different data types
+<a id="comparison-between-different-data-types"></a>
+## So sánh giữa các kiểu dữ liệu khác nhau
 
-Objects that are different types (_except numeric types_) never compare equal by default.
-Non-identical instances of a `class` will also _**not**_ compare as equal unless the `class` defines special methods that customize the default `object` comparison behavior.
+Các đối tượng thuộc kiểu dữ liệu (*data type*) khác nhau (_ngoại trừ các kiểu số_) mặc định sẽ không bao giờ so sánh bằng nhau.
+Các thể hiện không đồng nhất của một `class` cũng sẽ _**không**_ được coi là bằng nhau trừ khi `class` đó định nghĩa các phương thức đặc biệt để tuỳ chỉnh hành vi so sánh mặc định của `object`.
 
-Numeric types are (mostly) an exception to this type matching rule.
-An `integer` **can** be considered equal to a `float` (_or an [`octal`][octal] equal to a [`hexadecimal`][hex]_), as long as the types can be implicitly converted for comparison.
+Các kiểu số (phần lớn) là ngoại lệ đối với quy tắc khớp kiểu này.
+Một `integer` **có thể** được coi là bằng một `float` (_hoặc một [`octal`][octal] bằng một [`hexadecimal`][hex]_), miễn là các kiểu có thể được chuyển đổi ngầm định để so sánh.
 
-For the other numeric types ([complex][complex numbers], [decimal][decimal numbers], [fractions][rational numbers]), comparison operators are defined where they "make sense" (_where implicit conversion does not change the outcome_), but throw a `TypeError` if the underlying objects cannot be accurately converted for comparison.
+Đối với các kiểu số khác ([complex][complex numbers], [decimal][decimal numbers], [fractions][rational numbers]), các toán tử so sánh được định nghĩa ở những nơi chúng "hợp lý" (_nơi việc chuyển đổi ngầm định không làm thay đổi kết quả_), nhưng sẽ ném ra ngoại lệ (*exception*) `TypeError` nếu các đối tượng bên dưới không thể được chuyển đổi chính xác để so sánh.
 
-## Comparing object identity
+<a id="comparing-object-identity"></a>
+## So sánh định danh đối tượng
 
-The operators `is` and `is not` test for object [_identity_][object identity], as opposed to object _value_.
-An object's identity never changes after creation and can be found by using the [`id()`][id function] function.
+Các toán tử `is` và `is not` kiểm tra [_định danh_][object identity] của đối tượng, trái ngược với _giá trị_ của đối tượng.
+Định danh của một đối tượng không bao giờ thay đổi sau khi tạo và có thể lấy được bằng cách dùng hàm [`id()`][id function].
 
-`<apple> is <orange>` evaluates to `True` if _**and only if**_ `id(<apple>)` == `id(<orange>)`.
-`<apple> is not <orange>` yields the inverse.
+`<apple> is <orange>` được đánh giá là `True` _**khi và chỉ khi**_ `id(<apple>)` == `id(<orange>)`.
+`<apple> is not <orange>` trả về kết quả ngược lại.
 
-## Membership comparisons
+<a id="membership-comparisons"></a>
+## So sánh quan hệ thành viên
 
-The operators `in` and `not in` test for _membership_.
-`<fish> in <soup>` evaluates to `True` if `<fish>` is a member of `<soup>` (_if `<fish>` is a subset of or is contained within `<soup>`_), and evaluates `False` otherwise.
-`<fish> not in <soup>` returns the negation, or _opposite of_ `<fish> in <soup>`.
+Các toán tử `in` và `not in` kiểm tra quan hệ _thành viên_.
+`<fish> in <soup>` được đánh giá là `True` nếu `<fish>` là thành viên của `<soup>` (_nếu `<fish>` là tập con hoặc nằm bên trong `<soup>`_), và trả về `False` trong trường hợp ngược lại.
+`<fish> not in <soup>` trả về phủ định, hay _giá trị đối lập của_ `<fish> in <soup>`.
 
-For string and bytes types, `<name> in <fullname>` is `True` _**if and only if**_ `<name>` is a substring of `<fullname>`.
+Với kiểu chuỗi và bytes, `<name> in <fullname>` là `True` _**khi và chỉ khi**_ `<name>` là chuỗi con của `<fullname>`.
 
 [boolean operations]: https://docs.python.org/3/library/stdtypes.html#boolean-operations-and-or-not
 [comparisons]: https://docs.python.org/3/library/stdtypes.html?highlight=comparisons#comparisons

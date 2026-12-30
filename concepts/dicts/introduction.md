@@ -1,21 +1,21 @@
-# Introduction
+# Giới thiệu
 
-A dictionary (`dict`) in Python is a data structure that associates [hashable][term-hashable] _keys_ to _values_ and is known in other programming languages as a resizable [hash table][hashtable-wikipedia], hashmap, or [associative array][associative-array].
-Dictionaries are Python's only built-in [mapping type][mapping-types-dict].
+Dictionary (`dict`) trong Python là một cấu trúc dữ liệu ánh xạ các _khoá_ [hashable][term-hashable] tới các _giá trị_, và được biết đến trong các ngôn ngữ lập trình khác là [bảng băm][hashtable-wikipedia] có thể thay đổi kích thước, hashmap, hoặc [mảng kết hợp][associative-array].
+Dictionary là [kiểu ánh xạ][mapping-types-dict] tích hợp sẵn duy nhất của Python.
 
 
-`keys` must be hashable and unique across the dictionary.
-Key types can include `number`s, `str`s, or `tuple`s (of _immutable_ values).
-They cannot contain _mutable_ data structures such as `list`s, `dict`s, or `set`s.
-As of Python 3.7, `dict` key order is guaranteed to be the order in which entries are inserted.
+Các `keys` phải là hashable và duy nhất trong toàn bộ dictionary.
+Kiểu của khoá có thể là `number`, `str`, hoặc `tuple` (chứa các giá trị _bất biến_ (*immutable*)).
+Chúng không thể chứa các cấu trúc dữ liệu _khả biến_ (*mutable*) như `list`, `dict`, hoặc `set`.
+Từ Python 3.7 trở đi, thứ tự khoá của `dict` được đảm bảo đúng theo thứ tự các mục được chèn vào.
 
-`values` can be of any data type or structure.
- Values can also nest _arbitrarily_, so they can include lists-of-lists, sub-dictionaries, and other custom or compound data structures.
+Các `values` có thể thuộc bất kỳ kiểu dữ liệu hoặc cấu trúc nào.
+Giá trị cũng có thể lồng nhau _tuỳ ý_, nên chúng có thể chứa các danh sách lồng nhau, dictionary con, và các cấu trúc dữ liệu tuỳ chỉnh hoặc phức hợp khác.
 
-Given a `key`, dictionaries can retrieve a `value` in (on average) constant time (_independent of the number of entries_).
-Compared to searching for a value within a `list` or `array` (_without knowing the `index` position_), a `dict` uses significantly more memory, but has very rapid retrieval.
+Khi có một `key`, dictionary có thể truy xuất `value` trong thời gian hằng số (tính trung bình, _không phụ thuộc vào số lượng phần tử_).
+So với việc tìm kiếm một giá trị trong `list` hoặc `array` (_mà không biết vị trí `index`_), một `dict` sử dụng nhiều bộ nhớ hơn đáng kể nhưng có tốc độ truy xuất rất nhanh.
 
-Dictionaries are especially useful in scenarios where the collection of items is large and must be accessed and updated frequently.
+Dictionary đặc biệt hữu ích trong các tình huống tập hợp phần tử lớn và cần được truy cập, cập nhật thường xuyên.
 
 
 [associative-array]: https://en.wikipedia.org/wiki/Associative_array#:~:text=In%20computer%20science%2C%20an%20associative,a%20function%20with%20finite%20domain.

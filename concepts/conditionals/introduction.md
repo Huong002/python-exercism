@@ -1,11 +1,11 @@
-# Introduction
+# Giới thiệu
 
-In Python, [`if`][if statement], `elif` (_a contraction of 'else and if'_) and `else` statements are used to [control the flow][control flow tools] of execution and make decisions in a program.
-Unlike many other programming languages, Python versions 3.9 and below do not offer a formal case-switch statement, instead using multiple `elif` statements to serve a similar purpose.
+Trong Python, các câu lệnh (*statement*) [`if`][if statement], `elif` (_viết tắt của 'else and if'_) và `else` được dùng để [điều khiển luồng][control flow tools] thực thi và đưa ra quyết định trong chương trình.
+Khác với nhiều ngôn ngữ lập trình khác, các phiên bản Python 3.9 trở xuống không có câu lệnh case-switch chính thức mà sử dụng nhiều câu lệnh `elif` cho mục đích tương tự.
 
-Python 3.10 introduces a variant case-switch statement called `pattern matching`, which will be covered separately in another concept.
+Python 3.10 giới thiệu một biến thể của câu lệnh case-switch gọi là `pattern matching`, sẽ được trình bày riêng trong một concept khác.
 
-Conditional statements use expressions that must resolve to `True` or `False` -- either by returning a `bool` directly, or by evaluating ["truthy" or "falsy"][truth value testing].
+Các câu lệnh điều kiện sử dụng biểu thức (*expression*) phải cho kết quả là `True` hoặc `False` -- bằng cách trả về trực tiếp một `bool`, hoặc thông qua đánh giá ["truthy" hay "falsy"][truth value testing].
 
 
 ```python
@@ -20,7 +20,7 @@ if x > y:
 >>> x is greater than y
 ```
 
-When paired with `if`, an optional `else` code block will execute when the original `if` condition evaluates to `False`:
+Khi đi kèm với `if`, khối code tuỳ chọn `else` sẽ thực thi khi điều kiện `if` ban đầu được đánh giá là `False`:
 
 ```python
 x = 5
@@ -36,7 +36,7 @@ else:
 >>> y is greater than x
 ```
 
-`elif` allows for multiple evaluations/branches.
+`elif` cho phép kiểm tra nhiều điều kiện/nhánh khác nhau.
 
 ```python
 x = 5
@@ -54,7 +54,7 @@ else:
 >>> z is greater than x and y
 ```
 
-[Boolean operations][boolean operations] and [comparisons][comparisons] can be combined with conditionals for more complex testing:
+Các [phép toán boolean][boolean operations] và [phép so sánh][comparisons] có thể được kết hợp với câu lệnh điều kiện để kiểm tra phức tạp hơn:
 
 ```python
 >>> def classic_fizzbuzz(number):
