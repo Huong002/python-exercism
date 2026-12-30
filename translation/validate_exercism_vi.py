@@ -51,6 +51,7 @@ class ParsedDoc:
     fences: list[tuple[str, str]] = field(default_factory=list)
     admonitions: list[str] = field(default_factory=list)
     admonition_marker_lines: set[int] = field(default_factory=set)
+    code_fence_lines: set[int] = field(default_factory=set)
     prose_lines: list[tuple[int, str]] = field(default_factory=list)
     inline_codes: Counter[str] = field(default_factory=Counter)
     anchor_ids: list[str] = field(default_factory=list)
@@ -63,6 +64,37 @@ class ParsedDoc:
 
 def strip_inline_code(line: str) -> str:
     return INLINE_CODE_RE.sub(" ", line)
+
+
+def strip_inline_code_outside_brackets(line: str) -> str:
+    """Replace inline code spans with spaces ONLY when not inside [...]."""
+    out: list[str] = []
+    i = 0
+    n = len(line)
+    depth = 0
+    while i < n:
+        ch = line[i]
+        if ch == "`":
+            j = i
+            while j < n and line[j] == "`":
+                j += 1
+            tick_len = j - i
+            end = line.find("`" * tick_len, j)
+            if end != -1:
+                close = end + tick_len
+                if depth == 0:
+                    out.append(" ")
+                else:
+                    out.append(line[i:close])
+                i = close
+                continue
+        if ch == "[":
+            depth += 1
+        elif ch == "]" and depth > 0:
+            depth -= 1
+        out.append(ch)
+        i += 1
+    return "".join(out)
 
 
 def parse_doc(text: str) -> ParsedDoc:
@@ -80,6 +112,7 @@ def parse_doc(text: str) -> ParsedDoc:
 
     for lineno, line in enumerate(lines, start=1):
         if in_code_fence:
+            doc.code_fence_lines.add(lineno)
             stripped = line.lstrip()
             if (
                 len(line) - len(stripped) <= 3
@@ -113,6 +146,7 @@ def parse_doc(text: str) -> ParsedDoc:
                 continue
             # Regular verbatim tilde code fence
             in_code_fence = True
+            doc.code_fence_lines.add(lineno)
             code_char = "~"
             code_len = len(t_marker)
             code_info = t_info
@@ -126,6 +160,7 @@ def parse_doc(text: str) -> ParsedDoc:
             b_info = bm.group(2).strip()
             if "`" not in b_info:
                 in_code_fence = True
+                doc.code_fence_lines.add(lineno)
                 code_char = "`"
                 code_len = len(b_marker)
                 code_info = b_info
@@ -162,7 +197,7 @@ def parse_doc(text: str) -> ParsedDoc:
     for lineno, line in doc.prose_lines:
         if REF_DEF_RE.match(line):
             continue
-        cleaned = strip_inline_code(line)
+        cleaned = strip_inline_code_outside_brackets(line)
         # Strip inline markdown links [text](url) so inner text isn't misread as shortcut ref
         cleaned_no_inline = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", " ", cleaned)
         for m in REF_EXPLICIT_RE.finditer(cleaned_no_inline):
@@ -305,21 +340,20 @@ def validate_one(
     errors: list[dict[str, Any]] = []
     warnings: list[dict[str, Any]] = []
 
-    # EX-NFC-001
-    if unicodedata.normalize("NFC", tgt_text) != tgt_text:
-        for lineno, line in enumerate(tgt_text.splitlines(), start=1):
-            if unicodedata.normalize("NFC", line) != line:
-                errors.append(
-                    {
-                        "rule": "EX-NFC-001",
-                        "line": lineno,
-                        "message": "Non-NFC (decomposed NFD) Unicode detected.",
-                    }
-                )
-                break
-
     src = parse_doc(src_text)
     tgt = parse_doc(tgt_text)
+
+    # EX-NFC-001 (prose lines only; verbatim code fences must stay byte-identical to source)
+    for lineno, line in tgt.prose_lines:
+        if unicodedata.normalize("NFC", line) != line:
+            errors.append(
+                {
+                    "rule": "EX-NFC-001",
+                    "line": lineno,
+                    "message": "Non-NFC (decomposed NFD) Unicode detected.",
+                }
+            )
+            break
 
     # EX-FENCE-001
     if len(src.fences) != len(tgt.fences):
@@ -394,12 +428,14 @@ def validate_one(
         )
 
     # EX-REF-001
-    if tgt.dup_ref_defs:
+    src_dup_keys = {d.upper() for d in src.dup_ref_defs}
+    new_dup_defs = [d for d in tgt.dup_ref_defs if d.upper() not in src_dup_keys]
+    if new_dup_defs:
         errors.append(
             {
                 "rule": "EX-REF-001",
                 "line": 0,
-                "message": f"Duplicate reference definitions: {tgt.dup_ref_defs}.",
+                "message": f"Duplicate reference definitions: {new_dup_defs}.",
             }
         )
     ref_defs_missing = 0
@@ -423,8 +459,14 @@ def validate_one(
             )
 
     # EX-REF-002
+    src_missing_explicit = {
+        raw_key.strip().upper()
+        for _, raw_key in src.explicit_ref_uses
+        if raw_key.strip().upper() not in src.ref_defs
+    }
     for lineno, raw_key in tgt.explicit_ref_uses:
-        if raw_key.strip().upper() not in tgt.ref_defs:
+        norm_key = raw_key.strip().upper()
+        if norm_key not in tgt.ref_defs and norm_key not in src_missing_explicit:
             errors.append(
                 {
                     "rule": "EX-REF-002",
@@ -477,7 +519,9 @@ def validate_one(
                 warnings.append(entry)
 
     # VTW-* (vietnamese-tech-writing)
-    vtw_err, vtw_warn = run_validate_copy(tgt_text, tgt.admonition_marker_lines, register)
+    vtw_err, vtw_warn = run_validate_copy(
+        tgt_text, tgt.admonition_marker_lines | tgt.code_fence_lines, register
+    )
     errors.extend(vtw_err)
     warnings.extend(vtw_warn)
 
