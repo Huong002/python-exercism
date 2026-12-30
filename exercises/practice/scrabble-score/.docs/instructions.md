@@ -1,25 +1,25 @@
-# Instructions
+# Hướng dẫn
 
-Your task is to compute a word's Scrabble score by summing the values of its letters.
+Nhiệm vụ của bạn là tính điểm Scrabble của một từ bằng cách cộng giá trị các chữ cái của nó.
 
-The letters are valued as follows:
+Các chữ cái được tính điểm như sau:
 
-| Letter                       | Value |
-| ---------------------------- | ----- |
-| A, E, I, O, U, L, N, R, S, T | 1     |
-| D, G                         | 2     |
-| B, C, M, P                   | 3     |
-| F, H, V, W, Y                | 4     |
-| K                            | 5     |
-| J, X                         | 8     |
-| Q, Z                         | 10    |
+| Chữ cái                      | Giá trị |
+| ---------------------------- | ------- |
+| A, E, I, O, U, L, N, R, S, T | 1       |
+| D, G                         | 2       |
+| B, C, M, P                   | 3       |
+| F, H, V, W, Y                | 4       |
+| K                            | 5       |
+| J, X                         | 8       |
+| Q, Z                         | 10      |
 
-For example, the word "cabbage" is worth 14 points:
+Ví dụ, từ "cabbage" có giá trị 14 điểm:
 
-- 3 points for C
-- 1 point for A
-- 3 points for B
-- 3 points for B
-- 1 point for A
-- 2 points for G
-- 1 point for E
+- 3 điểm cho C
+- 1 điểm cho A
+- 3 điểm cho B
+- 3 điểm cho B
+- 1 điểm cho A
+- 2 điểm cho G
+- 1 điểm cho E

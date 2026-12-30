@@ -1,32 +1,32 @@
-# Instructions
+# Hướng dẫn
 
-In this exercise, you're going to implement a program that determines the state of a [tic-tac-toe][] game.
-(_You may also know the game as "noughts and crosses" or "Xs and Os"._)
+Trong bài tập này, bạn sẽ viết một chương trình xác định trạng thái của một ván [tic-tac-toe][tic-tac-toe].
+(_Bạn cũng có thể biết đến trò chơi này với tên "noughts and crosses" hoặc "Xs and Os"._)
 
-The game is played on a 3×3 grid.
-Players take turns to place `X`s and `O`s on the grid.
-The game ends when one player has won by placing three of their marks in a row, column, or along a diagonal of the grid, or when the entire grid is filled up.
+Trò chơi được chơi trên một lưới 3×3.
+Người chơi lần lượt đặt các quân `X` và `O` lên lưới.
+Ván chơi kết thúc khi một người chơi thắng bằng cách đặt ba quân của mình thẳng hàng theo hàng ngang, cột dọc hoặc đường chéo trên lưới, hoặc khi toàn bộ lưới đã được điền kín.
 
-In this exercise, we will assume that `X` starts.
+Trong bài tập này, chúng ta sẽ giả định rằng `X` đi trước.
 
-It's your job to determine which state a given game is in.
+Nhiệm vụ của bạn là xác định trạng thái của một ván chơi cho trước.
 
-There are 3 potential game states:
+Có 3 trạng thái ván chơi có thể xảy ra:
 
-- The game is **ongoing**.
-- The game ended in a **draw**.
-- The game ended in a **win**.
+- Ván chơi **đang diễn ra**.
+- Ván chơi kết thúc **hoà**.
+- Ván chơi kết thúc với **chiến thắng**.
 
-If the given board is invalid, throw an appropriate error.
+Nếu bàn cờ cho trước không hợp lệ, hãy ném ra một lỗi phù hợp.
 
-If a board meets the following conditions, it is invalid:
+Nếu bàn cờ thoả mãn các điều kiện sau, nó là không hợp lệ:
 
-- The given board cannot be reached when turns are taken in the correct order (remember that `X` starts).
-- The game was played after it already ended.
+- Bàn cờ không thể đạt được khi đi theo đúng thứ tự lượt (nhớ rằng `X` đi trước).
+- Ván chơi vẫn tiếp tục sau khi đã kết thúc.
 
-## Examples
+## Ví dụ
 
-### Ongoing game
+### Ván chơi đang diễn ra
 
 ```text
    |   |
@@ -40,7 +40,7 @@ ___|___|___
    |   |
 ```
 
-### Draw
+### Hoà
 
 ```text
    |   |
@@ -54,7 +54,7 @@ ___|___|___
    |   |
 ```
 
-### Win
+### Chiến thắng
 
 ```text
    |   |
@@ -68,9 +68,9 @@ ___|___|___
    |   |
 ```
 
-### Invalid
+### Không hợp lệ
 
-#### Wrong turn order
+#### Sai thứ tự lượt
 
 ```text
    |   |
@@ -84,7 +84,7 @@ ___|___|___
    |   |
 ```
 
-#### Continued playing after win
+#### Tiếp tục chơi sau khi đã thắng
 
 ```text
    |   |

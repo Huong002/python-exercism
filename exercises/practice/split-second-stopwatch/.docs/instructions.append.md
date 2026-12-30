@@ -1,41 +1,40 @@
-# Instructions append
+# Bổ sung hướng dẫn
 
-## How this exercise is implemented for the Python track
+## Cách bài tập này được triển khai cho lộ trình Python
 
-The tests for this exercise expect that your stopwatch will be implemented in a Stopwatch `class`.
-If you are unfamiliar with classes in Python, [concept:python/classes](), [classes][classes in python] (_from the Python docs_), and the [Python documentation tutorial][classes-tutorial] are good places to start.
+Các bài kiểm thử cho bài tập này kỳ vọng đồng hồ bấm giờ của bạn sẽ được triển khai trong một `class` Stopwatch.
+Nếu bạn chưa quen với class trong Python, [concept:python/classes](), [classes][classes in python] (_từ tài liệu Python_), và [Python documentation tutorial][classes-tutorial] là những nơi phù hợp để bắt đầu.
 
+Constructor của `Stopwatch` cần nhận một đối tượng có thể gọi `clock()` do bài kiểm thử cung cấp, vốn sẽ trả về thời gian hiện tại tính bằng giây.
+Hàm `clock()` này có thể tiến lên mà không cần chờ đợi, và bạn có thể gọi nó bất cứ khi nào đồng hồ bấm giờ cần thời gian hiện tại.
+Các giá trị đọc từ `clock()` có điểm bắt đầu tuỳ ý, vì vậy bạn nên tính thời gian đã trôi qua bằng hiệu giữa các lần đọc.
 
-Your `Stopwatch` constructor should accept a test-supplied `clock()` callable that will return the current time in seconds.
-This `clock()` can advance without waiting, and you can call it whenever your stopwatch needs the current time.
-`clock()` readings have an arbitrary starting point, so you should calculate the elapsed time using the difference between readings.
+## Thuộc tính đối tượng (Object Properties) trong Python
 
-## Object Properties in Python
-
-The tests will be calling the following properties for your Stopwatch object:
+Các bài kiểm thử sẽ gọi các thuộc tính (*property*) sau trên đối tượng Stopwatch của bạn:
 
 - state
 - current_lap
 - previous_laps
 - total
 
-Object properties can be implemented in a variety of ways.
-For one easy method using a decorator, see [`@property`][at-property].
-Check the expected return types carefully by reviewing the tests.
+Thuộc tính đối tượng có thể được triển khai theo nhiều cách khác nhau.
+Để biết một cách dễ dàng sử dụng decorator, hãy xem [`@property`][at-property].
+Hãy kiểm tra kỹ các kiểu trả về dự kiến bằng cách xem lại các bài kiểm thử.
 
-## Exception messages
+## Thông báo ngoại lệ
 
-Sometimes it is necessary to [raise an exception][raise-an-exception].
-When you do this, you should always include a **meaningful error message** to indicate what the source of the error is.
-This makes your code more readable and helps significantly with debugging.
-For situations where you know that the error source will be a certain type, you can choose to raise one of the [built in error types][built-in-errors], but should still include a meaningful message.
+Đôi khi bạn cần [ném một ngoại lệ (*exception*)][raise-an-exception].
+Khi làm điều này, bạn nên luôn bao gồm một **thông báo lỗi có ý nghĩa** để chỉ rõ nguồn gốc của lỗi.
+Điều này giúp mã của bạn dễ đọc hơn và hỗ trợ rất nhiều cho việc debug.
+Đối với những tình huống bạn biết nguồn lỗi thuộc một kiểu cụ thể, bạn có thể chọn raise một trong các [kiểu lỗi tích hợp sẵn][built-in-errors], nhưng vẫn nên kèm theo một thông báo có ý nghĩa.
 
-This particular exercise requires that you use the [raise statement][raise-statement] to "throw" a `RuntimeError` if the stopwatch receives a command that is not compatible with its current state.
-The tests will only pass if you both `raise` the `exception` and include an accurate message with it.
-**Please note**: The message needed is different for each scenario, even though the same _error type_ is being raised.
-Check the tests carefully and match the messages.
+Bài tập này yêu cầu bạn sử dụng [câu lệnh (*statement*) raise][raise-statement] để "ném" một `RuntimeError` nếu đồng hồ bấm giờ nhận một lệnh không tương thích với trạng thái hiện tại của nó.
+Các bài kiểm thử chỉ vượt qua nếu bạn vừa `raise` một `exception` vừa kèm theo thông báo chính xác.
+**Lưu ý**: Thông báo cần thiết sẽ khác nhau cho từng kịch bản, mặc dù cùng một _kiểu lỗi_ được ném ra.
+Hãy kiểm tra kỹ các bài kiểm thử và khớp đúng thông báo.
 
-To raise a [`RuntimeError`][runtime-error] with a message, write the message as an argument to the `exception` type:
+Để ném một [`RuntimeError`][runtime-error] kèm thông báo, hãy viết thông báo đó làm đối số (*argument*) cho kiểu `exception`:
 
 ```python
 # if the operation is start, but the state is "running".

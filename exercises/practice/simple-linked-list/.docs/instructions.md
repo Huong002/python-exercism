@@ -1,19 +1,19 @@
-# Instructions
+# Hướng dẫn
 
-Write a prototype of the music player application.
+Viết một bản nguyên mẫu cho ứng dụng trình phát nhạc.
 
-For the prototype, each song will simply be represented by a number.
-Given a range of numbers (the song IDs), create a singly linked list.
+Trong bản nguyên mẫu này, mỗi bài hát sẽ chỉ được biểu diễn bằng một con số.
+Cho trước một dải số (các ID bài hát), hãy tạo một danh sách liên kết đơn (*singly linked list*).
 
-Given a singly linked list, you should be able to reverse the list to play the songs in the opposite order.
+Cho trước một danh sách liên kết đơn, bạn cần có thể đảo ngược danh sách để phát các bài hát theo thứ tự ngược lại.
 
 ~~~~exercism/note
-The linked list is a fundamental data structure in computer science, often used in the implementation of other data structures.
+Danh sách liên kết (*linked list*) là một cấu trúc dữ liệu cơ bản trong khoa học máy tính, thường được dùng để triển khai các cấu trúc dữ liệu khác.
 
-The simplest kind of linked list is a **singly** linked list.
-That means that each element (or "node") contains data, along with something that points to the next node in the list.
+Loại danh sách liên kết đơn giản nhất là danh sách liên kết **đơn** (**singly** linked list).
+Điều đó có nghĩa là mỗi phần tử (hay "node") chứa dữ liệu cùng với một liên kết trỏ đến node tiếp theo trong danh sách.
 
-If you want to dig deeper into linked lists, check out [this article][intro-linked-list] that explains it using nice drawings.
+Nếu bạn muốn tìm hiểu sâu hơn về danh sách liên kết, hãy xem [bài viết này][intro-linked-list] giải thích khái niệm bằng những hình vẽ rất trực quan.
 
 [intro-linked-list]: https://medium.com/basecs/whats-a-linked-list-anyway-part-1-d8b7e6508b9d
 ~~~~

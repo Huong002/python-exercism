@@ -1,5 +1,5 @@
-# Introduction
+# Giới thiệu
 
-You work for a music streaming company.
+Bạn làm việc cho một công ty phát nhạc trực tuyến.
 
-You've been tasked with creating a playlist feature for your music player application.
+Bạn được giao nhiệm vụ xây dựng tính năng danh sách phát cho ứng dụng trình phát nhạc của công ty.

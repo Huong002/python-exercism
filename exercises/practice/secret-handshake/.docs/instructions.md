@@ -1,11 +1,11 @@
-# Instructions
+# Hướng dẫn
 
-Your task is to convert a number between 0 and 31 to a sequence of actions in the secret handshake.
+Nhiệm vụ của bạn là chuyển đổi một số từ 0 đến 31 thành một chuỗi hành động trong cái bắt tay bí mật.
 
-The sequence of actions is chosen by looking at the rightmost five digits of the number once it's been converted to binary.
-Start at the right-most digit and move left.
+Chuỗi hành động được chọn bằng cách xem năm chữ số ngoài cùng bên phải của số đó sau khi đã chuyển sang dạng nhị phân.
+Hãy bắt đầu từ chữ số ngoài cùng bên phải và đi sang trái.
 
-The actions for each number place are:
+Các hành động tương ứng với từng vị trí chữ số là:
 
 ```plaintext
 00001 = wink
@@ -15,34 +15,34 @@ The actions for each number place are:
 10000 = Reverse the order of the operations in the secret handshake.
 ```
 
-Let's use the number `9` as an example:
+Hãy lấy số `9` làm ví dụ:
 
-- 9 in binary is `1001`.
-- The digit that is farthest to the right is 1, so the first action is `wink`.
-- Going left, the next digit is 0, so there is no double-blink.
-- Going left again, the next digit is 0, so you leave your eyes open.
-- Going left again, the next digit is 1, so you jump.
+- 9 trong hệ nhị phân là `1001`.
+- Chữ số ngoài cùng bên phải là 1, nên hành động đầu tiên là `wink`.
+- Đi sang trái, chữ số tiếp theo là 0, nên không có hành động nháy mắt hai lần.
+- Đi sang trái tiếp, chữ số tiếp theo là 0, nên bạn vẫn mở mắt.
+- Đi sang trái tiếp, chữ số tiếp theo là 1, nên bạn nhảy lên.
 
-That was the last digit, so the final code is:
+Đó là chữ số cuối cùng, nên mật mã cuối cùng là:
 
 ```plaintext
 wink, jump
 ```
 
-Given the number 26, which is `11010` in binary, we get the following actions:
+Cho trước số 26, tức là `11010` trong hệ nhị phân, chúng ta có các hành động sau:
 
 - double blink
 - jump
-- reverse actions
+- đảo ngược các hành động
 
-The secret handshake for 26 is therefore:
+Do đó, cái bắt tay bí mật cho số 26 là:
 
 ```plaintext
 jump, double blink
 ```
 
 ~~~~exercism/note
-If you aren't sure what binary is or how it works, check out [this binary tutorial][intro-to-binary].
+Nếu bạn không chắc hệ nhị phân là gì hoặc nó hoạt động như thế nào, hãy xem [hướng dẫn về hệ nhị phân này][intro-to-binary].
 
 [intro-to-binary]: https://medium.com/basecs/bits-bytes-building-with-binary-13cb4289aafa
 ~~~~

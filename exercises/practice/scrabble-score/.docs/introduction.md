@@ -1,7 +1,7 @@
-# Introduction
+# Giới thiệu
 
-[Scrabble][wikipedia] is a word game where players place letter tiles on a board to form words.
-Each letter has a value.
-A word's score is the sum of its letters' values.
+[Scrabble][wikipedia] là một trò chơi ghép chữ, trong đó người chơi đặt các quân chữ lên bàn cờ để tạo thành từ.
+Mỗi chữ cái có một giá trị.
+Điểm của một từ là tổng giá trị của các chữ cái tạo nên từ đó.
 
 [wikipedia]: https://en.wikipedia.org/wiki/Scrabble

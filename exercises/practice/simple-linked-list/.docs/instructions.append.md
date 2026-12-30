@@ -1,8 +1,8 @@
-# Instructions append
+# Hướng dẫn bổ sung
 
-## How this Exercise is Structured in Python
+## Cách bài tập này được cấu trúc trong Python
 
-While `stacks` and `queues` can be implemented using `lists`, `collections.deque`, `queue.LifoQueue`, and `multiprocessing.Queue`, this exercise expects a ["Last in, First Out" (`LIFO`) stack][baeldung: the stack data structure] using a _custom-made_ [singly linked list][singly linked list]:
+Mặc dù `stacks` và `queues` có thể được cài đặt bằng `lists`, `collections.deque`, `queue.LifoQueue` và `multiprocessing.Queue`, bài tập này yêu cầu một [stack "Vào sau, Ra trước" (`LIFO`)][baeldung: the stack data structure] sử dụng một [danh sách liên kết đơn][singly linked list] _tự tạo_:
 
 <br>
 
@@ -10,8 +10,8 @@ While `stacks` and `queues` can be implemented using `lists`, `collections.deque
 
 <br>
 
-This should not be confused with a [`LIFO` stack using a dynamic array or list][lifo stack array], which may use a `list`, `queue`, or `array` underneath.
-Dynamic array based `stacks` have a different `head` position and different time complexity (Big-O) and memory footprint.
+Không nên nhầm lẫn điều này với một [stack `LIFO` sử dụng mảng động hoặc danh sách][lifo stack array], vốn có thể dùng `list`, `queue` hoặc `array` ở bên dưới.
+Các `stacks` dựa trên mảng động có vị trí `head` khác, độ phức tạp thời gian (Big-O) và mức tiêu thụ bộ nhớ khác nhau.
 
 <br>
 
@@ -19,53 +19,53 @@ Dynamic array based `stacks` have a different `head` position and different time
 
 <br>
 
-See these two Stack Overflow questions for some considerations: [Array-Based vs List-Based Stacks and Queues][stack overflow: array-based vs list-based stacks and queues] and [Differences between Array Stack, Linked Stack, and Stack][stack overflow: what is the difference between array stack, linked stack, and stack].
-For more details on linked lists, `LIFO` stacks, and other abstract data types (`ADT`) in Python:
+Hãy xem hai câu hỏi trên Stack Overflow này để biết thêm một số cân nhắc: [Array-Based vs List-Based Stacks and Queues][stack overflow: array-based vs list-based stacks and queues] và [Differences between Array Stack, Linked Stack, and Stack][stack overflow: what is the difference between array stack, linked stack, and stack].
+Để biết thêm chi tiết về danh sách liên kết, `LIFO` stack và các kiểu dữ liệu trừu tượng (`ADT`) khác trong Python:
 
-- [Baeldung: Linked-list Data Structures][baeldung linked lists] (_covers multiple implementations_)
+- [Baeldung: Linked-list Data Structures][baeldung linked lists] (_trình bày nhiều cách cài đặt_)
 - [Geeks for Geeks: Stack with Linked List][geeks for geeks stack with linked list]
-- [Mosh on Abstract Data Structures][mosh data structures in python] (_covers many `ADT`s, not just linked lists_)
+- [Mosh on Abstract Data Structures][mosh data structures in python] (_trình bày nhiều `ADT`, không chỉ danh sách liên kết_)
 
 <br>
 
-## Classes in Python
+## Lớp (Classes) trong Python
 
-The "canonical" implementation of a linked list in Python usually requires one or more `classes`.
-For a good introduction to `classes`, see the [concept:python/classes]() and companion exercise [exercise:python/ellens-alien-game](), or [Class section of the Official Python Tutorial][classes tutorial].
-
-<br>
-
-## Special Methods in Python
-
-The tests for this exercise will be calling `len()` on your `LinkedList`.
-In order for `len()` to work, you will need to create a `__len__` special method.
-For details on implementing special or "dunder" methods in Python, see [Python Docs: Basic Object Customization][basic customization] and [Python Docs: object.**len**(self)][__len__].
+Cách cài đặt "chuẩn" của một danh sách liên kết trong Python thường yêu cầu một hoặc nhiều `classes`.
+Để có phần giới thiệu hay về `classes`, hãy xem [concept:python/classes]() và bài tập đi kèm [exercise:python/ellens-alien-game](), hoặc [mục Class trong Hướng dẫn Python chính thức][classes tutorial].
 
 <br>
 
-## Building an Iterator
+## Các method đặc biệt trong Python
 
-To support looping through or reversing your `LinkedList`, you will need to implement the `__iter__` special method.
-See [implementing an iterator for a class][custom iterators] for implementation details.
+Các bài kiểm thử cho bài tập này sẽ gọi `len()` trên `LinkedList` của bạn.
+Để `len()` hoạt động, bạn cần tạo một method đặc biệt `__len__`.
+Để biết chi tiết về cách cài đặt các method đặc biệt hoặc "dunder" trong Python, hãy xem [Python Docs: Basic Object Customization][basic customization] và [Python Docs: object.**len**(self)][__len__].
 
 <br>
 
-## Customizing and Raising Exceptions
+## Xây dựng một Iterator
 
-Sometimes it is necessary to both [customize][customize errors] and [`raise`][raising exceptions] exceptions in your code.
-When you do this, you should always include a **meaningful error message** to indicate what the source of the error is.
-This makes your code more readable and helps significantly with debugging.
+Để hỗ trợ lặp qua hoặc đảo ngược `LinkedList` của bạn, bạn cần cài đặt method đặc biệt `__iter__`.
+Hãy xem [cài đặt một iterator cho một lớp][custom iterators] để biết chi tiết cách thực hiện.
 
-Custom exceptions can be created through new exception classes (see [`classes`][classes tutorial] for more detail) that are typically subclasses of [`Exception`][exception base class].
+<br>
 
-For situations where you know the error source will be a derivative of a certain exception _type_, you can choose to inherit from one of the [`built in error types`][built-in errors] under the _Exception_ class.
-When raising the error, you should still include a meaningful message.
+## Tuỳ chỉnh và phát sinh ngoại lệ
 
-This particular exercise requires that you create a _custom exception_ to be [raised][raise statement]/"thrown" when your linked list is **empty**.
-The tests will only pass if you customize appropriate exceptions, `raise` those exceptions, and include appropriate error messages.
+Đôi khi bạn cần vừa [tuỳ chỉnh][customize errors] vừa [`raise`][raising exceptions] các ngoại lệ (*exception*) trong mã nguồn của mình.
+Khi làm điều này, bạn nên luôn kèm theo một **thông báo lỗi có ý nghĩa** để chỉ rõ nguyên nhân gây lỗi.
+Điều này giúp mã nguồn dễ đọc hơn và hỗ trợ rất nhiều cho việc debug.
 
-To customize a generic _exception_, create a `class` that inherits from `Exception`.
-When raising the custom exception with a message, write the message as an argument to the `exception` type:
+Các ngoại lệ tuỳ chỉnh có thể được tạo thông qua các lớp ngoại lệ mới (xem [`classes`][classes tutorial] để biết thêm chi tiết), thường là các lớp con của [`Exception`][exception base class].
+
+Trong những trường hợp bạn biết nguồn gốc lỗi sẽ kế thừa từ một _kiểu_ ngoại lệ nào đó, bạn có thể chọn thừa kế (*inheritance*) từ một trong các [`built in error types`][built-in errors] nằm dưới lớp _Exception_.
+Khi phát sinh lỗi, bạn vẫn nên kèm theo một thông báo có ý nghĩa.
+
+Bài tập này yêu cầu bạn tạo một _ngoại lệ tuỳ chỉnh_ để được [phát sinh][raise statement]/"ném" ra khi danh sách liên kết của bạn bị **rỗng**.
+Các bài kiểm thử sẽ chỉ vượt qua nếu bạn tuỳ chỉnh đúng các ngoại lệ phù hợp, `raise` các ngoại lệ đó và kèm theo các thông báo lỗi phù hợp.
+
+Để tuỳ chỉnh một _ngoại lệ_ chung, hãy tạo một `class` thừa kế từ `Exception`.
+Khi phát sinh ngoại lệ tuỳ chỉnh kèm thông báo, hãy viết thông báo đó làm đối số (*argument*) cho kiểu `exception`:
 
 ```python
 # subclassing Exception to create EmptyListException

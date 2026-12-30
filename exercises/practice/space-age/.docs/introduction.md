@@ -1,20 +1,20 @@
-# Introduction
+# Giới thiệu
 
-The year is 2525 and you've just embarked on a journey to visit all planets in the Solar System (Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus and Neptune).
-The first stop is Mercury, where customs require you to fill out a form (bureaucracy is apparently _not_ Earth-specific).
-As you hand over the form to the customs officer, they scrutinize it and frown.
-"Do you _really_ expect me to believe you're just 50 years old?
-You must be closer to 200 years old!"
+Năm 2525, bạn vừa bắt đầu hành trình ghé thăm tất cả các hành tinh trong Hệ Mặt Trời (Sao Thuỷ, Sao Kim, Trái Đất, Sao Hoả, Sao Mộc, Sao Thổ, Sao Thiên Vương và Sao Hải Vương).
+Điểm dừng đầu tiên là Sao Thuỷ, nơi hải quan yêu cầu bạn điền vào một tờ khai (có vẻ thủ tục hành chính _không_ chỉ tồn tại ở Trái Đất).
+Khi bạn đưa tờ khai cho nhân viên hải quan, họ xem kỹ rồi cau mày.
+"Bạn _thực sự_ mong tôi tin rằng bạn mới 50 tuổi sao?
+Bạn phải gần 200 tuổi rồi chứ!"
 
-Amused, you wait for the customs officer to start laughing, but they appear to be dead serious.
-You realize that you've entered your age in _Earth years_, but the officer expected it in _Mercury years_!
-As Mercury's orbital period around the sun is significantly shorter than Earth, you're actually a lot older in Mercury years.
-After some quick calculations, you're able to provide your age in Mercury Years.
-The customs officer smiles, satisfied, and waves you through.
-You make a mental note to pre-calculate your planet-specific age _before_ future customs checks, to avoid such mix-ups.
+Thấy buồn cười, bạn chờ nhân viên hải quan bật cười, nhưng họ trông có vẻ hoàn toàn nghiêm túc.
+Bạn nhận ra mình đã ghi tuổi theo _năm Trái Đất_, trong khi nhân viên hải quan lại cần tuổi theo _năm Sao Thuỷ_!
+Vì chu kỳ quỹ đạo của Sao Thuỷ quanh Mặt Trời ngắn hơn đáng kể so với Trái Đất, nên tính theo năm Sao Thuỷ thì bạn lớn tuổi hơn nhiều.
+Sau vài phép tính nhanh, bạn cung cấp được độ tuổi của mình theo năm Sao Thuỷ.
+Nhân viên hải quan mỉm cười hài lòng và vẫy tay cho bạn đi qua.
+Bạn tự nhắc mình hãy tính trước tuổi theo từng hành tinh _trước_ các lần kiểm tra hải quan sau này để tránh những nhầm lẫn như vậy.
 
 ~~~~exercism/note
-If you're wondering why Pluto didn't make the cut, go watch [this YouTube video][pluto-video].
+Nếu bạn thắc mắc tại sao Sao Diêm Vương không có mặt trong danh sách, hãy xem [video YouTube này][pluto-video].
 
 [pluto-video]: https://www.youtube.com/watch?v=Z_2gbGXzFbs
 ~~~~

@@ -1,6 +1,6 @@
-# Introduction
+# Giới thiệu
 
-You've always run for the thrill of it — no schedules, no timers, just the sound of your feet on the pavement.
-But now that you've joined a competitive running crew, things are getting serious.
-Training sessions are timed to the second, and every split second counts.
-To keep pace, you've picked up the _Split-Second Stopwatch_ — a sleek, high-tech gadget that's about to become your new best friend.
+Bạn vốn luôn chạy bộ vì niềm đam mê — không lịch trình, không đồng hồ bấm giờ, chỉ có tiếng bước chân trên mặt đường.
+Nhưng giờ khi đã gia nhập một nhóm chạy bộ thi đấu, mọi thứ trở nên nghiêm túc hơn.
+Các buổi tập được bấm giờ chính xác đến từng giây, và từng phần giây đều quý giá.
+Để theo kịp nhịp độ, bạn đã sắm chiếc _Split-Second Stopwatch_ — một thiết bị công nghệ cao gọn đẹp sắp trở thành người bạn thân thiết mới của bạn.

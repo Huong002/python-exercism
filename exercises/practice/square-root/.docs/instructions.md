@@ -1,18 +1,18 @@
-# Instructions
+# Hướng dẫn
 
-Your task is to calculate the square root of a given number.
+Nhiệm vụ của bạn là tính căn bậc hai của một số cho trước.
 
-- Try to avoid using the pre-existing math libraries of your language.
-- As input you'll be given a positive whole number, i.e. 1, 2, 3, 4…
-- You are only required to handle cases where the result is a positive whole number.
+- Hãy cố gắng tránh sử dụng các thư viện toán học có sẵn của ngôn ngữ.
+- Đầu vào bạn nhận được là một số nguyên dương, tức là 1, 2, 3, 4…
+- Bạn chỉ cần xử lý các trường hợp mà kết quả là một số nguyên dương.
 
-Some potential approaches:
+Một số hướng tiếp cận tiềm năng:
 
-- Linear or binary search for a number that gives the input number when squared.
-- Successive approximation using Newton's or Heron's method.
-- Calculating one digit at a time or one bit at a time.
+- Tìm kiếm tuyến tính hoặc nhị phân để tìm một số mà khi bình phương cho ra số đầu vào.
+- Xấp xỉ liên tiếp bằng phương pháp Newton hoặc Heron.
+- Tính từng chữ số một hoặc từng bit một.
 
-You can check out the Wikipedia pages on [integer square root][integer-square-root] and [methods of computing square roots][computing-square-roots] to help with choosing a method of calculation.
+Bạn có thể tham khảo các trang Wikipedia về [căn bậc hai nguyên][integer-square-root] và [các phương pháp tính căn bậc hai][computing-square-roots] để chọn phương pháp tính toán phù hợp.
 
 [integer-square-root]: https://en.wikipedia.org/wiki/Integer_square_root
 [computing-square-roots]: https://en.wikipedia.org/wiki/Methods_of_computing_square_roots

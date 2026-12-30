@@ -1,7 +1,7 @@
-# Instructions Append
+# Phụ lục hướng dẫn
 
 
-To keep things simple (_and to let you focus on the important part of this exercise_), the tests will supply your function with _binary strings_ as arguments:
+Để giữ cho mọi thứ đơn giản (_và giúp bạn tập trung vào phần quan trọng của bài tập này_), bộ kiểm thử sẽ truyền cho hàm của bạn các _chuỗi nhị phân_ làm đối số (*argument*):
 
 ```python
 >>> commands("00011")

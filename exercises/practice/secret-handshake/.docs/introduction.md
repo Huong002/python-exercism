@@ -1,7 +1,7 @@
-# Introduction
+# Giới thiệu
 
-You are starting a secret coding club with some friends and friends-of-friends.
-Not everyone knows each other, so you and your friends have decided to create a secret handshake that you can use to recognize that someone is a member.
-You don't want anyone who isn't in the know to be able to crack the code.
+Bạn đang thành lập một câu lạc bộ lập trình bí mật cùng một vài người bạn và bạn của bạn.
+Không phải ai cũng quen biết nhau, nên bạn và các bạn đã quyết định tạo ra một cái bắt tay bí mật để nhận ra nhau là thành viên.
+Bạn không muốn bất kỳ người ngoài nào có thể giải được mật mã.
 
-You've designed the code so that one person says a number between 1 and 31, and the other person turns it into a series of actions.
+Bạn đã thiết kế mật mã sao cho một người nói một số từ 1 đến 31, và người kia chuyển nó thành một chuỗi các hành động.

@@ -1,68 +1,68 @@
-# Instructions
+# Hướng dẫn
 
-## Chromatic Scales
+## Gam nửa cung (Chromatic Scales)
 
-Scales in Western music are based on the chromatic (12-note) scale.
-This scale can be expressed as the following group of pitches:
+Các gam trong âm nhạc phương Tây dựa trên gam nửa cung (chromatic, 12 nốt).
+Gam này có thể được biểu diễn bằng nhóm cao độ sau:
 
 > A, A♯, B, C, C♯, D, D♯, E, F, F♯, G, G♯
 
-A given sharp note (indicated by a ♯) can also be expressed as the flat of the note above it (indicated by a ♭) so the chromatic scale can also be written like this:
+Một nốt thăng (được ký hiệu bằng ♯) cũng có thể được biểu diễn thành nốt giáng của nốt ngay phía trên nó (được ký hiệu bằng ♭), vì vậy gam nửa cung cũng có thể được viết như sau:
 
 > A, B♭, B, C, D♭, D, E♭, E, F, G♭, G, A♭
 
-The major and minor scale and modes are subsets of this twelve-pitch collection.
-They have seven pitches, and are called diatonic scales.
-The collection of notes in these scales is written with either sharps or flats, depending on the tonic (starting note).
-Here is a table indicating whether the flat expression or sharp expression of the scale would be used for a given tonic:
+Gam trưởng, gam thứ và các điệu thức là những tập con của tập hợp mười hai cao độ này.
+Chúng có bảy cao độ và được gọi là gam tự nhiên (diatonic).
+Tập hợp các nốt trong các gam này được viết bằng dấu thăng hoặc dấu giáng, tuỳ thuộc vào âm chủ (nốt bắt đầu).
+Dưới đây là bảng cho biết liệu cách biểu diễn bằng dấu giáng hay dấu thăng sẽ được dùng cho một âm chủ nhất định:
 
-| Key Signature | Major                 | Minor                |
-| ------------- | --------------------- | -------------------- |
-| Natural       | C                     | a                    |
-| Sharp         | G, D, A, E, B, F♯     | e, b, f♯, c♯, g♯, d♯ |
-| Flat          | F, B♭, E♭, A♭, D♭, G♭ | d, g, c, f, b♭, e♭   |
+| Hoá biểu | Trưởng                | Thứ                  |
+| -------- | --------------------- | -------------------- |
+| Tự nhiên | C                     | a                    |
+| Thăng    | G, D, A, E, B, F♯     | e, b, f♯, c♯, g♯, d♯ |
+| Giáng    | F, B♭, E♭, A♭, D♭, G♭ | d, g, c, f, b♭, e♭   |
 
-Note that by common music theory convention the natural notes "C" and "a" follow the sharps scale when ascending and the flats scale when descending.
-For the scope of this exercise the scale is only ascending.
+Lưu ý rằng theo quy ước nhạc lý phổ biến, các nốt tự nhiên "C" và "a" đi theo gam thăng khi đi lên và gam giáng khi đi xuống.
+Trong phạm vi bài tập này, gam chỉ đi lên.
 
-### Task
+### Nhiệm vụ
 
-Given a tonic, generate the 12 note chromatic scale starting with the tonic.
+Cho trước một âm chủ, hãy tạo ra gam nửa cung gồm 12 nốt bắt đầu từ âm chủ đó.
 
-- Shift the base scale appropriately so that all 12 notes are returned starting with the given tonic.
-- For the given tonic, determine if the scale is to be returned with flats or sharps.
-- Return all notes in uppercase letters (except for the `b` for flats) irrespective of the casing of the given tonic.
+- Dịch chuyển gam cơ sở phù hợp sao cho cả 12 nốt được trả về bắt đầu từ âm chủ đã cho.
+- Với âm chủ đã cho, hãy xác định xem gam sẽ được trả về bằng dấu giáng hay dấu thăng.
+- Trả về tất cả các nốt bằng chữ in hoa (ngoại trừ `b` cho dấu giáng) bất kể cách viết hoa hay thường của âm chủ đã cho.
 
-## Diatonic Scales
+## Gam tự nhiên (Diatonic Scales)
 
-The diatonic scales, and all other scales that derive from the chromatic scale, are built upon intervals.
-An interval is the space between two pitches.
+Gam tự nhiên và tất cả các gam khác bắt nguồn từ gam nửa cung đều được xây dựng dựa trên các quãng.
+Một quãng là khoảng cách giữa hai cao độ.
 
-The simplest interval is between two adjacent notes, and is called a "half step", or "minor second" (sometimes written as a lower-case "m").
-The interval between two notes that have an interceding note is called a "whole step" or "major second" (written as an upper-case "M").
-The diatonic scales are built using only these two intervals between adjacent notes.
+Quãng đơn giản nhất nằm giữa hai nốt liền kề và được gọi là "nửa cung" (half step) hoặc "quãng hai thứ" (minor second, đôi khi viết là chữ "m" thường).
+Quãng giữa hai nốt có một nốt ở giữa được gọi là "một cung" (whole step) hoặc "quãng hai trưởng" (major second, viết là chữ "M" hoa).
+Các gam tự nhiên chỉ được xây dựng bằng hai quãng này giữa các nốt liền kề.
 
-Non-diatonic scales can contain other intervals.
-An "augmented second" interval, written "A", has two interceding notes (e.g., from A to C or D♭ to E) or a "whole step" plus a "half step".
-There are also smaller and larger intervals, but they will not figure into this exercise.
+Các gam không tự nhiên có thể chứa các quãng khác.
+Quãng "hai tăng" (augmented second), viết là "A", có hai nốt ở giữa (ví dụ: từ A đến C hoặc D♭ đến E) hoặc bằng "một cung" cộng "nửa cung".
+Cũng có những quãng nhỏ hơn và lớn hơn, nhưng chúng sẽ không xuất hiện trong bài tập này.
 
-### Task
+### Nhiệm vụ
 
-Given a tonic and a set of intervals, generate the musical scale starting with the tonic and following the specified interval pattern.
+Cho trước một âm chủ và một tập hợp các quãng, hãy tạo ra gam nhạc bắt đầu từ âm chủ và tuân theo mẫu quãng được chỉ định.
 
-This is similar to generating chromatic scales except that instead of returning 12 notes, you will return N+1 notes for N intervals.
-The first note is always the given tonic.
-Then, for each interval in the pattern, the next note is determined by starting from the previous note and skipping the number of notes indicated by the interval.
+Điều này tương tự như việc tạo gam nửa cung, ngoại trừ việc thay vì trả về 12 nốt, bạn sẽ trả về N+1 nốt cho N quãng.
+Nốt đầu tiên luôn là âm chủ đã cho.
+Sau đó, với mỗi quãng trong mẫu, nốt tiếp theo được xác định bằng cách bắt đầu từ nốt trước đó và bỏ qua số nốt tương ứng với quãng.
 
-For example, starting with G and using the seven intervals MMmMMMm, there would be the following eight notes:
+Ví dụ, bắt đầu với G và sử dụng bảy quãng MMmMMMm, chúng ta sẽ có tám nốt sau:
 
-| Note | Reason                                            |
-| ---- | ------------------------------------------------- |
-| G    | Tonic                                             |
-| A    | M indicates a whole step from G, skipping G♯      |
-| B    | M indicates a whole step from A, skipping A♯      |
-| C    | m indicates a half step from B, skipping nothing  |
-| D    | M indicates a whole step from C, skipping C♯      |
-| E    | M indicates a whole step from D, skipping D♯      |
-| F♯   | M indicates a whole step from E, skipping F       |
-| G    | m indicates a half step from F♯, skipping nothing |
+| Nốt  | Lý do                                                     |
+| ---- | --------------------------------------------------------- |
+| G    | Âm chủ                                                    |
+| A    | M biểu thị một cung từ G, bỏ qua G♯                       |
+| B    | M biểu thị một cung từ A, bỏ qua A♯                       |
+| C    | m biểu thị nửa cung từ B, không bỏ qua nốt nào            |
+| D    | M biểu thị một cung từ C, bỏ qua C♯                       |
+| E    | M biểu thị một cung từ D, bỏ qua D♯                       |
+| F♯   | M biểu thị một cung từ E, bỏ qua F                        |
+| G    | m biểu thị nửa cung từ F♯, không bỏ qua nốt nào           |

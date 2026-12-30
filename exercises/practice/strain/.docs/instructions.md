@@ -1,29 +1,29 @@
-# Instructions
+# Hướng dẫn
 
-Implement the `keep` and `discard` operation on collections.
-Given a collection and a predicate on the collection's elements, `keep` returns a new collection containing those elements where the predicate is true, while `discard` returns a new collection containing those elements where the predicate is false.
+Hãy cài đặt phép toán `keep` và `discard` trên các tập hợp.
+Cho một tập hợp và một vị từ trên các phần tử của tập hợp đó, `keep` trả về một tập hợp mới chứa các phần tử làm cho vị từ đúng, còn `discard` trả về một tập hợp mới chứa các phần tử làm cho vị từ sai.
 
-For example, given the collection of numbers:
+Ví dụ, cho tập hợp các số:
 
 - 1, 2, 3, 4, 5
 
-And the predicate:
+Và vị từ:
 
-- is the number even?
+- số đó có phải là số chẵn không?
 
-Then your keep operation should produce:
+Khi đó phép toán keep của bạn phải tạo ra:
 
 - 2, 4
 
-While your discard operation should produce:
+Còn phép toán discard phải tạo ra:
 
 - 1, 3, 5
 
-Note that the union of keep and discard is all the elements.
+Lưu ý rằng hợp của keep và discard chính là toàn bộ các phần tử.
 
-The functions may be called `keep` and `discard`, or they may need different names in order to not clash with existing functions or concepts in your language.
+Các hàm có thể được đặt tên là `keep` và `discard`, hoặc có thể cần tên khác để không xung đột với các hàm hay khái niệm có sẵn trong ngôn ngữ của bạn.
 
-## Restrictions
+## Ràng buộc
 
-Keep your hands off that filter/reject/whatchamacallit functionality provided by your standard library!
-Solve this one yourself using other basic tools instead.
+Đừng dùng các chức năng filter/reject/tương tự có sẵn trong thư viện chuẩn (*standard library*)!
+Thay vào đó, hãy tự giải bài này bằng các công cụ cơ bản khác.

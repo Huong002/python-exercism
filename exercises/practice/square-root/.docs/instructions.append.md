@@ -1,17 +1,16 @@
-# Instructions append
+# Phụ lục hướng dẫn
 
-## How this Exercise is Structured in Python
+## Cách bài tập này được tổ chức trong Python
 
 
-Python offers a wealth of mathematical functions in the form of the [math module][math-module] and built-ins such as the exponentiation operator `**`, [`pow()`][pow] and [`sum()`][sum].
-However, we'd like you to consider the challenge of solving this exercise without those built-ins or modules.
+Python cung cấp rất nhiều hàm toán học thông qua [module math][math-module] và các hàm dựng sẵn như toán tử luỹ thừa `**`, [`pow()`][pow] và [`sum()`][sum].
+Tuy nhiên, chúng tôi muốn bạn thử thách giải bài tập này mà không sử dụng các hàm dựng sẵn hay module đó.
 
-While there is a mathematical formula that will find the square root of _any_ number, we have gone the route of having only [natural numbers][nautral-number] (positive integers) as solutions.  
-It is possible to compute the square root of any natural number using only natural numbers in the computation.
+Mặc dù có công thức toán học để tìm căn bậc hai của _mọi_ số, chúng ta chỉ chọn các [số tự nhiên][nautral-number] (số nguyên dương) làm kết quả.
+Hoàn toàn có thể tính căn bậc hai của bất kỳ số tự nhiên nào chỉ bằng các số tự nhiên trong quá trình tính toán.
 
 
 [math-module]: https://docs.python.org/3/library/math.html
 [pow]: https://docs.python.org/3/library/functions.html#pow
 [sum]: https://docs.python.org/3/library/functions.html#sum
 [nautral-number]: https://en.wikipedia.org/wiki/Natural_number
-

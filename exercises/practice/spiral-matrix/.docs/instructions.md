@@ -1,12 +1,12 @@
-# Instructions
+# Hướng dẫn
 
-Your task is to return a square matrix of a given size.
+Nhiệm vụ của bạn là trả về một ma trận vuông với kích thước cho trước.
 
-The matrix should be filled with natural numbers, starting from 1 in the top-left corner, increasing in an inward, clockwise spiral order, like these examples:
+Ma trận phải được điền các số tự nhiên, bắt đầu từ 1 ở góc trên bên trái, tăng dần theo hình xoắn ốc thuận chiều kim đồng hồ hướng vào trong, như các ví dụ sau:
 
-## Examples
+## Ví dụ
 
-### Spiral matrix of size 3
+### Ma trận xoắn ốc kích thước 3
 
 ```text
 1 2 3
@@ -14,7 +14,7 @@ The matrix should be filled with natural numbers, starting from 1 in the top-lef
 7 6 5
 ```
 
-### Spiral matrix of size 4
+### Ma trận xoắn ốc kích thước 4
 
 ```text
  1  2  3 4

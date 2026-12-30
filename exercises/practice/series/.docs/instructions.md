@@ -1,19 +1,19 @@
-# Instructions
+# Hướng dẫn
 
-Given a string of digits, output all the contiguous substrings of length `n` in that string in the order that they appear.
+Cho trước một chuỗi các chữ số, hãy xuất ra tất cả các chuỗi con liên tiếp có độ dài `n` trong chuỗi đó theo đúng thứ tự chúng xuất hiện.
 
-For example, the string "49142" has the following 3-digit series:
+Ví dụ, chuỗi "49142" có các dãy 3 chữ số sau:
 
 - "491"
 - "914"
 - "142"
 
-And the following 4-digit series:
+Và các dãy 4 chữ số sau:
 
 - "4914"
 - "9142"
 
-And if you ask for a 6-digit series from a 5-digit string, you deserve whatever you get.
+Và nếu bạn yêu cầu một dãy 6 chữ số từ một chuỗi 5 chữ số, bạn sẽ phải tự chịu trách nhiệm với kết quả nhận được.
 
-Note that these series are only required to occupy _adjacent positions_ in the input;
-the digits need not be _numerically consecutive_.
+Lưu ý rằng các dãy này chỉ cần chiếm _các vị trí liền kề_ trong đầu vào;
+các chữ số không cần phải _liên tiếp về mặt giá trị số_.

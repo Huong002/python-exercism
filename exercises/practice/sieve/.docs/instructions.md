@@ -1,101 +1,101 @@
-# Instructions
+# Hướng dẫn
 
-Your task is to create a program that implements the Sieve of Eratosthenes algorithm to find all prime numbers less than or equal to a given number.
+Nhiệm vụ của bạn là tạo một chương trình cài đặt thuật toán Sàng Eratosthenes (*Sieve of Eratosthenes*) để tìm tất cả các số nguyên tố nhỏ hơn hoặc bằng một số cho trước.
 
-A prime number is a number larger than 1 that is only divisible by 1 and itself.
-For example, 2, 3, 5, 7, 11, and 13 are prime numbers.
-By contrast, 6 is _not_ a prime number as it is not only divisible by 1 and itself, but also by 2 and 3.
+Số nguyên tố là số lớn hơn 1 và chỉ chia hết cho 1 và chính nó.
+Ví dụ: 2, 3, 5, 7, 11 và 13 là các số nguyên tố.
+Ngược lại, 6 _không_ phải là số nguyên tố vì ngoài 1 và chính nó, nó còn chia hết cho 2 và 3.
 
-To use the Sieve of Eratosthenes, first, write out all the numbers from 2 up to and including your given number.
-Then, follow these steps:
+Để sử dụng Sàng Eratosthenes, trước tiên hãy viết ra tất cả các số từ 2 cho đến và bao gồm số đã cho.
+Sau đó, thực hiện các bước sau:
 
-1. Find the next unmarked number (skipping over marked numbers).
-   This is a prime number.
-2. Mark all the multiples of that prime number as **not** prime.
+1. Tìm số chưa được đánh dấu tiếp theo (bỏ qua các số đã đánh dấu).
+   Đây là một số nguyên tố.
+2. Đánh dấu tất cả các bội số của số nguyên tố đó là **không phải** số nguyên tố.
 
-Repeat the steps until you've gone through every number.
-At the end, all the unmarked numbers are prime.
+Lặp lại các bước trên cho đến khi bạn đã đi qua mọi số.
+Cuối cùng, tất cả các số chưa được đánh dấu đều là số nguyên tố.
 
 ~~~~exercism/note
-The Sieve of Eratosthenes marks off multiples of each prime using addition (repeatedly adding the prime) or multiplication (directly computing its multiples), rather than checking each number for divisibility.
+Sàng Eratosthenes đánh dấu các bội số của mỗi số nguyên tố bằng phép cộng (cộng lặp lại số nguyên tố đó) hoặc phép nhân (tính trực tiếp các bội số của nó), thay vì kiểm tra từng số xem có chia hết hay không.
 
-The tests don't check that you've implemented the algorithm, only that you've come up with the correct primes.
+Các bài kiểm thử không kiểm tra xem bạn đã cài đặt đúng thuật toán hay chưa, mà chỉ kiểm tra xem bạn có trả về đúng các số nguyên tố hay không.
 ~~~~
 
-## Example
+## Ví dụ
 
-Let's say you're finding the primes less than or equal to 10.
+Giả sử bạn đang tìm các số nguyên tố nhỏ hơn hoặc bằng 10.
 
-- Write out 2, 3, 4, 5, 6, 7, 8, 9, 10, leaving them all unmarked.
+- Viết ra 2, 3, 4, 5, 6, 7, 8, 9, 10, để tất cả ở trạng thái chưa đánh dấu.
 
   ```text
   2 3 4 5 6 7 8 9 10
   ```
 
-- 2 is unmarked and is therefore a prime.
-  Mark 4, 6, 8 and 10 as "not prime".
+- 2 chưa được đánh dấu và do đó là số nguyên tố.
+  Đánh dấu 4, 6, 8 và 10 là "không phải số nguyên tố".
 
   ```text
   2 3 [4] 5 [6] 7 [8] 9 [10]
   ↑
   ```
 
-- 3 is unmarked and is therefore a prime.
-  Mark 6 and 9 as not prime _(marking 6 is optional - as it's already been marked)_.
+- 3 chưa được đánh dấu và do đó là số nguyên tố.
+  Đánh dấu 6 và 9 là không phải số nguyên tố _(đánh dấu 6 là tuỳ chọn - vì nó đã được đánh dấu trước đó)_.
 
   ```text
   2 3 [4] 5 [6] 7 [8] [9] [10]
     ↑
   ```
 
-- 4 is marked as "not prime", so we skip over it.
+- 4 đã được đánh dấu là "không phải số nguyên tố", nên chúng ta bỏ qua nó.
 
   ```text
   2 3 [4] 5 [6] 7 [8] [9] [10]
        ↑
   ```
 
-- 5 is unmarked and is therefore a prime.
-  Mark 10 as not prime _(optional - as it's already been marked)_.
+- 5 chưa được đánh dấu và do đó là số nguyên tố.
+  Đánh dấu 10 là không phải số nguyên tố _(tuỳ chọn - vì nó đã được đánh dấu trước đó)_.
 
   ```text
   2 3 [4] 5 [6] 7 [8] [9] [10]
           ↑
   ```
 
-- 6 is marked as "not prime", so we skip over it.
+- 6 đã được đánh dấu là "không phải số nguyên tố", nên chúng ta bỏ qua nó.
 
   ```text
   2 3 [4] 5 [6] 7 [8] [9] [10]
              ↑
   ```
 
-- 7 is unmarked and is therefore a prime.
+- 7 chưa được đánh dấu và do đó là số nguyên tố.
 
   ```text
   2 3 [4] 5 [6] 7 [8] [9] [10]
                 ↑
   ```
 
-- 8 is marked as "not prime", so we skip over it.
+- 8 đã được đánh dấu là "không phải số nguyên tố", nên chúng ta bỏ qua nó.
 
   ```text
   2 3 [4] 5 [6] 7 [8] [9] [10]
                    ↑
   ```
 
-- 9 is marked as "not prime", so we skip over it.
+- 9 đã được đánh dấu là "không phải số nguyên tố", nên chúng ta bỏ qua nó.
 
   ```text
   2 3 [4] 5 [6] 7 [8] [9] [10]
                        ↑
   ```
 
-- 10 is marked as "not prime", so we stop as there are no more numbers to check.
+- 10 đã được đánh dấu là "không phải số nguyên tố", nên chúng ta dừng lại vì không còn số nào để kiểm tra nữa.
 
   ```text
   2 3 [4] 5 [6] 7 [8] [9] [10]
                            ↑
   ```
 
-You've examined all the numbers and found that 2, 3, 5, and 7 are still unmarked, meaning they're the primes less than or equal to 10.
+Bạn đã kiểm tra tất cả các số và thấy rằng 2, 3, 5 và 7 vẫn chưa được đánh dấu, nghĩa là chúng là các số nguyên tố nhỏ hơn hoặc bằng 10.
