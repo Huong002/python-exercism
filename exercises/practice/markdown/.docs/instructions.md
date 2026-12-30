@@ -1,13 +1,13 @@
-# Instructions
+# Hướng dẫn
 
-Refactor a Markdown parser.
+Tái cấu trúc (*refactor*) một bộ phân tích cú pháp Markdown.
 
-The markdown exercise is a refactoring exercise.
-There is code that parses a given string with [Markdown syntax][markdown] and returns the associated HTML for that string.
-Even though this code is confusingly written and hard to follow, somehow it works and all the tests are passing!
-Your challenge is to re-write this code to make it easier to read and maintain while still making sure that all the tests keep passing.
+Bài tập markdown là một bài tập tái cấu trúc.
+Có sẵn đoạn mã phân tích một chuỗi (*string*) đầu vào theo [cú pháp Markdown][markdown] và trả về mã HTML tương ứng cho chuỗi đó.
+Dù đoạn mã này được viết khá rối và khó theo dõi, nhưng bằng cách nào đó nó vẫn hoạt động và tất cả bài kiểm thử đều vượt qua!
+Thử thách của bạn là viết lại đoạn mã này sao cho dễ đọc và dễ bảo trì hơn, trong khi vẫn đảm bảo tất cả bài kiểm thử tiếp tục vượt qua.
 
-It would be helpful if you made notes of what you did in your refactoring in comments so reviewers can see that, but it isn't strictly necessary.
-The most important thing is to make the code better!
+Sẽ rất hữu ích nếu bạn ghi chú lại những gì mình đã làm trong quá trình tái cấu trúc bằng chú thích (*comment*) để người đánh giá có thể thấy, nhưng điều này không bắt buộc.
+Điều quan trọng nhất là làm cho đoạn mã tốt hơn!
 
 [markdown]: https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax

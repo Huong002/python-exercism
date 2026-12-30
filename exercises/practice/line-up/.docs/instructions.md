@@ -1,16 +1,16 @@
-# Instructions
+# Hướng dẫn
 
-Given a name and a number, your task is to produce a sentence using that name and that number as an [ordinal numeral][ordinal-numeral].
-Yaʻqūb expects to use numbers from 1 up to 999.
+Cho một cái tên và một con số, nhiệm vụ của bạn là tạo ra một câu sử dụng cái tên đó và con số đó dưới dạng [số thứ tự][ordinal-numeral].
+Yaʻqūb dự kiến sử dụng các số từ 1 đến 999.
 
-Rules:
+Quy tắc:
 
-- Numbers ending in 1 (unless ending in 11) → `"st"`
-- Numbers ending in 2 (unless ending in 12) → `"nd"`
-- Numbers ending in 3 (unless ending in 13) → `"rd"`
-- All other numbers → `"th"`
+- Các số kết thúc bằng 1 (trừ các số kết thúc bằng 11) → `"st"`
+- Các số kết thúc bằng 2 (trừ các số kết thúc bằng 12) → `"nd"`
+- Các số kết thúc bằng 3 (trừ các số kết thúc bằng 13) → `"rd"`
+- Tất cả các số khác → `"th"`
 
-Examples:
+Ví dụ:
 
 - `"Mary", 1` → `"Mary, you are the 1st customer we serve today. Thank you!"`
 - `"John", 12` → `"John, you are the 12th customer we serve today. Thank you!"`

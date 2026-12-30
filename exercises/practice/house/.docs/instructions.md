@@ -1,14 +1,14 @@
-# Instructions
+# Hướng dẫn
 
-Recite the nursery rhyme 'This is the House that Jack Built'.
+Đọc lại bài đồng dao "This is the House that Jack Built".
 
-> [The] process of placing a phrase of clause within another phrase of clause is called embedding.
-> It is through the processes of recursion and embedding that we are able to take a finite number of forms (words and phrases) and construct an infinite number of expressions.
-> Furthermore, embedding also allows us to construct an infinitely long structure, in theory anyway.
+> Quá trình đặt một cụm từ hoặc mệnh đề bên trong một cụm từ hoặc mệnh đề khác được gọi là lồng ghép (*embedding*).
+> Chính nhờ hai quá trình đệ quy (*recursion*) và lồng ghép mà chúng ta có thể dùng một số lượng hữu hạn các hình thức (từ và cụm từ) để tạo ra vô số biểu thức.
+> Hơn nữa, về mặt lý thuyết, việc lồng ghép còn cho phép chúng ta xây dựng một cấu trúc dài vô hạn.
 
 - [papyr.com][papyr]
 
-The nursery rhyme reads as follows:
+Bài đồng dao có nội dung như sau:
 
 ```text
 This is the house that Jack built.

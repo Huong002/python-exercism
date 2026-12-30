@@ -1,80 +1,81 @@
-# Instructions
+# Hướng dẫn
 
-A friend of yours is learning how to solve Killer Sudokus (rules below) but struggling to figure out which digits can go in a cage.
-They ask you to help them out by writing a small program that lists all valid combinations for a given cage, and any constraints that affect the cage.
+Một người bạn của bạn đang học cách giải Killer Sudoku (luật chơi ở bên dưới) nhưng gặp khó khăn khi xác định những chữ số nào có thể điền vào một lồng (*cage*).
+Họ nhờ bạn giúp bằng cách viết một chương trình nhỏ liệt kê tất cả các tổ hợp hợp lệ cho một lồng cho trước, cùng với mọi ràng buộc ảnh hưởng đến lồng đó.
 
-To make the output of your program easy to read, the combinations it returns must be sorted.
+Để kết quả đầu ra của chương trình dễ đọc, các tổ hợp trả về phải được sắp xếp.
 
-## Killer Sudoku Rules
+## Luật chơi Killer Sudoku
 
-- [Standard Sudoku rules][sudoku-rules] apply.
-- The digits in a cage, usually marked by a dotted line, add up to the small number given in the corner of the cage.
-- A digit may only occur once in a cage.
+- Áp dụng [luật Sudoku chuẩn][sudoku-rules].
+- Các chữ số trong một lồng (thường được đánh dấu bằng đường nét đứt) có tổng bằng con số nhỏ ghi ở góc lồng.
+- Mỗi chữ số chỉ được xuất hiện một lần trong một lồng.
 
-For a more detailed explanation, check out [this guide][killer-guide].
+Để xem giải thích chi tiết hơn, bạn có thể tham khảo [hướng dẫn này][killer-guide].
 
-## Example 1: Cage with only 1 possible combination
+## Ví dụ 1: Lồng chỉ có 1 tổ hợp khả thi
 
-In a 3-digit cage with a sum of 7, there is only one valid combination: 124.
+Trong một lồng 3 chữ số có tổng bằng 7, chỉ có một tổ hợp hợp lệ: 124.
 
 - 1 + 2 + 4 = 7
-- Any other combination that adds up to 7, e.g. 232, would violate the rule of not repeating digits within a cage.
+- Bất kỳ tổ hợp nào khác có tổng bằng 7, ví dụ 232, đều vi phạm luật không lặp lại chữ số trong cùng một lồng.
 
-![Sudoku grid, with three killer cages that are marked as grouped together.
-The first killer cage is in the 3×3 box in the top left corner of the grid.
-The middle column of that box forms the cage, with the following cells from top to bottom: first cell contains a 1 and a pencil mark of 7, indicating a cage sum of 7, second cell contains a 2, third cell contains a 5.
-The numbers are highlighted in red to indicate a mistake.
-The second killer cage is in the central 3×3 box of the grid.
-The middle column of that box forms the cage, with the following cells from top to bottom: first cell contains a 1 and a pencil mark of 7, indicating a cage sum of 7, second cell contains a 2, third cell contains a 4.
-None of the numbers in this cage are highlighted and therefore don't contain any mistakes.
-The third killer cage follows the outside corner of the central 3×3 box of the grid.
-It is made up of the following three cells: the top left cell of the cage contains a 2, highlighted in red, and a cage sum of 7.
-The top right cell of the cage contains a 3.
-The bottom right cell of the cage contains a 2, highlighted in red. All other cells are empty.][one-solution-img]
+![Lưới Sudoku với ba lồng killer được đánh dấu nhóm lại với nhau.
+Lồng killer thứ nhất nằm trong ô 3×3 ở góc trên bên trái của lưới.
+Cột giữa của ô đó tạo thành lồng, gồm các ô từ trên xuống dưới: ô đầu chứa số 1 và dấu ghi chú số 7 biểu thị tổng lồng là 7, ô thứ hai chứa số 2, ô thứ ba chứa số 5.
+Các số này được tô đỏ để báo lỗi.
+Lồng killer thứ hai nằm trong ô 3×3 ở giữa lưới.
+Cột giữa của ô đó tạo thành lồng, gồm các ô từ trên xuống dưới: ô đầu chứa số 1 và dấu ghi chú số 7 biểu thị tổng lồng là 7, ô thứ hai chứa số 2, ô thứ ba chứa số 4.
+Không có số nào trong lồng này bị tô đỏ nên không có lỗi.
+Lồng killer thứ ba đi theo góc ngoài của ô 3×3 ở giữa lưới.
+Nó gồm ba ô sau: ô trên cùng bên trái của lồng chứa số 2 (tô đỏ) và tổng lồng là 7.
+Ô trên cùng bên phải của lồng chứa số 3.
+Ô dưới cùng bên phải của lồng chứa số 2 (tô đỏ).
+Tất cả các ô khác đều trống.][one-solution-img]
 
-## Example 2: Cage with several combinations
+## Ví dụ 2: Lồng có nhiều tổ hợp
 
-In a 2-digit cage with a sum 10, there are 4 possible combinations:
+Trong một lồng 2 chữ số có tổng bằng 10, có 4 tổ hợp khả thi:
 
 - 19
 - 28
 - 37
 - 46
 
-![Sudoku grid, all squares empty except for the middle column, column 5, which has 8 rows filled.
-Each contiguous two rows form a killer cage and are marked as grouped together.
-From top to bottom: first group is a cell with value 1 and a pencil mark indicating a cage sum of 10, cell with value 9.
-Second group is a cell with value 2 and a pencil mark of 10, cell with value 8.
-Third group is a cell with value 3 and a pencil mark of 10, cell with value 7.
-Fourth group is a cell with value 4 and a pencil mark of 10, cell with value 6.
-The last cell in the column is empty.][four-solutions-img]
+![Lưới Sudoku với tất cả các ô đều trống ngoại trừ cột giữa (cột 5) có 8 hàng được điền.
+Mỗi hai hàng liên tiếp tạo thành một lồng killer và được đánh dấu nhóm lại với nhau.
+Từ trên xuống dưới: nhóm thứ nhất là ô có giá trị 1 và dấu ghi chú tổng lồng là 10, ô có giá trị 9.
+Nhóm thứ hai là ô có giá trị 2 và dấu ghi chú 10, ô có giá trị 8.
+Nhóm thứ ba là ô có giá trị 3 và dấu ghi chú 10, ô có giá trị 7.
+Nhóm thứ tư là ô có giá trị 4 và dấu ghi chú 10, ô có giá trị 6.
+Ô cuối cùng trong cột trống.][four-solutions-img]
 
-## Example 3: Cage with several combinations that is restricted
+## Ví dụ 3: Lồng có nhiều tổ hợp nhưng bị ràng buộc
 
-In a 2-digit cage with a sum 10, where the column already contains a 1 and a 4, there are 2 possible combinations:
+Trong một lồng 2 chữ số có tổng bằng 10, khi cột đó đã chứa số 1 và số 4, có 2 tổ hợp khả thi:
 
 - 28
 - 37
 
-19 and 46 are not possible due to the 1 and 4 in the column according to standard Sudoku rules.
+19 và 46 không khả thi do trong cột đã có 1 và 4 theo luật Sudoku chuẩn.
 
-![Sudoku grid, all squares empty except for the middle column, column 5, which has 8 rows filled.
-The first row contains a 4, the second is empty, and the third contains a 1.
-The 1 is highlighted in red to indicate a mistake.
-The last 6 rows in the column form killer cages of two cells each.
-From top to bottom: first group is a cell with value 2 and a pencil mark indicating a cage sum of 10, cell with value 8.
-Second group is a cell with value 3 and a pencil mark of 10, cell with value 7.
-Third group is a cell with value 1, highlighted in red, and a pencil mark of 10, cell with value 9.][not-possible-img]
+![Lưới Sudoku với tất cả các ô đều trống ngoại trừ cột giữa (cột 5) có 8 hàng được điền.
+Hàng đầu chứa số 4, hàng thứ hai trống, và hàng thứ ba chứa số 1.
+Số 1 được tô đỏ để báo lỗi.
+6 hàng cuối cùng trong cột tạo thành các lồng killer gồm hai ô mỗi lồng.
+Từ trên xuống dưới: nhóm thứ nhất là ô có giá trị 2 và dấu ghi chú tổng lồng là 10, ô có giá trị 8.
+Nhóm thứ hai là ô có giá trị 3 và dấu ghi chú 10, ô có giá trị 7.
+Nhóm thứ ba là ô có giá trị 1 (tô đỏ) và dấu ghi chú 10, ô có giá trị 9.][not-possible-img]
 
-## Trying it yourself
+## Tự thử sức
 
-If you want to give an approachable Killer Sudoku a go, you can try out [this puzzle][clover-puzzle] by Clover, featured by [Mark Goodliffe on Cracking The Cryptic on the 21st of June 2021][goodliffe-video].
+Nếu bạn muốn thử sức với một bài Killer Sudoku dễ tiếp cận, bạn có thể thử [câu đố này][clover-puzzle] của Clover, được [Mark Goodliffe giới thiệu trên Cracking The Cryptic ngày 21 tháng 6 năm 2021][goodliffe-video].
 
-You can also find Killer Sudokus in varying difficulty in numerous newspapers, as well as Sudoku apps, books and websites.
+Bạn cũng có thể tìm thấy Killer Sudoku với nhiều mức độ khó khác nhau trên nhiều tờ báo, ứng dụng Sudoku, sách và trang web.
 
-## Credit
+## Nguồn ảnh
 
-The screenshots above have been generated using F-Puzzles.com, a Puzzle Setting Tool by Eric Fox.
+Các ảnh chụp màn hình ở trên được tạo bằng F-Puzzles.com, một công cụ thiết kế câu đố của Eric Fox.
 
 [sudoku-rules]: https://en.wikipedia.org/wiki/Sudoku
 [killer-guide]: https://en.wikipedia.org/wiki/Killer_sudoku

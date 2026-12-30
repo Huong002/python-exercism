@@ -1,42 +1,42 @@
-# Instructions
+# Hướng dẫn
 
-The [ISBN-10 verification process][isbn-verification] is used to validate book identification numbers.
-These normally contain dashes and look like: `3-598-21508-8`
+[Quy trình xác thực ISBN-10][isbn-verification] được dùng để kiểm tra tính hợp lệ của mã số định danh sách.
+Những mã này thường chứa dấu gạch nối và có dạng như: `3-598-21508-8`
 
 ## ISBN
 
-The ISBN-10 format is 9 digits (0 to 9) plus one check character (either a digit or an X only).
-In the case the check character is an X, this represents the value '10'.
-These may be communicated with or without hyphens, and can be checked for their validity by the following formula:
+Định dạng ISBN-10 gồm 9 chữ số (từ 0 đến 9) cộng thêm một ký tự kiểm tra (chỉ có thể là một chữ số hoặc chữ X).
+Trong trường hợp ký tự kiểm tra là X, ký tự này đại diện cho giá trị '10'.
+Mã ISBN có thể được truyền kèm hoặc không kèm dấu gạch nối, và có thể kiểm tra tính hợp lệ bằng công thức sau:
 
 ```text
 (d₁ * 10 + d₂ * 9 + d₃ * 8 + d₄ * 7 + d₅ * 6 + d₆ * 5 + d₇ * 4 + d₈ * 3 + d₉ * 2 + d₁₀ * 1) mod 11 == 0
 ```
 
-If the result is 0, then it is a valid ISBN-10, otherwise it is invalid.
+Nếu kết quả bằng 0 thì đó là một mã ISBN-10 hợp lệ, ngược lại thì không hợp lệ.
 
-## Example
+## Ví dụ
 
-Let's take the ISBN-10 `3-598-21508-8`.
-We plug it in to the formula, and get:
+Hãy lấy mã ISBN-10 `3-598-21508-8`.
+Chúng ta thay vào công thức và thu được:
 
 ```text
 (3 * 10 + 5 * 9 + 9 * 8 + 8 * 7 + 2 * 6 + 1 * 5 + 5 * 4 + 0 * 3 + 8 * 2 + 8 * 1) mod 11 == 0
 ```
 
-Since the result is 0, this proves that our ISBN is valid.
+Vì kết quả bằng 0, điều này chứng minh mã ISBN của chúng ta hợp lệ.
 
-## Task
+## Nhiệm vụ
 
-Given a string the program should check if the provided string is a valid ISBN-10.
-Putting this into place requires some thinking about preprocessing/parsing of the string prior to calculating the check digit for the ISBN.
+Cho một chuỗi, chương trình cần kiểm tra xem chuỗi được cung cấp có phải là một mã ISBN-10 hợp lệ hay không.
+Để thực hiện điều này, bạn cần suy nghĩ về cách tiền xử lý / phân tích chuỗi trước khi tính chữ số kiểm tra cho ISBN.
 
-The program should be able to verify ISBN-10 both with and without separating dashes.
+Chương trình cần có khả năng xác thực ISBN-10 cả khi có lẫn khi không có dấu gạch nối phân cách.
 
-## Caveats
+## Lưu ý
 
-Converting from strings to numbers can be tricky in certain languages.
-Now, it's even trickier since the check digit of an ISBN-10 may be 'X' (representing '10').
-For instance `3-598-21507-X` is a valid ISBN-10.
+Việc chuyển đổi từ chuỗi sang số có thể gặp rắc rối ở một số ngôn ngữ.
+Ở đây việc này còn khó hơn một chút vì chữ số kiểm tra của ISBN-10 có thể là 'X' (đại diện cho '10').
+Chẳng hạn, `3-598-21507-X` là một mã ISBN-10 hợp lệ.
 
 [isbn-verification]: https://en.wikipedia.org/wiki/International_Standard_Book_Number

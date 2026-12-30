@@ -1,11 +1,11 @@
-# Introduction
+# Giới thiệu
 
-At the Global Verification Authority, you've just been entrusted with a critical assignment.
-Across the city, from online purchases to secure logins, countless operations rely on the accuracy of numerical identifiers like credit card numbers, bank account numbers, transaction codes, and tracking IDs.
-The Luhn algorithm is a simple checksum formula used to help identify mistyped numbers.
+Tại Cơ quan Xác minh Toàn cầu (Global Verification Authority), bạn vừa được giao một nhiệm vụ tối quan trọng.
+Trên khắp thành phố, từ mua sắm trực tuyến đến đăng nhập bảo mật, vô số hoạt động phụ thuộc vào độ chính xác của các mã định danh bằng số như số thẻ tín dụng, số tài khoản ngân hàng, mã giao dịch, và mã vận đơn.
+Thuật toán Luhn là một công thức checksum đơn giản được dùng để phát hiện các số bị gõ nhầm.
 
-A batch of identifiers has just arrived on your desk.
-All of them must pass the Luhn test to ensure they're legitimate.
-If any fail, they'll be flagged as invalid, preventing mistakes such as incorrect transactions or failed account verifications.
+Một lô mã định danh vừa được đặt lên bàn của bạn.
+Tất cả chúng phải vượt qua phép kiểm tra Luhn để đảm bảo là hợp lệ.
+Nếu bất kỳ mã nào thất bại, nó sẽ bị đánh dấu là không hợp lệ, giúp ngăn ngừa các sự cố như giao dịch sai sót hoặc xác minh tài khoản thất bại.
 
-Can you ensure this is done right? The integrity of many services depends on you.
+Bạn có thể đảm bảo việc này được thực hiện chính xác không? Sự toàn vẹn của nhiều dịch vụ đang phụ thuộc vào bạn.

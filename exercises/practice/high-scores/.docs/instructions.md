@@ -1,6 +1,6 @@
-# Instructions
+# Hướng dẫn
 
-Manage a game player's High Score list.
+Quản lý danh sách điểm cao (*High Score*) của một người chơi.
 
-Your task is to build a high-score component of the classic Frogger game, one of the highest selling and most addictive games of all time, and a classic of the arcade era.
-Your task is to write methods that return the highest score from the list, the last added score and the three highest scores.
+Nhiệm vụ của bạn là xây dựng thành phần quản lý điểm cao cho trò chơi Frogger kinh điển, một trong những trò chơi bán chạy nhất và gây nghiện nhất mọi thời đại, đồng thời là biểu tượng của kỷ nguyên máy chơi game thùng.
+Nhiệm vụ của bạn là viết các method trả về điểm cao nhất trong danh sách, điểm được thêm gần nhất và ba điểm cao nhất.

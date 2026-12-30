@@ -1,23 +1,23 @@
-# Introduction
+# Giới thiệu
 
-Trillions upon trillions of messages zip between Earth and neighboring galaxies every millisecond.
-But transmitting over such long distances is tricky.
-Pesky solar flares, temporal distortions, stray forces, and even the flap of a space butterfly's wing can cause a random bit to change during transmission.
+Hàng nghìn tỷ nối tiếp hàng nghìn tỷ thông điệp lao qua lại giữa Trái Đất và các thiên hà lân cận mỗi mili giây.
+Nhưng truyền tải qua những khoảng cách dài như vậy thật không dễ dàng.
+Những cơn bão mặt trời phiền toái, sự bóp méo thời gian, các lực lạc lối và thậm chí cả cái vỗ cánh của một con bướm không gian cũng có thể khiến một bit ngẫu nhiên bị thay đổi trong quá trình truyền.
 
-Now imagine the consequences:
+Giờ hãy tưởng tượng hậu quả:
 
-- Crashing the Intergalactic Share Market when "buy low" turns to "sell now".
-- Losing contact with the Kepler Whirl system when "save new worm hole" becomes "cave new worm hole".
-- Or plunging the universe into existential horror by replacing a cowboy emoji 🤠 with a clown emoji 🤡.
+- Làm sụp đổ Thị trường Chứng khoán Liên thiên hà khi "buy low" biến thành "sell now".
+- Mất liên lạc với hệ sao Kepler Whirl khi "save new worm hole" trở thành "cave new worm hole".
+- Hoặc đẩy cả vũ trụ vào nỗi kinh hoàng hiện sinh khi thay thế biểu tượng cảm xúc cao bồi 🤠 bằng biểu tượng chú hề 🤡.
 
-Detecting corrupted messages isn't just important — it's critical.
-The receiver _must_ know when something has gone wrong before disaster strikes.
+Phát hiện thông điệp bị lỗi không chỉ quan trọng — mà là sống còn.
+Bộ thu _phải_ biết khi có sự cố xảy ra trước khi thảm hoạ ập đến.
 
-But how?
-Scientists and engineers from across the universe have been battling this problem for eons.
-Entire cosmic AI superclusters churn through the data.
-And then, one day, a legend resurfaces — an ancient, powerful method, whispered in debugging forums, muttered by engineers who've seen too much...
+Nhưng làm cách nào?
+Các nhà khoa học và kỹ sư từ khắp vũ trụ đã vật lộn với bài toán này hàng thiên niên kỷ.
+Cả những siêu cụm AI vũ trụ nghiền ngẫm dữ liệu không ngừng.
+Và rồi một ngày, một huyền thoại tái xuất — một phương pháp cổ xưa đầy quyền năng, được thì thầm trên các diễn đàn debug, được lẩm bẩm bởi những kỹ sư đã trải qua quá nhiều sóng gió...
 
-The Parity Bit!
+Bit chẵn lẻ (*Parity Bit*)!
 
-A method so simple, so powerful, that it might just save interstellar communication.
+Một phương pháp đơn giản đến thế, mạnh mẽ đến thế, có thể sẽ cứu lấy hệ thống liên lạc giữa các vì sao.

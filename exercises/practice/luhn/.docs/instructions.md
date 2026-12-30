@@ -1,68 +1,72 @@
-# Instructions
+# Hướng dẫn
 
-Determine whether a number is valid according to the [Luhn formula][luhn].
+Xác định xem một số có hợp lệ theo [công thức Luhn][luhn] hay không.
 
-The number will be provided as a string.
+Số đó sẽ được cung cấp dưới dạng một chuỗi (*string*).
 
-## Validating a number
+<a id="validating-a-number"></a>
+## Kiểm tra tính hợp lệ của một số
 
-Strings of length 1 or less are not valid.
-Spaces are allowed in the input, but they should be stripped before checking.
-All other non-digit characters are disallowed.
+Chuỗi có độ dài bằng 1 hoặc nhỏ hơn là không hợp lệ.
+Khoảng trắng được phép xuất hiện trong đầu vào, nhưng cần được loại bỏ trước khi kiểm tra.
+Mọi ký tự không phải chữ số khác đều không được phép.
 
-## Examples
+<a id="examples"></a>
+## Ví dụ
 
-### Valid credit card number
+<a id="valid-credit-card-number"></a>
+### Số thẻ tín dụng hợp lệ
 
-The number to be checked is `4539 3195 0343 6467`.
+Số cần kiểm tra là `4539 3195 0343 6467`.
 
-The first step of the Luhn algorithm is to start at the end of the number and double every second digit, beginning with the second digit from the right and moving left.
+Bước đầu tiên của thuật toán Luhn là bắt đầu từ cuối số và nhân đôi mỗi chữ số thứ hai, tính từ chữ số thứ hai từ phải sang trái.
 
 ```text
 4539 3195 0343 6467
 ↑ ↑  ↑ ↑  ↑ ↑  ↑ ↑  (double these)
 ```
 
-If the result of doubling a digit is greater than 9, we subtract 9 from that result.
-We end up with:
+Nếu kết quả nhân đôi một chữ số lớn hơn 9, chúng ta trừ 9 khỏi kết quả đó.
+Chúng ta thu được:
 
 ```text
 8569 6195 0383 3437
 ```
 
-Finally, we sum all digits.
-If the sum is evenly divisible by 10, the original number is valid.
+Cuối cùng, chúng ta tính tổng tất cả các chữ số.
+Nếu tổng chia hết cho 10, số ban đầu là hợp lệ.
 
 ```text
 8 + 5 + 6 + 9 + 6 + 1 + 9 + 5 + 0 + 3 + 8 + 3 + 3 + 4 + 3 + 7 = 80
 ```
 
-80 is evenly divisible by 10, so number `4539 3195 0343 6467` is valid!
+80 chia hết cho 10, vì vậy số `4539 3195 0343 6467` là hợp lệ!
 
-### Invalid Canadian SIN
+<a id="invalid-canadian-sin"></a>
+### Số SIN Canada không hợp lệ
 
-The number to be checked is `066 123 478`.
+Số cần kiểm tra là `066 123 478`.
 
-We start at the end of the number and double every second digit, beginning with the second digit from the right and moving left.
+Chúng ta bắt đầu từ cuối số và nhân đôi mỗi chữ số thứ hai, tính từ chữ số thứ hai từ phải sang trái.
 
 ```text
 066 123 478
  ↑  ↑ ↑  ↑  (double these)
 ```
 
-If the result of doubling a digit is greater than 9, we subtract 9 from that result.
-We end up with:
+Nếu kết quả nhân đôi một chữ số lớn hơn 9, chúng ta trừ 9 khỏi kết quả đó.
+Chúng ta thu được:
 
 ```text
 036 226 458
 ```
 
-We sum the digits:
+Chúng ta tính tổng các chữ số:
 
 ```text
 0 + 3 + 6 + 2 + 2 + 6 + 4 + 5 + 8 = 36
 ```
 
-36 is not evenly divisible by 10, so number `066 123 478` is not valid!
+36 không chia hết cho 10, vì vậy số `066 123 478` không hợp lệ!
 
 [luhn]: https://en.wikipedia.org/wiki/Luhn_algorithm

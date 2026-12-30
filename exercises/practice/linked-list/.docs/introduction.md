@@ -1,6 +1,6 @@
-# Introduction
+# Giới thiệu
 
-You are working on a project to develop a train scheduling system for a busy railway network.
+Bạn đang làm việc trong một dự án phát triển hệ thống điều độ tàu cho một mạng lưới đường sắt đông đúc.
 
-You've been asked to develop a prototype for the train routes in the scheduling system.
-Each route consists of a sequence of train stations that a given train stops at.
+Bạn được giao phát triển một bản mẫu cho các tuyến tàu trong hệ thống điều độ.
+Mỗi tuyến gồm một chuỗi các ga tàu mà một chuyến tàu cụ thể dừng lại.

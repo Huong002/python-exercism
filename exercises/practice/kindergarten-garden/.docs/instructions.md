@@ -1,21 +1,21 @@
-# Instructions
+# Hướng dẫn
 
-Your task is to, given a diagram, determine which plants each child in the kindergarten class is responsible for.
+Nhiệm vụ của bạn là, với một sơ đồ cho trước, xác định xem mỗi bạn nhỏ trong lớp mẫu giáo phụ trách những loại cây nào.
 
-There are 12 children in the class:
+Có 12 bạn nhỏ trong lớp:
 
-- Alice, Bob, Charlie, David, Eve, Fred, Ginny, Harriet, Ileana, Joseph, Kincaid, and Larry.
+- Alice, Bob, Charlie, David, Eve, Fred, Ginny, Harriet, Ileana, Joseph, Kincaid, và Larry.
 
-Four different types of seeds are planted:
+Bốn loại hạt giống khác nhau được trồng:
 
-| Plant  | Diagram encoding |
-| ------ | ---------------- |
-| Grass  | G                |
-| Clover | C                |
-| Radish | R                |
-| Violet | V                |
+| Cây    | Ký hiệu trên sơ đồ |
+| ------ | ------------------ |
+| Grass  | G                  |
+| Clover | C                  |
+| Radish | R                  |
+| Violet | V                  |
 
-Each child gets four cups, two on each row:
+Mỗi bạn được phát bốn chậu, hai chậu ở mỗi hàng:
 
 ```text
 [window][window][window]
@@ -23,9 +23,9 @@ Each child gets four cups, two on each row:
 ........................
 ```
 
-Their teacher assigns cups to the children alphabetically by their names, which means that Alice comes first and Larry comes last.
+Cô giáo phân chậu cho các bé theo thứ tự bảng chữ cái của tên, nghĩa là Alice đứng đầu và Larry đứng cuối.
 
-Here is an example diagram representing Alice's plants:
+Dưới đây là một sơ đồ ví dụ biểu diễn các chậu cây của Alice:
 
 ```text
 [window][window][window]
@@ -33,13 +33,13 @@ VR......................
 RG......................
 ```
 
-In the first row, nearest the windows, she has a violet and a radish.
-In the second row she has a radish and some grass.
+Ở hàng đầu tiên, gần cửa sổ nhất, cô bé có một cây violet và một cây radish.
+Ở hàng thứ hai, cô bé có một cây radish và một cây grass.
 
-Your program will be given the plants from left-to-right starting with the row nearest the windows.
-From this, it should be able to determine which plants belong to each student.
+Chương trình của bạn sẽ nhận danh sách các cây từ trái sang phải, bắt đầu từ hàng gần cửa sổ nhất.
+Từ đó, chương trình cần xác định những cây nào thuộc về từng học sinh.
 
-For example, if it's told that the garden looks like so:
+Ví dụ, nếu khu vườn trông như sau:
 
 ```text
 [window][window][window]
@@ -47,10 +47,10 @@ VRCGVVRVCGGCCGVRGCVCGCGV
 VRCCCGCRRGVCGCRVVCVGCGCV
 ```
 
-Then if asked for Alice's plants, it should provide:
+Khi hỏi về cây của Alice, chương trình cần trả về:
 
 - Violets, radishes, violets, radishes
 
-While asking for Bob's plants would yield:
+Còn khi hỏi về cây của Bob, kết quả sẽ là:
 
 - Clover, grass, clover, clover

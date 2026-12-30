@@ -1,26 +1,26 @@
-# Instructions
+# Hướng dẫn
 
-Your task is to look for patterns in the long sequence of digits in the encrypted signal.
+Nhiệm vụ của bạn là tìm các quy luật trong chuỗi chữ số dài của tín hiệu được mã hoá.
 
-The technique you're going to use here is called the largest series product.
+Kỹ thuật mà bạn sẽ sử dụng ở đây được gọi là tích chuỗi lớn nhất (*largest series product*).
 
-Let's define a few terms, first.
+Trước tiên, hãy cùng định nghĩa một vài thuật ngữ.
 
-- **input**: the sequence of digits that you need to analyze
-- **series**: a sequence of adjacent digits (those that are next to each other) that is contained within the input
-- **span**: how many digits long each series is
-- **product**: what you get when you multiply numbers together
+- **input** (đầu vào): chuỗi chữ số mà bạn cần phân tích
+- **series** (chuỗi con): một chuỗi các chữ số liền kề nhau (đứng ngay cạnh nhau) nằm trong đầu vào
+- **span** (độ dài cửa sổ): số lượng chữ số trong mỗi chuỗi con
+- **product** (tích): kết quả thu được khi bạn nhân các số với nhau
 
-Let's work through an example, with the input `"63915"`.
+Hãy cùng xem xét một ví dụ với đầu vào `"63915"`.
 
-- To form a series, take adjacent digits in the original input.
-- If you are working with a span of `3`, there will be three possible series:
+- Để tạo một chuỗi con, hãy lấy các chữ số liền kề trong đầu vào ban đầu.
+- Nếu bạn làm việc với độ dài cửa sổ là `3`, sẽ có ba chuỗi con có thể có:
   - `"639"`
   - `"391"`
   - `"915"`
-- Then we need to calculate the product of each series:
-  - The product of the series `"639"` is 162 (`6 × 3 × 9 = 162`)
-  - The product of the series `"391"` is 27 (`3 × 9 × 1 = 27`)
-  - The product of the series `"915"` is 45 (`9 × 1 × 5 = 45`)
-- 162 is bigger than both 27 and 45, so the largest series product of `"63915"` is from the series `"639"`.
-  So the answer is **162**.
+- Sau đó, chúng ta cần tính tích của từng chuỗi con:
+  - Tích của chuỗi con `"639"` là 162 (`6 × 3 × 9 = 162`)
+  - Tích của chuỗi con `"391"` là 27 (`3 × 9 × 1 = 27`)
+  - Tích của chuỗi con `"915"` là 45 (`9 × 1 × 5 = 45`)
+- 162 lớn hơn cả 27 và 45, vì vậy tích chuỗi lớn nhất của `"63915"` đến từ chuỗi con `"639"`.
+  Do đó, đáp án là **162**.

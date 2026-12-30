@@ -1,13 +1,13 @@
-# Instructions
+# Hướng dẫn
 
-Your task is to determine which items to take so that the total value of her selection is maximized, taking into account the knapsack's carrying capacity.
+Nhiệm vụ của bạn là xác định những món đồ nào nên lấy để tối đa hoá tổng giá trị mang theo, trong khi vẫn đảm bảo sức chứa của ba lô.
 
-Items will be represented as a list of items.
-Each item will have a weight and value.
-All values given will be strictly positive.
-Lhakpa can take only one of each item.
+Các món đồ sẽ được biểu diễn dưới dạng một `list` các món đồ.
+Mỗi món đồ có trọng lượng và giá trị.
+Tất cả các giá trị đã cho đều dương nghiêm ngặt.
+Lhakpa chỉ có thể lấy một món cho mỗi loại.
 
-For example:
+Ví dụ:
 
 ```text
 Items: [
@@ -20,6 +20,6 @@ Items: [
 Knapsack Maximum Weight: 10
 ```
 
-For the above, the first item has weight 5 and value 10, the second item has weight 4 and value 40, and so on.
-In this example, Lhakpa should take the second and fourth item to maximize her value, which, in this case, is 90.
-She cannot get more than 90 as her knapsack has a weight limit of 10.
+Trong ví dụ trên, món đồ thứ nhất có trọng lượng 5 và giá trị 10, món đồ thứ hai có trọng lượng 4 và giá trị 40, v.v.
+Lhakpa nên lấy món đồ thứ hai và thứ tư để tối đa hoá giá trị mang theo, trong trường hợp này là 90.
+Cô ấy không thể đạt được giá trị lớn hơn 90 vì ba lô có giới hạn trọng lượng là 10.

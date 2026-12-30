@@ -1,16 +1,16 @@
-# Introduction
+# Giới thiệu
 
-A leap year (in the Gregorian calendar) occurs:
+Một năm nhuận (trong lịch Gregory) xảy ra:
 
-- In every year that is evenly divisible by 4.
-- Unless the year is evenly divisible by 100, in which case it's only a leap year if the year is also evenly divisible by 400.
+- Vào mọi năm chia hết cho 4.
+- Trừ khi năm đó chia hết cho 100, trong trường hợp đó nó chỉ là năm nhuận nếu năm đó cũng chia hết cho 400.
 
-Some examples:
+Một vài ví dụ:
 
-- 1997 was not a leap year as it's not divisible by 4.
-- 1900 was not a leap year as it's not divisible by 400.
-- 2000 was a leap year!
+- 1997 không phải là năm nhuận vì nó không chia hết cho 4.
+- 1900 không phải là năm nhuận vì nó không chia hết cho 400.
+- 2000 là một năm nhuận!
 
 ~~~~exercism/note
-For a delightful, four-minute explanation of the whole phenomenon of leap years, check out [this YouTube video](https://www.youtube.com/watch?v=xX96xng7sAE).
+Để xem phần giải thích thú vị dài bốn phút về toàn bộ hiện tượng năm nhuận, hãy xem [video YouTube này](https://www.youtube.com/watch?v=xX96xng7sAE).
 ~~~~

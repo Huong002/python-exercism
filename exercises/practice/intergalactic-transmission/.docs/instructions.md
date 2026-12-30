@@ -1,54 +1,54 @@
-# Instructions
+# Hướng dẫn
 
-Your job is to help implement
+Nhiệm vụ của bạn là giúp triển khai:
 
-- the transmitter, which calculates the transmission sequence, and
-- the receiver, which decodes it.
+- bộ phát, có nhiệm vụ tính toán chuỗi truyền tải, và
+- bộ thu, có nhiệm vụ giải mã chuỗi đó.
 
-A parity bit is a simple way of detecting transmission errors.
-The transmitters and receivers can only transmit and receive _exactly_ eight bits at a time (including the parity bit).
-The parity bit is set so that there is an _even_ number of 1 bits in each transmission, and the parity bit is always the first bit from the right.
-So if the receiver receives `11000001`, `01110101` or `01000000` (i.e. a transmission with an odd number of 1 bits), it knows there is an error.
+Bit chẵn lẻ (*parity bit*) là một cách đơn giản để phát hiện lỗi truyền tải.
+Các bộ phát và bộ thu chỉ có thể truyền và nhận _chính xác_ tám bit mỗi lần (bao gồm cả bit chẵn lẻ).
+Bit chẵn lẻ được đặt sao cho có một số _chẵn_ các bit 1 trong mỗi lần truyền, và bit chẵn lẻ luôn là bit đầu tiên tính từ bên phải.
+Vì vậy, nếu bộ thu nhận được `11000001`, `01110101` hoặc `01000000` (tức là một lần truyền có số lượng bit 1 lẻ), nó biết rằng đã xảy ra lỗi.
 
-However, messages are rarely this short, and need to be transmitted in a sequence when they are longer.
+Tuy nhiên, thông điệp hiếm khi ngắn như vậy và cần được truyền theo chuỗi khi dài hơn.
 
-For example, consider the message `11000000 00000001 11000000 11011110` (or `C0 01 C0 DE` in hex).
+Ví dụ, hãy xét thông điệp `11000000 00000001 11000000 11011110` (hoặc `C0 01 C0 DE` ở hệ thập lục phân).
 
-Since each transmission contains exactly eight bits, it can only contain seven bits of data and the parity bit.
-A parity bit must then be inserted after every seven bits of data:
+Vì mỗi lần truyền chứa chính xác tám bit, nó chỉ có thể chứa bảy bit dữ liệu và một bit chẵn lẻ.
+Do đó, một bit chẵn lẻ phải được chèn vào sau mỗi bảy bit dữ liệu:
 
 ```text
 11000000 00000001 11000000 11011110
       ↑       ↑       ↑       ↑          (7th bits)
 ```
 
-The transmission sequence for this message looks like this:
+Chuỗi truyền tải cho thông điệp này trông như sau:
 
 ```text
 1100000_ 0000000_ 0111000_ 0001101_ 1110
        ↑        ↑        ↑        ↑      (parity bits)
 ```
 
-The data in the first transmission in the sequence (`1100000`) has two 1 bits (an even number), so the parity bit is 0.
-The first transmission becomes `11000000` (or `C0` in hex).
+Dữ liệu trong lần truyền đầu tiên của chuỗi (`1100000`) có hai bit 1 (một số chẵn), nên bit chẵn lẻ là 0.
+Lần truyền đầu tiên trở thành `11000000` (hoặc `C0` ở hệ thập lục phân).
 
-The data in the next transmission (`0000000`) has zero 1 bits (an even number again), so the parity bit is 0 again.
-The second transmission thus becomes `00000000` (or `00` in hex).
+Dữ liệu trong lần truyền tiếp theo (`0000000`) có không bit 1 (lại là một số chẵn), nên bit chẵn lẻ tiếp tục là 0.
+Do đó, lần truyền thứ hai trở thành `00000000` (hoặc `00` ở hệ thập lục phân).
 
-The data for the next two transmissions (`0111000` and `0001101`) have three 1 bits.
-Their parity bits are set to 1 so that they have an even number of 1 bits in the transmission.
-They are transmitted as `01110001` and `00011011` (or `71` and `1B` in hex).
+Dữ liệu cho hai lần truyền tiếp theo (`0111000` và `0001101`) có ba bit 1.
+Bit chẵn lẻ của chúng được đặt thành 1 để mỗi lần truyền có số lượng bit 1 chẵn.
+Chúng được truyền dưới dạng `01110001` và `00011011` (hoặc `71` và `1B` ở hệ thập lục phân).
 
-The last transmission (`1110`) has only four bits of data.
-Since exactly eight bits are transmitted at a time and the parity bit is the rightmost bit, three 0 bits and then the parity bit are added to make up eight bits.
-It now looks like this (where `_` is the parity bit):
+Lần truyền cuối cùng (`1110`) chỉ có bốn bit dữ liệu.
+Vì mỗi lần truyền phải đủ tám bit và bit chẵn lẻ là bit ngoài cùng bên phải, ba bit 0 và sau đó là bit chẵn lẻ sẽ được thêm vào để tạo thành tám bit.
+Giờ nó trông như thế này (trong đó `_` là bit chẵn lẻ):
 
 ```text
 1110 000_
      ↑↑↑   (added 0 bits)
 ```
 
-There is an odd number of 1 bits again, so the parity bit is 1.
-The last transmission in the sequence becomes `11100001` (or `E1` in hex).
+Số lượng bit 1 lại là số lẻ, nên bit chẵn lẻ là 1.
+Lần truyền cuối cùng trong chuỗi trở thành `11100001` (hoặc `E1` ở hệ thập lục phân).
 
-The entire transmission sequence for this message is `11000000 00000000 01110001 00011011 11100001` (or `C0 00 71 1B E1` in hex).
+Toàn bộ chuỗi truyền tải cho thông điệp này là `11000000 00000000 01110001 00011011 11100001` (hoặc `C0 00 71 1B E1` ở hệ thập lục phân).

@@ -1,5 +1,5 @@
-# Introduction
+# Giới thiệu
 
-You work for a government agency that has intercepted a series of encrypted communication signals from a group of bank robbers.
-The signals contain a long sequence of digits.
-Your team needs to use various digital signal processing techniques to analyze the signals and identify any patterns that may indicate the planning of a heist.
+Bạn làm việc cho một cơ quan chính phủ vừa chặn được một loạt tín hiệu liên lạc được mã hoá từ một nhóm cướp ngân hàng.
+Các tín hiệu này chứa một chuỗi chữ số dài.
+Nhóm của bạn cần sử dụng nhiều kỹ thuật xử lý tín hiệu số khác nhau để phân tích các tín hiệu và xác định bất kỳ quy luật nào có thể cho thấy kế hoạch của một vụ cướp.

@@ -1,16 +1,16 @@
-# Instructions append
+# Hướng dẫn bổ sung
 
-## How this exercise is structured on the Python track
+## Cấu trúc bài tập này trên track Python
 
-The tests for this exercise expect your program to be implemented as a Garden [`class`][classes in python] (_see also [concept:python/classes]()_).
-If you are unfamiliar with classes in Python, this [Real Python tutorial][how-to-make-a-class] could be a good additional place to start.
+Các bài kiểm thử của bài tập này yêu cầu chương trình của bạn được cài đặt dưới dạng một [`class`][classes in python] có tên là Garden (_xem thêm [concept:python/classes]()_).
+Nếu bạn chưa quen với lớp (*class*) trong Python, [hướng dẫn Real Python này][how-to-make-a-class] có thể là một điểm bắt đầu hữu ích.
 
-Your `class` should implement a [`method`][methods] called `plants`, which takes a student's name as an argument and returns the `list` of plant names belonging to that student.
+`class` của bạn cần cài đặt một [`method`][methods] tên là `plants`, nhận tên một học sinh làm đối số (*argument*) và trả về `list` tên các loại cây thuộc về học sinh đó.
 
 
-## Constructors
+## Hàm khởi tạo (Constructors)
 
-Creating the example garden:
+Để tạo khu vườn mẫu:
 
 ```python
 [window][window][window]
@@ -18,17 +18,17 @@ VRCGVVRVCGGCCGVRGCVCGCGV
 VRCCCGCRRGVCGCRVVCVGCGCV
 ```
 
-would, in the tests, be represented as `Garden("VRCGVVRVCGGCCGVRGCVCGCGV\nVRCCCGCRRGVCGCRVVCVGCGCV")`.
+trong các bài kiểm thử, nó sẽ được biểu diễn là `Garden("VRCGVVRVCGGCCGVRGCVCGCGV\nVRCCCGCRRGVCGCRVVCVGCGCV")`.
 
-To make this representation work, your `class` will need to implement an [`__init__()`][init] [special method][special-methods].
-If you're not familiar with `__init__()` or [_constructors_][what-is-a-constructor], [class and instance objects][class vs instance objects in python] from the Python docs gives a more detailed explanation.
+Để cách biểu diễn này hoạt động, `class` của bạn cần cài đặt một [phương thức đặc biệt][special-methods] là [`__init__()`][init].
+Nếu bạn chưa quen với `__init__()` hoặc [_constructor_][what-is-a-constructor], tài liệu [class và instance objects][class vs instance objects in python] trong Python docs sẽ giải thích chi tiết hơn.
 
 
-## Default Parameters
+## Tham số mặc định
 
-In some tests, a `list` of students is passed as an argument to `__init__()`.
-This should override the twelve student roster provided in the problem statement.
-Both of these statements need to work with your `__init__()` method:
+Trong một số bài kiểm thử, một `list` học sinh sẽ được truyền vào làm đối số cho `__init__()`.
+Danh sách này sẽ ghi đè lên danh sách 12 học sinh mặc định trong đề bài.
+Cả hai câu lệnh sau đều phải hoạt động với method `__init__()` của bạn:
 
 
 ```Python
@@ -39,7 +39,7 @@ Garden("VRCGVVRVCGGCCGVRGCVCGCGV\nVRCCCGCRRGVCGCRVVCVGCGCV")
 Garden("VRCC\nVCGG", students=["Valorie", "Raven"]) 
 ```
 
-One approach is to make the student `list` a [default argument][default argument values]; the Python docs describe `default parameters` in depth while explaining [function definitions][function definitions].
+Một hướng tiếp cận là đặt `list` học sinh làm [đối số mặc định][default argument values]; tài liệu Python mô tả chi tiết về `default parameters` khi giải thích về [định nghĩa hàm][function definitions].
 
 
 [class vs instance objects in python]: https://docs.python.org/3/tutorial/classes.html#class-objects

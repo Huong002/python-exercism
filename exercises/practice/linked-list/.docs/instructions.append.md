@@ -1,33 +1,34 @@
-# Instructions append
+# Hướng dẫn bổ sung
 
-## How this Exercise is Structured in Python
+## Cấu trúc bài tập này trong Python
 
-While linked lists can be implemented in a variety of ways with a variety of underlying data structures, we ask here that you implement your linked list in an OOP fashion.
+Mặc dù danh sách liên kết (*linked list*) có thể được triển khai theo nhiều cách với nhiều cấu trúc dữ liệu nền tảng khác nhau, ở đây chúng tôi yêu cầu bạn triển khai danh sách liên kết theo hướng đối tượng (OOP).
 
-In the stub file, you will see the start of a `Node` class, as well as a `LinkedList` class.
-Your `Node` class should keep track of its value, as well as which nodes precede or follow.
-Your `push`, `pop`, `shift`, `unshift`, and the special method for `len` should be implemented in the `LinkedList` class.
-You might also find it useful to implement a special `iter` method for iteration.
+Trong file mẫu, bạn sẽ thấy phần khởi đầu của lớp `Node`, cũng như lớp `LinkedList`.
+Lớp `Node` của bạn cần theo dõi giá trị của nó, cũng như các nút đứng trước và đứng sau.
+Các method `push`, `pop`, `shift`, `unshift` và phương thức đặc biệt cho `len` cần được triển khai trong lớp `LinkedList`.
+Bạn cũng có thể thấy hữu ích khi triển khai một method đặc biệt `iter` để duyệt lặp.
 
-Unlike the core exercise, we will be testing error conditions by calling `pop` and `shift` on empty `LinkedLists`, so you will need to `raise` errors appropriately.
+Khác với bài tập cốt lõi, chúng ta sẽ kiểm thử các điều kiện lỗi bằng cách gọi `pop` và `shift` trên các `LinkedLists` rỗng, vì vậy bạn sẽ cần dùng `raise` để ném lỗi một cách phù hợp.
 
-Finally, we would like you to implement `delete` in addition to the methods outlined above.
-`delete` will take one argument, which is the value to be removed from the linked list.
-If the value appears more than once, only the **first** occurrence should be removed.
+Cuối cùng, chúng tôi muốn bạn triển khai `delete` ngoài các method đã nêu ở trên.
+`delete` sẽ nhận một đối số (*argument*), đó là giá trị cần xoá khỏi danh sách liên kết.
+Nếu giá trị xuất hiện nhiều hơn một lần, chỉ **lần xuất hiện đầu tiên** nên được xoá.
 
 <br>
 
-## Exception Messages
+## Thông báo ngoại lệ
 
-Sometimes it is necessary to [raise an exception][raising]. When you do this, you should always include a **meaningful error message** to indicate what the source of the error is.
-This makes your code more readable and helps significantly with debugging.
-For situations where you know that the error source will be a certain type, you can choose to raise one of the [built in error types][error types], but should still include a meaningful message.
+Đôi khi bạn cần [ném một ngoại lệ][raising] (*exception*).
+Khi làm vậy, bạn nên luôn bao gồm một **thông báo lỗi có ý nghĩa** để chỉ ra nguồn gốc của lỗi.
+Điều này làm cho mã của bạn dễ đọc hơn và hỗ trợ đáng kể việc debug.
+Đối với những tình huống bạn biết nguồn lỗi sẽ thuộc một loại nhất định, bạn có thể chọn ném một trong các [kiểu lỗi tích hợp sẵn][error types], nhưng vẫn nên kèm theo một thông báo có ý nghĩa.
 
-This particular exercise requires that you use the [raise statement][raise] to "throw" a `ValueError` when a node value being `delete()`-ed is not found in the linked list.
-Additionally, an `IndexError` should be thrown if there are no nodes left to `pop()`.
-The tests will only pass if you both `raise` these `exceptions` and include messages with them.
+Bài tập cụ thể này yêu cầu bạn sử dụng [câu lệnh `raise`][raise] để "ném" một `ValueError` khi giá trị nút đang được `delete()` không tìm thấy trong danh sách liên kết.
+Ngoài ra, một `IndexError` nên được ném nếu không còn nút nào để `pop()`.
+Các kiểm thử sẽ chỉ đạt nếu bạn vừa `raise` các `exceptions` này vừa bao gồm thông báo đi kèm với chúng.
 
-To raise a `ValueError` with a message, write the message as an argument to the `exception` type:
+Để ném một `ValueError` kèm thông báo, hãy viết thông báo đó làm đối số cho kiểu `exception`:
 
 ```python
 # When the value passed to `delete()` is not found.
@@ -36,7 +37,7 @@ if not found:
 
 ```
 
-To raise an `IndexError` with a message, write the message as an argument to the `exception` type:
+Để ném một `IndexError` kèm thông báo, hãy viết thông báo đó làm đối số cho kiểu `exception`:
 
 ```python
 # When pop() is called and there are no nodes left in the linked list
@@ -46,13 +47,13 @@ if self.length == 0:
 ```
 
 
-## Special Methods in Python
+## Các method đặc biệt trong Python
 
-The tests for this exercise will also be calling `len()` on your `LinkedList`.
-In order for `len()` to work, you will need to create a `__len__` special method.
-For details on implementing special or "dunder" methods in Python, see [Python Docs: Basic Object Customization][basic customization] and [Python Docs: object.__len__(self)][__len__].
+Các kiểm thử cho bài tập này cũng sẽ gọi `len()` trên `LinkedList` của bạn.
+Để `len()` hoạt động, bạn sẽ cần tạo một method đặc biệt `__len__`.
+Để biết chi tiết về cách triển khai các method đặc biệt hay "dunder" trong Python, hãy xem [Tài liệu Python: Basic Object Customization][basic customization] và [Tài liệu Python: object.__len__(self)][__len__].
 
-We also recommend creating a special [`__iter__`][__iter__] method to help with iterating over your linked list.
+Chúng tôi cũng khuyến nghị tạo một method đặc biệt [`__iter__`][__iter__] để giúp duyệt qua danh sách liên kết của bạn.
 
 <br>
 

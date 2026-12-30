@@ -1,3 +1,3 @@
-# Instructions
+# Hướng dẫn
 
-Your task is to determine whether a given year is a leap year.
+Nhiệm vụ của bạn là xác định xem một năm cho trước có phải là năm nhuận hay không.
