@@ -1,24 +1,24 @@
-# Installing Python
+# Cài đặt Python
 
-If Python isn't already available on your system, detailed instructions by platform can be found in the [Python Setup and Usage][using python] section of the official documentation.
-Real Python also offers a [nice guide][helpful guide] to installation on various platforms, including iOS and Android.
+Nếu Python chưa có sẵn trên hệ thống của bạn, hướng dẫn chi tiết theo từng nền tảng có thể xem tại mục [Python Setup and Usage][using python] trong tài liệu chính thức.
+Real Python cũng có một [hướng dẫn rất hữu ích][helpful guide] về cách cài đặt trên nhiều nền tảng khác nhau, bao gồm cả iOS và Android.
 
-Finally, these posts by Brett Cannon [A quick-and-dirty guide][quick-and-dirty] and [Why you should use `python -m pip`][python-m-pip], give very helpful advice on how to manage Python installations and packages.
-
-
-Some quick links into the documentation by operating system:
-
--  [Windows][windows]. Additionally, this Microsoft article on [installing Python on windows][python-on-windows] is helpful.
--  [Unix & Linux Systems][unix-and-linux] (_these largely work for MacOS as well_).
--  [MacOS][macos]. We also recommend reviewing the methods outlined in the Real Python article [Installing Python][installing-python] or the articles by Brett Cannon linked above.
+Cuối cùng, hai bài viết của Brett Cannon gồm [A quick-and-dirty guide][quick-and-dirty] và [Why you should use `python -m pip`][python-m-pip] cung cấp nhiều lời khuyên thiết thực về cách quản lý các bản cài đặt Python và package.
 
 
-Exercism tests and tooling currently support `3.11` - `3.15.2` (_tests_) and [`Python 3.15.2`][315-new-features] (_tooling_).
-Exceptions to this support are noted where they occur.
-Most of the exercises will work with `Python 3.6+`, or even earlier versions, but we don't guarantee support for versions not listed under [Active Python Releases][active-python-releases].
+Một số liên kết nhanh đến tài liệu theo hệ điều hành:
+
+- [Windows][windows]. Ngoài ra, bài viết của Microsoft về [cài đặt Python trên Windows][python-on-windows] cũng rất hữu ích.
+- [Unix & Linux Systems][unix-and-linux] (_phần lớn hướng dẫn này cũng áp dụng được cho macOS_).
+- [MacOS][macos]. Chúng tôi cũng khuyến nghị bạn xem qua các phương pháp trong bài viết [Installing Python][installing-python] của Real Python hoặc các bài viết của Brett Cannon được liên kết ở trên.
 
 
-Please refer to the [Python 3.15.x documentation][3.15 docs] for what is currently supported.
+Các bộ test và công cụ của Exercism hiện hỗ trợ `3.11` - `3.15.2` (_tests_) và [`Python 3.15.2`][315-new-features] (_tooling_).
+Các ngoại lệ (*exception*) đối với phạm vi hỗ trợ này sẽ được ghi chú tại nơi phát sinh.
+Phần lớn bài tập sẽ hoạt động với `Python 3.6+`, hoặc thậm chí các phiên bản cũ hơn, nhưng chúng tôi không đảm bảo hỗ trợ cho các phiên bản không nằm trong danh sách [Active Python Releases][active-python-releases].
+
+
+Vui lòng tham khảo [tài liệu Python 3.15.x][3.15 docs] để biết các phiên bản hiện đang được hỗ trợ.
 
 [3.15 docs]: https://docs.python.org/3.15/
 [315-new-features]: https://docs.python.org/3/whatsnew/3.15.html

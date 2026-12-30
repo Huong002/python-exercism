@@ -1,28 +1,28 @@
-# Learning
+# Học Python
 
-## Learning Python From Scratch
-Python is (_as [Wikipedia says][wikipython]_), a *general-purpose and high-level programming language*.
- It can be used to write a wide variety of different kinds of software, from video games to HTTP servers to command-line tools - and a whole lot else.
- It is especially good at 'gluing' different systems and programs together.
-
-
-And we think the best way to learn is to _play_ and to _practice_ with coding projects big and small - or with small problems like the ones here on Exercism!
+## Học Python từ con số không
+Python là (_theo [Wikipedia][wikipython]_) một *ngôn ngữ lập trình đa mục đích và bậc cao*.
+Ngôn ngữ này có thể dùng để viết rất nhiều loại phần mềm khác nhau, từ trò chơi điện tử đến HTTP server, công cụ dòng lệnh — và nhiều thứ khác nữa.
+Python đặc biệt giỏi trong việc "kết dính" các hệ thống và chương trình khác nhau lại với nhau.
 
 
-Below you will find some additional jumping-off places to start your learning journey, recommended by our community.
+Và chúng tôi nghĩ cách học tốt nhất là _thử nghiệm_ và _thực hành_ với các dự án lập trình lớn nhỏ — hoặc với những bài toán nhỏ như trên Exercism!
+
+
+Dưới đây là một số điểm khởi đầu khác cho hành trình học tập của bạn, do cộng đồng của chúng tôi gợi ý.
 
 
 - [Python Documentation Tutorial][Python Documentation Tutorial]
 - [Stanford Code in Place Course][code in place]
 - [Stanford Code in Place Self-Guided][cip self guided]
-- [Automate the Boring Stuff with Python (_book_)][automate the boring stuff]
-- [Automate the Boring Stuff with Python Workbook (_exercises_)][automate the boring stuff workbook]
+- [Automate the Boring Stuff with Python (_sách_)][automate the boring stuff]
+- [Automate the Boring Stuff with Python Workbook (_bài tập_)][automate the boring stuff workbook]
 - [Think Python][Think Python]
 - [Beyond the Basic Stuff with Python][beyond the basics]
 - [Beyond the Basic Stuff with Python Video][beyond the basics video]
 - [Python Programming Exercises, Gently Explained][PPEG]
 - [Python for Non-Programmers][python-for-non-programmers]
-- [Learn X in Y minutes (where X = Python3)][Learn X in Y minutes]
+- [Learn X in Y minutes (với X = Python3)][Learn X in Y minutes]
 - [Python at Free Code Camp][python at free code camp]
 - [Python at Khan Academy][python at kahn academy]
 - [Intro to Python (_python-course.eu_)][python-course.eu]

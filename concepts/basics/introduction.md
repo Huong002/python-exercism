@@ -1,27 +1,27 @@
-# Introduction
+# Giới thiệu
 
-Python is a [dynamic and strongly typed][dynamic typing in python] programming language.
-It employs both [duck typing][duck typing] and [gradual typing][gradual typing], via [type hints][type hints].
-Python puts a strong emphasis on code readability and (_similar to Haskell_) uses [significant indentation][significant indentation] to denote function, method, and class definitions.
+Python là một ngôn ngữ lập trình [có kiểu động và kiểu mạnh][dynamic typing in python].
+Ngôn ngữ này sử dụng cả [duck typing][duck typing] và [gradual typing][gradual typing] thông qua [type hints][type hints].
+Python đặt trọng tâm lớn vào khả năng đọc code và (_tương tự Haskell_) sử dụng [thụt lề (*indentation*) có ý nghĩa][significant indentation] để xác định các định nghĩa hàm, method và lớp.
 
-Python was created by Guido van Rossum and first released in 1991.
+Python do Guido van Rossum sáng tạo và phát hành lần đầu năm 1991.
 
-Imperative, declarative (e.g., functional), and object-oriented programming _styles_ are all supported, but internally **[everything in Python is an object][everythings an object]**.
+Các _phong cách_ lập trình mệnh lệnh, khai báo (ví dụ: hướng hàm) và hướng đối tượng đều được hỗ trợ, nhưng bên trong **[mọi thứ trong Python đều là đối tượng][everythings an object]**.
 
-We'll dig more into what all of that means as we continue through the Python track concepts.
+Chúng ta sẽ đào sâu hơn về ý nghĩa của tất cả những điều này khi tiếp tục đi qua các khái niệm trong lộ trình Python.
 
-This first concept (`basics`)  introduces 4 major Python language features:
-1.  Name Assignment (_variables and constants_),
-2.  Functions (_the `def` keyword and the `return` keyword_),
-3.  Comments, and
-4.  Docstrings.
+Khái niệm đầu tiên này (`basics`) giới thiệu 4 tính năng cốt lõi của ngôn ngữ Python:
+1. Gán tên (*name assignment*) (_biến và hằng số_),
+2. Hàm (_từ khoá `def` và từ khoá `return`_),
+3. Chú thích (*comment*), và
+4. Docstring.
 
 <br>
 
-## Name Assignment (Variables & Constants)
+## Gán tên (Biến & Hằng số)
 
-Programmers can bind [_names_][facts-and-myths-about-python-names] (also called _variables_) to any type of object using the assignment `=` operator: `<name> = <value>`.
-A name can be reassigned (or re-bound) to different values (different object types) over its lifetime:
+Lập trình viên có thể gắn [_tên_][facts-and-myths-about-python-names] (còn gọi là _biến_) vào bất kỳ kiểu đối tượng nào bằng toán tử gán `=`: `<name> = <value>`.
+Một tên có thể được gán lại (hoặc gắn lại) với các giá trị khác nhau (các kiểu đối tượng khác nhau) trong suốt vòng đời của nó:
 
 
 ```python
@@ -44,19 +44,19 @@ You can call me "str".
 ```
 
 
-### Constants
+### Hằng số
 
-Constants are names meant to be assigned only once in a program — although Python will not prevent re-assignment.
-Using `SCREAMING_SNAKE_CASE` signals to anyone reading the code that the name should **not** be re-assigned, or its value mutated.
-Constants should be defined at a [module][module] (file) level, and are typically visible to all functions and classes in a program.
+Hằng số là các tên chỉ dự định được gán một lần trong chương trình — mặc dù Python sẽ không ngăn việc gán lại.
+Dùng `SCREAMING_SNAKE_CASE` là cách báo hiệu cho bất kỳ ai đọc code rằng tên đó **không** nên được gán lại, hoặc giá trị của nó không nên bị thay đổi.
+Hằng số nên được định nghĩa ở cấp [module][module] (tệp) và thường có thể truy cập từ tất cả các hàm và lớp trong chương trình.
 
 
 
-## Functions
+## Hàm
 
-The `def` keyword begins a [function definition][function definition].
-Each function can have zero or more formal [parameters][parameters] in `()` parentheses, followed by a `:` colon.
-Statements for the _body_ of the function begin on the line following `def` and must be _indented in a block_.
+Từ khoá `def` bắt đầu một [định nghĩa hàm][function definition].
+Mỗi hàm có thể có không hoặc nhiều [tham số (*parameter*)][parameters] hình thức trong cặp ngoặc đơn `()`, theo sau là dấu hai chấm `:`.
+Các câu lệnh (*statement*) cho phần _thân_ của hàm bắt đầu ở dòng ngay sau `def` và phải được _thụt lề trong một khối_.
 
 
 ```python
@@ -82,7 +82,7 @@ IndentationError: unindent does not match any outer indentation level
 ```
 
 
-Functions _explicitly_ return a value or object via the [`return`][return] keyword:
+Các hàm trả về giá trị hoặc đối tượng một cách _tường minh_ thông qua từ khoá [`return`][return]:
 
 
 ```python
@@ -103,9 +103,9 @@ def add_two_numbers(number_one, number_two):
 ```
 
 
-Functions that do not have an _explicit_ expression following a `return` will _implicitly_ return the [`None`][none] object.
-The details of `None` will be covered in a later concept.
-For the purposes of this exercise and explanation, `None` is a placeholder that represents nothing, or null:
+Các hàm không có biểu thức (*expression*) _tường minh_ theo sau `return` sẽ _ngầm định_ trả về đối tượng [`None`][none].
+Chi tiết về `None` sẽ được đề cập trong một khái niệm sau.
+Trong phạm vi bài tập và giải thích này, `None` là giá trị giữ chỗ đại diện cho không có gì, hoặc null:
 
 
 ```python
@@ -126,8 +126,8 @@ def square_a_number(number):
 None
 ```
 
-Functions that omit `return` will also  _implicitly_ return the [`None`][none] object.
-This means that if you do not use `return` in a function, Python will return the `None` object for you.
+Các hàm bỏ qua `return` cũng sẽ _ngầm định_ trả về đối tượng [`None`][none].
+Điều này có nghĩa là nếu bạn không dùng `return` trong một hàm, Python sẽ thay bạn trả về đối tượng `None`.
 
 ```python
 # This function omits a return keyword altogether.
@@ -146,19 +146,19 @@ None
 ```
 
 
-## Comments
+## Chú thích
 
-[Comments][comments] in Python start with a `#` that is not part of a string, and end at line termination.
-Unlike many other programming languages, Python **does not support** multi-line comment marks.
-Each line of a comment block must start with the `#` character.
+[Chú thích][comments] trong Python bắt đầu bằng ký tự `#` không nằm trong chuỗi (*string*), và kết thúc ở cuối dòng.
+Khác với nhiều ngôn ngữ lập trình khác, Python **không hỗ trợ** dấu chú thích nhiều dòng.
+Mỗi dòng của một khối chú thích đều phải bắt đầu bằng ký tự `#`.
 
 
-## Docstrings
+## Docstring
 
-The first statement of a function body can optionally be a [_docstring_][docstring], which concisely summarizes the function or object's purpose.
-Docstrings are read by automated documentation tools such as [Sphinx][sphinx] and are returned by calling the special attribute `.__doc__` on the function, method, or class name.
-General docstring conventions are laid out in [PEP257][pep257], but exact formats will vary by project and team.
-Docstrings are declared using triple double quotes (""") indented at the same level as the code block:
+Câu lệnh đầu tiên trong thân hàm có thể tuỳ chọn là một [_docstring_][docstring], dùng để tóm tắt ngắn gọn mục đích của hàm hoặc đối tượng.
+Docstring được các công cụ tạo tài liệu tự động như [Sphinx][sphinx] đọc và được trả về khi gọi attribute đặc biệt `.__doc__` trên tên hàm, method hoặc lớp.
+Các quy ước chung cho docstring được trình bày trong [PEP257][pep257], nhưng định dạng cụ thể sẽ khác nhau tuỳ dự án và nhóm.
+Docstring được khai báo bằng ba dấu ngoặc kép (""") thụt lề cùng cấp với khối code:
 
 
 ```python
@@ -179,7 +179,7 @@ def complex(real=0.0, imag=0.0):
         return complex_zero
 ```
 
-Docstrings can also function as [lightweight unit tests][doctests], which will be covered in a later concept.
+Docstring cũng có thể hoạt động như các [unit test gọn nhẹ][doctests], nội dung này sẽ được giới thiệu ở một khái niệm sau.
 
 
 [comments]: https://realpython.com/python-comments-guide/#python-commenting-basics

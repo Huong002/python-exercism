@@ -1,33 +1,33 @@
-# About
+# Giới thiệu về Python
 
-[Python][python docs] is a [dynamic and strongly][dynamic typing in python] typed [object-oriented][object oriented programming] programming language.
-It employs both [duck typing][duck typing] and [gradual typing][gradual typing] (via [type hints][type hints]).
-It supports multiple programming paradigms including imperative (_object-oriented, procedural_) and declarative (_functional, concurrent_) flavors.
-But do not be fooled: while programming across paradigms is fully supported, [everything in Python is an object][everythings an object].
-
-
-Python was created by Guido van Rossum and first released in 1991.
-The [Python Software Foundation][psf] manages and directs resources for Python and CPython development and receives proposals for changes to the language from [members][psf membership] of the community via [Python Enhancement Proposals (PEPs)][peps].
-It is considered a strong language for programmers [starting their journey][python for beginners], with a welcoming community and many resources available to learners of all levels and interests.
+[Python][python docs] là một ngôn ngữ lập trình [hướng đối tượng][object oriented programming] [có kiểu động và kiểu mạnh][dynamic typing in python].
+Ngôn ngữ này sử dụng cả [duck typing][duck typing] và [gradual typing][gradual typing] (thông qua [type hints][type hints]).
+Python hỗ trợ nhiều mô hình lập trình gồm cả mệnh lệnh (_hướng đối tượng, thủ tục_) và khai báo (_hướng hàm, đồng thời (*concurrent*)_).
+Nhưng đừng hiểu lầm: dù hỗ trợ đầy đủ việc lập trình qua nhiều mô hình, [mọi thứ trong Python đều là đối tượng][everythings an object].
 
 
-Python puts a strong emphasis on code readability and (_similar to Haskell_) uses [significant indentation][significant indentation] to denote function, method, and class definitions.
-Code can be written and executed from the command line, in an interactive interpreter session, in [JupyterLab][jupyter] (Jupyter Notebooks), or a wide variety of [code editors and IDEs][editors for python].
-
-[Python is used extensively][python is used extensively] in scientific computing, finance, games, networking, internet development, and in assembling pipelines of other programs.
-
-
-The [zen of Python (PEP 20)][the zen of python] and [What is Pythonic?][what is pythonic] lay out additional philosophies and perspectives on the language.
+Python do Guido van Rossum sáng tạo và phát hành lần đầu năm 1991.
+[Python Software Foundation][psf] quản lý và điều phối nguồn lực phát triển Python cùng CPython, đồng thời tiếp nhận các đề xuất thay đổi ngôn ngữ từ các [thành viên][psf membership] trong cộng đồng thông qua [Python Enhancement Proposals (PEPs)][peps].
+Đây được xem là một ngôn ngữ rất tốt cho lập trình viên [bắt đầu hành trình][python for beginners], với cộng đồng thân thiện và nhiều tài nguyên cho người học ở mọi trình độ và mối quan tâm.
 
 
-Tests and tooling for this track currently support `Python 3.10 - 3.13.7` (_tests_) and [`Python 3.13.7`][313-new-features] (_tooling_).
-It is highly recommended that students upgrade to at least `Python 3.10`, as some features used by this track may not be supported in earlier versions.
-That being said, most of the exercises will work with `Python 3.6+`, or even earlier versions.
-But we don't guarantee support for versions not listed under [Active Python Releases][active-python-releases].
-We will try to note when a feature is only available in a certain version.
+Python đặt trọng tâm lớn vào khả năng đọc code và (_tương tự Haskell_) sử dụng [thụt lề (*indentation*) có ý nghĩa][significant indentation] để xác định các định nghĩa hàm, method và lớp.
+Code có thể được viết và thực thi từ dòng lệnh, trong phiên trình thông dịch (*interpreter*) tương tác, trong [JupyterLab][jupyter] (Jupyter Notebooks), hoặc trên rất nhiều [trình soạn thảo code và IDE][editors for python].
+
+[Python được sử dụng rộng rãi][python is used extensively] trong tính toán khoa học, tài chính, trò chơi, mạng máy tính, phát triển internet và kết nối pipeline của các chương trình khác.
 
 
-Complete documentation for the track's in-use release of Python (`3.13.x`) can be found at [docs.python.org][python docs].
+[The Zen of Python (PEP 20)][the zen of python] và [What is Pythonic?][what is pythonic] trình bày thêm các triết lý và góc nhìn về ngôn ngữ này.
+
+
+Các bộ test và công cụ của lộ trình này hiện hỗ trợ `Python 3.10 - 3.13.7` (_tests_) và [`Python 3.13.7`][313-new-features] (_tooling_).
+Học viên rất nên nâng cấp lên ít nhất `Python 3.10`, vì một số tính năng dùng trong lộ trình này có thể không được hỗ trợ ở các phiên bản cũ hơn.
+Dù vậy, phần lớn bài tập vẫn hoạt động trên `Python 3.6+`, hoặc thậm chí các phiên bản cũ hơn.
+Tuy nhiên, chúng tôi không đảm bảo hỗ trợ cho các phiên bản không nằm trong danh sách [Active Python Releases][active-python-releases].
+Chúng tôi sẽ cố gắng ghi chú khi một tính năng chỉ khả dụng ở một phiên bản nhất định.
+
+
+Tài liệu đầy đủ cho phiên bản Python đang dùng trong lộ trình (`3.13.x`) có thể xem tại [docs.python.org][python docs].
 
 - [Python Tutorial][python tutorial]
 - [Python Library Reference][python library reference]

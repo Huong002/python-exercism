@@ -1,26 +1,26 @@
-# Introduction
+# Giới thiệu
 
-Python is a [dynamic and strongly][dynamic typing in python] typed programming language.
-It employs both [duck typing][duck typing] and [gradual typing][gradual typing] via [type hints][type hints].
+Python là ngôn ngữ lập trình [định kiểu động và định kiểu mạnh][dynamic typing in python].
+Ngôn ngữ này hỗ trợ cả [duck typing][duck typing] và [gradual typing][gradual typing] thông qua [type hints][type hints].
 
-While Python supports many different programming _styles_, internally **everything in Python is an [object][everythings an object]**.
-This includes numbers, strings, lists, and even functions.
+Dù Python hỗ trợ nhiều _phong cách_ lập trình khác nhau, ở bên trong **mọi thứ trong Python đều là một [đối tượng][everythings an object]**.
+Điều này bao gồm cả số, chuỗi, `list` và thậm chí cả hàm.
 
-We'll dig more into what all of that means as we continue through the track.
+Chúng ta sẽ tìm hiểu sâu hơn ý nghĩa của những điều đó khi đi tiếp qua track học này.
 
-This first exercise introduces 4 major Python language features:
-1.  Name Assignment (_variables and constants_),
-2.  Functions (_the `def` keyword and the `return` keyword_),
-3.  Comments, and
-4.  Docstrings.
+Bài tập đầu tiên giới thiệu 4 tính năng cốt lõi của ngôn ngữ Python:
+1. Gán tên (*name assignment*) (_biến và hằng số_),
+2. Hàm (_từ khoá `def` và từ khoá `return`_),
+3. Chú thích (_comments_), và
+4. Docstring.
 
 <br>
 
 ~~~~exercism/note
 
-In general, content, tests, and analyzer tooling for the Python track follow the style conventions outlined in [PEP 8](https://www.python.org/dev/peps/pep-0008/) and [PEP 257](https://www.python.org/dev/peps/pep-0257/) for Python code style, with the additional (strong) suggestion that there be no single letter variable names or variables named ["_"][uses of _ in Python].
+Nhìn chung, nội dung, test và công cụ phân tích của track Python tuân thủ các quy ước phong cách được nêu trong [PEP 8](https://www.python.org/dev/peps/pep-0008/) và [PEP 257](https://www.python.org/dev/peps/pep-0257/) cho mã nguồn Python, kèm theo khuyến nghị (rất mạnh) là không đặt tên biến chỉ gồm một chữ cái hoặc đặt tên là ["_"][uses of _ in Python].
 
-On the Python track, [variables][variables] are always written in [`snake_case`][snake case], and constants in `SCREAMING_SNAKE_CASE`.
+Trên track Python, [biến][variables] luôn được viết theo kiểu [`snake_case`][snake case], còn hằng số được viết theo kiểu `SCREAMING_SNAKE_CASE`.
 
 [variables]: https://realpython.com/python-variables/
 [snake case]: https://en.wikipedia.org/wiki/Snake_case
@@ -29,10 +29,10 @@ On the Python track, [variables][variables] are always written in [`snake_case`]
 
 <br>
 
-## Name Assignment (Variables & Constants)
+## Gán tên (Biến & Hằng số)
 
-Programmers can bind [_names_][facts-and-myths-about-python-names] (also called _variables_) to any type of object using the assignment `=` operator: `<name> = <value>`.
-A name can be reassigned (or re-bound) to different values (different object types) over its lifetime.
+Bạn có thể gắn [_tên_][facts-and-myths-about-python-names] (còn gọi là _biến_) với bất kỳ kiểu đối tượng nào bằng toán tử gán `=`: `<name> = <value>`.
+Một tên có thể được gán lại (hoặc gắn lại) cho những giá trị khác nhau (các kiểu đối tượng khác nhau) trong suốt vòng đời của nó.
 
 
 ```python
@@ -55,18 +55,18 @@ You can call me "str".
 ```
 
 
-### Constants
+### Hằng số
 
-Constants are names meant to be assigned only once in a program.
-They should be defined at a [module][module] (file) level, and are typically visible to all functions and classes in the program.
-Using `SCREAMING_SNAKE_CASE` signals that the name should not be re-assigned, or its value mutated.
+Hằng số là những tên được dự định chỉ gán một lần duy nhất trong chương trình.
+Chúng nên được định nghĩa ở cấp [module][module] (file) và thường có thể truy cập từ mọi hàm cũng như lớp trong chương trình.
+Việc dùng `SCREAMING_SNAKE_CASE` báo hiệu rằng không nên gán lại tên này hoặc làm biến đổi giá trị của nó.
 
 
-## Functions
+## Hàm
 
-The `def` keyword begins a [function definition][function definition].
-Each function can have zero or more formal [parameters][parameters] in `()` parentheses, followed by a `:` colon.
-Statements for the _body_ of the function begin on the line following `def` and must be _indented in a block_.
+Từ khoá `def` bắt đầu một [định nghĩa hàm][function definition].
+Mỗi hàm có thể có không hoặc nhiều [tham số (*parameter*)][parameters] hình thức nằm trong cặp ngoặc tròn `()`, theo sau là dấu hai chấm `:`.
+Các câu lệnh (*statement*) trong phần _thân_ hàm bắt đầu ở dòng ngay sau `def` và phải được _thụt lề (*indentation*) thành một khối_.
 
 
 ```python
@@ -92,7 +92,7 @@ IndentationError: unindent does not match any outer indentation level
 ```
 
 
-Functions _explicitly_ return a value or object via the [`return`][return] keyword:
+Hàm trả về một giá trị hoặc đối tượng một cách _tường minh_ thông qua từ khoá [`return`][return]:
 
 
 ```python
@@ -113,9 +113,9 @@ Functions _explicitly_ return a value or object via the [`return`][return] keywo
 ```
 
 
-Functions that do not have an _explicit_ expression following a `return` will _implicitly_ return the [`None`][none] object.
-The details of `None` will be covered in a later exercise.
-For the purposes of this exercise and explanation, `None` is a placeholder that represents nothing, or null:
+Những hàm không có biểu thức (*expression*) _tường minh_ theo sau `return` sẽ _ngầm định_ trả về đối tượng [`None`][none].
+Chi tiết về `None` sẽ được trình bày trong một bài tập sau.
+Trong phạm vi bài tập và phần giải thích này, `None` là giá trị giữ chỗ đại diện cho không có gì, hay rỗng (null):
 
 
 ```python
@@ -137,8 +137,8 @@ def square_a_number(number):
 None
 ```
 
-Functions that omit `return` will also  _implicitly_ return the [`None`][none] object.
-This means that if you do not use `return` in a function, Python will return the `None` object for you.
+Những hàm bỏ qua `return` cũng sẽ _ngầm định_ trả về đối tượng [`None`][none].
+Điều này có nghĩa là nếu bạn không dùng `return` trong hàm, Python sẽ tự trả về đối tượng `None` cho bạn.
 
 ```python
 # This function omits a return keyword altogether.
@@ -157,10 +157,10 @@ None
 ```
 
 
-### Calling Functions
+### Gọi hàm
 
-Functions are [_called_][calls] or invoked using their name followed by `()`.
-Dot (`.`) notation is used for calling functions defined inside a class or module.
+Hàm được [_gọi_][calls] bằng tên của nó theo sau bởi `()`.
+Ký hiệu dấu chấm (`.`) được dùng để gọi các hàm định nghĩa bên trong một lớp hoặc module.
 
 ```python
 >>> def raise_to_power(number, power):
@@ -193,17 +193,17 @@ TypeError: raise_to_power() missing 1 required positional argument: 'power'
 ```
 
 
-## Comments
+## Chú thích
 
-[Comments][comments] in Python start with a `#` that is not part of a string, and end at line termination.
-Unlike many other programming languages, Python **does not support** multi-line comment marks.
-Each line of a comment block must start with the `#` character.
+[Chú thích][comments] trong Python bắt đầu bằng ký tự `#` không nằm trong chuỗi và kết thúc ở cuối dòng.
+Khác với nhiều ngôn ngữ lập trình khác, Python **không hỗ trợ** ký hiệu chú thích nhiều dòng.
+Mỗi dòng trong một khối chú thích đều phải bắt đầu bằng ký tự `#`.
 
 
-## Docstrings
+## Docstring
 
-The first statement of a function body can optionally be a [_docstring_][docstring], which concisely summarizes the function or object's purpose.
-Docstrings are declared using triple double quotes (""") indented at the same level as the code block:
+Câu lệnh đầu tiên trong thân hàm có thể là một [_docstring_][docstring] để tóm tắt ngắn gọn mục đích của hàm hoặc đối tượng.
+Docstring được khai báo bằng cặp ba dấu ngoặc kép (`"""`) và thụt lề cùng cấp với khối mã bên dưới:
 
 
 ```python
@@ -228,11 +228,11 @@ def complex(real=0.0, imag=0.0):
 ```
 
 
-Docstrings are read by automated documentation tools such as [Sphinx][sphinx] and are returned by calling the special attribute `.__doc__` on the function, method, or class name.
-General docstring conventions are laid out in [PEP257][pep257], but exact formats will vary by project and team.
-Exercism concept exercises try to follow the Google style for un-type hinted code.
+Docstring được các công cụ tạo tài liệu tự động như [Sphinx][sphinx] đọc và được trả về khi truy cập attribute đặc biệt `.__doc__` trên tên hàm, method hoặc lớp.
+Các quy ước chung cho docstring được trình bày trong [PEP257][pep257], tuy nhiên định dạng cụ thể sẽ khác nhau tuỳ theo từng dự án và nhóm.
+Các bài tập khái niệm trên Exercism cố gắng tuân theo phong cách Google đối với mã chưa có type hints.
 
-Docstrings can also function as [lightweight unit tests][doctests], which will be covered in a later exercise.
+Docstring cũng có thể hoạt động như các [unit test gọn nhẹ][doctests], và nội dung này sẽ được trình bày trong một bài tập sau.
 
 
 ```python

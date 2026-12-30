@@ -1,33 +1,33 @@
-# Instructions
+# Hướng dẫn
 
-You're going to write some code to help you cook a gorgeous lasagna from your favorite cookbook.
+Bạn sẽ viết một số code để hỗ trợ nấu món lasagna tuyệt ngon từ cuốn sách dạy nấu ăn yêu thích của bạn.
 
-You have five tasks, all related to cooking your recipe.
+Bạn có năm nhiệm vụ, tất cả đều liên quan đến việc thực hiện công thức này.
 
 <br>
 
 ~~~~exercism/note
-We have started the first function definition for you in the stub file, but you will need to write the remaining function definitions yourself.
-You will also need to define any constants yourself.
-Read the #TODO comment lines in the stub file carefully.
-Once you are done with a task, remove the TODO comment.
+Chúng tôi đã khởi tạo sẵn định nghĩa hàm đầu tiên trong tệp mẫu (*stub file*), nhưng bạn sẽ cần tự viết các định nghĩa hàm còn lại.
+Bạn cũng sẽ cần tự định nghĩa mọi hằng số.
+Hãy đọc kỹ các dòng chú thích `#TODO` trong tệp mẫu.
+Khi hoàn thành một nhiệm vụ, hãy xoá chú thích `TODO` tương ứng.
 ~~~~
 
 <br>
 
-## 1. Define expected bake time in minutes as a constant
+## 1. Định nghĩa thời gian nướng dự kiến theo phút dưới dạng hằng số
 
-Define the `EXPECTED_BAKE_TIME` [constant][constants] that represents how many minutes the lasagna should bake in the oven.
-According to your cookbook, the Lasagna should be in the oven for 40 minutes:
+Định nghĩa [hằng số (*constant*)][constants] `EXPECTED_BAKE_TIME` biểu diễn số phút món lasagna cần nướng trong lò.
+Theo sách dạy nấu ăn của bạn, món lasagna cần ở trong lò 40 phút:
 
 ```python
 >>> print(EXPECTED_BAKE_TIME)
 40
 ```
 
-## 2. Calculate remaining bake time in minutes
+## 2. Tính thời gian nướng còn lại theo phút
 
-Complete the `bake_time_remaining()` function that takes the actual minutes the lasagna has been in the oven as an argument and returns how many minutes the lasagna still needs to bake based on the `EXPECTED_BAKE_TIME` constant.
+Hoàn thiện hàm `bake_time_remaining()` nhận số phút thực tế món lasagna đã ở trong lò làm đối số (*argument*) và trả về số phút cần nướng thêm dựa trên hằng số `EXPECTED_BAKE_TIME`.
 
 ```python
 >>> bake_time_remaining(30)
@@ -35,10 +35,10 @@ Complete the `bake_time_remaining()` function that takes the actual minutes the 
 ```
 
 
-## 3. Calculate preparation time in minutes
+## 3. Tính thời gian chuẩn bị theo phút
 
-Define the `preparation_time_in_minutes()` [function][functions] that takes the `number_of_layers` you want to add to the lasagna as an argument and returns how many minutes you would spend making them.
-Assume each layer takes 2 minutes to prepare.
+Định nghĩa [hàm (*function*)][functions] `preparation_time_in_minutes()` nhận `number_of_layers` (số lớp bạn muốn thêm vào lasagna) làm đối số và trả về số phút bạn sẽ cần để chuẩn bị chúng.
+Giả sử mỗi lớp mất 2 phút để chuẩn bị.
 
 ```python
 >>> def preparation_time_in_minutes(number_of_layers):
@@ -50,15 +50,14 @@ Assume each layer takes 2 minutes to prepare.
 ```
 
 
-## 4. Calculate total elapsed time (prepping + baking) in minutes
+## 4. Tính tổng thời gian đã trôi qua (chuẩn bị + nướng) theo phút
 
-Define the `elapsed_time_in_minutes()` function that takes two parameters as arguments:
+Định nghĩa hàm `elapsed_time_in_minutes()` nhận hai tham số (*parameter*) làm đối số:
 
-- `number_of_layers` (_the number of layers added to the lasagna_)
-- `elapsed_bake_time` (_the number of minutes the lasagna has spent baking in the oven already_).
+- `number_of_layers` (_số lớp được thêm vào món lasagna_)
+- `elapsed_bake_time` (_số phút món lasagna đã được nướng trong lò_).
 
-This function should return the total minutes you have been in the kitchen cooking — your preparation time layering +
-the time the lasagna has spent baking in the oven.
+Hàm này cần trả về tổng số phút bạn đã đứng bếp nấu nướng — bao gồm thời gian chuẩn bị các lớp cộng với thời gian lasagna đã nướng trong lò.
 
 
 ```python
@@ -71,9 +70,9 @@ the time the lasagna has spent baking in the oven.
 ```
 
 
-## 5. Update the recipe with notes
+## 5. Cập nhật công thức với các ghi chú
 
-Go back through the recipe, adding "notes" in the form of [function docstrings][function-docstrings].
+Quay lại công thức và bổ sung các "ghi chú" dưới dạng [docstring cho hàm][function-docstrings].
 
 ```python
 def elapsed_time_in_minutes(number_of_layers, elapsed_bake_time):

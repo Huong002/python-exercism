@@ -21,7 +21,7 @@
       "wave_id": "pilot",
       "tier": "A",
       "enabled": true,
-      "status": "pending",
+      "status": "completed",
       "batch_ids": [
         "pilot-01-medium",
         "pilot-02-low"
@@ -182,9 +182,9 @@
         "exercises/concept/guidos-gorgeous-lasagna/.docs/introduction.md"
       ],
       "est_en_tokens": 6538,
-      "status": "pending",
-      "worker_conversation_id": null,
-      "error_summary": null
+      "status": "validated",
+      "worker_conversation_id": "95bbbf7b-0ae6-41d4-9b2d-72db9a5682a2",
+      "error_summary": "2/2 passed exit 0 on first pass; 2 minor VTW-LAW001 warnings ('duy nhất')."
     },
     {
       "batch_id": "pilot-02-low",
@@ -202,9 +202,9 @@
         "exercises/concept/guidos-gorgeous-lasagna/.docs/instructions.md"
       ],
       "est_en_tokens": 6281,
-      "status": "pending",
-      "worker_conversation_id": null,
-      "error_summary": null
+      "status": "validated",
+      "worker_conversation_id": "25cca7cf-c853-43c9-9daf-800da97fb95b",
+      "error_summary": "6/6 passed exit 0 on first pass; 3 minor VTW-LAW001 warnings ('tốt nhất', 'duy nhất')."
     },
     {
       "batch_id": "w2-001",
@@ -2363,11 +2363,11 @@
       "en_chars": 14637,
       "est_en_tokens": 3852,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Medium)",
+      "updated_at": "2026-12-30T07:25:54.936907Z"
     },
     {
       "path": "concepts/basics/introduction.md",
@@ -2378,11 +2378,11 @@
       "en_chars": 7863,
       "est_en_tokens": 2069,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T07:25:55.044267Z"
     },
     {
       "path": "concepts/binary-data/about.md",
@@ -4313,11 +4313,11 @@
       "en_chars": 4409,
       "est_en_tokens": 1160,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T07:25:55.044267Z"
     },
     {
       "path": "docs/GENERATOR.md",
@@ -4343,11 +4343,11 @@
       "en_chars": 2242,
       "est_en_tokens": 590,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T07:25:55.044267Z"
     },
     {
       "path": "docs/LEARNING.md",
@@ -4358,11 +4358,11 @@
       "en_chars": 3134,
       "est_en_tokens": 825,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T07:25:55.044267Z"
     },
     {
       "path": "docs/MARKDOWN.md",
@@ -4988,11 +4988,11 @@
       "en_chars": 3005,
       "est_en_tokens": 791,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T07:25:55.044267Z"
     },
     {
       "path": "exercises/concept/guidos-gorgeous-lasagna/.docs/instructions.md",
@@ -5003,11 +5003,11 @@
       "en_chars": 3215,
       "est_en_tokens": 846,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Low)",
+      "updated_at": "2026-12-30T07:25:55.044267Z"
     },
     {
       "path": "exercises/concept/guidos-gorgeous-lasagna/.docs/introduction.md",
@@ -5018,11 +5018,11 @@
       "en_chars": 10206,
       "est_en_tokens": 2686,
       "lint_scoped": false,
-      "status": "pending",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": null
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Medium)",
+      "updated_at": "2026-12-30T07:25:54.936907Z"
     },
     {
       "path": "exercises/concept/guidos-gorgeous-lasagna/.meta/design.md",
