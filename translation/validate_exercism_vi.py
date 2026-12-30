@@ -262,15 +262,16 @@ def run_validate_copy(
     if not VIETNAMESE_TECH_WRITING_VALIDATOR.exists():
         raise RuntimeError(f"Missing validator: {VIETNAMESE_TECH_WRITING_VALIDATOR}")
 
-    # Blank out ~~~~exercism/* open/close marker lines (preserving 1-based line numbers)
-    # so validate_copy.py lints prose inside admonitions instead of treating them as code blocks.
+    # Blank out ~~~~exercism/* open/close marker lines and verbatim code fence lines
+    # (preserving 1-based line numbers) so validate_copy.py lints prose inside admonitions
+    # without flagging intentional raw code or inline-code examples.
     lines = target_text.splitlines(keepends=True)
     patched = []
     for lineno, line in enumerate(lines, start=1):
         if lineno in admonition_marker_lines:
             patched.append("\n" if line.endswith("\n") else "")
         else:
-            patched.append(line)
+            patched.append(strip_inline_code(line))
 
     tmp_path: str | None = None
     try:
@@ -343,9 +344,10 @@ def validate_one(
     src = parse_doc(src_text)
     tgt = parse_doc(tgt_text)
 
-    # EX-NFC-001 (prose lines only; verbatim code fences must stay byte-identical to source)
+    # EX-NFC-001 (prose lines only; verbatim code fences & inline code must stay byte-identical to source)
     for lineno, line in tgt.prose_lines:
-        if unicodedata.normalize("NFC", line) != line:
+        prose_only = strip_inline_code(line)
+        if unicodedata.normalize("NFC", prose_only) != prose_only:
             errors.append(
                 {
                     "rule": "EX-NFC-001",

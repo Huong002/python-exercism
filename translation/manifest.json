@@ -105,7 +105,7 @@
     {
       "wave_id": "wave-3-practice",
       "tier": "B",
-      "enabled": false,
+      "enabled": true,
       "status": "pending",
       "batch_ids": [
         "w3-001",
