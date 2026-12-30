@@ -1,29 +1,29 @@
-# About
+<a id="about"></a>
+# Tổng quan
 
-A [tuple][tuple] is an _immutable_ collection of items in _sequence_.
+Một [tuple][tuple] là một tập hợp _bất biến_ (*immutable*) gồm các phần tử xếp theo _thứ tự dãy_.
 
+Giống như hầu hết các tập hợp (_xem các kiểu dựng sẵn [`list`][list], [`dict`][dict] và [`set`][set]_), `tuples` có thể chứa bất kỳ (hoặc nhiều) kiểu dữ liệu (*data type*) nào — bao gồm cả những `tuples` khác.
+Bạn có thể duyệt qua các phần tử của một tuple bằng cấu trúc `for item in <tuple>`.
+Nếu cần cả chỉ số lẫn giá trị của phần tử, bạn có thể dùng `for index, item in enumerate(<tuple>)`.
 
-Like most collections (_see the built-ins [`list`][list], [`dict`][dict] and [`set`][set]_), `tuples` can hold any (or multiple) data type(s) -- including other `tuples`.
-The elements of a tuple can be iterated over using the `for item in <tuple>` construct.
-If both element index and value are needed, `for index, item in enumerate(<tuple>)` can be used.
+Giống như mọi [dãy][sequence], các phần tử trong `tuples` có thể được truy cập qua _cú pháp dấu ngoặc vuông_ dùng chỉ số `0-based index` tính từ bên trái hoặc `-1-based index` tính từ bên phải.
+Bạn có thể sao chép toàn bộ hoặc một phần tuple bằng cú pháp *slice* hoặc `<tuple>.copy()`, đồng thời tuple hỗ trợ tất cả [các thao tác chung trên dãy][common sequence operations].
+Vì mang tính *bất biến*, `tuples` **không** hỗ trợ [các thao tác trên dãy khả biến][mutable sequence operations] (*mutable*).
 
-
-Like any [sequence][sequence], elements within `tuples` can be accessed via _bracket notation_ using a `0-based index` number from the left or a `-1-based index` number from the right.
-Tuples can be copied in whole or in part via _slice notation_ or `<tuple>.copy()`, and support all [common sequence operations][common sequence operations].
-Being _immutable_, `tuples` **do not** support [mutable sequence operations][mutable sequence operations].
-
-
-Tuples take up very little memory space compared to other collection types and have constant (_O(1)_) access time when using an index.
-However, they cannot be resized, sorted, or altered once created, so are less flexible when frequent changes or updates to data are needed.
-If frequent updates or expansions are required, a `list`, `collections.deque`, or `array.array` might be a better data structure.
+So với các kiểu tập hợp khác, tuple chiếm rất ít bộ nhớ và có thời gian truy cập hằng số (_O(1)_) khi dùng chỉ số.
+Tuy nhiên, chúng không thể thay đổi kích thước, sắp xếp lại hay chỉnh sửa sau khi tạo, nên kém linh hoạt hơn khi dữ liệu cần thay đổi hoặc cập nhật thường xuyên.
+Nếu bạn cần cập nhật hoặc mở rộng thường xuyên, `list`, `collections.deque`, hoặc `array.array` có thể là cấu trúc dữ liệu phù hợp hơn.
 
 <br>
 
-## Tuple Construction
+<a id="tuple-construction"></a>
+## Khởi tạo tuple
 
-Tuples can be formed in multiple ways, using either the `tuple` class constructor or the `(<element_1>, <element_2>)` (_`tuple` literal_) declaration.
+Bạn có thể tạo tuple theo nhiều cách, bằng hàm tạo của lớp `tuple` hoặc khai báo `(<element_1>, <element_2>)` (_`tuple` literal_).
 
-### Using the `tuple()` constructor empty or with an _iterable_:
+<a id="using-the-tuple-constructor-empty-or-with-an-iterable"></a>
+### Dùng hàm tạo `tuple()` rỗng hoặc với một đối tượng *khả lặp* (*iterable*):
 
 ```python
 >>> no_elements = tuple()
@@ -34,7 +34,7 @@ Tuples can be formed in multiple ways, using either the `tuple` class constructo
 (16,)
 ```
 
-Strings are iterable, so using a single `str` as an argument to the `tuple()` constructor can have surprising results:
+Chuỗi vốn là kiểu khả lặp, nên việc truyền một `str` đơn lẻ làm đối số (*argument*) cho hàm tạo `tuple()` có thể cho ra kết quả bất ngờ:
 
 ```python
 # String elements (characters) are iterated through and added to the tuple
@@ -42,7 +42,7 @@ Strings are iterable, so using a single `str` as an argument to the `tuple()` co
 ('T', 'i', 'm', 'b', 'u', 'k', 't', 'u')
 ```
 
-Other iterables also have their elements added one by one:
+Các đối tượng khả lặp khác cũng được thêm từng phần tử một vào tuple:
 
 ```python
 >>> multiple_elements_list = tuple(["Parrot", "Bird", 334782])
@@ -52,9 +52,8 @@ Other iterables also have their elements added one by one:
 (2,3,5,7,11)
 ```
 
-The iteration default for `dict` is over the **keys**.
-To include both keys and values in a tuple made from a dictionary, use `<dict>.items()`,
-which will return an iterator of (`key`, `value`) `tuples`.
+Mặc định, việc duyệt qua một `dict` sẽ duyệt qua các **khoá**.
+Để đưa cả khoá lẫn giá trị vào tuple được tạo từ dictionary, hãy dùng `<dict>.items()`, method này sẽ trả về một iterator gồm các `tuples` (`key`, `value`).
 
 ```python
 >>> source_data = {"fish": "gold", "monkey": "brown"}
@@ -66,10 +65,10 @@ which will return an iterator of (`key`, `value`) `tuples`.
 (('fish', 'gold'), ('monkey', 'brown'))
 ```
 
-#### Declaring a tuple as a _literal_ :
+<a id="declaring-a-tuple-as-a-literal"></a>
+#### Khai báo một tuple dưới dạng *literal*:
 
-Because the `tuple()` constructor only takes _iterables_ (or nothing) as arguments, it is much easier to create
- a one-tuple via the literal method.
+Vì hàm tạo `tuple()` chỉ nhận các đối tượng _khả lặp_ (hoặc không nhận gì) làm đối số, việc tạo một tuple chỉ có một phần tử sẽ dễ dàng hơn nhiều nếu dùng cách khai báo literal.
 
 ```python
 >>> no_elements = ()
@@ -79,9 +78,9 @@ Because the `tuple()` constructor only takes _iterables_ (or nothing) as argumen
 ("Guava",)
 ```
 
-Note that generally parentheses are **not** required to create a `tuple` literal - only commas.
-However, using `(<element_1>, <element_2>)` is considered more readable in most circumstances.
-Parentheses are also required in cases of ambiguity, such as an empty or one-item tuple or where a function takes a tuple as an argument.
+Lưu ý rằng nhìn chung bạn **không** bắt buộc phải có dấu ngoặc đơn để tạo một `tuple` literal — chỉ cần dấu phẩy là đủ.
+Tuy nhiên, dùng `(<element_1>, <element_2>)` được xem là dễ đọc hơn trong hầu hết các trường hợp.
+Dấu ngoặc đơn cũng bắt buộc trong những trường hợp dễ gây nhập nhằng, chẳng hạn như tuple rỗng, tuple một phần tử, hoặc khi truyền một tuple làm đối số cho hàm.
 
 ```python
 >>> elements_separated_with_commas = "Parrot", "Bird", 334782
@@ -91,7 +90,7 @@ Parentheses are also required in cases of ambiguity, such as an empty or one-ite
 ("Triangle", 60, 60, 60)
 ```
 
-Other data structures can be included as `tuple` elements, including other `tuples`.
+Các cấu trúc dữ liệu khác cũng có thể làm phần tử của `tuple`, bao gồm cả những `tuples` khác.
 
 ```python
 >>> nested_data_structures = ({"fish": "gold", "monkey": "brown", "parrot" : "grey"}, ("fish", "mammal", "bird"))
@@ -101,7 +100,7 @@ Other data structures can be included as `tuple` elements, including other `tupl
 (["fish", "gold", "monkey", "brown", "parrot", "grey"], ("fish", "mammal", "bird"))
 ```
 
-Tuples can be concatenated using plus `+` operator, which unpacks each `tuple`, creating a new, combined `tuple`.
+Bạn có thể nối các tuple bằng toán tử cộng `+`; thao tác này sẽ unpacking từng `tuple` và tạo ra một `tuple` mới kết hợp cả hai.
 
 ```python
 >>> new_via_concatenate = ("George", 5) + ("cat", "Tabby")
@@ -114,11 +113,12 @@ Tuples can be concatenated using plus `+` operator, which unpacks each `tuple`, 
 ('cat', 'dog', 'elephant', 'cat', 'dog', 'elephant', 'cat', 'dog', 'elephant')
 ```
 
-## Accessing Data
+<a id="accessing-data"></a>
+## Truy cập dữ liệu
 
-Elements inside tuples (_like the other sequence types `str` and `list`_), can be accessed via _bracket notation_.
-Indexes can be from **`left`** --> **`right`** (_starting at zero_) or **`right`** --> **`left`** (_starting at -1_).
-Tuples can also be copied in whole or in part via _slice notation_ or using `<tuple>.copy()`.
+Các phần tử bên trong tuple (_giống như các kiểu dãy khác là `str` và `list`_) có thể được truy cập thông qua _cú pháp dấu ngoặc vuông_.
+Chỉ số có thể tính từ **`left`** --> **`right`** (_bắt đầu từ không_) hoặc **`right`** --> **`left`** (_bắt đầu từ -1_).
+Tuple cũng có thể được sao chép toàn bộ hoặc một phần bằng cú pháp *slice* hoặc dùng `<tuple>.copy()`.
 
 ```python
 >>> student_info = ("Alyssa", "grade 3", "female", 8)
@@ -138,10 +138,11 @@ Alyssa
 8
 ```
 
-## Iteration Over Elements
+<a id="iteration-over-elements"></a>
+## Duyệt qua các phần tử
 
-Elements inside tuples can be _iterated over_ in a loop using `for item in <tuple>` syntax.
-If both indexes and values are needed, `for index, item in enumerate(<tuple>)` can be used.
+Các phần tử bên trong tuple có thể được _duyệt qua_ trong vòng lặp bằng cú pháp `for item in <tuple>`.
+Nếu cần cả chỉ số lẫn giá trị, bạn có thể dùng `for index, item in enumerate(<tuple>)`.
 
 ```python
 >>> student_info = ("Alyssa", "grade 3", "female", 8)
@@ -162,19 +163,19 @@ Index is: 2, value is: female.
 Index is: 3, value is: 8.
 ```
 
+<a id="tuples-as-homogeneous-information"></a>
+## Tuple như một khối thông tin đồng nhất
 
-## Tuples as Homogeneous Information
-
-Tuples are often used as _records_ containing data that is _organizationally_ or _conceptually_ homogeneous and treated as a single unit of information -- even if individual elements are of  _heterogeneous_ data types.
+Tuple thường được dùng làm các _bản ghi_ chứa dữ liệu đồng nhất về mặt _tổ chức_ hoặc _ý niệm_, và được xử lý như một đơn vị thông tin duy nhất — ngay cả khi từng phần tử riêng lẻ thuộc các kiểu dữ liệu _không đồng nhất_.
 
 ```python
 >>> student_info = ("Alyssa", "grade 3", "female", 8)
 ```
 
-Tuples are also used when homogeneous immutable sequences of data are needed for [`hashability`][hashability], storage in a `set`, or creation of keys in a dictionary.
+Tuple cũng được dùng khi cần các dãy dữ liệu đồng nhất, bất biến để đáp ứng tính [`hashability`][hashability], lưu trữ trong một `set`, hoặc tạo khoá cho dictionary.
 
-Note that while `tuples` are in most cases _immutable_, because they can contain _any_ data structure or object they can _become mutable_ if any of their elements is a _mutable type_.
-Using a mutable data type within a `tuple` will make the enclosing `tuple` **un-hashable**.
+Lưu ý rằng dù `tuples` trong hầu hết trường hợp là _bất biến_, vì chúng có thể chứa _bất kỳ_ cấu trúc dữ liệu hay đối tượng nào nên chúng vẫn có thể _trở nên khả biến_ nếu bất kỳ phần tử nào bên trong là một _kiểu khả biến_.
+Việc đặt một kiểu dữ liệu khả biến vào trong một `tuple` sẽ khiến `tuple` bao ngoài đó trở nên **không thể hash được** (**un-hashable**).
 
 ```python
 >>> cmyk_color_map = {
@@ -200,12 +201,12 @@ Traceback (most recent call last):
 TypeError: unhashable type: 'list'
 ```
 
-## Extended tuples and related data types
+<a id="extended-tuples-and-related-data-types"></a>
+## Tuple mở rộng và các kiểu dữ liệu liên quan
 
-Tuples are often used as _records_, but the data inside them can only be accessed via _position_/_index_.
-The [`namedtuple()`][namedtuple] class in the [`collections`][collections] module extends basic tuple functionality to allow access of elements by _name_.
-Additionally, users can adapt a [`dataclass`][dataclass] to provide similar named attribute functionality, with a some [pros and cons][dataclass pros and cons].
-
+Tuple thường được dùng làm các _bản ghi_, nhưng dữ liệu bên trong chỉ có thể truy cập theo _vị trí_/_chỉ số_.
+Lớp [`namedtuple()`][namedtuple] trong module [`collections`][collections] mở rộng chức năng cơ bản của tuple để cho phép truy cập các phần tử theo _tên_.
+Ngoài ra, bạn có thể áp dụng [`dataclass`][dataclass] để có tính năng attribute có tên tương tự, với một số [ưu và nhược điểm][dataclass pros and cons].
 
 [collections]: https://docs.python.org/3/library/collections.html#module-collections
 [common sequence operations]: https://docs.python.org/3/library/stdtypes.html#common-sequence-operations

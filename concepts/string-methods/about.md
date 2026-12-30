@@ -1,27 +1,27 @@
-# String Methods
+<a id="string-methods"></a>
+# Các method của chuỗi
 
-A `str` is an [immutable sequence][text sequence] of [Unicode code points][unicode code points].
-This may include letters, diacritical marks, positioning characters, numbers, currency symbols, emoji, punctuation, space and line breaks, and more.
+Một `str` là một [dãy bất biến][text sequence] (*immutable*) gồm các [mã điểm Unicode][unicode code points] (*Unicode code points*).
+Các mã điểm này có thể bao gồm chữ cái, dấu phụ, ký tự định vị, chữ số, ký hiệu tiền tệ, emoji, dấu câu, khoảng trắng, ký tự xuống dòng và nhiều loại khác.
 
-Strings implement all [common sequence operations][common sequence operations] and can be iterated through using `for item in <str>` or `for index, item in enumerate(<str>)` syntax.
- Individual code points (_strings of length 1_) can be referenced by `0-based index` number from the left, or `-1-based index` number from the right.
+Chuỗi hỗ trợ tất cả [các thao tác chung trên dãy][common sequence operations] và có thể duyệt qua bằng cú pháp `for item in <str>` hoặc `for index, item in enumerate(<str>)`.
+Từng mã điểm riêng lẻ (_chuỗi có độ dài 1_) có thể được tham chiếu bằng chỉ số `0-based index` tính từ bên trái, hoặc `-1-based index` tính từ bên phải.
 
-  Strings can be concatenated using `<str> + <other str>` or `<str>.join(<iterable>)` and split via `<str>.split(<separator>)`.
-   They also offer multiple other formatting and assembly options.
+Chuỗi có thể được nối với nhau bằng `<str> + <other str>` hoặc `<str>.join(<iterable>)` và tách ra thông qua `<str>.split(<separator>)`.
+Chúng cũng cung cấp nhiều tuỳ chọn định dạng và ghép nối khác.
 
- To further work with strings, Python provides a rich set of [string methods][str-methods] for searching, cleaning, transforming, translating, and many other operations.
+Để làm việc sâu hơn với chuỗi, Python cung cấp một bộ [string methods][str-methods] phong phú cho việc tìm kiếm, làm sạch, biến đổi, dịch ký tự và nhiều thao tác khác.
 
-Some of the more commonly used `str` methods include:
+Một số method của `str` thường dùng gồm:
 
-- Checking for prefixes/suffixes with `<str>.startswith(<substr>)` and `<str>.endswith(<substr>)`
-- Altering string casing with methods like `<str>.title()`, `<str>.upper()`/`<str>.lower()`, and `<str>.swapcase()`
-- Removing leading or trailing characters from a string using `<str>.strip(<chars>)`, `<str>.lstrip(<chars>)`, or `<str>.rstrip(<chars>)`
-- Replacing substrings with the `<str>.replace(<old>, <new>)` method
+- Kiểm tra tiền tố/hậu tố với `<str>.startswith(<substr>)` và `<str>.endswith(<substr>)`
+- Thay đổi kiểu chữ hoa/thường với các method như `<str>.title()`, `<str>.upper()` / `<str>.lower()`, và `<str>.swapcase()`
+- Xoá các ký tự ở đầu hoặc cuối chuỗi bằng `<str>.strip(<chars>)`, `<str>.lstrip(<chars>)`, hoặc `<str>.rstrip(<chars>)`
+- Thay thế chuỗi con bằng method `<str>.replace(<old>, <new>)`
 
-Being _immutable_, a `str` object's value in memory cannot change; methods that appear to modify a string return a new copy or instance of that `str` object.
+Vì mang tính *bất biến*, giá trị của một đối tượng `str` trong bộ nhớ không thể thay đổi; các method có vẻ như đang chỉnh sửa chuỗi thực chất đều trả về một bản sao hoặc thể hiện mới của đối tượng `str` đó.
 
-
-[`<str>.endswith(<suffix>)`][str-endswith] returns `True` if the string ends with `<suffix>`, `False` otherwise.
+[`<str>.endswith(<suffix>)`][str-endswith] trả về `True` nếu chuỗi kết thúc bằng `<suffix>`, ngược lại trả về `False`.
 
 ```python
 >>> 'My heart breaks. 💔'.endswith('💔')
@@ -38,10 +38,9 @@ False
 False
 ```
 
-[`<str>.title()`][str-title] parses a string and capitalizes the first "character" of each "word" found.
-In Python, this is very dependent on the [language codec][codecs] used and how the particular language represents words and characters.
-There may also be [locale][locale] rules in place for a language or character set.
-
+[`<str>.title()`][str-title] phân tích một chuỗi và viết hoa "ký tự" đầu tiên của mỗi "từ" tìm thấy.
+Trong Python, hành vi này phụ thuộc rất nhiều vào [bộ mã ngôn ngữ][codecs] được dùng cũng như cách ngôn ngữ đó biểu diễn từ và ký tự.
+Ngoài ra còn có thể áp dụng các quy tắc [locale][locale] cho một ngôn ngữ hoặc bộ ký tự nhất định.
 
 ```python
 >>> man_in_hat_th = 'ผู้ชายใส่หมวก'
@@ -62,14 +61,12 @@ There may also be [locale][locale] rules in place for a language or character se
 'The Man In The Hat.'
 ```
 
+[`<str>.strip(<chars>)`][str-strip] trả về một bản sao của `str` đã xoá các ký tự `<chars>` ở đầu và cuối.
+Các mã điểm được chỉ định trong `<chars>` không phải là một tiền tố hay hậu tố — **mọi tổ hợp** các mã điểm đó sẽ bị xoá tính từ **cả hai đầu** của chuỗi.
+Nếu không chỉ định `<chars>`, tất cả các tổ hợp mã điểm khoảng trắng sẽ bị xoá.
+Nếu bạn chỉ muốn xoá ở phía bên trái hoặc bên phải, có thể dùng `<str>.lstrip(<chars>)` và `<str>.rstrip(<chars>)`.
 
-[`<str>.strip(<chars>)`][str-strip] returns a copy of the `str` with leading and trailing `<chars>` removed.
-The code points specified in `<chars>` are not a prefix or suffix - **all combinations** of the code points will be removed starting from **both ends** of the string.
- If nothing is specified for `<chars>`, all combinations of whitespace code points will be removed.
- If only left-side or right-side removal is wanted, `<str>.lstrip(<chars>)` and `<str>.rstrip(<chars>)` can be used.
-
-
- ```python
+```python
 # This will remove "https://", because it can be formed from "/stph:". 
 >>> 'https://unicode.org/emoji/'.strip('/stph:')
 'unicode.org/emoji'
@@ -88,13 +85,11 @@ The code points specified in `<chars>` are not a prefix or suffix - **all combin
 
 >>> '  unaddressed  '.strip('dnue ')
 'address'
- ```
+```
 
+[`<str>.replace(<substring>, <replacement substring>)`][str-replace] trả về một bản sao của chuỗi trong đó mọi lần xuất hiện của `<substring>` đều được thay bằng `<replacement substring>`.
 
-[`<str>.replace(<substring>, <replacement substring>)`][str-replace] returns a copy of the string with all occurrences of `<substring>` replaced with `<replacement substring>`.
-
-
-The quote used below is from [The Hunting of the Snark][The Hunting of the Snark] by [Lewis Carroll][Lewis Carroll]
+Đoạn trích dẫn dùng bên dưới lấy từ tác phẩm [The Hunting of the Snark][The Hunting of the Snark] của [Lewis Carroll][Lewis Carroll].
 
 ```python
 # The Hunting of the Snark, by Lewis Carroll
@@ -118,11 +113,12 @@ Just the place for a Snark! I have said it thrice:
 'book keeper'
 ```
 
-🌟**Newly added in Python `3.9`**
+🌟**Mới thêm trong Python `3.9`**
 
-Python `3.9` introduces two new string methods that make removing prefixes and suffixes much easier.
+Python `3.9` giới thiệu hai method mới cho chuỗi giúp việc xoá tiền tố và hậu tố trở nên dễ dàng hơn nhiều.
 
-[`<str>.removeprefix(<substring>)`][removeprefix] returns the string without the prefix (`string[len(<substring>):]`). If the `<substring>` isn't present, a copy of the original string will be returned.
+[`<str>.removeprefix(<substring>)`][removeprefix] trả về chuỗi đã bỏ tiền tố (`string[len(<substring>):]`).
+Nếu `<substring>` không có mặt, một bản sao của chuỗi gốc sẽ được trả về.
 
 ```python
 # removing a prefix
@@ -132,7 +128,8 @@ Python `3.9` introduces two new string methods that make removing prefixes and s
 'keeper'
 ```
 
-[`<str>.removesuffix(<substring>)`][removesuffix] returns the string without the suffix (`string[:-len(substring)]`). If the `<substring>` isn't present, a copy of the original string will be returned.
+[`<str>.removesuffix(<substring>)`][removesuffix] trả về chuỗi đã bỏ hậu tố (`string[:-len(substring)]`).
+Nếu `<substring>` không có mặt, một bản sao của chuỗi gốc sẽ được trả về.
 
 ```python
 # removing a suffix
@@ -142,11 +139,10 @@ Python `3.9` introduces two new string methods that make removing prefixes and s
 'book'
 ```
 
-For more examples and methods the [informal tutorial][informal tutorial] is a nice jumping-off point.
-[How to Unicode][howto unicode] in the Python docs offers great detail on Unicode, encoding, bytes, and other technical considerations for working with strings in Python.
+Để xem thêm ví dụ và các method khác, [bài hướng dẫn không chính thức][informal tutorial] là một điểm khởi đầu hay.
+Tài liệu [How to Unicode][howto unicode] trong tài liệu Python cung cấp rất nhiều chi tiết về Unicode, mã hoá, byte và các lưu ý kỹ thuật khác khi làm việc với chuỗi trong Python.
 
-Python also supports regular expressions via the `re` module, which will be covered in a future concept.
-
+Python cũng hỗ trợ biểu thức chính quy (*regular expression*) thông qua module `re`, nội dung này sẽ được đề cập trong một khái niệm sau.
 
 [Lewis Carroll]: https://www.poetryfoundation.org/poets/lewis-carroll
 [The Hunting of the Snark]: https://www.poetryfoundation.org/poems/43909/the-hunting-of-the-snark

@@ -1,19 +1,20 @@
-# About
+<a id="about"></a>
+# Tổng quan
 
-A `str` in Python is an [immutable sequence][text sequence] of [Unicode code points][unicode code points].
-These may include letters, diacritical marks, positioning characters, numbers, currency symbols, emoji, punctuation, space and line break characters, and more.
+Một `str` trong Python là một [dãy bất biến][text sequence] (*immutable*) gồm các [mã điểm Unicode][unicode code points] (*Unicode code points*).
+Các mã điểm này có thể bao gồm chữ cái, dấu phụ, ký tự định vị, chữ số, ký hiệu tiền tệ, emoji, dấu câu, khoảng trắng, ký tự xuống dòng và nhiều loại khác.
 
-For a deep dive on what information a string encodes (or, _"how does a computer know how to translate zeroes and ones into letters?"_), [this blog post is enduringly helpful][joel-on-text].
-The Python docs also provide a very detailed [unicode HOWTO][unicode how-to] that discusses Python's support for the Unicode specification in the `str`, `bytes` and `re` modules, considerations for locales, and some common issues with encoding and translation.
+Để tìm hiểu sâu hơn về thông tin mà một chuỗi mã hoá (hay _"làm thế nào máy tính biết cách chuyển các số 0 và 1 thành chữ cái?"_), [bài blog này luôn rất hữu ích][joel-on-text].
+Tài liệu Python cũng cung cấp bài hướng dẫn rất chi tiết [unicode HOWTO][unicode how-to] thảo luận về cách Python hỗ trợ đặc tả Unicode trong các module `str`, `bytes` và `re`, các lưu ý về locale, cùng một số vấn đề thường gặp với việc mã hoá và chuyển đổi.
 
-Strings implement all [common sequence operations][common sequence operations] and can be iterated through using `for item in <str>` or `for index, item in enumerate(<str>)` syntax.
- Individual code points (_strings of length 1_) can be referenced by `0-based index` number from the left, or `-1-based index` number from the right.
+Chuỗi hỗ trợ tất cả [các thao tác chung trên dãy][common sequence operations] và có thể duyệt qua bằng cú pháp `for item in <str>` hoặc `for index, item in enumerate(<str>)`.
+Từng mã điểm riêng lẻ (_chuỗi có độ dài 1_) có thể được tham chiếu bằng chỉ số `0-based index` tính từ bên trái, hoặc `-1-based index` tính từ bên phải.
 
-Strings can be concatenated with `<str> + <other str>` or `<str>.join(<iterable>)` and split via `<str>.split(<separator>)`.
-They also offer multiple additional formatting, assembly, and templating options.
+Chuỗi có thể được nối bằng `<str> + <other str>` hoặc `<str>.join(<iterable>)` và tách ra thông qua `<str>.split(<separator>)`.
+Chúng cũng cung cấp nhiều tuỳ chọn định dạng, ghép nối và tạo mẫu khác.
 
-
-A `str` literal can be declared using single `'` or double `"` quotes. The escape `\` character is available as needed.
+Một chuỗi `str` literal có thể được khai báo bằng dấu nháy đơn `'` hoặc nháy kép `"`.
+Ký tự escape `\` luôn sẵn sàng khi cần.
 
 ```python
 
@@ -22,8 +23,7 @@ A `str` literal can be declared using single `'` or double `"` quotes. The escap
 >>> double_quoted = "These allow embedded 'single quoting', so you don't have to use an 'escape' character."
 ```
 
-
-Multi-line strings are declared with `'''` or `"""`.
+Chuỗi nhiều dòng được khai báo bằng `'''` hoặc `"""`.
 
 ```python
 >>> triple_quoted = '''Three single quotes or "double quotes" in a row allow for multi-line string literals.
@@ -34,7 +34,7 @@ Multi-line strings are declared with `'''` or `"""`.
     '''
 ```
 
-The [`str(<object>)` constructor][str-constructor] can be used to create/coerce strings from other objects:
+Hàm tạo [`str(<object>)`][str-constructor] có thể dùng để tạo hoặc ép kiểu chuỗi từ các đối tượng khác:
 
 ```python
 >>> my_number = 42
@@ -43,9 +43,8 @@ The [`str(<object>)` constructor][str-constructor] can be used to create/coerce 
 "42"
 ```
 
-While the `str(<object>)` constructor can be used to coerce/convert strings, it _**will not iterate**_ or unpack an object.
-This is different from the behavior of constructors for other data types such as `list()`, `set()`, `dict()`, or `tuple()`, and can have surprising results.
-
+Mặc dù hàm tạo `str(<object>)` có thể dùng để ép kiểu hoặc chuyển đổi sang chuỗi, nó _**sẽ không duyệt qua**_ hay unpacking một đối tượng.
+Điều này khác với hành vi của các hàm tạo dành cho những kiểu dữ liệu (*data type*) khác như `list()`, `set()`, `dict()`, hay `tuple()`, và có thể gây ra kết quả bất ngờ.
 
 ```python
 >>> numbers = [1,3,5,7]
@@ -54,8 +53,7 @@ This is different from the behavior of constructors for other data types such as
 '[1,3,5,7]'
 ```
 
-
-Code points within a `str` can be referenced by `0-based index` number from the left:
+Các mã điểm bên trong một `str` có thể được tham chiếu bằng chỉ số `0-based index` tính từ bên trái:
 
 ```python
 creative = '창의적인'
@@ -71,7 +69,7 @@ creative = '창의적인'
 
 ```
 
-Indexing also works from the right, starting with a `-1-based index`:
+Việc indexing cũng hoạt động từ bên phải, bắt đầu với chỉ số `-1-based index`:
 
 ```python
 creative = '창의적인'
@@ -87,7 +85,7 @@ creative = '창의적인'
 
 ```
 
-There is no separate “character” or "rune" type in Python, so indexing a string produces a new `str` of **length 1**:
+Trong Python không có kiểu "character" hay "rune" riêng biệt, nên việc indexing một chuỗi sẽ tạo ra một `str` mới có **độ dài 1**:
 
 ```python
 
@@ -102,11 +100,10 @@ There is no separate “character” or "rune" type in Python, so indexing a str
 True
 ```
 
-Substrings can be selected via _slice notation_, using [`<str>[<start>:<stop>:<step>]`][common sequence operations] to produce a new string.
-Results exclude the `stop` index.
-If no `start` is given, the starting index will be 0.
-If no `stop` is given, the `stop` index will be the end of the string.
-
+Bạn có thể chọn chuỗi con bằng cú pháp *slice*, sử dụng [`<str>[<start>:<stop>:<step>]`][common sequence operations] để tạo ra một chuỗi mới.
+Kết quả sẽ không bao gồm chỉ số `stop`.
+Nếu không cung cấp `start`, chỉ số bắt đầu sẽ là 0.
+Nếu không cung cấp `stop`, chỉ số `stop` sẽ là cuối chuỗi.
 
 ```python
 moon_and_stars = '🌟🌟🌙🌟🌟⭐'
@@ -127,9 +124,8 @@ moon_and_stars = '🌟🌟🌙🌟🌟⭐'
 '🌟🌟🌙'
 ```
 
-Strings can also be broken into smaller strings via [`<str>.split(<separator>)`][str-split], which will return a `list` of substrings.
-Using `<str>.split()` without any arguments will split the string on whitespace.
-
+Chuỗi cũng có thể được tách thành các chuỗi nhỏ hơn thông qua [`<str>.split(<separator>)`][str-split], hàm này trả về một `list` gồm các chuỗi con.
+Dùng `<str>.split()` không có đối số (*argument*) nào sẽ tách chuỗi theo khoảng trắng.
 
 ```python
 >>> cat_ipsum = "Destroy house in 5 seconds command the hooman."
@@ -154,8 +150,8 @@ yellow"""
 ['red', 'orange', 'green', 'purple', 'yellow']
 ```
 
-Strings can be concatenated using the `+` operator.
-This method should be used sparingly, as it is not very performant or easily maintained.
+Chuỗi có thể được nối bằng toán tử `+`.
+Bạn chỉ nên hạn chế dùng cách này vì nó không thực sự tối ưu về hiệu năng và khó bảo trì.
 
 ```python
 language = "Ukrainian"
@@ -169,8 +165,7 @@ sentence = word + " " + "means" + " " + number + " in " + language + "."
 "дев'ять means nine in Ukrainian."
 ```
 
-If a `list`, `tuple`, `set` or other collection of individual strings needs to be combined into a single `str`, [`<str>.join(<iterable>)`][str-join] is a better option:
-
+Nếu cần ghép một `list`, `tuple`, `set` hay một tập hợp các chuỗi rời rạc khác thành một `str` duy nhất, [`<str>.join(<iterable>)`][str-join] là lựa chọn tốt hơn:
 
 ```python
 # str.join() makes a new string from the iterables elements.
@@ -214,10 +209,9 @@ If a `list`, `tuple`, `set` or other collection of individual strings needs to b
  'upper 🌟 uppercrust 🌟 uppercase 🌟 upperclassmen 🌟 uppermost 🌟 uppercut'
 ```
 
-Strings support all [common sequence operations][common sequence operations].
-Individual code points can be iterated through in a loop via `for item in <str>`.
-Indexes _with_ items can be iterated through in a loop via `for index, item in enumerate(<str>)`.
-
+Chuỗi hỗ trợ tất cả [các thao tác chung trên dãy][common sequence operations].
+Từng mã điểm có thể được duyệt qua trong vòng lặp bằng `for item in <str>`.
+Cả chỉ số _và_ phần tử có thể được duyệt qua trong vòng lặp bằng `for index, item in enumerate(<str>)`.
 
 ```python
 
@@ -252,25 +246,24 @@ Indexes _with_ items can be iterated through in a loop via `for index, item in e
 7 :  ့
 ```
 
+<a id="string-methods"></a>
+## Các method của chuỗi
 
-## String Methods
+Python cung cấp một bộ [string methods][str-methods] phong phú hỗ trợ tìm kiếm, làm sạch, tách, biến đổi, dịch ký tự và nhiều thao tác khác.
+Một số method trong số này sẽ được đề cập ở một bài tập khác.
 
-Python provides a rich set of [string methods][str-methods] that can assist with searching, cleaning, splitting, transforming, translating, and many other operations.
-A selection of these methods are covered in another exercise.
+<a id="formatting"></a>
+## Định dạng
 
+Python cũng cung cấp nhiều công cụ để [định dạng][str-formatting] và [tạo mẫu][template-strings] chuỗi, cũng như xử lý văn bản nâng cao hơn thông qua các module [re (biểu thức chính quy — *regular expression*)][re], [difflib (_so sánh dãy_)][difflib], và [textwrap][textwrap].
+Để xem bài giới thiệu rất hay về định dạng chuỗi trong Python, bạn có thể đọc [bài viết này trên Real Python][real python string formatting].
+Để xem phần giới thiệu về các string method, hãy đọc [Strings and Character Data in Python][strings and characters] trên cùng trang web đó.
 
-## Formatting
+<a id="related-types-and-encodings"></a>
+## Các kiểu và bảng mã liên quan
 
-Python also provides a rich set of tools for [formatting][str-formatting] and [templating][template-strings] strings, as well as more sophisticated text processing through the [re (_regular expressions_)][re], [difflib (_sequence comparison_)][difflib], and [textwrap][textwrap] modules.
-For a great introduction to string formatting in Python, see [this post at Real Python][real python string formatting].
- For an introduction to string methods, see [Strings and Character Data in Python][strings and characters] at the same site.
-
-
-## Related types and encodings
-
-In addition to `str` (a _text_ sequence), Python has corresponding [binary sequence types][binary sequence types] summarized under [binary data services][binary data services] -- `bytes` (a _binary_ sequence), `bytearray`, and `memoryview` for the efficient storage and handling of binary data.
-Additionally, [Streams][streams] allow sending and receiving binary data over a network connection without using callbacks.
-
+Bên cạnh `str` (một dãy _văn bản_), Python còn có các [kiểu dãy nhị phân][binary sequence types] tương ứng được tổng hợp trong mục [dịch vụ dữ liệu nhị phân][binary data services] — bao gồm `bytes` (một dãy _nhị phân_), `bytearray`, và `memoryview` để lưu trữ và xử lý dữ liệu nhị phân hiệu quả.
+Ngoài ra, [Streams][streams] cho phép gửi và nhận dữ liệu nhị phân qua kết nối mạng mà không cần dùng callback.
 
 [binary data services]: https://docs.python.org/3/library/binary.html#binaryservices
 [binary sequence types]: https://docs.python.org/3/library/stdtypes.html#binaryseq

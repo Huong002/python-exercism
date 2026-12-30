@@ -1,23 +1,26 @@
-# About
+<a id="about"></a>
+# Giới thiệu
 
-## String Formatting in Python
+<a id="string-formatting-in-python"></a>
+## Định dạng chuỗi trong Python
 
-String formatting is the process of converting values to strings and inserting them into a string template.
-The [Zen of Python][zen-of-python] asserts there should be "one _obvious_ way to do something in Python".
-But when it comes to string formatting, things are a little... _less zen_.
+Định dạng chuỗi là quá trình chuyển đổi các giá trị thành chuỗi (*string*) và chèn chúng vào một mẫu chuỗi.
+[Zen of Python][zen-of-python] khẳng định rằng nên có "một cách _rõ ràng_ để làm một việc gì đó trong Python".
+Nhưng khi nói đến định dạng chuỗi, mọi thứ lại có phần... _ít zen hơn_.
 
-It can be surprising to find out that there are **four** main ways to perform string formatting in Python — each for a different scenario.
-Some of this is due to Python's long history, and some of it is due to considerations like internationalization or input sanitization.
-We will start with the most recent additions to the string formatting toolbox and work our way backward to "old style" or "`printf()` style" string formatting.
+Bạn có thể sẽ ngạc nhiên khi biết rằng có tới **bốn** cách chính để định dạng chuỗi trong Python — mỗi cách phù hợp với một tình huống khác nhau.
+Một phần là do lịch sử phát triển lâu dài của Python, và một phần là do các yêu cầu như quốc tế hoá hoặc làm sạch dữ liệu đầu vào.
+Chúng ta sẽ bắt đầu từ công cụ mới nhất trong bộ công cụ định dạng chuỗi rồi đi ngược về kiểu định dạng "kiểu cũ" hay "kiểu `printf()`".
 
-## literal string interpolation: The `f-string`
+<a id="literal-string-interpolation-the-f-string"></a>
+## Nội suy chuỗi ký tự: `f-string`
 
-Introduced in [Python 3.6][pep-0498], [`f-string`s][f-string] (_short for "formatted strings"_) or [literal string interpolation][string-interpolation], are a way of quickly and efficiently evaluating (and formatting) expressions and strings to a `str` type using the `f` (or `F`) prefix before the quotes (_like so: `f'{object}'`_).
+Được giới thiệu trong [Python 3.6][pep-0498], [`f-string`][f-string] (_viết tắt của "formatted strings"_) hay [nội suy chuỗi ký tự (*literal string interpolation*)][string-interpolation] là một cách nhanh chóng và hiệu quả để tính toán (và định dạng) các biểu thức (*expression*) và chuỗi thành kiểu `str` bằng cách thêm tiền tố `f` (hoặc `F`) trước dấu nháy (_như thế này: `f'{object}'`_).
 
-`f-string`s can be used with all enclosing string types, such as single-line (`'` or `"`) and multi-line (`'''` or `"""`).
-Any variables, expressions, or other types placed inside the `{}` are first evaluated, then converted to a `str`, and then finally concatenated with any `str`s outside the curly braces.
+`f-string` có thể dùng với mọi kiểu dấu bao chuỗi, chẳng hạn như chuỗi một dòng (`'` hoặc `"`) và chuỗi nhiều dòng (`'''` hoặc `"""`).
+Bất kỳ biến (*variable*), biểu thức hoặc kiểu dữ liệu (*data type*) nào đặt bên trong `{}` sẽ được tính toán trước, sau đó chuyển đổi sang `str`, rồi cuối cùng nối với các `str` bên ngoài dấu ngoặc nhọn.
 
-In this example, we insert two variable values into a sentence (one `str` and one `float`):
+Trong ví dụ này, chúng ta chèn giá trị của hai biến vào một câu (một `str` và một `float`):
 
 ```python
 >>> name = 'eighth'
@@ -29,12 +32,12 @@ In this example, we insert two variable values into a sentence (one `str` and on
 'An eighth is approximately 0.12.'
 ```
 
-The expressions evaluated can be almost anything.
-Some of the (wide range) of possibilities that can be evaluated: `str`s, numbers, variables, arithmetic expressions, conditional expressions, built-in types, slices, functions, lambdas, comprehensions, or **any** objects with either `__str__` or `__repr__` methods defined.
+Các biểu thức được tính toán có thể là hầu như bất cứ thứ gì.
+Một số khả năng đa dạng có thể được tính toán bao gồm: `str`, số, biến, biểu thức số học, biểu thức điều kiện, kiểu dữ liệu tích hợp sẵn, slice, hàm (*function*), lambda, comprehension, hoặc **bất kỳ** đối tượng (*object*) nào có định nghĩa method `__str__` hoặc `__repr__`.
 
-Going from simple to complex:
+Đi từ đơn giản đến phức tạp:
 
-**Inserting a variable** — the simplest use of an `f-string` is to place a variable directly into the string.
+**Chèn một biến** — cách dùng đơn giản nhất của `f-string` là đặt trực tiếp một biến vào trong chuỗi.
 
 ```python
 # Assigning a variable.
@@ -45,8 +48,8 @@ Going from simple to complex:
 'Hello, World!'
 ```
 
-**Expressions inside `{}`** — any valid Python expression can be evaluated inside the braces.
-Note that using double quotes inside a single-quoted `f-string` (or vice versa) avoids the need for escape sequences:
+**Biểu thức bên trong `{}`** — bất kỳ biểu thức Python hợp lệ nào cũng có thể được tính toán bên trong cặp ngoặc nhọn.
+Lưu ý rằng việc dùng dấu nháy kép bên trong `f-string` bao bằng dấu nháy đơn (hoặc ngược lại) sẽ giúp tránh phải dùng ký tự thoát (*escape sequence*):
 
 ```python
 # A dictionary of key:value pairs.
@@ -69,8 +72,8 @@ Note that using double quotes inside a single-quoted `f-string` (or vice versa) 
 'Hello World! is a classic greeting.'
 ```
 
-**Output formatting** — the [format specification mini-language][format-mini-language] can be used to control alignment, numeric precision, and much more.
-The format specification goes after the value, separated by a `:`.
+**Định dạng đầu ra** — bạn có thể dùng [ngôn ngữ con đặc tả định dạng (*format specification mini-language*)][format-mini-language] để kiểm soát căn lề, độ chính xác của số và nhiều tuỳ chọn khác.
+Phần đặc tả định dạng nằm sau giá trị, phân cách bằng dấu `:`.
 
 ```python
 # Right-align a value to ten characters, and round it to 3 decimal places.
@@ -85,7 +88,7 @@ The format specification goes after the value, separated by a `:`.
 'One seventh is      0.143.'
 ```
 
-**Putting it all together** — variables, expressions, function calls, and output formatting:
+**Kết hợp tất cả lại với nhau** — biến, biểu thức, lời gọi hàm và định dạng đầu ra:
 
 ```python
 >>> precision = 3
@@ -103,9 +106,9 @@ The format specification goes after the value, separated by a `:`.
 "Have a nice day. ['end', 'of', 'transmission']"
 ```
 
-There are two main limitations to be aware of.
-`f-string` expressions can not be empty.
-[Additionally, before Python 3.12, they could not contain comments.][pep-0701]
+Có hai hạn chế chính cần lưu ý.
+Biểu thức trong `f-string` không được để trống.
+[Ngoài ra, trước Python 3.12, chúng không thể chứa comment.][pep-0701]
 
 ```python
 >>> f"An empty expression will error: {}"
@@ -119,19 +122,20 @@ SyntaxError: f-string: empty expression not allowed
 ```
 
 ~~~~exercism/caution
-String interpolation can not be used together with the [GNU gettext API][gettext] for internationalization (I18N) and localization (L10N), so it is recommended that the `string.Template` class or the `str.format()` method outlined below be used instead of an `f-string` in any "string wrapping" translation scenarios.
+Không thể dùng nội suy chuỗi cùng với [GNU gettext API][gettext] cho việc quốc tế hoá (I18N) và bản địa hoá (L10N), vì vậy bạn nên dùng lớp (*class*) `string.Template` hoặc method `str.format()` được trình bày bên dưới thay cho `f-string` trong mọi tình huống dịch thuật cần "bọc chuỗi".
 
-Also keep in mind that using expressions inside the `f-string` brackets `{}` is similar to using `eval()` or `exec()`, so it isn't very safe and should **never** be used with user input.
+Cũng cần lưu ý rằng việc dùng biểu thức bên trong cặp ngoặc `{}` của `f-string` tương tự như dùng `eval()` hoặc `exec()`, nên không thật sự an toàn và **không bao giờ** nên dùng với dữ liệu đầu vào từ người dùng.
 
 [gettext]: https://docs.python.org/3/library/gettext.html
 ~~~~
 
-## The `str.format()` Method
+<a id="the-strformat-method"></a>
+## Method `str.format()`
 
-The [`str.format()`][str-format] method replaces placeholders within the string with values fed as arguments to the function.
-The placeholders are identified with names (`{price}`), numbers (`{0}` or indexes), or even empty (_positional_) placeholders `{}`.
+Method [`str.format()`][str-format] thay thế các vị trí giữ chỗ (*placeholder*) trong chuỗi bằng các giá trị được truyền làm đối số (*argument*) cho hàm.
+Các placeholder được nhận diện bằng tên (`{price}`), số (`{0}` hoặc chỉ số), hoặc thậm chí là placeholder rỗng (_theo vị trí_) `{}`.
 
-For example:
+Ví dụ:
 
 ```python
 # A named placeholder and a positional placeholder.
@@ -139,17 +143,17 @@ For example:
 'My text: named placeholder and 12.'
 ```
 
-As with `f-string`s, Python's `str.format()` supports a whole range of [mini language format specifiers][format-mini-language] that can be used to align text, truncate floats, and more.
+Cũng giống như `f-string`, `str.format()` của Python hỗ trợ hàng loạt [bộ đặc tả định dạng ngôn ngữ con][format-mini-language] dùng để căn lề văn bản, cắt bớt số thực và nhiều thao tác khác.
 
-The complete formatting specifier pattern is `{[<name>][!<conversion>][:<format_specifier>]}`:
+Mẫu đặc tả định dạng đầy đủ có dạng `{[<name>][!<conversion>][:<format_specifier>]}`:
 
-- `<name>` can be a named placeholder, a number, or empty.
-- `!<conversion>` is optional and should be one of these three conversions: `!s` for [`str()`][str-conversion], `!r` for [`repr()`][repr-conversion] or `!a` for [`ascii()`][ascii-conversion].
-  By default, `str()` is used.
-- `:<format_specifier>` is optional and controls how the value is displayed.
-  More information about possible options can be [found here][format-specifiers].
+- `<name>` có thể là tên placeholder, một con số, hoặc để trống.
+- `!<conversion>` là tuỳ chọn và phải là một trong ba phép chuyển đổi sau: `!s` cho [`str()`][str-conversion], `!r` cho [`repr()`][repr-conversion] hoặc `!a` cho [`ascii()`][ascii-conversion].
+  Mặc định, `str()` sẽ được sử dụng.
+- `:<format_specifier>` là tuỳ chọn và kiểm soát cách hiển thị giá trị.
+  Thông tin chi tiết về các tuỳ chọn khả dụng có thể [xem tại đây][format-specifiers].
 
-Example of conversions for a diacritical letter:
+Ví dụ về các phép chuyển đổi cho một chữ cái có dấu phụ:
 
 ```python
 # Fills in the object at index zero, converted to a string.
@@ -173,7 +177,7 @@ Example of conversions for a diacritical letter:
 "She said her name is not Chloe but 'Zoë'."
 ```
 
-Examples of common format specifiers:
+Ví dụ về các bộ đặc tả định dạng thông dụng:
 
 ```python
 # Integer and binary/hex representations of the same number.
@@ -208,18 +212,19 @@ Gadget           37     24.50
 Doohickey         4    149.00
 ```
 
-More examples are shown at the end of [this documentation][summary-string-format].
+Nhiều ví dụ khác được trình bày ở cuối [tài liệu này][summary-string-format].
 
 
-## `%` Formatting, or `printf()` Style Formatting
+<a id="-formatting-or-printf-style-formatting"></a>
+## Định dạng `%`, hay định dạng kiểu `printf()`
 
-Use of the `%` operator for formatting is the oldest method of string formatting in Python.
-It comes from the C language and allows the use of positional arguments to build a `str`.
+Sử dụng toán tử `%` để định dạng là phương pháp định dạng chuỗi lâu đời nhất trong Python.
+Nó bắt nguồn từ ngôn ngữ C và cho phép dùng các đối số theo vị trí để tạo một `str`.
 
-This method has been superseded by both `f-string`s and `str.format()`, which is why the nickname for `%` formatting is _"Old Style"_.
-It can be still found in Python 2 and/or legacy code.
-While using this method will work in Python 3.x, `%` formatting is usually avoided because it can be error-prone, is less efficient, has fewer options available, and any placeholder-argument mismatch can raise an exception.
-Using the `%` operator is similar to [`printf()`][printf-style-docs], so it is also sometimes called _`printf` formatting_.
+Phương pháp này đã được thay thế bởi cả `f-string` lẫn `str.format()`, đó là lý do định dạng `%` còn có biệt danh là _"Old Style"_.
+Nó vẫn có thể xuất hiện trong Python 2 và/hoặc mã nguồn cũ.
+Mặc dù vẫn chạy được trong Python 3.x, định dạng `%` thường được tránh vì dễ gây lỗi, kém hiệu quả hơn, có ít tuỳ chọn hơn, và bất kỳ sự không khớp nào giữa placeholder và đối số đều có thể raise một ngoại lệ (*exception*).
+Cách dùng toán tử `%` tương tự như [`printf()`][printf-style-docs], nên đôi khi nó cũng được gọi là _định dạng `printf`_.
 
 ```python
 # Assigning a variable.
@@ -230,8 +235,8 @@ Using the `%` operator is similar to [`printf()`][printf-style-docs], so it is a
 "The snake's name is Anna-conda."
 ```
 
-In the example above, the `%` operator substitutes the placeholder `%s` with the variable `name` at runtime.
-If you want to add multiple variables to a string, you need to supply a [tuple][tuples] containing one object per placeholder after the `%`:
+Trong ví dụ trên, toán tử `%` thay thế placeholder `%s` bằng biến `name` tại runtime.
+Nếu bạn muốn thêm nhiều biến vào chuỗi, bạn cần cung cấp một [tuple][tuples] chứa một đối tượng cho mỗi placeholder sau dấu `%`:
 
 ```python
 # Assigning variables.
@@ -243,13 +248,14 @@ If you want to add multiple variables to a string, you need to supply a [tuple][
 "Surprisingly, Billy the Kid's favorite snack was grapes."
 ```
 
-## Template Strings
+<a id="template-strings"></a>
+## Template String
 
-[`string.Template()`][string-template] (_not to be confused with Python 3.14 [t-strings]_) is a class from the `string` module (_as opposed to the built-in `str` type_), which is part of the Python standard library, but has to be imported for use.
-Template strings support `$`-based substitution and are much simpler and less capable than the other options mentioned here.
-However, they can be very useful for complicated internationalization or sanitizing outside inputs.
+[`string.Template()`][string-template] (_không nhầm lẫn với [t-strings][t-strings] của Python 3.14_) là một lớp thuộc module `string` (_khác với kiểu `str` tích hợp sẵn_), vốn là một phần của thư viện chuẩn (*standard library*) Python nhưng phải được import để sử dụng.
+Template string hỗ trợ thay thế dựa trên ký hiệu `$`, đơn giản hơn và ít tính năng hơn nhiều so với các tuỳ chọn khác được nhắc đến ở đây.
+Tuy nhiên, chúng lại rất hữu ích cho việc quốc tế hoá phức tạp hoặc làm sạch dữ liệu đầu vào từ bên ngoài.
 
-`string.Template` is considered safer for untrusted user input because it prevents evaluating arbitrary expressions or accessing object attributes, which mitigates format-string injection attacks.
+`string.Template` được xem là an toàn hơn đối với dữ liệu đầu vào không đáng tin cậy từ người dùng vì nó ngăn việc tính toán biểu thức tuỳ ý hoặc truy cập attribute của đối tượng, nhờ đó giảm thiểu các cuộc tấn công tiêm chuỗi định dạng (*format-string injection*).
 
 ```python
 >>> from string import Template
@@ -264,27 +270,28 @@ However, they can be very useful for complicated internationalization or sanitiz
 'The snake called `Anna-Conda` has escaped!'
 ```
 
-More information about `string.Template` can be found in the Python [documentation][string-template].
+Bạn có thể tìm hiểu thêm về `string.Template` trong [tài liệu][string-template] Python.
 
 
-## How Do You Choose which Formatting Method to Use?
+<a id="how-do-you-choose-which-formatting-method-to-use"></a>
+## Làm sao để chọn phương pháp định dạng phù hợp?
 
-With all of these options and mini-languages, how do you decide what to reach for when formatting Python strings?
-Here is a few quick guidelines:
+Với tất cả các tuỳ chọn và ngôn ngữ con này, làm thế nào để bạn quyết định nên chọn cách nào khi định dạng chuỗi trong Python?
+Dưới đây là một vài hướng dẫn nhanh:
 
-1. [`f-string`s][f-string] are the newest and easiest to read.
-  If you don't need to internationalize, they should be the preferred method for Python 3.6+.
+1. [`f-string`][f-string] là cách mới nhất và dễ đọc nhất.
+  Nếu bạn không cần quốc tế hoá, đây nên là phương pháp được ưu tiên cho Python 3.6+.
 
-2. [`str.format()`][str-format] is versatile, powerful, and compatible with both [`gnu gettext`][gettext] and most versions of Python.
+2. [`str.format()`][str-format] linh hoạt, mạnh mẽ, và tương thích với cả [`gnu gettext`][gettext] lẫn hầu hết các phiên bản Python.
 
-3. If simplicity, safety, and/or heavy internationalization is what you need, [`string.Template()`][string-template] can be used to mitigate risks when inputs from users need to be handled, and for wrapping translation strings.
+3. Nếu điều bạn cần là sự đơn giản, an toàn và/hoặc quốc tế hoá chuyên sâu, [`string.Template()`][string-template] có thể được dùng để giảm thiểu rủi ro khi cần xử lý dữ liệu đầu vào từ người dùng cũng như khi bọc các chuỗi dịch thuật.
 
-4. The `%` operator is generally considered deprecated for new code, though it still works in modern Python.
-  It should mostly be used for compatibility with older codebases.
-  `%` formatting is more error-prone (and has less functionality) than other methods, and it can lead to issues with displaying non-ASCII characters.
-  Check your specific Python distribution for support details if you intend to use it.
+4. Toán tử `%` nhìn chung được xem là lỗi thời đối với code mới, dù nó vẫn hoạt động trong Python hiện đại.
+  Chủ yếu nên dùng nó để tương thích với các codebase cũ hơn.
+  Định dạng `%` dễ gây lỗi hơn (và ít tính năng hơn) so với các phương pháp khác, đồng thời có thể gây ra vấn đề khi hiển thị các ký tự không thuộc ASCII.
+  Hãy kiểm tra bản phân phối Python cụ thể của bạn để biết chi tiết hỗ trợ nếu bạn dự định sử dụng nó.
 
-If you want to go further, [all about formatting][all-about-formatting] and [Python String Formatting Best Practices][formatting-best-practices] are good places to start.
+Nếu bạn muốn tìm hiểu sâu hơn, [tất cả về định dạng chuỗi][all-about-formatting] và [Python String Formatting Best Practices][formatting-best-practices] là những điểm khởi đầu tốt.
 
 [all-about-formatting]: https://realpython.com/python-formatted-output
 [ascii-conversion]: https://www.w3resource.com/python/built-in-function/ascii.php
