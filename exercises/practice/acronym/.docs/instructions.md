@@ -1,16 +1,16 @@
-# Instructions
+# Hướng dẫn
 
-Convert a phrase to its acronym.
+Chuyển đổi một cụm từ sang từ viết tắt (acronym) của nó.
 
-Techies love their TLA (Three Letter Acronyms)!
+Dân công nghệ rất thích các từ viết tắt ba chữ cái (TLA - Three Letter Acronyms)!
 
-Help generate some jargon by writing a program that converts a long name like Portable Network Graphics to its acronym (PNG).
+Hãy giúp tạo ra vài thuật ngữ bằng cách viết một chương trình chuyển đổi một tên dài như Portable Network Graphics sang từ viết tắt (PNG).
 
-Punctuation is handled as follows: hyphens are word separators (like whitespace); all other punctuation can be removed from the input.
+Dấu câu được xử lý như sau: dấu gạch nối là ký tự phân tách từ (giống như khoảng trắng); mọi dấu câu khác có thể loại bỏ khỏi đầu vào.
 
-For example:
+Ví dụ:
 
-| Input                     | Output |
+| Đầu vào                   | Đầu ra |
 | ------------------------- | ------ |
 | As Soon As Possible       | ASAP   |
 | Liquid-crystal display    | LCD    |

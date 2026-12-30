@@ -1,56 +1,56 @@
-# Instructions
+# Hướng dẫn
 
-Score a bowling game.
+Tính điểm một ván bowling.
 
-Bowling is a game where players roll a heavy ball to knock down pins arranged in a triangle.
-Write code to keep track of the score of a game of bowling.
+Bowling là trò chơi trong đó người chơi lăn một quả bóng nặng để làm đổ các chốt gỗ (pin) xếp thành hình tam giác.
+Hãy viết mã để theo dõi điểm số của một ván bowling.
 
-## Scoring Bowling
+## Cách tính điểm Bowling
 
-The game consists of 10 frames.
-A frame is composed of one or two ball throws with 10 pins standing at frame initialization.
-There are three cases for the tabulation of a frame.
+Một ván gồm 10 lượt (frame).
+Mỗi frame gồm một hoặc hai lần ném bóng với 10 pin đứng sẵn lúc bắt đầu frame.
+Có ba trường hợp khi tính điểm cho một frame.
 
-- An open frame is where a score of less than 10 is recorded for the frame.
-  In this case the score for the frame is the number of pins knocked down.
+- **Open frame** là frame có điểm nhỏ hơn 10.
+  Trong trường hợp này, điểm của frame là số pin bị làm đổ.
 
-- A spare is where all ten pins are knocked down by the second throw.
-  The total value of a spare is 10 plus the number of pins knocked down in their next throw.
+- **Spare** là trường hợp cả mười pin đều bị làm đổ ở lần ném thứ hai.
+  Tổng giá trị của một spare là 10 cộng với số pin bị làm đổ ở lần ném tiếp theo.
 
-- A strike is where all ten pins are knocked down by the first throw.
-  The total value of a strike is 10 plus the number of pins knocked down in the next two throws.
-  If a strike is immediately followed by a second strike, then the value of the first strike cannot be determined until the ball is thrown one more time.
+- **Strike** là trường hợp cả mười pin đều bị làm đổ ngay ở lần ném đầu tiên.
+  Tổng giá trị của một strike là 10 cộng với số pin bị làm đổ ở hai lần ném tiếp theo.
+  Nếu ngay sau một strike là một strike thứ hai, giá trị của strike đầu tiên chưa thể xác định cho đến khi bóng được ném thêm một lần nữa.
 
-Here is a three frame example:
+Dưới đây là ví dụ gồm ba frame:
 
 |  Frame 1   |  Frame 2   |     Frame 3      |
 | :--------: | :--------: | :--------------: |
 | X (strike) | 5/ (spare) | 9 0 (open frame) |
 
-Frame 1 is (10 + 5 + 5) = 20
+Frame 1 là (10 + 5 + 5) = 20
 
-Frame 2 is (5 + 5 + 9) = 19
+Frame 2 là (5 + 5 + 9) = 19
 
-Frame 3 is (9 + 0) = 9
+Frame 3 là (9 + 0) = 9
 
-This means the current running total is 48.
+Điều này nghĩa là tổng điểm hiện tại là 48.
 
-The tenth frame in the game is a special case.
-If someone throws a spare or a strike then they get one or two fill balls respectively.
-Fill balls exist to calculate the total of the 10th frame.
-Scoring a strike or spare on the fill ball does not give the player more fill balls.
-The total value of the 10th frame is the total number of pins knocked down.
+Frame thứ mười trong ván là một trường hợp đặc biệt.
+Nếu ai đó ném được spare hoặc strike thì họ được thêm tương ứng một hoặc hai quả bóng bù (fill ball).
+Các quả fill ball dùng để tính tổng điểm của frame thứ 10.
+Ném được strike hay spare ở quả fill ball không giúp người chơi có thêm fill ball nữa.
+Tổng giá trị của frame thứ 10 là tổng số pin bị làm đổ.
 
-For a tenth frame of X1/ (strike and a spare), the total value is 20.
+Với frame thứ 10 là X1/ (strike rồi spare), tổng giá trị là 20.
 
-For a tenth frame of XXX (three strikes), the total value is 30.
+Với frame thứ 10 là XXX (ba strike), tổng giá trị là 30.
 
-## Requirements
+## Yêu cầu
 
-Write code to keep track of the score of a game of bowling.
-It should support two operations:
+Viết mã để theo dõi điểm số của một ván bowling.
+Mã cần hỗ trợ hai thao tác:
 
-- `roll(pins : int)` is called each time the player rolls a ball.
-  The argument is the number of pins knocked down.
-- `score() : int` is called only at the very end of the game.
-  It returns the total score for that game.
+- `roll(pins : int)` được gọi mỗi khi người chơi ném bóng.
+  Đối số (*argument*) là số pin bị làm đổ.
+- `score() : int` chỉ được gọi vào thời điểm cuối cùng của ván đấu.
+  Nó trả về tổng điểm của ván đấu đó.

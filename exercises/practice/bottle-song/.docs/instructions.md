@@ -1,8 +1,8 @@
-# Instructions
+# Hướng dẫn
 
-Recite the lyrics to that popular children's repetitive song: Ten Green Bottles.
+Đọc lời bài hát lặp đi lặp lại nổi tiếng dành cho thiếu nhi: Ten Green Bottles.
 
-Note that not all verses are identical.
+Lưu ý rằng không phải mọi khổ thơ đều giống hệt nhau.
 
 ```text
 Ten green bottles hanging on the wall,

@@ -1,12 +1,12 @@
-# Instructions
+# Hướng dẫn
 
-Given a target word and one or more candidate words, your task is to find the candidates that are anagrams of the target.
+Cho một từ đích và một hoặc nhiều từ ứng viên, nhiệm vụ của bạn là tìm các từ ứng viên là từ đảo chữ (*anagram*) của từ đích.
 
-An anagram is a rearrangement of letters to form a new word: for example `"owns"` is an anagram of `"snow"`.
-A word is _not_ its own anagram: for example, `"stop"` is not an anagram of `"stop"`.
+Từ đảo chữ là cách sắp xếp lại các chữ cái để tạo thành một từ mới: ví dụ `"owns"` là từ đảo chữ của `"snow"`.
+Một từ _không phải_ là từ đảo chữ của chính nó: ví dụ, `"stop"` không phải là từ đảo chữ của `"stop"`.
 
-The target word and candidate words are made up of one or more ASCII alphabetic characters (`A`-`Z` and `a`-`z`).
-Lowercase and uppercase characters are equivalent: for example, `"PoTS"` is an anagram of `"sTOp"`, but `"StoP"` is not an anagram of `"sTOp"`.
-The words you need to find should be taken from the candidate words, using the same letter case.
+Từ đích và các từ ứng viên được tạo thành từ một hoặc nhiều ký tự chữ cái ASCII (`A`-`Z` và `a`-`z`).
+Chữ thường và chữ hoa được coi là tương đương: ví dụ, `"PoTS"` là từ đảo chữ của `"sTOp"`, nhưng `"StoP"` không phải là từ đảo chữ của `"sTOp"`.
+Các từ bạn cần tìm phải được lấy từ danh sách từ ứng viên, giữ nguyên cách viết hoa/thường.
 
-Given the target `"stone"` and the candidate words `"stone"`, `"tones"`, `"banana"`, `"tons"`, `"notes"`, and `"Seton"`, the anagram words you need to find are `"tones"`, `"notes"`, and `"Seton"`.
+Với từ đích `"stone"` và các từ ứng viên `"stone"`, `"tones"`, `"banana"`, `"tons"`, `"notes"`, và `"Seton"`, các từ đảo chữ bạn cần tìm là `"tones"`, `"notes"`, và `"Seton"`.

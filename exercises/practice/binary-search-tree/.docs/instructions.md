@@ -1,25 +1,25 @@
-# Instructions
+# Hướng dẫn
 
-Insert and search for numbers in a binary tree.
+Chèn và tìm kiếm các con số trong một cây nhị phân.
 
-When we need to represent sorted data, an array does not make a good data structure.
+Khi chúng ta cần biểu diễn dữ liệu đã sắp xếp, mảng (*array*) không phải là một cấu trúc dữ liệu tốt.
 
-Say we have the array `[1, 3, 4, 5]`, and we add 2 to it so it becomes `[1, 3, 4, 5, 2]`.
-Now we must sort the entire array again!
-We can improve on this by realizing that we only need to make space for the new item `[1, nil, 3, 4, 5]`, and then adding the item in the space we added.
-But this still requires us to shift many elements down by one.
+Giả sử chúng ta có mảng `[1, 3, 4, 5]`, và chúng ta thêm 2 vào để nó trở thành `[1, 3, 4, 5, 2]`.
+Bây giờ chúng ta phải sắp xếp lại toàn bộ mảng!
+Chúng ta có thể cải thiện điều này bằng cách nhận ra rằng mình chỉ cần chừa chỗ cho phần tử mới `[1, nil, 3, 4, 5]`, rồi thêm phần tử đó vào chỗ trống vừa tạo.
+Tuy nhiên, việc này vẫn đòi hỏi chúng ta phải dịch chuyển nhiều phần tử xuống một vị trí.
 
-Binary Search Trees, however, can operate on sorted data much more efficiently.
+Ngược lại, Cây tìm kiếm nhị phân (*Binary Search Tree*) có thể thao tác trên dữ liệu đã sắp xếp hiệu quả hơn nhiều.
 
-A binary search tree consists of a series of connected nodes.
-Each node contains a piece of data (e.g. the number 3), a variable named `left`, and a variable named `right`.
-The `left` and `right` variables point at `nil`, or other nodes.
-Since these other nodes in turn have other nodes beneath them, we say that the left and right variables are pointing at subtrees.
-All data in the left subtree is less than or equal to the current node's data, and all data in the right subtree is greater than the current node's data.
+Một cây tìm kiếm nhị phân bao gồm một chuỗi các nút (*node*) được kết nối với nhau.
+Mỗi nút chứa một mẩu dữ liệu (ví dụ: số 3), một biến tên là `left`, và một biến tên là `right`.
+Hai biến `left` và `right` trỏ tới `nil`, hoặc tới các nút khác.
+Vì những nút khác này lại có các nút khác bên dưới chúng, chúng ta nói rằng hai biến trái và phải đang trỏ tới các cây con (*subtree*).
+Mọi dữ liệu trong cây con bên trái đều nhỏ hơn hoặc bằng dữ liệu của nút hiện tại, và mọi dữ liệu trong cây con bên phải đều lớn hơn dữ liệu của nút hiện tại.
 
-For example, if we had a node containing the data 4, and we added the data 2, our tree would look like this:
+Ví dụ, nếu chúng ta có một nút chứa dữ liệu 4, và thêm dữ liệu 2, cây của chúng ta sẽ trông như thế này:
 
-![A graph with root node 4 and a single child node 2.](https://assets.exercism.org/images/exercises/binary-search-tree/tree-4-2.svg)
+![Đồ thị với nút gốc 4 và một nút con 2.](https://assets.exercism.org/images/exercises/binary-search-tree/tree-4-2.svg)
 
 ```text
       4
@@ -27,9 +27,9 @@ For example, if we had a node containing the data 4, and we added the data 2, ou
     2
 ```
 
-If we then added 6, it would look like this:
+Nếu sau đó chúng ta thêm 6, nó sẽ trông như thế này:
 
-![A graph with root node 4 and two child nodes 2 and 6.](https://assets.exercism.org/images/exercises/binary-search-tree/tree-4-2-6.svg)
+![Đồ thị với nút gốc 4 và hai nút con 2 và 6.](https://assets.exercism.org/images/exercises/binary-search-tree/tree-4-2-6.svg)
 
 ```text
       4
@@ -37,9 +37,9 @@ If we then added 6, it would look like this:
     2   6
 ```
 
-If we then added 3, it would look like this
+Nếu sau đó chúng ta thêm 3, nó sẽ trông như thế này:
 
-![A graph with root node 4, two child nodes 2 and 6, and a grandchild node 3.](https://assets.exercism.org/images/exercises/binary-search-tree/tree-4-2-6-3.svg)
+![Đồ thị với nút gốc 4, hai nút con 2 và 6, và một nút cháu 3.](https://assets.exercism.org/images/exercises/binary-search-tree/tree-4-2-6-3.svg)
 
 ```text
        4
@@ -49,9 +49,9 @@ If we then added 3, it would look like this
       3
 ```
 
-And if we then added 1, 5, and 7, it would look like this
+Và nếu sau đó chúng ta thêm 1, 5, và 7, nó sẽ trông như thế này:
 
-![A graph with root node 4, two child nodes 2 and 6, and four grandchild nodes 1, 3, 5 and 7.](https://assets.exercism.org/images/exercises/binary-search-tree/tree-4-2-6-1-3-5-7.svg)
+![Đồ thị với nút gốc 4, hai nút con 2 và 6, và bốn nút cháu 1, 3, 5 và 7.](https://assets.exercism.org/images/exercises/binary-search-tree/tree-4-2-6-1-3-5-7.svg)
 
 ```text
           4
@@ -62,9 +62,9 @@ And if we then added 1, 5, and 7, it would look like this
     1   3   5   7
 ```
 
-## Credit
+## Nguồn ảnh
 
-The images were created by [habere-et-dispertire][habere-et-dispertire] using [PGF/TikZ][pgf-tikz] by Till Tantau.
+Các hình ảnh được tạo bởi [habere-et-dispertire][habere-et-dispertire] sử dụng [PGF/TikZ][pgf-tikz] của Till Tantau.
 
 [habere-et-dispertire]: https://exercism.org/profiles/habere-et-dispertire
 [pgf-tikz]: https://en.wikipedia.org/wiki/PGF/TikZ

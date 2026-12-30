@@ -1,61 +1,61 @@
-# Instructions
+# Hướng dẫn
 
-To try and encourage more sales of different books from a popular 5 book series, a bookshop has decided to offer discounts on multiple book purchases.
+Để khuyến khích bán thêm nhiều cuốn sách khác nhau trong bộ sách nổi tiếng gồm 5 tập, một hiệu sách quyết định áp dụng giảm giá khi mua nhiều sách.
 
-One copy of any of the five books costs $8.
+Một bản của bất kỳ cuốn nào trong năm cuốn đều có giá $8.
 
-If, however, you buy two different books, you get a 5% discount on those two books.
+Tuy nhiên, nếu bạn mua 2 cuốn khác nhau, bạn được giảm giá 5% cho hai cuốn đó.
 
-If you buy 3 different books, you get a 10% discount.
+Nếu bạn mua 3 cuốn khác nhau, bạn được giảm giá 10%.
 
-If you buy 4 different books, you get a 20% discount.
+Nếu bạn mua 4 cuốn khác nhau, bạn được giảm giá 20%.
 
-If you buy all 5, you get a 25% discount.
+Nếu bạn mua đủ cả 5 cuốn, bạn được giảm giá 25%.
 
-Note that if you buy four books, of which 3 are different titles, you get a 10% discount on the 3 that form part of a set, but the fourth book still costs $8.
+Lưu ý rằng nếu bạn mua 4 cuốn, trong đó có 3 tựa sách khác nhau, bạn chỉ được giảm 10% cho 3 cuốn tạo thành một bộ, còn cuốn thứ tư vẫn có giá $8.
 
-Your mission is to write code to calculate the price of any conceivable shopping basket (containing only books of the same series), giving as big a discount as possible.
+Nhiệm vụ của bạn là viết mã để tính giá của bất kỳ giỏ hàng nào (chỉ chứa sách cùng một bộ) sao cho mức giảm giá là lớn nhất có thể.
 
-For example, how much does this basket of books cost?
+Ví dụ, giỏ sách này có giá bao nhiêu?
 
-- 2 copies of the first book
-- 2 copies of the second book
-- 2 copies of the third book
-- 1 copy of the fourth book
-- 1 copy of the fifth book
+- 2 bản của cuốn thứ nhất
+- 2 bản của cuốn thứ hai
+- 2 bản của cuốn thứ ba
+- 1 bản của cuốn thứ tư
+- 1 bản của cuốn thứ năm
 
-One way of grouping these 8 books is:
+Một cách nhóm 8 cuốn sách này là:
 
-- 1 group of 5 (1st, 2nd, 3rd, 4th, 5th)
-- 1 group of 3 (1st, 2nd, 3rd)
+- 1 nhóm 5 cuốn (cuốn 1, 2, 3, 4, 5)
+- 1 nhóm 3 cuốn (cuốn 1, 2, 3)
 
-This would give a total of:
+Cách này cho tổng cộng:
 
-- 5 books at a 25% discount
-- 3 books at a 10% discount
+- 5 cuốn được giảm giá 25%
+- 3 cuốn được giảm giá 10%
 
-Resulting in:
+Kết quả là:
 
-- 5 × (100% - 25%) × $8 = 5 × $6.00 = $30.00, plus
-- 3 × (100% - 10%) × $8 = 3 × $7.20 = $21.60
+- 5 × (100% - 25%) × $8 = 5 × $6,00 = $30,00, cộng với
+- 3 × (100% - 10%) × $8 = 3 × $7,20 = $21,60
 
-Which equals $51.60.
+Tổng bằng $51,60.
 
-However, a different way to group these 8 books is:
+Tuy nhiên, một cách khác để nhóm 8 cuốn sách này là:
 
-- 1 group of 4 books (1st, 2nd, 3rd, 4th)
-- 1 group of 4 books (1st, 2nd, 3rd, 5th)
+- 1 nhóm 4 cuốn (cuốn 1, 2, 3, 4)
+- 1 nhóm 4 cuốn (cuốn 1, 2, 3, 5)
 
-This would give a total of:
+Cách này cho tổng cộng:
 
-- 4 books at a 20% discount
-- 4 books at a 20% discount
+- 4 cuốn được giảm giá 20%
+- 4 cuốn được giảm giá 20%
 
-Resulting in:
+Kết quả là:
 
-- 4 × (100% - 20%) × $8 = 4 × $6.40 = $25.60, plus
-- 4 × (100% - 20%) × $8 = 4 × $6.40 = $25.60
+- 4 × (100% - 20%) × $8 = 4 × $6,40 = $25,60, cộng với
+- 4 × (100% - 20%) × $8 = 4 × $6,40 = $25,60
 
-Which equals $51.20.
+Tổng bằng $51,20.
 
-And $51.20 is the price with the biggest discount.
+Và $51,20 là mức giá có chiết khấu lớn nhất.

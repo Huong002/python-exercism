@@ -1,27 +1,27 @@
-# Instructions
+# Hướng dẫn
 
-Given a person's allergy score, determine whether or not they're allergic to a given item, and their full list of allergies.
+Cho điểm dị ứng của một người, hãy xác định xem họ có bị dị ứng với một món cụ thể hay không, và liệt kê toàn bộ danh sách dị ứng của họ.
 
-An allergy test produces a single numeric score which contains the information about all the allergies the person has (that they were tested for).
+Một bài xét nghiệm dị ứng cho ra một điểm số duy nhất chứa thông tin về tất cả các loại dị ứng mà người đó mắc phải (trong phạm vi được xét nghiệm).
 
-The list of items (and their value) that were tested are:
+Danh sách các tác nhân (và giá trị tương ứng) được xét nghiệm gồm:
 
-- eggs (1)
-- peanuts (2)
-- shellfish (4)
-- strawberries (8)
-- tomatoes (16)
-- chocolate (32)
-- pollen (64)
-- cats (128)
+- trứng (1)
+- đậu phộng (2)
+- hải sản có vỏ (4)
+- dâu tây (8)
+- cà chua (16)
+- sô cô la (32)
+- phấn hoa (64)
+- mèo (128)
 
-So if Tom is allergic to peanuts and chocolate, he gets a score of 34.
+Vì vậy, nếu Tom dị ứng với đậu phộng và sô cô la, anh ấy có điểm số là 34.
 
-Now, given just that score of 34, your program should be able to say:
+Bây giờ, chỉ với điểm số 34 đó, chương trình của bạn cần cho biết:
 
-- Whether Tom is allergic to any one of those allergens listed above.
-- All the allergens Tom is allergic to.
+- Tom có dị ứng với bất kỳ tác nhân nào trong danh sách trên hay không.
+- Tất cả các tác nhân mà Tom bị dị ứng.
 
-Note: a given score may include allergens **not** listed above (i.e. allergens that score 256, 512, 1024, etc.).
-Your program should ignore those components of the score.
-For example, if the allergy score is 257, your program should only report the eggs (1) allergy.
+Lưu ý: một điểm số có thể bao gồm các tác nhân **không** nằm trong danh sách trên (tức là các tác nhân có điểm 256, 512, 1024, v.v.).
+Chương trình của bạn nên bỏ qua những thành phần đó của điểm số.
+Ví dụ, nếu điểm dị ứng là 257, chương trình của bạn chỉ nên báo dị ứng với trứng (1).

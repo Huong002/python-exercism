@@ -1,18 +1,18 @@
-# Instructions append
+# Bổ sung hướng dẫn
 
 ~~~~exercism/note
 
-Python doesn't support "true" concurrency due to the [Global Interpreter Lock][GIL].
-While work is ongoing to create support for [free-threading in Python][free-threading], it is still experimental.
-Current standard library solutions such as [multiprocessing][multiprocessing-module] and [threading][threading-module] are difficult to implement with the current track tooling.  
+Python không hỗ trợ tính đồng thời (*concurrency*) "thực sự" do [Global Interpreter Lock][GIL].
+Mặc dù công việc xây dựng hỗ trợ [free-threading trong Python][free-threading] vẫn đang diễn ra, tính năng này hiện vẫn mang tính thử nghiệm.
+Các giải pháp trong thư viện chuẩn (*standard library*) hiện tại như [multiprocessing][multiprocessing-module] và [threading][threading-module] rất khó triển khai với bộ công cụ hiện tại của track.
 
 
-As a result, the concurrency requirement has been set aside for this exercise. 
-Account operations are sequential on a single thread, and no concurrency or "race condition" tests are run.  
+Do đó, yêu cầu về đồng thời đã được tạm gác lại trong bài tập này.
+Các thao tác trên tài khoản diễn ra tuần tự trên một luồng duy nhất, và không có bài kiểm thử đồng thời hay "race condition" nào được chạy.
 
 
-If you would like to experiment with free-threading or concurrency tests, we ask that you do so [locally][testing-locally].
-For help with downloading and working on exercises locally, we recommend the [Exercism CLI][exercism-cli].
+Nếu bạn muốn thử nghiệm với free-threading hoặc kiểm thử đồng thời, chúng tôi đề nghị bạn thực hiện [cục bộ trên máy][testing-locally].
+Để được trợ giúp tải xuống và làm bài tập cục bộ, chúng tôi khuyên dùng [Exercism CLI][exercism-cli].
 
 [exercism-cli]: https://exercism.org/cli-walkthrough
 [free-threading]: https://docs.python.org/3/howto/free-threading-python.html
@@ -24,13 +24,17 @@ For help with downloading and working on exercises locally, we recommend the [Ex
 
 <br>
 
-## Exception messages
+## Thông báo ngoại lệ
 
-Sometimes it is necessary to [raise an exception](https://docs.python.org/3/tutorial/errors.html#raising-exceptions). When you do this, you should always include a **meaningful error message** to indicate what the source of the error is. This makes your code more readable and helps significantly with debugging. For situations where you know that the error source will be a certain type, you can choose to raise one of the [built in error types](https://docs.python.org/3/library/exceptions.html#base-classes), but should still include a meaningful message.
+Đôi khi bạn cần [ném ra một ngoại lệ](https://docs.python.org/3/tutorial/errors.html#raising-exceptions) (*exception*).
+Khi làm vậy, bạn nên luôn kèm theo một **thông báo lỗi có ý nghĩa** để chỉ rõ nguyên nhân gây lỗi.
+Điều này giúp mã nguồn dễ đọc hơn và hỗ trợ đáng kể việc debug.
+Với những tình huống bạn biết nguồn lỗi thuộc một kiểu cụ thể, bạn có thể chọn ném ra một trong các [kiểu lỗi tích hợp sẵn](https://docs.python.org/3/library/exceptions.html#base-classes), nhưng vẫn nên kèm theo một thông báo có ý nghĩa.
 
-This particular exercise requires that you use the [raise statement](https://docs.python.org/3/reference/simple_stmts.html#the-raise-statement) to "throw" a `ValueError` for when an account is or is not open, or the withdrawal/deposit amounts are incorrect. The tests will only pass if you both `raise` the `exception` and include a message with it.
+Bài tập này yêu cầu bạn sử dụng [câu lệnh raise](https://docs.python.org/3/reference/simple_stmts.html#the-raise-statement) để "ném" ra một `ValueError` khi tài khoản đang mở hoặc chưa mở, hoặc khi số tiền rút/nạp không hợp lệ.
+Các bài kiểm thử chỉ vượt qua nếu bạn vừa `raise` `exception` vừa kèm theo một thông báo lỗi.
 
-To raise a `ValueError` with a message, write the message as an argument to the `exception` type:  
+Để ném ra `ValueError` kèm thông báo, hãy viết thông báo đó làm đối số (*argument*) cho kiểu `exception`:
 
 
 ```python

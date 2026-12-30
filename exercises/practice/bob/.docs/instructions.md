@@ -1,19 +1,19 @@
-# Instructions
+# Hướng dẫn
 
-Your task is to determine what Bob will reply to someone when they say something to him or ask him a question.
+Nhiệm vụ của bạn là xác định xem Bob sẽ trả lời thế nào khi ai đó nói điều gì đó với cậu ấy hoặc hỏi cậu ấy một câu hỏi.
 
-Bob only ever answers one of five things:
+Bob chỉ bao giờ trả lời một trong năm câu sau:
 
 - **"Sure."**
-  This is his response if you ask him a question, such as "How are you?"
-  The convention used for questions is that it ends with a question mark.
+  Đây là câu trả lời nếu bạn hỏi cậu ấy một câu hỏi, chẳng hạn như "How are you?".
+  Quy ước cho câu hỏi là câu kết thúc bằng dấu chấm hỏi.
 - **"Whoa, chill out!"**
-  This is his answer if you YELL AT HIM.
-  The convention used for yelling is ALL CAPITAL LETTERS.
+  Đây là câu trả lời nếu bạn HÉT VÀO MẶT CẬU ẤY.
+  Quy ước cho việc hét là TẤT CẢ CÁC CHỮ CÁI ĐỀU VIẾT HOA.
 - **"Calm down, I know what I'm doing!"**
-  This is what he says if you yell a question at him.
+  Đây là câu cậu ấy nói nếu bạn hét một câu hỏi về phía cậu ấy.
 - **"Fine. Be that way!"**
-  This is how he responds to silence.
-  The convention used for silence is nothing, or various combinations of whitespace characters.
+  Đây là cách cậu ấy phản ứng với sự im lặng.
+  Quy ước cho sự im lặng là không có gì, hoặc các tổ hợp ký tự khoảng trắng khác nhau.
 - **"Whatever."**
-  This is what he answers to anything else.
+  Đây là câu cậu ấy trả lời cho mọi trường hợp còn lại.

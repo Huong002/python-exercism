@@ -1,22 +1,22 @@
-# Instructions
+# Hướng dẫn
 
-Implement the `accumulate` operation, which, given a collection and an operation to perform on each element of the collection, returns a new collection containing the result of applying that operation to each element of the input collection.
+Triển khai phép toán `accumulate`: nhận vào một tập hợp và một phép toán để thực hiện trên từng phần tử của tập hợp đó, rồi trả về một tập hợp mới chứa kết quả sau khi áp dụng phép toán lên từng phần tử của tập hợp đầu vào.
 
-Given the collection of numbers:
+Cho tập hợp các số:
 
 - 1, 2, 3, 4, 5
 
-And the operation:
+Và phép toán:
 
-- square a number (`x => x * x`)
+- bình phương một số (`x => x * x`)
 
-Your code should be able to produce the collection of squares:
+Mã nguồn của bạn cần tạo ra được tập hợp các số bình phương:
 
 - 1, 4, 9, 16, 25
 
-Check out the test suite to see the expected function signature.
+Hãy xem bộ test để biết chữ ký hàm mong đợi.
 
-## Restrictions
+## Giới hạn
 
-Keep your hands off that collect/map/fmap/whatchamacallit functionality provided by your standard library!
-Solve this one yourself using other basic tools instead.
+Đừng dùng các chức năng collect/map/fmap hay tương tự do thư viện chuẩn (*standard library*) cung cấp!
+Thay vào đó, hãy tự giải bài này bằng các công cụ cơ bản khác.

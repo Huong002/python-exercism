@@ -1,8 +1,8 @@
-# Instructions
+# Hướng dẫn
 
-Recite the lyrics to that beloved classic, that field-trip favorite: 99 Bottles of Beer on the Wall.
+Đọc lời của bài hát kinh điển được yêu thích, tiết mục quen thuộc trong những chuyến dã ngoại: 99 Bottles of Beer on the Wall.
 
-Note that not all verses are identical.
+Lưu ý rằng không phải tất cả các khổ hát đều giống hệt nhau.
 
 ```text
 99 bottles of beer on the wall, 99 bottles of beer.

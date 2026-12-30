@@ -1,10 +1,10 @@
-# Instructions
+# Hướng dẫn
 
-Given an alphametics puzzle, find the correct solution.
+Cho một câu đố alphametics, hãy tìm lời giải đúng.
 
-[Alphametics][alphametics] is a puzzle where letters in words are replaced with numbers.
+[Alphametics][alphametics] là một trò chơi giải đố trong đó các chữ cái trong từ được thay bằng các chữ số.
 
-For example `SEND + MORE = MONEY`:
+Ví dụ `SEND + MORE = MONEY`:
 
 ```text
   S E N D
@@ -13,7 +13,7 @@ For example `SEND + MORE = MONEY`:
 M O N E Y
 ```
 
-Replacing these with valid numbers gives:
+Khi thay chúng bằng các chữ số hợp lệ, ta được:
 
 ```text
   9 5 6 7
@@ -22,8 +22,8 @@ Replacing these with valid numbers gives:
 1 0 6 5 2
 ```
 
-This is correct because every letter is replaced by a different number and the words, translated into numbers, then make a valid sum.
+Lời giải này đúng vì mỗi chữ cái được thay bằng một chữ số khác nhau và các từ sau khi chuyển thành số tạo thành một phép cộng hợp lệ.
 
-Each letter must represent a different digit, and the leading digit of a multi-digit number must not be zero.
+Mỗi chữ cái phải biểu diễn một chữ số khác nhau, và chữ số đầu tiên của một số có nhiều chữ số không được bằng không.
 
 [alphametics]: https://en.wikipedia.org/wiki/Alphametics

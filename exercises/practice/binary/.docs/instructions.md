@@ -1,30 +1,30 @@
-# Instructions
+# Hướng dẫn
 
-Convert a binary number, represented as a string (e.g. '101010'), to its decimal equivalent using first principles.
+Chuyển đổi một số nhị phân được biểu diễn dưới dạng chuỗi (ví dụ `'101010'`) sang giá trị thập phân tương ứng từ các nguyên lý cơ bản.
 
-Implement binary to decimal conversion.
-Given a binary input string, your program should produce a decimal output.
-The program should handle invalid inputs.
+Hãy triển khai phép chuyển đổi từ nhị phân sang thập phân.
+Với một chuỗi đầu vào nhị phân, chương trình của bạn cần tạo ra đầu ra thập phân.
+Chương trình cũng cần xử lý các đầu vào không hợp lệ.
 
-## Note
+## Lưu ý
 
-- Implement the conversion yourself.
-  Do not use something else to perform the conversion for you.
+- Hãy tự triển khai phép chuyển đổi.
+  Không dùng công cụ hoặc hàm có sẵn khác để chuyển đổi thay bạn.
 
-## About Binary (Base-2)
+## Về hệ nhị phân (cơ số 2)
 
-Decimal is a base-10 system.
+Hệ thập phân là hệ cơ số 10.
 
-A number 23 in base 10 notation can be understood as a linear combination of powers of 10:
+Số 23 trong hệ cơ số 10 có thể được hiểu là tổ hợp tuyến tính của các luỹ thừa cơ số 10:
 
-- The rightmost digit gets multiplied by 10^0 = 1
-- The next number gets multiplied by 10^1 = 10
+- Chữ số tận cùng bên phải được nhân với 10^0 = 1
+- Chữ số tiếp theo được nhân với 10^1 = 10
 - ...
-- The *n*th number gets multiplied by 10^*(n-1)*.
-- All these values are summed.
+- Chữ số thứ *n* được nhân với 10^*(n-1)*.
+- Toàn bộ các giá trị này được cộng lại với nhau.
 
-So: `23 => 2*10^1 + 3*10^0 => 2*10 + 3*1 = 23 base 10`
+Do đó: `23 => 2*10^1 + 3*10^0 => 2*10 + 3*1 = 23 base 10`
 
-Binary is similar, but uses powers of 2 rather than powers of 10.
+Hệ nhị phân tương tự, nhưng dùng các luỹ thừa của 2 thay vì luỹ thừa của 10.
 
-So: `101 => 1*2^2 + 0*2^1 + 1*2^0 => 1*4 + 0*2 + 1*1 => 4 + 1 => 5 base 10`.
+Do đó: `101 => 1*2^2 + 0*2^1 + 1*2^0 => 1*4 + 0*2 + 1*1 => 4 + 1 => 5 base 10`.

@@ -1,23 +1,23 @@
-# Introduction
+# Giới thiệu
 
-Fresh out of college, you're throwing a huge party to celebrate with friends and family.
-Over 70 people have shown up, including your mildly eccentric Uncle Ted.
+Vừa mới tốt nghiệp đại học, bạn tổ chức một bữa tiệc lớn để ăn mừng cùng bạn bè và gia đình.
+Hơn 70 người đã đến dự, bao gồm cả ông chú Ted hơi lập dị của bạn.
 
-In one of his usual antics, he bets you £100 that at least two people in the room share the same birthday.
-That sounds ridiculous — there are many more possible birthdays than there are guests, so you confidently accept.
+Trong một trò đùa quen thuộc, chú ấy cá cược với bạn £100 rằng có ít nhất hai người trong phòng có cùng ngày sinh.
+Nghe thật vô lý — số ngày sinh có thể xảy ra nhiều hơn số khách mời rất nhiều, nên bạn tự tin chấp nhận.
 
-To your astonishment, after collecting the birthdays of just 32 guests, you've already found two guests that share the same birthday.
-Accepting your loss, you hand Uncle Ted his £100, but something feels off.
+Trước sự kinh ngạc của bạn, sau khi thu thập ngày sinh của chỉ 32 vị khách, bạn đã tìm thấy hai người có cùng ngày sinh.
+Chấp nhận thua cuộc, bạn đưa £100 cho chú Ted, nhưng vẫn thấy có gì đó sai sai.
 
-The next day, curiosity gets the better of you.
-A quick web search leads you to the [birthday paradox][birthday-problem], which reveals that with just 23 people, the probability of a shared birthday exceeds 50%.
+Ngày hôm sau, trí tò mò thôi thúc bạn.
+Một lượt tìm kiếm nhanh trên mạng dẫn bạn đến [nghịch lý ngày sinh][birthday-problem], nơi cho thấy chỉ với 23 người, xác suất có hai người trùng ngày sinh đã vượt quá 50%.
 
-Ah. So _that's_ why Uncle Ted was so confident.
+À. Hoá ra _đó_ là lý do chú Ted tự tin đến vậy.
 
-Determined to turn the tables, you start looking up other paradoxes; next time, _you'll_ be the one making the bets.
+Quyết tâm lật ngược tình thế, bạn bắt đầu tìm hiểu các nghịch lý khác; lần tới, _bạn_ sẽ là người đặt cược.
 
 ~~~~exercism/note
-The birthday paradox is a [veridical paradox][veridical-paradox]: even though it feels wrong, it is actually true.
+Nghịch lý ngày sinh là một [nghịch lý chân thực][veridical-paradox]: dù nghe có vẻ sai, nhưng thực ra nó lại đúng.
 
 [veridical-paradox]: https://en.wikipedia.org/wiki/Paradox#Quine's_classification
 ~~~~

@@ -1,32 +1,32 @@
-# Instructions
+# Hướng dẫn
 
-In this exercise, you will simulate a game very similar to the classic card game **Camicia**.
-Your program will receive the initial configuration of two players' decks and must simulate the game until it ends (or detect that it will never end).
+Trong bài tập này, bạn sẽ mô phỏng một trò chơi rất giống trò chơi bài cổ điển **Camicia**.
+Chương trình của bạn sẽ nhận cấu hình ban đầu của bộ bài của hai người chơi và phải mô phỏng trò chơi cho đến khi kết thúc (hoặc phát hiện nó sẽ không bao giờ kết thúc).
 
-## Rules
+## Luật chơi
 
-- The deck is split between **two players**.
-  The player's cards are read from left to right, where the leftmost card is the top of the deck.
-- A round consists of both players playing at least one card.
-- Players take turns placing the **top card** of their deck onto a central pile.
-- If the card is a **number card** (2-10), play simply passes to the other player.
-- If the card is a **payment card**, a penalty must be paid:
-  - **J** → opponent must pay 1 card
-  - **Q** → opponent must pay 2 cards
-  - **K** → opponent must pay 3 cards
-  - **A** → opponent must pay 4 cards
-- If the player paying a penalty reveals another payment card, that player stops paying the penalty.
-  The other player must then pay a penalty based on the new payment card.
-- If the penalty is fully paid without interruption, the player who placed the **last payment card** collects the central pile and places it at the bottom of their deck.
-  That player then starts the next round.
-- If a player runs out of cards and is unable to play a card (either while paying a penalty or when it is their turn), the other player collects the central pile.
-- The moment when a player collects cards from the central pile is called a **trick**.
-- If a player has all the cards in their possession after a trick, the game **ends**.
-- The game **enters a loop** as soon as the decks are identical to what they were earlier during the game, **not** counting number cards!
+- Bộ bài được chia cho **hai người chơi**.
+  Các lá bài của mỗi người được đọc từ trái sang phải, trong đó lá ngoài cùng bên trái là lá trên cùng của bộ bài.
+- Một vòng gồm cả hai người chơi đánh ra ít nhất một lá bài.
+- Người chơi lần lượt đặt **lá bài trên cùng** trong bộ bài của mình vào chồng bài ở giữa.
+- Nếu lá bài là **lá số** (2-10), lượt chơi chỉ đơn giản chuyển sang người còn lại.
+- Nếu lá bài là **lá phạt** (payment card), người kia phải nộp phạt:
+  - **J** → đối thủ phải nộp 1 lá
+  - **Q** → đối thủ phải nộp 2 lá
+  - **K** → đối thủ phải nộp 3 lá
+  - **A** → đối thủ phải nộp 4 lá
+- Nếu người đang nộp phạt lật ra một lá phạt khác, họ ngừng nộp phạt.
+  Người kia sau đó phải nộp phạt theo lá phạt mới này.
+- Nếu tiền phạt được nộp đủ mà không bị gián đoạn, người đã đặt **lá phạt cuối cùng** sẽ thu hồi chồng bài ở giữa và đặt xuống đáy bộ bài của mình.
+  Người đó sẽ bắt đầu vòng tiếp theo.
+- Nếu một người chơi hết bài và không thể đánh tiếp (khi đang nộp phạt hoặc khi đến lượt), người chơi còn lại sẽ thu hồi chồng bài ở giữa.
+- Thời điểm một người chơi thu hồi bài từ chồng ở giữa được gọi là một **trick**.
+- Nếu một người chơi nắm giữ toàn bộ các lá bài sau một trick, trò chơi **kết thúc**.
+- Trò chơi **rơi vào vòng lặp** ngay khi các bộ bài giống hệt trạng thái trước đó trong ván, **không** tính giá trị các lá số!
 
-## Examples
+## Ví dụ
 
-A small example of a match that ends.
+Một ví dụ nhỏ về ván đấu kết thúc.
 
 | Round | Player A     | Player B                   | Pile                       | Penalty Due |
 | :---- | :----------- | :------------------------- | :------------------------- | :---------- |
@@ -48,7 +48,7 @@ A small example of a match that ends.
 
 status: `"finished"`, cards: 13, tricks: 1
 
-This is a small example of a match that loops.
+Đây là một ví dụ nhỏ về ván đấu rơi vào vòng lặp.
 
 | Round | Player A | Player B | Pile  | Penalty Due |
 | :---- | :------- | :------- | :---- | :---------- |
@@ -65,20 +65,20 @@ This is a small example of a match that loops.
 | 3     | 4        | J 3      | 5 J 2 | -           |
 | 4     | 4 5 J 2  | J 3      | -     | -           |
 
-The start of round 4 matches the start of round 2.
-Recall, the value of the number cards does not matter.
+Bắt đầu vòng 4 trùng với bắt đầu vòng 2.
+Hãy nhớ rằng, giá trị của các lá số không quan trọng.
 
 status: `"loop"`, cards: 8, tricks: 3
 
-## Your Task
+## Nhiệm vụ của bạn
 
-- Using the input, simulate the game following the rules above.
-- Determine the following information regarding the game:
-  - **Status**: `"finished"` or `"loop"`
-  - **Cards**: total number of cards played throughout the game
-  - **Tricks**: number of times the central pile was collected
+- Dựa trên đầu vào, mô phỏng trò chơi theo các luật trên.
+- Xác định các thông tin sau về ván đấu:
+  - **Status**: `"finished"` hoặc `"loop"`
+  - **Cards**: tổng số lá bài đã được đánh ra trong suốt ván đấu
+  - **Tricks**: số lần chồng bài ở giữa được thu hồi
 
 ~~~~exercism/advanced
-For those who want to take on a more exciting challenge, the hunt for other records for the longest game with an end is still open.
-There are 653,534,134,886,878,245,000 (approximately 654 quintillion) possibilities, and we haven't calculated them all yet!
+Với những ai muốn thử sức với một thử thách thú vị hơn, cuộc săn tìm các kỷ lục khác cho ván đấu kết thúc dài nhất vẫn đang mở.
+Có tới 653.534.134.886.878.245.000 (xấp xỉ 654 nghìn tỷ tỷ) khả năng, và chúng ta vẫn chưa tính hết được tất cả!
 ~~~~

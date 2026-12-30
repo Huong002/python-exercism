@@ -1,27 +1,27 @@
-# Instructions
+# Hướng dẫn
 
-Create an implementation of the Atbash cipher, an ancient encryption system created in the Middle East.
+Hãy cài đặt mật mã Atbash, một hệ thống mã hoá cổ đại ra đời ở Trung Đông.
 
-The Atbash cipher is a simple substitution cipher that relies on transposing all the letters in the alphabet such that the resulting alphabet is backwards.
-The first letter is replaced with the last letter, the second with the second-last, and so on.
+Mật mã Atbash là một mật mã thay thế đơn giản dựa trên việc đảo ngược toàn bộ bảng chữ cái.
+Chữ cái đầu tiên được thay bằng chữ cái cuối cùng, chữ cái thứ hai được thay bằng chữ cái áp chót, và cứ tiếp tục như vậy.
 
-An Atbash cipher for the Latin alphabet would be as follows:
+Mật mã Atbash cho bảng chữ cái Latin sẽ như sau:
 
 ```text
 Plain:  abcdefghijklmnopqrstuvwxyz
 Cipher: zyxwvutsrqponmlkjihgfedcba
 ```
 
-It is a very weak cipher because it only has one possible key, and it is a simple mono-alphabetic substitution cipher.
-However, this may not have been an issue in the cipher's time.
+Đây là một mật mã rất yếu vì nó chỉ có một khoá duy nhất và là mật mã thay thế đơn bảng đơn giản.
+Tuy nhiên, điều này có thể không phải là vấn đề vào thời kỳ của mật mã này.
 
-Ciphertext is written out in groups of fixed length, the traditional group size being 5 letters, leaving numbers unchanged, and punctuation is excluded.
-This is to make it harder to guess things based on word boundaries.
-All text will be encoded as lowercase letters.
+Bản mã được viết thành các nhóm có độ dài cố định, kích thước nhóm truyền thống là 5 chữ cái, giữ nguyên các chữ số và loại bỏ dấu câu.
+Điều này nhằm làm khó việc đoán nội dung dựa trên ranh giới từ.
+Toàn bộ văn bản sẽ được mã hoá thành chữ thường.
 
-## Examples
+## Ví dụ
 
-- Encoding `test` gives `gvhg`
-- Encoding `x123 yes` gives `c123b vh`
-- Decoding `gvhg` gives `test`
-- Decoding `gsvjf rxpyi ldmul cqfnk hlevi gsvoz abwlt` gives `thequickbrownfoxjumpsoverthelazydog`
+- Mã hoá `test` cho ra `gvhg`
+- Mã hoá `x123 yes` cho ra `c123b vh`
+- Giải mã `gvhg` cho ra `test`
+- Giải mã `gsvjf rxpyi ldmul cqfnk hlevi gsvoz abwlt` cho ra `thequickbrownfoxjumpsoverthelazydog`

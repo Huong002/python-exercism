@@ -1,12 +1,12 @@
-# Introduction
+# Giới thiệu
 
-At a garage sale, you find a lovely vintage typewriter at a bargain price!
-Excitedly, you rush home, insert a sheet of paper, and start typing away.
-However, your excitement wanes when you examine the output: all words are garbled!
-For example, it prints "stop" instead of "post" and "least" instead of "stale."
-Carefully, you try again, but now it prints "spot" and "slate."
-After some experimentation, you find there is a random delay before each letter is printed, which messes up the order.
-You now understand why they sold it for so little money!
+Tại một buổi bán đồ cũ, bạn tìm thấy một chiếc máy đánh chữ cổ xinh xắn với giá hời!
+Hào hứng, bạn vội về nhà, lắp một tờ giấy vào và bắt đầu gõ.
+Tuy nhiên, sự hào hứng của bạn nhanh chóng tắt ngấm khi xem kết quả: mọi từ đều bị xáo trộn!
+Ví dụ, nó in ra "stop" thay vì "post" và "least" thay vì "stale".
+Cẩn thận, bạn thử lại, nhưng lần này nó lại in ra "spot" và "slate".
+Sau một hồi thử nghiệm, bạn phát hiện ra có một độ trễ ngẫu nhiên trước khi mỗi chữ cái được in, khiến thứ tự bị lộn xộn.
+Giờ bạn đã hiểu vì sao họ bán nó với giá rẻ như vậy!
 
-You realize this quirk allows you to generate anagrams, which are words formed by rearranging the letters of another word.
-Pleased with your finding, you spend the rest of the day generating hundreds of anagrams.
+Bạn nhận ra nét kỳ quặc này giúp bạn tạo ra các từ đảo chữ (*anagram*), tức những từ được tạo thành bằng cách sắp xếp lại các chữ cái của một từ khác.
+Hài lòng với phát hiện đó, bạn dành cả ngày còn lại để tạo ra hàng trăm từ đảo chữ.

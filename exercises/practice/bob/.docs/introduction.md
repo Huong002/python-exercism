@@ -1,10 +1,10 @@
-# Introduction
+# Giới thiệu
 
-Bob is a [lackadaisical][] teenager.
-He likes to think that he's very cool.
-And he definitely doesn't get excited about things.
-That wouldn't be cool.
+Bob là một cậu thiếu niên [thờ ơ][lackadaisical].
+Cậu ấy thích nghĩ rằng mình rất ngầu.
+Và cậu ấy chắc chắn không hào hứng vì bất cứ điều gì.
+Điều đó chẳng ngầu chút nào.
 
-When people talk to him, his responses are pretty limited.
+Khi mọi người nói chuyện với cậu ấy, các câu trả lời của cậu khá hạn chế.
 
 [lackadaisical]: https://www.collinsdictionary.com/dictionary/english/lackadaisical

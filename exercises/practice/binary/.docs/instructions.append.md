@@ -1,12 +1,16 @@
-# Instructions append
+# Hướng dẫn bổ sung
 
-## Exception messages
+## Thông báo ngoại lệ
 
-Sometimes it is necessary to [raise an exception](https://docs.python.org/3/tutorial/errors.html#raising-exceptions). When you do this, you should always include a **meaningful error message** to indicate what the source of the error is. This makes your code more readable and helps significantly with debugging. For situations where you know that the error source will be a certain type, you can choose to raise one of the [built in error types](https://docs.python.org/3/library/exceptions.html#base-classes), but should still include a meaningful message.
+Đôi khi việc [raise một ngoại lệ](https://docs.python.org/3/tutorial/errors.html#raising-exceptions) (*exception*) là cần thiết.
+Khi làm vậy, bạn nên luôn kèm theo một **thông báo lỗi có ý nghĩa** để chỉ rõ nguồn gốc của lỗi.
+Điều này giúp code của bạn dễ đọc hơn và hỗ trợ rất nhiều cho việc debug.
+Trong những tình huống bạn biết nguồn gốc lỗi thuộc một loại nhất định, bạn có thể chọn raise một trong các [loại lỗi dựng sẵn](https://docs.python.org/3/library/exceptions.html#base-classes), nhưng vẫn nên kèm theo một thông báo có ý nghĩa.
 
-This particular exercise requires that you use the [raise statement](https://docs.python.org/3/reference/simple_stmts.html#the-raise-statement) to "throw" a `ValueError` when the argument passed is not a valid binary literal. The tests will only pass if you both `raise` the `exception` and include a message with it.
+Bài tập cụ thể này yêu cầu bạn dùng [câu lệnh raise](https://docs.python.org/3/reference/simple_stmts.html#the-raise-statement) (*statement*) để "ném" ra một `ValueError` khi đối số (*argument*) được truyền vào không phải là một giá trị nhị phân (*binary literal*) hợp lệ.
+Các bài test sẽ chỉ pass nếu bạn vừa `raise` `exception` đó vừa kèm theo một thông báo.
 
-To raise a `ValueError` with a message, write the message as an argument to the `exception` type:
+Để raise một `ValueError` kèm thông báo, hãy viết thông báo đó làm đối số cho kiểu `exception`:
 
 ```python
 # example when the argument passed is not a valid binary literal

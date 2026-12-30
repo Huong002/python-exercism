@@ -1,28 +1,28 @@
-# Instructions
+# Hướng dẫn
 
-Convert a sequence of digits in one base, representing a number, into a sequence of digits in another base, representing the same number.
+Chuyển đổi một dãy chữ số biểu diễn một số trong cơ số này sang một dãy chữ số biểu diễn cùng số đó trong một cơ số khác.
 
 ~~~~exercism/note
-Try to implement the conversion yourself.
-Do not use something else to perform the conversion for you.
+Hãy thử tự triển khai phép chuyển đổi.
+Đừng dùng một công cụ khác để thực hiện việc chuyển đổi thay bạn.
 ~~~~
 
-## About [Positional Notation][positional-notation]
+## Về [Hệ đếm theo vị trí][positional-notation]
 
-In positional notation, a number in base **b** can be understood as a linear combination of powers of **b**.
+Trong hệ đếm theo vị trí, một số ở cơ số **b** có thể được hiểu là tổ hợp tuyến tính các luỹ thừa của **b**.
 
-The number 42, _in base 10_, means:
+Số 42, _ở cơ số 10_, có nghĩa là:
 
 `(4 × 10¹) + (2 × 10⁰)`
 
-The number 101010, _in base 2_, means:
+Số 101010, _ở cơ số 2_, có nghĩa là:
 
 `(1 × 2⁵) + (0 × 2⁴) + (1 × 2³) + (0 × 2²) + (1 × 2¹) + (0 × 2⁰)`
 
-The number 1120, _in base 3_, means:
+Số 1120, _ở cơ số 3_, có nghĩa là:
 
 `(1 × 3³) + (1 × 3²) + (2 × 3¹) + (0 × 3⁰)`
 
-_Yes. Those three numbers above are exactly the same. Congratulations!_
+_Đúng vậy. Ba con số trên hoàn toàn bằng nhau. Chúc mừng bạn!_
 
 [positional-notation]: https://en.wikipedia.org/wiki/Positional_notation

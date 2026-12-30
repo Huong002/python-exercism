@@ -1,23 +1,23 @@
-# Instructions
+# Hướng dẫn
 
-Your task is to estimate the birthday paradox's probabilities.
+Nhiệm vụ của bạn là ước tính xác suất của nghịch lý ngày sinh (*birthday paradox*).
 
-To do this, you need to:
+Để làm điều này, bạn cần:
 
-- Generate random birthdates.
-- Check if a collection of randomly generated birthdates contains at least two with the same birthday.
-- Estimate the probability that at least two people in a group share the same birthday for different group sizes.
+- Sinh ngẫu nhiên các ngày tháng năm sinh.
+- Kiểm tra xem một tập hợp các ngày tháng năm sinh được sinh ngẫu nhiên có chứa ít nhất hai ngày trùng ngày sinh hay không.
+- Ước tính xác suất để ít nhất hai người trong một nhóm có cùng ngày sinh đối với các kích thước nhóm khác nhau.
 
 ~~~~exercism/note
-A birthdate includes the full date of birth (year, month, and day), whereas a birthday refers only to the month and day, which repeat each year.
-Two birthdates with the same month and day correspond to the same birthday.
+Ngày tháng năm sinh bao gồm đầy đủ năm, tháng và ngày sinh, trong khi ngày sinh chỉ đề cập đến tháng và ngày, vốn lặp lại hằng năm.
+Hai ngày tháng năm sinh có cùng tháng và ngày sẽ tương ứng với cùng một ngày sinh.
 ~~~~
 
 ~~~~exercism/caution
-The birthday paradox assumes that:
+Nghịch lý ngày sinh giả định rằng:
 
-- There are 365 possible birthdays (no leap years).
-- Each birthday is equally likely (uniform distribution).
+- Có 365 ngày sinh có thể xảy ra (không tính năm nhuận).
+- Mỗi ngày sinh có khả năng xảy ra như nhau (phân phối đều).
 
-Your implementation must follow these assumptions.
+Cách cài đặt của bạn phải tuân theo các giả định này.
 ~~~~

@@ -1,29 +1,29 @@
-# Instructions
+# Hướng dẫn
 
-Your task is to implement a binary search algorithm.
+Nhiệm vụ của bạn là triển khai thuật toán tìm kiếm nhị phân (*binary search*).
 
-A binary search algorithm finds an item in a list by repeatedly splitting it in half, only keeping the half which contains the item we're looking for.
-It allows us to quickly narrow down the possible locations of our item until we find it, or until we've eliminated all possible locations.
+Thuật toán tìm kiếm nhị phân tìm một phần tử trong `list` bằng cách liên tục chia đôi `list` đó, chỉ giữ lại nửa có chứa phần tử chúng ta đang tìm.
+Nó cho phép chúng ta nhanh chóng thu hẹp các vị trí có thể của phần tử cho đến khi tìm thấy nó, hoặc cho đến khi chúng ta đã loại bỏ hết mọi vị trí có thể.
 
 ~~~~exercism/caution
-Binary search only works when a list has been sorted.
+Tìm kiếm nhị phân chỉ hoạt động khi một list đã được sắp xếp.
 ~~~~
 
-The algorithm looks like this:
+Thuật toán diễn ra như sau:
 
-- Find the middle element of a _sorted_ list and compare it with the item we're looking for.
-- If the middle element is our item, then we're done!
-- If the middle element is greater than our item, we can eliminate that element and all the elements **after** it.
-- If the middle element is less than our item, we can eliminate that element and all the elements **before** it.
-- If every element of the list has been eliminated then the item is not in the list.
-- Otherwise, repeat the process on the part of the list that has not been eliminated.
+- Tìm phần tử ở giữa của một `list` _đã sắp xếp_ và so sánh nó với phần tử chúng ta đang tìm.
+- Nếu phần tử ở giữa chính là phần tử cần tìm, chúng ta đã hoàn thành!
+- Nếu phần tử ở giữa lớn hơn phần tử cần tìm, chúng ta có thể loại bỏ phần tử đó và tất cả các phần tử **đứng sau** nó.
+- Nếu phần tử ở giữa nhỏ hơn phần tử cần tìm, chúng ta có thể loại bỏ phần tử đó và tất cả các phần tử **đứng trước** nó.
+- Nếu mọi phần tử của `list` đều đã bị loại bỏ thì phần tử cần tìm không có trong `list`.
+- Nếu không, lặp lại quy trình trên phần chưa bị loại bỏ của `list`.
 
-Here's an example:
+Dưới đây là một ví dụ:
 
-Let's say we're looking for the number 23 in the following sorted list: `[4, 8, 12, 16, 23, 28, 32]`.
+Giả sử chúng ta đang tìm số 23 trong `list` đã sắp xếp sau: `[4, 8, 12, 16, 23, 28, 32]`.
 
-- We start by comparing 23 with the middle element, 16.
-- Since 23 is greater than 16, we can eliminate the left half of the list, leaving us with `[23, 28, 32]`.
-- We then compare 23 with the new middle element, 28.
-- Since 23 is less than 28, we can eliminate the right half of the list: `[23]`.
-- We've found our item.
+- Chúng ta bắt đầu bằng cách so sánh 23 với phần tử ở giữa, 16.
+- Vì 23 lớn hơn 16, chúng ta có thể loại bỏ nửa bên trái của `list`, chỉ còn lại `[23, 28, 32]`.
+- Sau đó chúng ta so sánh 23 với phần tử ở giữa mới, 28.
+- Vì 23 nhỏ hơn 28, chúng ta có thể loại bỏ nửa bên phải của `list`: `[23]`.
+- Chúng ta đã tìm thấy phần tử của mình.
