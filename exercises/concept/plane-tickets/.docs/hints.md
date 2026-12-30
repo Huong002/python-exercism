@@ -1,24 +1,24 @@
-# Hints
+# Gợi ý
 
-## 1. Generate seat letters
+## 1. Tạo ký tự ghế ngồi
 
-- The returned value should be of _type_ `generator`.
-- You can have a sequence of letters from `A` to `D` and cycle through them.
-- Use `yield` to return the next letter.
+- Giá trị trả về cần thuộc _kiểu_ `generator`.
+- Bạn có thể tạo một chuỗi (*sequence*) các chữ cái từ `A` đến `D` rồi lặp vòng qua chúng.
+- Dùng `yield` để trả về chữ cái tiếp theo.
 
-## 2. Generate seats
+## 2. Tạo số ghế
 
-- The returned value should be of _type_ `generator`.
-- Row `13` should be skipped, so go from `12` to `14`.
-- Keep in mind that the returned values should be ordered from low to high. `1A, 1B, 2A, ...`
-- Here it might be good to reuse or call functions you have already defined.
+- Giá trị trả về cần thuộc _kiểu_ `generator`.
+- Cần bỏ qua hàng `13`, nên hãy nhảy từ `12` sang `14`.
+- Lưu ý rằng các giá trị trả về cần được sắp xếp từ thấp đến cao: `1A, 1B, 2A, ...`
+- Ở đây bạn nên tái sử dụng hoặc gọi lại các hàm đã định nghĩa trước đó.
 
-## 3. Assign seats to passengers
+## 3. Phân chỗ ngồi cho hành khách
 
-- Make sure your seat numbers do not have any spaces in them.
-- Here it might be good to reuse or call functions you have already defined.
+- Đảm bảo số ghế của bạn không có khoảng trắng nào bên trong.
+- Ở đây bạn nên tái sử dụng hoặc gọi lại các hàm đã định nghĩa trước đó.
 
-## 4. Ticket codes
+## 4. Mã vé
 
-- You can use `len()` to get the length of a string.
-- You can use `"<string>" * <int>` to repeat a string.
+- Bạn có thể dùng `len()` để lấy độ dài của một chuỗi (*string*).
+- Bạn có thể dùng `"<string>" * <int>` để lặp lại một chuỗi.

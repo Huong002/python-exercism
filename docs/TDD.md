@@ -1,25 +1,27 @@
-# Test-Driven Development
+<a id="test-driven-development"></a>
+# Phát triển hướng kiểm thử (Test-Driven Development)
 
-Test-driven development ([TDD][TDD]) refers to a style of programming where tests are written to guide the implementation (_coding_) of the program.
+Phát triển hướng kiểm thử ([TDD][TDD]) là một phong cách lập trình trong đó bạn viết các bài kiểm thử trước để dẫn dắt quá trình triển khai (_viết code_) của chương trình.
 
-One or more tests (_particularly [unit tests][unit tests]_) are written first.
-These tests are intended to cover one aspect of the program's behavior, which may be as small as a single function or method.
-Writing the tests is a way to transform program requirements and general architecture into specific code (_an implementation_):
+Trước tiên, một hoặc nhiều bài kiểm thử (_đặc biệt là [unit test][unit tests]_) được viết ra.
+Các bài kiểm thử này nhằm bao phủ một khía cạnh hành vi của chương trình, có thể nhỏ chỉ như một hàm hoặc một method đơn lẻ.
+Việc viết bài kiểm thử là cách chuyển đổi yêu cầu chương trình và kiến trúc tổng thể thành đoạn code cụ thể (_một bản triển khai_):
 
-1.  The tests are run, and they should fail - because the code hasn't been implemented.
-2.  Code is written, and the tests are run again.
-3.  If the tests pass, then implementing the behavior is done...for now.
-4.  If the tests _don't_ pass, the code is debugged and the tests are run again.
-5.  More tests are (potentially) written to cover cases not originally thought of.
-6.  The cycle of testing and coding is repeated until all necessary tests are added and pass, at which point the implementation for that aspect of the program's behavior is done...for now.
+1. Chạy các bài kiểm thử và chúng cần thất bại — vì code chưa được triển khai.
+2. Viết code rồi chạy lại các bài kiểm thử.
+3. Nếu các bài kiểm thử đạt (*pass*), thì việc triển khai hành vi đó tạm thời hoàn tất.
+4. Nếu các bài kiểm thử _chưa_ đạt, hãy debug code rồi chạy lại các bài kiểm thử.
+5. (Có thể) viết thêm các bài kiểm thử để bao phủ những trường hợp chưa nghĩ tới ban đầu.
+6. Lặp lại chu trình kiểm thử và viết code cho đến khi mọi bài kiểm thử cần thiết đều được bổ sung và đạt, khi đó bản triển khai cho khía cạnh hành vi này tạm thời hoàn tất.
 
 
-## Refactoring
+<a id="refactoring"></a>
+## Tái cấu trúc mã nguồn (Refactoring)
 
-Although it is sometimes called ['refactoring'][refactoring] to modify code to get it to pass the tests, this process is only considered 'refactoring' if it _improves the design of the code_.
-Simple debugging without improving the program design is not refactoring.
+Mặc dù việc sửa code để vượt qua bài kiểm thử đôi khi được gọi là ['refactoring'][refactoring], quá trình này chỉ thực sự là 'refactoring' nếu nó _cải thiện thiết kế của code_.
+Chỉ debug đơn thuần mà không cải thiện thiết kế chương trình thì không phải là refactoring.
 
-The following is an example of debugging without refactoring:
+Dưới đây là ví dụ về debug mà không refactoring:
 
 ```python
 # A function intended to return x added to y.
@@ -34,7 +36,7 @@ def add(x, y):
 ```
 
 
-The following is an example of refactoring, and then debugging:
+Dưới đây là ví dụ về refactoring, sau đó mới debug:
 
 ```python
 
@@ -49,39 +51,41 @@ def lot_inventory(old_cars, new_cars):
 
 ```
 
-## TDD and Python on Exercism
+<a id="tdd-and-python-on-exercism"></a>
+## TDD và Python trên Exercism
 
-Exercism's Python track utilizes TDD methodology in its exercises.
-Unlike 'classic' TDD, the tests are already written.
-For practice exercises, the tests may be viewed by the student in the UI to gather a more detailed understanding of what is required for a solution to pass:
+Nhánh Python của Exercism áp dụng phương pháp TDD trong các bài tập.
+Khác với TDD 'cổ điển', các bài kiểm thử ở đây đã được viết sẵn.
+Với các bài tập thực hành (*practice exercises*), học viên có thể xem các bài kiểm thử ngay trên giao diện UI để hiểu rõ hơn những gì cần thiết cho một lời giải hợp lệ:
 
-![Exercise header with the 'tests' tab selected](img/exercise_header_with_tests.png)
+![Phần tiêu đề bài tập với tab 'tests' đang được chọn](img/exercise_header_with_tests.png)
 
-A solution stub may also be provided to the student.
+Học viên cũng có thể được cung cấp một bộ khung lời giải (*solution stub*).
 
 
-## Troubleshooting a Failed Test on Exercism in the Web Editor
+<a id="troubleshooting-a-failed-test-on-exercism-in-the-web-editor"></a>
+## Xử lý bài kiểm thử thất bại trên trình soạn thảo web của Exercism
 
-When one or more tests fail for a Python solution, the corresponding task(s) or tests will be listed.
-The first failing test area will be expanded and its header will look something like:
+Khi một hoặc nhiều bài kiểm thử thất bại với lời giải Python, các nhiệm vụ (*task*) hoặc bài kiểm thử tương ứng sẽ được liệt kê.
+Khu vực của bài kiểm thử thất bại đầu tiên sẽ được mở rộng và tiêu đề của nó trông như sau:
 
-![The 'results' tab in the online editor, with a '14 tests passed' section collapsed and a '6 tests failed' section expanded. The first failing test's details are expanded.](img/ui_test_failures.png)
+![Tab 'results' trong trình soạn thảo trực tuyến, với mục '14 tests passed' thu gọn và mục '6 tests failed' mở rộng. Chi tiết bài kiểm thử thất bại đầu tiên đang được mở.](img/ui_test_failures.png)
 
-`MatchingBrackets` indicates the exercise and `paired square brackets` indicates the failing test.
-Clicking the `⌄` will collapse the test, so we can look at others, but for now we will stick with this test.
+`MatchingBrackets` cho biết tên bài tập và `paired square brackets` cho biết bài kiểm thử bị lỗi.
+Nhấp vào biểu tượng `⌄` sẽ thu gọn bài kiểm thử để chúng ta xem các bài khác, nhưng hiện tại hãy tập trung vào bài kiểm thử này.
 
-Input data and expected result data may be shown in the code section (_this is more common with learning exercises_).
-At the bottom, in the `Test Failure` section, the specific reason why this test failed is shown.
-For a practice exercise, it looks something like this:
+Dữ liệu đầu vào và kết quả kỳ vọng có thể hiển thị trong phần code (_điều này phổ biến hơn ở các bài tập học khái niệm_).
+Ở phía dưới, trong mục `Test Failure`, lý do cụ thể khiến bài kiểm thử thất bại sẽ được hiển thị.
+Với một bài tập thực hành, thông báo sẽ trông như sau:
 
 ```
 AssertionError: False != True
 ```
 
-In this particular case, it indicates that the returned value of `False` did not equal the expected value of `True`.
-The solution failed to detect that "[]" was a matched pair.
+Trong trường hợp cụ thể này, nó cho biết giá trị trả về `False` không bằng giá trị kỳ vọng `True`.
+Lời giải đã không phát hiện được rằng "[]" là một cặp ngoặc khớp nhau.
 
-If we look at the solution code for `is_paired`, we notice that the "[" bracket is missing from bracket_map:
+Nếu nhìn vào code lời giải cho `is_paired`, chúng ta sẽ thấy dấu ngoặc "[" bị thiếu khỏi `bracket_map`:
 
 ```python
 def is_paired(input_string):
@@ -97,33 +101,34 @@ def is_paired(input_string):
     return True if not tracking else False
 ```
 
-If we replace the empty string in `bracket_map` with "[" and run the tests again, the tests for `Test 1` will pass.
-If one or more tests remain failing, the above process is repeated with each failed test until all the tests pass.
+Nếu thay chuỗi rỗng trong `bracket_map` bằng "[" rồi chạy lại bài kiểm thử, các bài kiểm thử cho `Test 1` sẽ đạt.
+Nếu vẫn còn một hoặc nhiều bài kiểm thử thất bại, hãy lặp lại quy trình trên với từng bài lỗi cho đến khi tất cả đều đạt.
 
-### Learning Exercise Differences
+<a id="learning-exercise-differences"></a>
+### Điểm khác biệt ở bài tập học khái niệm (Learning Exercises)
 
-Learning exercises (_also known as concept exercises, or syllabus tree exercises_) do not have tests visible in the editor and they group tests by _tasks_.
-Test failures look something like this:
-
-
-![The 'results' tab in the online editor, with the passed first task collapsed and the failed second task expanded. The details of the first failed test within the second task is expanded.](img/concept_exercise_test_failure.png)
+Các bài tập học khái niệm (_còn gọi là concept exercises hoặc syllabus tree exercises_) không hiển thị bài kiểm thử trong trình soạn thảo và chúng nhóm các bài kiểm thử theo _task_.
+Lỗi kiểm thử sẽ trông như sau:
 
 
-Note that the _task_ the failed test is associated with is highlighted and open.
-Underneath, passed and failed tests for the task are listed, with the first failed test opened.
-
-`Task 2 Determine the Power output range` is the task, `MeltdownMitigation` is the exercise, and `reactor efficiency [variation #1]` is the test.
-Clicking the `-` will collapse the task, and clicking `⌄` will collapse the test.
-
-Here, the `code run` section lists all the test data for all the test variations, as well as the test code run against the solution.
-The `Test Failure` section notes the specific reason why this test failed.
-Note that it is more verbose than the failures in the practice exercises:
+![Tab 'results' trong trình soạn thảo trực tuyến, với nhiệm vụ đầu tiên đã đạt đang thu gọn và nhiệm vụ thứ hai bị lỗi đang mở rộng. Chi tiết bài kiểm thử lỗi đầu tiên trong nhiệm vụ thứ hai đang được mở.](img/concept_exercise_test_failure.png)
 
 
-![AssertionError: 'black' != 'green': Called reactor_efficiency(10, 1000, 10000). The function returned black, but the test expected green as the return value.](img/concept_test_failure_message.png)
+Lưu ý rằng _task_ chứa bài kiểm thử thất bại sẽ được tô sáng và mở sẵn.
+Bên dưới, các bài kiểm thử đã đạt và thất bại của nhiệm vụ đó được liệt kê, với bài thất bại đầu tiên được mở ra.
 
-Debugging proceeds as it does for practice exercises.
-Here, there is an incorrect value in the `reactor_efficiency` function:
+`Task 2 Determine the Power output range` là nhiệm vụ, `MeltdownMitigation` là bài tập và `reactor efficiency [variation #1]` là bài kiểm thử.
+Nhấp vào dấu `-` sẽ thu gọn nhiệm vụ và nhấp vào `⌄` sẽ thu gọn bài kiểm thử.
+
+Tại đây, mục `code run` liệt kê toàn bộ dữ liệu kiểm thử cho mọi biến thể, cũng như đoạn code kiểm thử chạy với lời giải.
+Mục `Test Failure` ghi rõ lý do cụ thể khiến bài kiểm thử thất bại.
+Lưu ý rằng thông báo này chi tiết hơn so với các lỗi trong bài tập thực hành:
+
+
+![AssertionError: 'black' != 'green': Gọi reactor_efficiency(10, 1000, 10000). Hàm trả về black, nhưng bài kiểm thử kỳ vọng green.](img/concept_test_failure_message.png)
+
+Việc debug diễn ra tương tự như ở bài tập thực hành.
+Ở đây, có một giá trị không chính xác trong hàm `reactor_efficiency`:
 
 ```python
 def reactor_efficiency(voltage, current, theoretical_max_power):
@@ -142,32 +147,34 @@ def reactor_efficiency(voltage, current, theoretical_max_power):
     return 'black'
 ```
 
-Changing the line `if 80 <= percentage_range <= 90:` to `if 80 <= percentage_range <= 100:`, and rerunning the tests will pass the tests and solve `Task 2`.
+Đổi dòng `if 80 <= percentage_range <= 90:` thành `if 80 <= percentage_range <= 100:` rồi chạy lại sẽ giúp vượt qua các bài kiểm thử và hoàn thành `Task 2`.
 
 
-## After All the Tests Pass
+<a id="after-all-the-tests-pass"></a>
+## Sau khi tất cả bài kiểm thử đều đạt
 
-Congratulations!
-All the tests have passed.
-_What next?_
-The solution could be published right away.
-Or, now that the code works, if you would like to refactor it for any reason, you can modify the code and submit another iteration.
-If you think the code could be better, but you don't know _how it could be better_, you can request mentoring for your solution.
-If a mentor is available, they may contact you with ideas for other approaches or techniques to use in your solution.
-When publishing your solution, you can allow comments and other students may take the opportunity to post reviews or ask questions.
+Chúc mừng bạn!
+Tất cả bài kiểm thử đã đạt.
+_Bước tiếp theo là gì?_
+Bạn có thể xuất bản lời giải ngay lập tức.
+Hoặc, giờ khi code đã chạy đúng, nếu bạn muốn tái cấu trúc vì bất kỳ lý do nào, bạn có thể sửa code và nộp một phiên bản (*iteration*) khác.
+Nếu bạn nghĩ code có thể tốt hơn nhưng chưa biết _cách cải thiện_, bạn có thể yêu cầu hướng dẫn (*mentoring*) cho lời giải của mình.
+Nếu có người hướng dẫn (*mentor*) sẵn sàng, họ có thể liên hệ và gợi ý các hướng tiếp cận hoặc kỹ thuật khác để bạn áp dụng.
+Khi xuất bản lời giải, bạn có thể bật phần bình luận để các học viên khác có dịp góp ý hoặc đặt câu hỏi.
 
 
-## Optimizing for Performance
+<a id="optimizing-for-performance"></a>
+## Tối ưu hiệu năng
 
-Although ["Premature optimization is the root of all evil"][premature] (_attributed to both [Tony Hoare][Hoare] and [Donald Knuth][knuth]_), there does come a time when, even though the solution _works_, it needs to be more performant.
-One of those times may be when the solution passes some tests but times out for others.
+Mặc dù ["Tối ưu hoá sớm là gốc rễ của mọi điều xấu"][premature] (_được gán cho cả [Tony Hoare][Hoare] và [Donald Knuth][knuth]_), vẫn có những lúc lời giải _chạy đúng_ nhưng cần phải nhanh hơn.
+Một trong những tình huống đó là khi lời giải vượt qua một số bài kiểm thử nhưng bị timeout ở các bài khác.
 
-It can be helpful to know exactly how much time a piece of code is taking.
-The [timeit][timeit] module can be used to time code execution down to very small durations.
-The `timeit` function can take up to five arguments: `timeit.timeit(stmt='pass', setup='pass', timer=<default timer>, number=1000000, globals=None)`.
-For detailed information on `timeit` see [`timeit`: Python interface][timeit-python-interface] and [Mouse vs Python: How to time small pieces of Python code with timeit][python-library-timeit].
+Biết chính xác một đoạn code chạy mất bao lâu có thể rất hữu ích.
+Module [timeit][timeit] có thể dùng để đo thời gian thực thi của code xuống mức rất nhỏ.
+Hàm `timeit` có thể nhận tối đa năm đối số (*argument*): `timeit.timeit(stmt='pass', setup='pass', timer=<default timer>, number=1000000, globals=None)`.
+Để biết thông tin chi tiết về `timeit`, hãy xem [`timeit`: Python interface][timeit-python-interface] và [Mouse vs Python: How to time small pieces of Python code with timeit][python-library-timeit].
 
-The following is an example of using `timeit` to see how long it takes to determine if a sentence contains all English vowels:
+Dưới đây là ví dụ dùng `timeit` để đo xem mất bao lâu để xác định một câu có chứa đủ các nguyên âm tiếng Anh hay không:
 
 ```python
 import timeit
@@ -187,9 +194,9 @@ def has_all_vowels(sentence):
 """, number=loops) / loops)
 ```
 
-Running the code a million times took an average `4.965089999896008e-07` seconds per call (about `497` nanoseconds per call).
+Chạy đoạn code này một triệu lần mất trung bình `4.965089999896008e-07` giây mỗi lần gọi (khoảng `497` nano giây mỗi lần gọi).
 
-The following example is to see if taking the `casefold` call out of the list comprehension saves any time:
+Ví dụ tiếp theo kiểm tra xem việc đưa lời gọi `casefold` ra ngoài list comprehension có tiết kiệm thời gian hay không:
 
 ```python
 import timeit
@@ -207,12 +214,12 @@ def has_all_vowels(sentence):
 """, number=loops) / loops)
 ```
 
-Running the code a million times took an average `4.923898000270128e-07` seconds per call (about `492` nanoseconds per call.)
-So, taking the `casefold` out of the list comprehension saved about `5` nanoseconds per call, or about `5` milliseconds total for a million calls.
+Chạy đoạn code này một triệu lần mất trung bình `4.923898000270128e-07` giây mỗi lần gọi (khoảng `492` nano giây mỗi lần gọi).
+Như vậy, việc đưa `casefold` ra ngoài list comprehension giúp tiết kiệm khoảng `5` nano giây mỗi lần gọi, tức là tổng cộng khoảng `5` mili giây cho một triệu lần gọi.
 
-[cProfile][cprofile] and [Tachyon][tachyon] can also be used to profile code; however, cProfile is not as granular, since it only goes down to millisecond durations, and Tachyon is a statistical profiler that only takes periodic snapshots.
+Bạn cũng có thể dùng [cProfile][cprofile] và [Tachyon][tachyon] để đo hiệu năng (*profile*) cho code; tuy nhiên, cProfile không chi tiết bằng vì chỉ đo xuống mức mili giây, còn Tachyon là bộ đo thống kê chỉ chụp mẫu định kỳ.
 
-Neither is recommended for code snippets or functions the way `timeit` is.
+Cả hai đều không được khuyến nghị cho các đoạn code ngắn hoặc từng hàm nhỏ như `timeit`.
 
 [Hoare]: https://en.wikipedia.org/wiki/Tony_Hoare
 [Knuth]: https://en.wikipedia.org/wiki/Donald_Knuth

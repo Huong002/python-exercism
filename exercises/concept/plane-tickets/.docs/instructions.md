@@ -1,23 +1,23 @@
-# Instructions
+# Hướng dẫn
 
-Conda Airlines is the programming-world's biggest airline, with over 10,000 flights a day!
+Conda Airlines là hãng hàng không lớn nhất thế giới lập trình, với hơn 10.000 chuyến bay mỗi ngày!
 
-They are currently assigning all seats to passengers by hand; this will need to be automated.
+Hiện tại họ đang phân toàn bộ chỗ ngồi cho hành khách bằng tay; việc này cần được tự động hoá.
 
-They have asked _you_ to create software to automate passenger seat assignments.
-They require your software to be memory efficient and performant.
+Họ nhờ _bạn_ tạo ra phần mềm để tự động phân chỗ ngồi cho hành khách.
+Họ yêu cầu phần mềm của bạn phải tiết kiệm bộ nhớ và có hiệu năng tốt.
 
-## 1. Generate seat letters
+## 1. Tạo ký tự ghế ngồi
 
-Conda wants to generate seat letters for their airplanes.
-An airplane is made of rows of seats.
-Each row has _4 seats_.
-The seats in each row are always named `A`, `B`, `C`, and `D`.
-The first seat in the row is `A`, the second seat in the row is `B`, and so on.
-After reaching `D`, it should start again with `A`.
+Conda muốn tạo các ký tự ghế ngồi cho máy bay của họ.
+Một máy bay gồm nhiều hàng ghế.
+Mỗi hàng có _4 ghế_.
+Các ghế trong mỗi hàng luôn được đặt tên là `A`, `B`, `C` và `D`.
+Ghế đầu tiên trong hàng là `A`, ghế thứ hai là `B`, và cứ thế tiếp tục.
+Sau khi đến `D`, ký tự cần quay lại bắt đầu từ `A`.
 
-Implement a function `generate_seat_letters(<number>)` that accepts an `int` that holds how many seat letters to be generated.
-The function should then return an _iterable_ of seat letters.
+Hãy triển khai hàm `generate_seat_letters(<number>)` nhận vào một `int` cho biết số lượng ký tự ghế cần tạo.
+Hàm sau đó trả về một đối tượng _khả lặp_ (*iterable*) chứa các ký tự ghế.
 
 ```python
 >>> letters = generate_seat_letters(4)
@@ -27,14 +27,14 @@ The function should then return an _iterable_ of seat letters.
 "B"
 ```
 
-## 2. Generate seats
+## 2. Tạo số ghế
 
-Conda wants a system that can generate a given number of seats for their airplanes.
-Each airplane has _4 seats_ in each row.
-The rows are defined using numbers, starting from `1` and going up.
-The seats should be ordered, like: `1A`, `1B`, `1C`, `1D`, `2A`, `2B`, `2C`, `2D`, `3A`, `3B`, `3C`, `3D`, ...
+Conda muốn có một hệ thống có thể tạo ra một số lượng ghế nhất định cho máy bay của họ.
+Mỗi máy bay có _4 ghế_ trên mỗi hàng.
+Các hàng được đánh số bắt đầu từ `1` và tăng dần.
+Các ghế cần được sắp xếp theo thứ tự như: `1A`, `1B`, `1C`, `1D`, `2A`, `2B`, `2C`, `2D`, `3A`, `3B`, `3C`, `3D`, ...
 
-Here is an example:
+Dưới đây là một ví dụ:
 
 |      x      |  1  |  2  |
 | :---------: | :-: | :-: |
@@ -42,11 +42,11 @@ Here is an example:
 | Seat letter |  A  |  D  |
 |   Result    | 5A  | 21D |
 
-Many airlines do not have _row_ number 13 on their flights, due to superstition amongst passengers.
-Conda Airlines also follows this convention, so make sure you _don't_ generate seats for _row_ number 13.
+Nhiều hãng hàng không không có _hàng_ số 13 trên chuyến bay vì quan niệm mê tín của hành khách.
+Conda Airlines cũng theo quy ước này, vì vậy hãy đảm bảo bạn _không_ tạo ghế cho _hàng_ số 13.
 
-Implement a function `generate_seats(<number>)` that accepts an `int` that holds how many seats to be generated.
-The function should then return an _iterable_ of seats given.
+Hãy triển khai hàm `generate_seats(<number>)` nhận vào một `int` cho biết số lượng ghế cần tạo.
+Hàm sau đó trả về một đối tượng _khả lặp_ chứa các ghế đã tạo.
 
 ```python
 >>> seats = generate_seats(10)
@@ -56,12 +56,12 @@ The function should then return an _iterable_ of seats given.
 "1B"
 ```
 
-## 3. Assign seats to passengers
+## 3. Phân chỗ ngồi cho hành khách
 
-Now that you have a function that generates seats, you can use it to assign seats to passengers.
+Giờ bạn đã có hàm tạo ghế, bạn có thể dùng nó để phân chỗ ngồi cho hành khách.
 
-Implement a function `assign_seats(<passengers>)` that accepts a `list` of passenger names.
-The function should then return a _dictionary_ of `passenger` as _key_, and `seat_number` as _value_.
+Hãy triển khai hàm `assign_seats(<passengers>)` nhận vào một `list` tên hành khách.
+Hàm sau đó trả về một _dictionary_ với `passenger` làm _key_ và `seat_number` làm _value_.
 
 ```python
 >>> passengers = ['Jerimiah', 'Eric', 'Bethany', 'Byte', 'SqueekyBoots', 'Bob']
@@ -70,18 +70,18 @@ The function should then return a _dictionary_ of `passenger` as _key_, and `sea
 {'Jerimiah': '1A', 'Eric': '1B', 'Bethany': '1C', 'Byte': '1D', 'SqueekyBoots': '2A', 'Bob': '2B'}
 ```
 
-## 4. Ticket codes
+## 4. Mã vé
 
-Conda Airlines would like to have a unique code for each ticket.
-Since they are a big airline, they have a lot of flights.
-This means that there are multiple flights with the same seat number.
-They want you to create a system that formulates a unique ticket that is a _12_ character long string.
+Conda Airlines muốn có một mã duy nhất cho mỗi vé.
+Vì họ là một hãng hàng không lớn, họ có rất nhiều chuyến bay.
+Điều này có nghĩa là sẽ có nhiều chuyến bay dùng chung cùng một số ghế.
+Họ muốn bạn tạo ra một hệ thống sinh mã vé duy nhất dưới dạng chuỗi (*string*) dài _12_ ký tự.
 
-This code begins with the `assigned_seat` followed by the `flight_id`.
-The rest of the code is filled with `0s`.
+Mã này bắt đầu bằng `assigned_seat`, tiếp theo là `flight_id`.
+Phần còn lại của mã được điền bằng các chữ số `0s`.
 
-Implement a function `generate_codes(<seat_numbers>, <flight_id>)` that accepts a `list` of `seat_numbers` and a `string` with the flight number.
-The function should then return a `generator` that yields a `ticket_number`.
+Hãy triển khai hàm `generate_codes(<seat_numbers>, <flight_id>)` nhận vào một `list` gồm `seat_numbers` và một `string` chứa mã chuyến bay.
+Hàm sau đó trả về một `generator` lần lượt `yield` từng `ticket_number`.
 
 ```python
 >>> seat_numbers = ['1A', '17D']

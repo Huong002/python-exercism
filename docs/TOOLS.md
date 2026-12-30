@@ -1,25 +1,25 @@
-# Tools
+# Công cụ
 
 
 ~~~~exercism/note
 
-This is a collection of tools that are popular in our community.
-It is not intended to be prescriptive nor exhaustive.
-We think these tools do their job well, but there are most certainly other tools that are also good.
-If you have an editor, IDE, tool, or plugin recommendation, we encourage you to add it to this document.
-You can propose changes by opening a thread in our [forum][forum].
+Đây là tập hợp các công cụ phổ biến trong cộng đồng của chúng ta.
+Danh sách này không mang tính bắt buộc hay bao quát toàn bộ.
+Chúng ta cho rằng những công cụ này làm tốt nhiệm vụ của chúng, nhưng chắc chắn vẫn còn nhiều công cụ khác cũng rất tốt.
+Nếu bạn có đề xuất về trình soạn thảo, IDE, công cụ hoặc plugin nào, chúng tôi khuyến khích bạn thêm nó vào tài liệu này.
+Bạn có thể đề xuất thay đổi bằng cách mở một chủ đề trên [diễn đàn][forum] của chúng ta.
 
 [forum]: https://forum.exercism.org
 ~~~~
 
 ---
 
-- [Environments](#virtual-environments)
+- [Môi trường](#virtual-environments)
   - [Venv](#creating-a-virtual-environment-with-venv)
   - [Conda](#creating-a-virtual-environment-using-conda)
   - [uv](#uv)
   - [Virtual Environment Wrapper](#virtual-environment-wrapper)
-- [Editors and IDEs](#editors-and-ides)
+- [Trình soạn thảo và IDE](#editors-and-ides)
   - [Visual Studio Code](#visual-studio-code)
     - [Python for Visual Studio Code](#python-for-vs-code)
   - [PyCharm](#pycharm)
@@ -27,53 +27,53 @@ You can propose changes by opening a thread in our [forum][forum].
   - [Emacs](#emacs)
   - [Vim](#vim)
   - [SpaceMacs](#spacemacs)
-  - [Sublime text](#sublime-text)
+  - [Sublime Text](#sublime-text)
 
 ---
 
 
-Before you start exploring, make sure that you have a recent version of Python installed.
-The Exercism web platform currently supports `Python 3.11 - 3.15.2` (_exercises and tests_) and `Python 3.15.2` (_tooling_).
-Our online test runner currently uses `pytest 9.2.0`.
-Our online analyzer uses `pylint 4.1.5`.
-Using different versions of `Python`, `pytest`, or `pylint`  locally might give you different results than the website.
-For more information, please refer to [Installing Python locally][Installing Python locally].
+Trước khi bắt đầu khám phá, hãy đảm bảo bạn đã cài đặt phiên bản Python mới.
+Nền tảng web của Exercism hiện hỗ trợ `Python 3.11 - 3.15.2` (_bài tập và bài kiểm thử_) và `Python 3.15.2` (_công cụ hỗ trợ_).
+Trình chạy kiểm thử trực tuyến của chúng tôi hiện dùng `pytest 9.2.0`.
+Trình phân tích trực tuyến của chúng tôi dùng `pylint 4.1.5`.
+Nếu dùng phiên bản `Python`, `pytest`, hoặc `pylint` khác trên máy cá nhân, bạn có thể nhận được kết quả khác với trên website.
+Để biết thêm thông tin, hãy tham khảo [Cài đặt Python trên máy cá nhân][Installing Python locally].
 
 <br>
 
-## <a name="virtual-environments"></a>Virtual Environments
+## <a name="virtual-environments"></a>Môi trường ảo
 
-Python virtual environments offer lightweight runtime and package isolation.
- They can help to organize your projects by keeping the Python packages you install bundled together inside a particular environment directory.
-Different environments can hold different versions of the Python runtime together with any project or library dependencies.
-This helps avoid bugs and incompatibilities caused by upgrading a library for one project that "breaks" a dependency in a different one.
+Môi trường ảo Python cung cấp cơ chế cô lập runtime và package một cách gọn nhẹ.
+Chúng giúp bạn tổ chức dự án bằng cách gom các package Python bạn cài đặt vào chung một thư mục môi trường cụ thể.
+Các môi trường khác nhau có thể chứa những phiên bản runtime Python khác nhau cùng với các thư viện phụ thuộc của từng dự án.
+Điều này giúp tránh bug và xung đột tương thích khi bạn nâng cấp một thư viện cho dự án này nhưng lại làm hỏng dependency của dự án khác.
 
-There are many *virtual environment* and *virtual environment-like* tools in use today, and a growing movement to use [inline script metadata][PEP723], [dev containers][dev containers], or [docker][docker] instead of virtual environments.
-It is important to try out different strategies and find one that suits your development style and project needs.
-Don't assume that the strategies here are one-size-fits all, or are your only options.
-For a more general rundown of tools not covered here, check out [this blog post by Bas Nijholt][bas nihholt] and stay curious.
+Hiện nay có rất nhiều công cụ *môi trường ảo* và *tương tự môi trường ảo*, cùng với xu hướng ngày càng phổ biến là dùng [metadata trực tiếp trong script][PEP723], [dev container][dev containers], hoặc [docker][docker] thay cho môi trường ảo.
+Bạn nên thử nghiệm nhiều cách tiếp cận khác nhau để tìm ra hướng phù hợp với phong cách phát triển và nhu cầu dự án của mình.
+Đừng cho rằng các cách ở đây phù hợp với mọi trường hợp hoặc là những lựa chọn duy nhất.
+Để xem tổng quan hơn về các công cụ chưa được đề cập tại đây, hãy đọc [bài viết blog này của Bas Nijholt][bas nihholt] và tiếp tục tìm hiểu.
 
 
-There are three major *virtual environment* tools we'll cover here, the Python standard library [`venv`][venv], the third-party [`conda env`][condaenv], using the [`conda`][conda] package manager and (_usually_) the Anaconda Python distribution, and the third-party `pip` + `venv` replacement [`uv`][uv].
-All three are fairly straightforward to use and/or install.
+Chúng ta sẽ đề cập đến ba công cụ *môi trường ảo* chính gồm [`venv`][venv] trong thư viện chuẩn (*standard library*) của Python, [`conda env`][condaenv] của bên thứ ba dùng trình quản lý package [`conda`][conda] và (_thường kèm_) bản phân phối Anaconda Python, cùng [`uv`][uv] của bên thứ ba dùng để thay thế `pip` + `venv`.
+Cả ba công cụ này đều khá dễ cài đặt và sử dụng.
 
-Additionally, [`PyEnv`][pyenv], [`Poetry`][poetry], and [virtualenvwrapper][virtualenvwrapper] are tools that can help to manage multiple versions of Python and multiple Python environments on the same machine.
+Ngoài ra, [`PyEnv`][pyenv], [`Poetry`][poetry], và [virtualenvwrapper][virtualenvwrapper] cũng là các công cụ hữu ích để quản lý nhiều phiên bản Python và nhiều môi trường Python trên cùng một máy.
 
 <br>
 
-### <a name="creating-a-virtual-environment-with-venv"></a>Creating a virtual environment with `venv`
+### <a name="creating-a-virtual-environment-with-venv"></a>Tạo môi trường ảo bằng `venv`
 
-To create a virtual environment using `venv`, `cd` to the directory you want to store your environments in.
-This should be a directory **separate from** the code for your project, and one you will **not** be checking into source control.
-Next, run the `venv` command with the name of a folder where you want to store this particular **environment**.
-Common convention is to call that folder `<project-name-here>_venv`:
+Để tạo môi trường ảo bằng `venv`, hãy `cd` đến thư mục bạn muốn lưu các môi trường của mình.
+Đây nên là thư mục **tách biệt với** mã nguồn dự án và **không** được đưa vào hệ thống quản lý phiên bản.
+Tiếp theo, chạy lệnh `venv` kèm tên thư mục bạn muốn dùng để lưu **môi trường** cụ thể này.
+Quy ước phổ biến là đặt tên thư mục theo dạng `<project-name-here>_venv`:
 
-####  Windows
+#### Windows
 
 ```powershell
 PS C:\Users\foobar> py -m venv {name_of_virtualenv}
 ```
-To activate the virtual environment, run the following command:
+Để kích hoạt môi trường ảo, chạy lệnh sau:
 
 ```powershell
 PS> .\{name_of_virtual_env}\Scripts\activate.bat
@@ -89,37 +89,37 @@ $ python3 -m venv {name_of_virtualenv}
 created virtual environment ... in 8568ms
 ```
 
-To activate the virtual environment, run the following command:
+Để kích hoạt môi trường ảo, chạy lệnh sau:
 
 ```bash
 $ source {name_of_virtual_env}/bin/activate
 (venv) $ _
 ```
 
-Once a `venv` is activated, you can run `pip` commands for package installation "inside" the environment.
-Installed packages will be associated with the `venv`'s version of Python, and located inside `{name_of_virtual_env}/lib`.
+Sau khi kích hoạt `venv`, bạn có thể chạy các lệnh `pip` để cài package "bên trong" môi trường đó.
+Các package đã cài sẽ gắn với phiên bản Python của `venv` và nằm bên trong `{name_of_virtual_env}/lib`.
 
-_Deactivating_ a virtual environment can be done by calling the `deactivate` script, located in the same directory as `activate`.
+Để _huỷ kích hoạt_ môi trường ảo, bạn có thể gọi script `deactivate` nằm cùng thư mục với `activate`.
 
 <br>
 
-### <a name="creating-a-virtual-environment-using-conda"></a>Creating a Virtual Environment using `conda`
+### <a name="creating-a-virtual-environment-using-conda"></a>Tạo môi trường ảo bằng `conda`
 
-*The latest `conda` version can be installed via [miniconda][miniconda].*
-This [`conda` cheatsheet][conda-cheatsheet] is very helpful, as are the [`conda` docs][conda-docs].
+*Bạn có thể cài phiên bản `conda` mới nhất thông qua [miniconda][miniconda].*
+Bản [cheatsheet `conda`][conda-cheatsheet] này rất hữu ích, cũng như [tài liệu `conda`][conda-docs].
 
-Originally created as a Python package manager for the popular [`Anaconda distribution`][anaconda] of "scientific Python", `conda` was later generalized and extended.
-Conda environments are similar to `venv`s, with the key difference being that conda can create virtual environments and install packages for many other programming languages in addition to Python.
+Ban đầu được tạo ra như một trình quản lý package Python cho bản phân phối phổ biến [`Anaconda distribution`][anaconda] hướng tới "Python khoa học", `conda` sau đó đã được tổng quát hoá và mở rộng.
+Môi trường conda khá giống `venv`, nhưng điểm khác biệt chính là conda có thể tạo môi trường ảo và cài package cho nhiều ngôn ngữ lập trình khác ngoài Python.
 
-Conda supported languages include `R`, `JavaScript`, `Ruby`, `Fortran`, `C/C++`, `Scala`, `Java`, and more.
-For a comparison of conda vs venv commands, see the conda [command reference][conda command ref].
+Các ngôn ngữ được conda hỗ trợ bao gồm `R`, `JavaScript`, `Ruby`, `Fortran`, `C/C++`, `Scala`, `Java`, và nhiều ngôn ngữ khác.
+Để so sánh các lệnh giữa conda và venv, xem [bảng tham chiếu lệnh][conda command ref] của conda.
 
 <br>
 
 #### MacOS/Linux
 
-To create a `conda` environment, type the following, replacing `{name of environment}` with your chosen name, and `python={version}` with your desired version of Python.
-This can be followed by any additional packages you wish to install inside the environment:
+Để tạo môi trường `conda`, hãy nhập lệnh sau, thay `{name of environment}` bằng tên bạn chọn và `python={version}` bằng phiên bản Python mong muốn.
+Bạn cũng có thể thêm các package muốn cài vào bên trong môi trường ở cuối lệnh:
 
 ```bash
 $ conda create --name {name of environment} python={version} "pytest>9.0" pylint
@@ -166,8 +166,8 @@ Executing transaction: done
 
 #### Windows
 
-Creating a `conda` environment on Windows uses the same general commands as Linux/MacOS.
-However, it is recommended that you use either the Anaconda `cmd` or `powershell` prompts over adding `conda` to your path:
+Việc tạo môi trường `conda` trên Windows sử dụng các lệnh tương tự như trên Linux/MacOS.
+Tuy nhiên, bạn nên dùng Anaconda `cmd` hoặc `powershell` prompt thay vì thêm `conda` vào đường dẫn hệ thống (PATH):
 
 ```powershell
 (base) PS C:\Users\foobar> conda create --name {name_of_environment} python={version} "pytest>6" pylint
@@ -218,171 +218,171 @@ Executing transaction: done
 
 ### <a name="uv">UV
 
-Here is the `uv` documentation on Projects: [Working on Projects with uv][uv-working-on-projects]
+Dưới đây là tài liệu về `uv` cho phần dự án: [Làm việc với dự án bằng uv][uv-working-on-projects]
 
-`uv` is a Python package + project management tool from [Astral][astral] written in [Rust][rust programming language].
-It was designed to replace `pip`, `venv`, `poetry`, and other Python packaging/dependency management tools.
-Unlike `Conda` or `Mamba`, `uv` is specialized/tailored to only Python.
- However, `uv` does support building Python extension modules written in other languages such as Fortran.
-Astral is also the developer of the popular [Ruff][ruff] linter and [TY][ty], a static type checker for Python type hints, both written in Rust.
+`uv` là công cụ quản lý package và dự án Python của [Astral][astral], được viết bằng [Rust][rust programming language].
+Công cụ này được thiết kế để thay thế `pip`, `venv`, `poetry`, và nhiều công cụ quản lý dependency/packaging Python khác.
+Khác với `Conda` hay `Mamba`, `uv` chuyên biệt và tối ưu riêng cho Python.
+Tuy nhiên, `uv` vẫn hỗ trợ build các extension module Python viết bằng ngôn ngữ khác như Fortran.
+Astral cũng là đơn vị phát triển linter [Ruff][ruff] rất phổ biến và [TY][ty], trình kiểm tra kiểu tĩnh cho type hints trong Python, cả hai đều được viết bằng Rust.
 
 
-Rather than go into detail here, the [UV documentation][uv documentation] is your best source for installation and setup.
+Thay vì đi sâu vào chi tiết ở đây, [tài liệu UV][uv documentation] là nguồn tốt nhất để bạn xem hướng dẫn cài đặt và thiết lập.
 
 ### <a name="virtual-environment-wrapper">Virtual Environment wrapper
 
-Documents and background: [virtualenvwrapper][virtualenvwrapper].
+Tài liệu và bối cảnh: [virtualenvwrapper][virtualenvwrapper].
 
-The `virtualenvwrapper` package works on top of `venv` to manage all your virtual environments in one place.
- You can create, copy, delete and switch between environments with linux-like commands such as `lsvirtualenv` (_to list envs_) and `mkvirtualenv` (_to make an env_).
-  It also allows you to add additional management tools using extensions.
-  You can even create your own extensions to the tool using [this tutorial][venv wrapper tutorial].
+Package `virtualenvwrapper` hoạt động trên nền `venv` để quản lý toàn bộ môi trường ảo của bạn tại một nơi.
+Bạn có thể tạo, sao chép, xoá và chuyển đổi giữa các môi trường bằng những lệnh giống Linux như `lsvirtualenv` (_để liệt kê môi trường_) và `mkvirtualenv` (_để tạo môi trường_).
+Công cụ này cũng cho phép bổ sung các tiện ích quản lý khác thông qua phần mở rộng.
+Bạn thậm chí có thể tự viết phần mở rộng riêng bằng cách làm theo [hướng dẫn này][venv wrapper tutorial].
 
 <br>
 
 ### <a name="pyenv"></a>PyEnv
 
-`pyenv` is the Python fork of the popular `rbenv`/`ruby-build` tools modified for Python.
-It is essentially a set of scripts and shims that allow for setting Python versions on both a global and user-specific basis.
-It tries to adhere to the Unix tradition of a single-purpose, unobtrusive tool that does one thing well.
+`pyenv` là bản fork dành cho Python của cặp công cụ phổ biến `rbenv`/`ruby-build`.
+Về bản chất, đây là tập hợp các script và shim giúp bạn thiết lập phiên bản Python theo phạm vi toàn cục hoặc riêng cho từng người dùng.
+Công cụ này tuân theo triết lý Unix: gọn nhẹ, không gây phiền và làm tốt đúng một việc.
 
-`pyenv` and the `pyenv` docs can be found on [GitHub][pyenv on github].
+Bạn có thể tìm thấy `pyenv` và tài liệu `pyenv` trên [GitHub][pyenv on github].
 
 
 <br><br>
 
 
-## <a name="editors-and-ides"></a>Editors and IDEs
+## <a name="editors-and-ides"></a>Trình soạn thảo và IDE
 -----
 
 <br>
 
 ### <a name="visual-studio-code"></a>Visual Studio Code
 
-[Visual studio code (VS Code)][vscode] is a free code editor created by Microsoft.
-It includes great support for both [virtual/conda environments][virtual environments in vscode], as well as [`docker`][docker in vscode] (_via the [docker plug-in][vs code docker plugin]_) and can be extended with many different plugins for [testing][python testing in vscode], [linting][linting python in vscode], [formatting][formatting python in vscode], and [web development][python web dev in vscode].
+[Visual Studio Code (VS Code)][vscode] là trình soạn thảo mã nguồn miễn phí do Microsoft phát triển.
+Công cụ này hỗ trợ rất tốt cho cả [môi trường ảo/conda][virtual environments in vscode] lẫn [`docker`][docker in vscode] (_thông qua [plugin docker][vs code docker plugin]_), đồng thời có thể mở rộng bằng nhiều plugin cho [kiểm thử][python testing in vscode], [linting][linting python in vscode], [định dạng mã nguồn][formatting python in vscode], và [phát triển web][python web dev in vscode].
 
 #### <a name="python-for-vs-code"></a>Python for VS Code
 
 _Extension-id: ms-python.python_
 
-![Python Extension Header on VS Code](https://raw.githubusercontent.com/exercism/python/main/docs/img/VSCode-EXT-Python-Header.png)
+![Tiêu đề extension Python trên VS Code](https://raw.githubusercontent.com/exercism/python/main/docs/img/VSCode-EXT-Python-Header.png)
 
-The Python extension from Microsoft is the official Microsoft Python extension to VS Code, and a highly recommended installation.
-It has a wide range of features, including environment management, test management, linting, and debugging.
-As of [the latest release][vs code python latest release], installing the MS Python extension will also download [pylance][vs code pylance] (_a popular package for linting and validating Python code_), [Python Debugger][python-debugger], and [Python Environments][python-environments].
-(For working with Jupyter Notebooks, the [Jupyter][vs code jupyter] extension needs to be installed as well.)
+Extension Python của Microsoft là extension chính thức cho VS Code và rất được khuyến khích cài đặt.
+Nó cung cấp nhiều tính năng gồm quản lý môi trường, quản lý kiểm thử, linting và debug.
+Kể từ [phiên bản mới nhất][vs code python latest release], việc cài extension MS Python cũng sẽ tự động tải về [pylance][vs code pylance] (_một package phổ biến để lint và kiểm tra mã Python_), [Python Debugger][python-debugger], và [Python Environments][python-environments].
+(Để làm việc với Jupyter Notebook, bạn cần cài thêm extension [Jupyter][vs code jupyter].)
 
-- A setup tutorial is available [here][python extension setup tutorial] and the [settings reference][vs code python settings reference] is very helpful.
-- Information on setting up Python versions/working with virtual environments can be found [here][virtual environments in vscode].
-- Information on setting up and working with unittest and pytest in VS Code can be found [here][python testing in vscode].
+- Bạn có thể xem hướng dẫn thiết lập [tại đây][python extension setup tutorial] và [tài liệu tham chiếu cài đặt][vs code python settings reference] cũng rất hữu ích.
+- Thông tin về cách thiết lập phiên bản Python và làm việc với môi trường ảo có thể xem [tại đây][virtual environments in vscode].
+- Thông tin về cách thiết lập và dùng unittest cũng như pytest trong VS Code có thể xem [tại đây][python testing in vscode].
 
 <br>
 
 ### <a name="pycharm"></a>PyCharm
 
-[PyCharm][pycharm download] is an `IDE` (_Integrated Development Environment_) built by [JetBrains][jetbrains].
- It is purpose-built for Python and is popular among professionals .
- Like VS Code, it can be extended with various paid and unpaid plugins, themes, and formatters.
- The paid version also supports [Django development][pycharm django dev], [Docker development][pycharm docker], and [Database integration][pycharm database tools].
+[PyCharm][pycharm download] là một `IDE` (_Integrated Development Environment_) do [JetBrains][jetbrains] xây dựng.
+Nó được thiết kế chuyên cho Python và rất phổ biến trong giới lập trình viên chuyên nghiệp.
+Tương tự VS Code, PyCharm có thể mở rộng bằng nhiều plugin, giao diện và formatter trả phí lẫn miễn phí.
+Phiên bản trả phí còn hỗ trợ [phát triển Django][pycharm django dev], [phát triển với Docker][pycharm docker], và [tích hợp cơ sở dữ liệu][pycharm database tools].
 
-- Information on setting up Python versions can be found in [configuring a Python Interpreter][pycharm interpreter config] and [configuring a virtual environment][pycharm config venv].
+- Thông tin về thiết lập phiên bản Python có trong tài liệu [cấu hình trình thông dịch (*interpreter*) Python][pycharm interpreter config] và [cấu hình môi trường ảo][pycharm config venv].
 
-#### Pycharm and Pytest
+#### Pycharm và Pytest
 
-  - Steps for setting up pytest with pycharm can be found [here][pycharm pytest docs].
-  - Pycharm defaults to using `unittest`, so you must have `pytest` installed into the environment you are using with pycharm (_see the interpreter and environment documents above_), and then point pycharm to it.
-  - [Running Tests][pycharm gui running tests] directly from the GUI is really easy, but don't forget to take a good look at the underlying [pytest parameters][extra-arguments-pytest], so that it is set up to your liking.
-  - General documentation for running tests and debugging in pycharm can be found [here][pycharm run tests].
-  - Additional debugging tools and guidance can be found [here][pycharm debugging tools].
-    -  **warning**:  The `coverage` plugin for `pytest` will break pycharm's debugger.
-       See [run/debug configuration: pytest][pycharm debug configuration] for more information.
+  - Các bước thiết lập pytest với PyCharm có thể xem [tại đây][pycharm pytest docs].
+  - PyCharm mặc định dùng `unittest`, nên bạn phải cài `pytest` vào đúng môi trường đang dùng với PyCharm (_xem tài liệu về trình thông dịch và môi trường ở trên_), sau đó trỏ PyCharm tới môi trường đó.
+  - [Chạy kiểm thử][pycharm gui running tests] trực tiếp từ giao diện đồ hoạ rất đơn giản, nhưng đừng quên kiểm tra kỹ các [tham số (*parameter*) pytest][extra-arguments-pytest] bên dưới để thiết lập đúng ý bạn.
+  - Tài liệu chung về chạy kiểm thử và debug trong PyCharm có thể xem [tại đây][pycharm run tests].
+  - Các công cụ và hướng dẫn debug bổ sung có thể xem [tại đây][pycharm debugging tools].
+    - **Lưu ý**: Plugin `coverage` cho `pytest` sẽ làm hỏng trình debug của PyCharm.
+       Xem [cấu hình run/debug: pytest][pycharm debug configuration] để biết thêm thông tin.
 
 <br>
 
 ### <a name="spyder-ide">Spyder IDE
 
-[Spyder][spyder-ide] is a cross-platform free and open source Python IDE tailored for the scientific community.
-It is commonly included with the Anaconda distribution of Python, but can be [installed by itself][spyder standalone installers] and used with any version of Python.
-We recommend a standalone installation to ensure maximum flexibility, and that there are no package conflicts.
+[Spyder][spyder-ide] là một IDE Python đa nền tảng, miễn phí và mã nguồn mở, được thiết kế riêng cho cộng đồng khoa học.
+Công cụ này thường đi kèm bản phân phối Anaconda Python, nhưng cũng có thể [cài đặt độc lập][spyder standalone installers] và dùng với bất kỳ phiên bản Python nào.
+Chúng ta khuyến nghị cài đặt độc lập để đảm bảo tính linh hoạt tối đa và tránh xung đột package.
 
-Spyder fully supports `venv` and `conda` environments.
-It includes an integrated [IPython][ipython] interactive terminal, an interactive debugger, and rich support for in-editor graphing and data exploration.
-Integrations with [Jupyter Notebooks][spyder notebook plugin] and [testing tools][spyder unittest plugin] are provided via community-developed plugins.
-You can also write [plugins of your own][writing spyder plugins], using the Spyder API.
+Spyder hỗ trợ đầy đủ môi trường `venv` và `conda`.
+Nó tích hợp sẵn terminal tương tác [IPython][ipython], trình debug tương tác, cùng khả năng vẽ đồ thị và khám phá dữ liệu trực tiếp trong trình soạn thảo.
+Việc tích hợp [Jupyter Notebook][spyder notebook plugin] và [công cụ kiểm thử][spyder unittest plugin] được cung cấp thông qua các plugin do cộng đồng phát triển.
+Bạn cũng có thể tự viết [plugin của riêng mình][writing spyder plugins] bằng Spyder API.
 
 
 - <details>
-   <summary>Spyder <a href="https://docs.spyder-ide.org/current/installation.html">installation guide</a></summary>
+   <summary>Spyder <a href="https://docs.spyder-ide.org/current/installation.html">hướng dẫn cài đặt</a></summary>
 
-  - [Standalone installers][spyder standalone installers]
-  - [Alternative installation methods][spyder alternate installation]
-  - [Notes on upgrading Spyder][spyder updating install]
-  - Spyder [troubleshooting guide][spyder troubleshooting guide]
+  - [Bộ cài đặt độc lập][spyder standalone installers]
+  - [Các phương pháp cài đặt thay thế][spyder alternate installation]
+  - [Lưu ý khi nâng cấp Spyder][spyder updating install]
+  - [Hướng dẫn khắc phục sự cố][spyder troubleshooting guide] của Spyder
 
   </details>
 
 - <details>
-   <summary>Spyder <a href="https://docs.spyder-ide.org/current/quickstart.html">quickstart guide</a></summary>
+   <summary>Spyder <a href="https://docs.spyder-ide.org/current/quickstart.html">hướng dẫn bắt đầu nhanh</a></summary>
 
-  - [First steps video][spyder first steps]
-  - [Running via Anaconda][spyder with Anaconda]
-  - [Creating a conda env just for Spyder][spyder conda env]
+  - [Video những bước đầu tiên][spyder first steps]
+  - [Chạy thông qua Anaconda][spyder with Anaconda]
+  - [Tạo môi trường conda riêng cho Spyder][spyder conda env]
 
   </details>
 
-- Spyder [FAQ][spyder faq]
-- Setting Python [versions/virtual environments][spyder environments] in Spyder
-- Setting up Spyder to run `unittest` and `pytest` tests via [spyder unittest plugin][spyder unittest plugin]
-- Additional [spyder plugins][spyder plugins list]
+- [FAQ][spyder faq] của Spyder
+- Thiết lập [phiên bản Python/môi trường ảo][spyder environments] trong Spyder
+- Thiết lập Spyder để chạy kiểm thử `unittest` và `pytest` qua [spyder unittest plugin][spyder unittest plugin]
+- Các [plugin Spyder khác][spyder plugins list]
 
 <br>
 
 ### <a name="emacs"></a>Emacs
 
-[Emacs][emacs] is a free, open source, and highly customizable text editor written in Lisp.
-A great [installation and setup guide][emacs setup at real python] is available at Real Python.
+[Emacs][emacs] là trình soạn thảo văn bản miễn phí, mã nguồn mở và tuỳ biến cao, được viết bằng Lisp.
+Real Python có một [hướng dẫn cài đặt và thiết lập][emacs setup at real python] rất hay.
 
-- The [Emacs Wiki][emacs wiki python programming] also has a good guide to Python programming with Emacs.
-- [Full Stack Python][emacs at fullstack python] also collects some good information and links for getting started with Emacs.
+- [Emacs Wiki][emacs wiki python programming] cũng có hướng dẫn tốt về lập trình Python với Emacs.
+- [Full Stack Python][emacs at fullstack python] cũng tổng hợp nhiều thông tin và liên kết hữu ích để bắt đầu với Emacs.
 
 <br>
 
 ### <a name="vim"></a>Vim
 
-[Vim][vimdotorg] is a free and "improved" version of the Unix standard `vi` text editor.
-It is available on a wide variety of operating systems and Linux/Unix flavors.
-A great [installation and setup guide][vim setup at real python] is available at Real Python, and handy cheat sheets are available at [vimsheet][vim cheat sheet], [glump][glump vim cheatsheet], and [rtorr][rtorr vim cheat sheet].
+[Vim][vimdotorg] là phiên bản miễn phí và "cải tiến" của trình soạn thảo văn bản Unix tiêu chuẩn `vi`.
+Công cụ này có mặt trên rất nhiều hệ điều hành và biến thể Linux/Unix khác nhau.
+Real Python cung cấp một [hướng dẫn cài đặt và thiết lập][vim setup at real python] rất hữu ích, cùng các bảng tra cứu nhanh tiện lợi tại [vimsheet][vim cheat sheet], [glump][glump vim cheatsheet], và [rtorr][rtorr vim cheat sheet].
 
 
-Even if you decide editing Python code in `vim` is not for you, it is recommended that you familiarize yourself with a basic set of commands.
-`vim` or `vi` is often a "base" or "default" text editor in Linux and Unix distributions and is the default editor for `git` commit messages (_among other things_) on those systems.
-Chances are good you will find yourself on a *nix system needing to edit a configuration file with only `vi` available, so knowing how to [quit vim][how do I quit vim] is (_at the very least_) good self defense.
+Ngay cả khi bạn không chọn viết mã Python bằng `vim`, bạn vẫn nên làm quen với một số lệnh cơ bản.
+`vim` hoặc `vi` thường là trình soạn thảo văn bản "cơ bản" hoặc "mặc định" trên các bản phân phối Linux và Unix, và là trình soạn thảo mặc định cho thông điệp commit của `git` (_cùng nhiều tác vụ khác_) trên những hệ thống đó.
+Rất có khả năng bạn sẽ gặp một hệ thống *nix cần sửa file cấu hình khi chỉ có sẵn `vi`, nên biết cách [thoát khỏi vim][how do I quit vim] ít nhất cũng là kỹ năng tự vệ hữu ích.
 
 <br>
 
 ### <a name="spacemacs"></a>Spacemacs
 
-[Spacemacs][spacemacs] (_[github repo][spacemacs github repo]_) is a free community-driven distribution of Emacs that combines functionality from both Emacs and Vim.
+[Spacemacs][spacemacs] (_[kho mã GitHub][spacemacs github repo]_) là bản phân phối Emacs miễn phí do cộng đồng duy trì, kết hợp tính năng của cả Emacs lẫn Vim.
 
-- Official documentation can be found [here][spacemacs official docs].
-- This [guide][opensource spacemacs guide] at opensource gives a quick rundown of installation and configuration options.
-- The spacemacs [python layer][spacemacs python layer] adds functionality for testing, linting, environment management, and code formatting.
+- Tài liệu chính thức có thể xem [tại đây][spacemacs official docs].
+- [Hướng dẫn][opensource spacemacs guide] này trên opensource tóm tắt nhanh các tuỳ chọn cài đặt và cấu hình.
+- [Python layer][spacemacs python layer] của Spacemacs bổ sung các tính năng kiểm thử, linting, quản lý môi trường và định dạng mã nguồn.
 
 <br>
 
-### <a name="sublime-text"></a>Sublime text
+### <a name="sublime-text"></a>Sublime Text
 
-[Sublime text][sublime text 4] is a paid text editor for coding, made by *Sublime HQ Pty Ltd*.
-It is similar to [VS Code](#visual-studio-code), with many [packages and plugins][sublime package control] for customization.
-You can also [develop plugins][sublime plugin development] of your own for the editor using Python.
+[Sublime Text][sublime text 4] là trình soạn thảo mã nguồn có trả phí do *Sublime HQ Pty Ltd* phát triển.
+Nó tương tự [VS Code](#visual-studio-code), với rất nhiều [package và plugin][sublime package control] để tuỳ biến.
+Bạn cũng có thể [phát triển plugin][sublime plugin development] của riêng mình cho trình soạn thảo này bằng Python.
 
-- [Purchasing and installing][sublime purchasing and installing] Sublime.
-- Sublime [documentation][sublime official docs] and [support documentation][sublime support docs].
-- Sublime [community documentation][sublime community docs].
-- Full Stack Python has a great guide on [Sublime Text][sublime at fullstack python], with many links to tutorials.
-- Real Python also offers a great guide to [setting up Sublime Text 3][sublime text at real python].
-- The Chromium project also has [setup and usage][sublime chromium setup] instructions.
+- [Mua và cài đặt][sublime purchasing and installing] Sublime.
+- [Tài liệu chính thức][sublime official docs] và [tài liệu hỗ trợ][sublime support docs] của Sublime.
+- [Tài liệu cộng đồng][sublime community docs] của Sublime.
+- Full Stack Python có hướng dẫn rất hay về [Sublime Text][sublime at fullstack python], kèm nhiều liên kết đến các bài hướng dẫn.
+- Real Python cũng cung cấp hướng dẫn chi tiết về [thiết lập Sublime Text 3][sublime text at real python].
+- Dự án Chromium cũng có hướng dẫn [thiết lập và sử dụng][sublime chromium setup].
 
 [Installing Python locally]: https://exercism.org/docs/tracks/Python/installation
 [PEP723]: https://packaging.python.org/en/latest/specifications/inline-script-metadata/#inline-script-metadata

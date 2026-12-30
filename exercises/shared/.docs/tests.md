@@ -1,19 +1,17 @@
-# Tests
+# Kiểm thử
 
-
-We use [pytest][pytest: Getting Started Guide] as our website test runner.
-You will need to install `pytest` on your development machine if you want to run tests for the Python track locally.
-You should also install the following `pytest` plugins:
+Chúng ta sử dụng [pytest][Pytest: Getting Started Guide] làm công cụ chạy kiểm thử trên trang web.
+Bạn sẽ cần cài đặt `pytest` trên môi trường phát triển của mình nếu muốn chạy các bài kiểm thử cho lộ trình Python ở môi trường cục bộ.
+Bạn cũng nên cài đặt plugin `pytest` sau:
 
 - [pytest-cache][pytest-cache]
 
-Extended information can be found in our website [Python testing guide][Python track tests page].
+Bạn có thể tìm thêm thông tin chi tiết trong [hướng dẫn kiểm thử Python][Python track tests page] trên trang web của chúng ta.
 
+### Chạy kiểm thử
 
-### Running Tests
-
-To run the included tests, navigate to the folder where the exercise is stored using `cd` in your terminal (_replace `<exercise-folder-location>` below with your path_).
-Test files usually end in `_test.py`, and are the same tests that run on the website when a solution is uploaded.
+Để chạy các bài kiểm thử đi kèm, hãy điều hướng đến thư mục chứa bài tập bằng lệnh `cd` trong terminal (_thay `<exercise-folder-location>` bên dưới bằng đường dẫn của bạn_).
+Các tệp kiểm thử thường có đuôi `_test.py`, và cũng chính là các bài kiểm thử được chạy trên trang web khi bạn tải lời giải lên.
 
 #### Linux/MacOS
 
@@ -21,7 +19,7 @@ Test files usually end in `_test.py`, and are the same tests that run on the web
 $ cd <path/to/exercise-folder-location>
 ```
 
-####  Windows
+#### Windows
 
 ```powershell
 PS C:\Users\foobar> cd <path\to\exercise-folder-location>
@@ -29,44 +27,43 @@ PS C:\Users\foobar> cd <path\to\exercise-folder-location>
 
 <br>
 
-Next, run the `pytest` command in your terminal, replacing `<exercise_test.py>` with the name of the test file:
+Tiếp theo, chạy lệnh `pytest` trong terminal, thay `<exercise_test.py>` bằng tên tệp kiểm thử:
 
-####  Linux/MacOS
+#### Linux/MacOS
 
 ```bash
 $ python3 -m pytest -o markers=task <exercise_test.py>
 ==================== 7 passed in 0.08s ====================
 ```
 
-####  Windows
+#### Windows
 
 ```powershell
 PS C:\Users\foobar> py -m pytest -o markers=task <exercise_test.py>
 ==================== 7 passed in 0.08s ====================
 ```
 
+### Các tuỳ chọn thông dụng
 
-### Common options
-- `-o` : override default `pytest.ini` (_you can use this to avoid marker warnings_).
-- `-v` : enable verbose output.
-- `-x` : stop running tests on first failure.
-- `--ff` : run failures from previous test before running other test cases.
+- `-o` : ghi đè `pytest.ini` mặc định (_bạn có thể dùng tuỳ chọn này để tránh cảnh báo về marker_).
+- `-v` : bật chế độ đầu ra chi tiết.
+- `-x` : dừng chạy kiểm thử ngay ở lỗi đầu tiên.
+- `--ff` : chạy lại các bài kiểm thử thất bại từ lần chạy trước đó trước khi chạy các ca kiểm thử khác.
 
-For additional options, use `python3 -m pytest -h` or `py -m pytest -h`.
+Để xem thêm các tuỳ chọn khác, hãy dùng lệnh `python3 -m pytest -h` hoặc `py -m pytest -h`.
 
+### Khắc phục cảnh báo
 
-### Fixing warnings
-
-If you do not use `pytest -o markers=task` when invoking `pytest`, you might receive a `PytestUnknownMarkWarning` for tests that use our new syntax:
+Nếu bạn không dùng `pytest -o markers=task` khi gọi `pytest`, bạn có thể gặp cảnh báo `PytestUnknownMarkWarning` đối với các bài kiểm thử sử dụng cú pháp mới của chúng ta:
 
 ```bash
 PytestUnknownMarkWarning: Unknown pytest.mark.task - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/mark.html
 ```
 
-To avoid typing `pytest -o markers=task` for every test you run, you can use a `pytest.ini` configuration file.
-We have made one that can be downloaded from the top level of the Python track directory: [pytest.ini][pytest.ini].
+Để tránh phải gõ `pytest -o markers=task` cho mỗi lần chạy kiểm thử, bạn có thể dùng tệp cấu hình `pytest.ini`.
+Chúng ta đã tạo sẵn một tệp mà bạn có thể tải về từ thư mục gốc của lộ trình Python: [pytest.ini][pytest.ini].
 
-You can also create your own `pytest.ini` file with the following content:
+Bạn cũng có thể tự tạo tệp `pytest.ini` với nội dung sau:
 
 ```ini
 [pytest]
@@ -74,16 +71,15 @@ markers =
     task: A concept exercise task.
 ```
 
-Placing the `pytest.ini` file in the _root_ or _working_ directory for your Python track exercises will register the marks and stop the warnings.
-More information on pytest marks can be found in the `pytest` documentation on [marking test functions][pytest: marking test functions with attributes] and the `pytest` documentation on [working with custom markers][pytest: working with custom markers].
+Việc đặt tệp `pytest.ini` trong thư mục *gốc* hoặc thư mục *làm việc* của các bài tập lộ trình Python sẽ đăng ký các marker và ngừng hiển thị cảnh báo.
+Bạn có thể tìm thêm thông tin về các marker của pytest trong tài liệu `pytest` về [đánh dấu các hàm kiểm thử][pytest: marking test functions with attributes] và tài liệu `pytest` về [làm việc với các marker tuỳ chỉnh][pytest: working with custom markers].
 
-Information on customizing pytest configurations can be found in the `pytest` documentation on [configuration file formats][pytest: configuration file formats].
+Bạn có thể tìm thêm thông tin về cách tuỳ chỉnh cấu hình pytest trong tài liệu `pytest` về [định dạng tệp cấu hình][pytest: configuration file formats].
 
+### Mở rộng IDE hoặc trình soạn thảo mã của bạn
 
-### Extending your IDE or Code Editor
-
-Many IDEs and code editors have built-in support for using `pytest` and other code quality tools.
-Some community-sourced options can be found on our [Python track tools page][Python track tools page].
+Nhiều IDE và trình soạn thảo mã có sẵn hỗ trợ tích hợp cho `pytest` và các công cụ đảm bảo chất lượng mã khác.
+Một số tuỳ chọn do cộng đồng đóng góp có thể được tìm thấy trên [trang công cụ lộ trình Python][Python track tools page].
 
 [Pytest: Getting Started Guide]: https://docs.pytest.org/en/stable/getting-started.html
 [Python track tools page]: https://exercism.org/docs/tracks/python/tools

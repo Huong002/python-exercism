@@ -1,34 +1,34 @@
-# Hints
+# Gợi ý
 
-## General
+## Tổng quan
 
-Use only f-strings or the `format()` method to build a leaflet containing basic information about an event.
+Chỉ dùng f-strings hoặc method `format()` để tạo một tờ rơi chứa thông tin cơ bản về một sự kiện.
 
-- [Introduction to string formatting in Python][str-f-strings-docs]
-- [Article on realpython.com][realpython-article]
+- [Giới thiệu về định dạng chuỗi (*string*) trong Python][str-f-strings-docs]
+- [Bài viết trên realpython.com][realpython-article]
 
-## 1. Capitalize the header
+## 1. Viết hoa tiêu đề
 
-- Capitalize the title using the str method `capitalize`.
+- Viết hoa chữ cái đầu của tiêu đề bằng method `capitalize` của `str`.
 
-## 2. Format the date
+## 2. Định dạng ngày tháng
 
-- The `date` should be formatted manually using `f''` or `''.format()`.
-- The `date` should use this format: 'Month day, year'.
+- `date` cần được định dạng thủ công bằng `f''` hoặc `''.format()`.
+- `date` cần dùng định dạng: 'Month day, year'.
 
-## 3. Render the unicode characters as icons
+## 3. Hiển thị các ký tự Unicode dưới dạng biểu tượng
 
-- One way of rendering with `format` would be to use the unicode prefix `u'{}'`.
+- Một cách để hiển thị bằng `format` là dùng tiền tố Unicode `u'{}'`.
 
-## 4. Display the finished leaflet
+## 4. Hiển thị tờ rơi hoàn chỉnh
 
-- Find the right [format_spec field][formatspec-docs] to align the asterisks and characters.
-- Section 1 is the `header` as a capitalized string.
-- Section 2 is the `date`.
-- Section 3 is the list of artists, each artist is associated with the unicode character having the same index.
-- Each line should contain 20 characters.
-- Write concise code to add the necessary empty lines between each section.
-- If the date is not given, replace it with a blank line.
+- Tìm đúng [trường format_spec][formatspec-docs] để căn chỉnh các dấu hoa thị và ký tự.
+- Phần 1 là `header` ở dạng chuỗi đã viết hoa chữ cái đầu.
+- Phần 2 là `date`.
+- Phần 3 là danh sách nghệ sĩ, mỗi nghệ sĩ đi kèm ký tự Unicode có cùng chỉ số (*index*).
+- Mỗi dòng cần chứa đúng 20 ký tự.
+- Viết mã ngắn gọn để thêm các dòng trống cần thiết giữa mỗi phần.
+- Nếu không truyền ngày tháng, hãy thay bằng một dòng trống.
 
 ```python
 ******************** # 20 asterisks

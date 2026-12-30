@@ -1,19 +1,22 @@
-# Instructions
+# Hướng dẫn
 
-Your acquaintance Erin needs to print thousands of handbills for multiple events and they need your help! They've asked you to create the layout for a leaflet containing a header, an optional date, and a list of artists -- each associated with a _unicode icon_. The goal is to `print` and distribute your cool new leaflet design - and you'll need all your Python string formatting skills to succeed.
+Người quen của bạn là Erin cần in hàng nghìn tờ rơi cho nhiều sự kiện khác nhau và nhờ bạn giúp đỡ!
+Họ yêu cầu bạn tạo bố cục cho một tờ rơi gồm tiêu đề, ngày tháng tuỳ chọn và danh sách nghệ sĩ — mỗi người đi kèm với một _biểu tượng Unicode_.
+Mục tiêu là `print` và phân phát thiết kế tờ rơi mới cực ngầu của bạn — và bạn sẽ cần tất cả kỹ năng định dạng chuỗi (*string*) trong Python để hoàn thành.
 
-## 1. Create the class with a capitalized header
+## 1. Tạo lớp với tiêu đề viết hoa
 
-The `capitalize_header` function should take in an event name and return the capitalized version of the event name.
+Hàm `capitalize_header` cần nhận vào tên một sự kiện và trả về phiên bản đã viết hoa chữ cái đầu của tên sự kiện đó.
 
 ```python
 >>> capitalize_header("fan meetup")
 "Fan meetup"
 ```
 
-## 2. Format the date
+## 2. Định dạng ngày tháng
 
-Create a new method `format_date` which takes in a list which contains a date, month, and a year. It displays the formatted date with the format `<month_name> <date>, <year>`
+Hãy tạo một method mới tên `format_date` nhận vào một `list` chứa ngày, tháng và năm.
+Nó hiển thị ngày tháng đã được định dạng theo mẫu `<month_name> <date>, <year>`.
 
 ```python
 >>> convert_date([9, 4, 2020])
@@ -24,30 +27,30 @@ Create a new method `format_date` which takes in a list which contains a date, m
 "May 13, 2030"
 ```
 
-## 3. Render the unicode code points as icons
+## 3. Hiển thị các mã điểm Unicode dưới dạng biểu tượng
 
-When the method `display_icons` is called, the list of unicode code points passed should be rendered and returned as a `list` of _icons_.
+Khi method `display_icons` được gọi, danh sách các mã điểm Unicode truyền vào cần được kết xuất và trả về dưới dạng một `list` các _biểu tượng_.
 
 ```python
 >>> leaflet.display_icons(['\U00000040', '\U0001D70B'])
 ['@', '𝜋']
 ```
 
-## 4. Display the finished leaflet
+## 4. Hiển thị tờ rơi hoàn chỉnh
 
-Now you will use all the functions above, and combine them in the `print_leaflet` function.
-It should take an `event_name`, a list of `icons`, a list of `authors`, and an `event_date` list.
+Giờ bạn sẽ sử dụng tất cả các hàm ở trên và kết hợp chúng trong hàm `print_leaflet`.
+Hàm cần nhận vào `event_name`, một danh sách `icons`, một danh sách `authors` và một danh sách `event_date`.
 
-The poster should abide by the layout below.
+Áp phích cần tuân theo bố cục bên dưới.
 
-The leaflet follows a specific layout in the shape of a rectangle:
+Tờ rơi có bố cục cụ thể hình chữ nhật:
 
-- The first and last rows contain 20 asterisks. `"*"`
-- Each section is separated by an empty row above and below it.
-- An empty row contains only one asterisk at the beginning and one at the end.
-- The first section is the header of the leaflet, this title is capitalized.
-- The second section is the option date, if the date is not passed, this section should be an empty row.
-- The third and last section is the list of the artists, each artist associated with the corresponding icon.
+- Hàng đầu tiên và hàng cuối cùng chứa 20 dấu hoa thị `"*"`.
+- Mỗi phần được ngăn cách bởi một dòng trống ở phía trên và phía dưới.
+- Một dòng trống chỉ chứa một dấu hoa thị ở đầu và một dấu hoa thị ở cuối.
+- Phần đầu tiên là tiêu đề của tờ rơi, tiêu đề này được viết hoa chữ cái đầu.
+- Phần thứ hai là ngày tháng tuỳ chọn; nếu không truyền ngày, phần này sẽ là một dòng trống.
+- Phần thứ ba và cuối cùng là danh sách các nghệ sĩ, mỗi nghệ sĩ đi kèm biểu tượng tương ứng.
 
 ```python
 ********************

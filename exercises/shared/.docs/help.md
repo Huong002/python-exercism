@@ -1,20 +1,19 @@
-# Help
+# Trợ giúp
 
-Below are some resources for getting help if you run into trouble:
+Dưới đây là một số nguồn tài nguyên để bạn tìm sự trợ giúp nếu gặp khó khăn:
 
-- [The PSF] hosts Python downloads, documentation, and community resources.
-- [Python Community Forum]'s help, PEP discussion, core Python committers, and more.
-- [The Exercism Community on Discord].
-- [The Exercism Community Discussion Forums].
-- [Python Community on Discord] is a very helpful and active community.
-- [/r/learnpython/] is a subreddit designed for Python learners.
-- [#python on Libera.Chat] this is where the core developers for the language hang out and get work done.
-- [Free Code Camp Community Forums].
-- [Pythontutor] for stepping through small code snippets visually.
+- [The PSF][The PSF] lưu trữ các bản tải xuống Python, tài liệu và tài nguyên cộng đồng.
+- [Python Community Forums][Python Community Forums] nơi trao đổi trợ giúp, thảo luận PEP, kết nối với các core committer của Python và hơn thế nữa.
+- [Cộng đồng Exercism trên Discord][The Exercism Community on Discord].
+- [Diễn đàn thảo luận cộng đồng Exercism][The Exercism Community Discussion Forums].
+- [Python Community on Discord][Python Community on Discord] là một cộng đồng rất nhiệt tình và sôi nổi.
+- [/r/learnpython/][/r/learnpython/] là một subreddit dành riêng cho người học Python.
+- [#python trên Libera.Chat][#python on Libera.Chat] là nơi các nhà phát triển cốt lõi của ngôn ngữ trao đổi và làm việc.
+- [Free Code Camp Community Forums][Free Code Camp Community Forums].
+- [Pythontutor][Pythontutor] giúp bạn chạy từng bước các đoạn mã nhỏ một cách trực quan.
 
-Additionally, [StackOverflow] is a good spot to search for your problem/question to see if it has been answered already.
- If not - you can always [ask][SO-ask] or [answer][SO-answer] someone else's question.
-
+Ngoài ra, [StackOverflow][StackOverflow] là một nơi tốt để tìm kiếm vấn đề hoặc câu hỏi của bạn xem đã có ai trả lời chưa.
+Nếu chưa, bạn luôn có thể [đặt câu hỏi][SO-ask] hoặc [trả lời][SO-answer] câu hỏi của người khác.
 
 [The PSF]: https://www.python.org
 [Python Community Forums]: https://discuss.python.org/

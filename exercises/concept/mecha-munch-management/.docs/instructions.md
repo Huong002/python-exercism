@@ -1,20 +1,20 @@
-# Instructions
+# Hướng dẫn
 
-Mecha Munch™, a grocery shopping automation company, has just hired you to work on their ordering app.
-Your team is tasked with building an MVP (_[minimum viable product][mvp]_) that manages all the basic shopping cart activities, allowing users to add, remove, and sort their grocery orders.
-Thankfully, a different team is handling all the money and check-out functions!
+Mecha Munch™, một công ty tự động hoá việc mua sắm tạp hoá, vừa tuyển bạn vào làm ứng dụng đặt hàng của họ.
+Nhóm của bạn được giao nhiệm vụ xây dựng một MVP (_[sản phẩm khả dụng tối thiểu][mvp]_) để quản lý tất cả các thao tác giỏ hàng cơ bản, cho phép người dùng thêm, xoá và sắp xếp các món đồ cần mua.
+May mắn là một nhóm khác sẽ lo toàn bộ phần tiền nong và thanh toán!
 
-## 1. Add Item(s) to the User's Shopping Cart
+## 1. Thêm mặt hàng vào giỏ hàng của người dùng
 
-The MVP should allow the user to add items to their shopping cart.
-This could be a single item or multiple items at once.
-Since this is an MVP, item quantity is indicated by _repeats_.
-If a user wants to add 2 Oranges, 'Oranges' will appear twice in the input iterable.
-If the user already has the item in their cart, the cart quantity should be increased by 1.
-If the item is _new_ to the cart, it should be added with a quantity of 1.
+MVP cần cho phép người dùng thêm mặt hàng vào giỏ hàng.
+Đó có thể là một mặt hàng đơn lẻ hoặc nhiều mặt hàng cùng lúc.
+Vì đây là MVP, số lượng mặt hàng được biểu thị bằng cách _lặp lại_.
+Nếu người dùng muốn thêm 2 quả cam ('Oranges'), chuỗi 'Oranges' sẽ xuất hiện hai lần trong đối tượng khả lặp (*iterable*) đầu vào.
+Nếu người dùng đã có mặt hàng đó trong giỏ, số lượng trong giỏ cần được tăng thêm 1.
+Nếu mặt hàng đó _mới_ so với giỏ hàng, nó cần được thêm vào với số lượng là 1.
 
-Create the function `add_item(<current_cart>, <items_to_add>)` that takes a cart dictionary and any list-like iterable of items to add as arguments.
-It should return a new/updated shopping cart dictionary for the user.
+Hãy tạo hàm `add_item(<current_cart>, <items_to_add>)` nhận vào một dictionary giỏ hàng và bất kỳ đối tượng khả lặp dạng list nào chứa các mặt hàng cần thêm làm đối số (*argument*).
+Hàm cần trả về một dictionary giỏ hàng mới hoặc đã được cập nhật cho người dùng.
 
 ```python
 >>> add_item({'Banana': 3, 'Apple': 2, 'Orange': 1},
@@ -26,18 +26,18 @@ It should return a new/updated shopping cart dictionary for the user.
 {'Banana': 5, 'Apple': 2, 'Orange': 2, 'Blueberries': 1}
 ```
 
-## 2. Read in Items Listed in the User's Notes App
+## 2. Đọc các mặt hàng từ ứng dụng ghi chú của người dùng
 
-Uh-oh.
-Looks like the product team is engaging in [feature creep][feature creep].
-They want to add extra functionality to the MVP.
-The application now has to create a shopping cart by reading items off a user's notes app.
-Convenient for the users, but slightly more work for the team.
+Ôi không.
+Có vẻ nhóm sản phẩm đang bị [trượt phạm vi tính năng][feature creep].
+Họ muốn thêm chức năng bổ sung cho MVP.
+Giờ đây ứng dụng phải tạo ra một giỏ hàng bằng cách đọc các mặt hàng từ ứng dụng ghi chú của người dùng.
+Tiện lợi cho người dùng, nhưng hơi tốn thêm công cho đội ngũ.
 
-Create the function `read_notes(<notes>)` that can take any list-like iterable as an argument.
-The function should parse the items and create a user shopping cart/dictionary.
-Each item should be added with a quantity of 1.
-The new user cart should then be returned.
+Hãy tạo hàm `read_notes(<notes>)` có thể nhận bất kỳ đối tượng khả lặp dạng list nào làm đối số.
+Hàm cần phân tích các mặt hàng và tạo ra một giỏ hàng/dictionary cho người dùng.
+Mỗi mặt hàng cần được thêm vào với số lượng là 1.
+Sau đó trả về giỏ hàng mới của người dùng.
 
 ```python
 >>> read_notes(('Banana','Apple', 'Orange'))
@@ -47,14 +47,14 @@ The new user cart should then be returned.
 {'Blueberries' : 1, 'Pear' : 1, 'Orange' : 1, 'Banana' : 1, 'Apple' : 1}
 ```
 
-## 3. Update Recipe "Ideas" Section
+## 3. Cập nhật mục "Ý tưởng" công thức nấu ăn
 
-The app has an "ideas" section that's filled with finished recipes from various cuisines.
-The user can select any one of these recipes and have all its ingredients added to their shopping cart automatically.
-The project manager has asked you create a way to edit these "ideas" recipes, since the content team keeps changing around ingredients and quantities.
+Ứng dụng có một mục "ideas" (ý tưởng) chứa đầy các công thức hoàn chỉnh từ nhiều nền ẩm thực khác nhau.
+Người dùng có thể chọn bất kỳ công thức nào trong số đó và tự động thêm tất cả nguyên liệu của nó vào giỏ hàng.
+Quản lý dự án yêu cầu bạn tạo một cách để chỉnh sửa các công thức "ideas" này, vì nhóm nội dung cứ liên tục thay đổi nguyên liệu và số lượng.
 
-Create the function `update_recipes(<ideas>, <recipe_updates>)` that takes an "ideas" dictionary and an iterable of recipe updates as arguments.
-The function should return the new/updated "ideas" dictionary.
+Hãy tạo hàm `update_recipes(<ideas>, <recipe_updates>)` nhận vào một dictionary "ideas" và một đối tượng khả lặp chứa các bản cập nhật công thức làm đối số.
+Hàm cần trả về dictionary "ideas" mới hoặc đã được cập nhật.
 
 ```python
 >>>update_recipes(
@@ -83,27 +83,27 @@ The function should return the new/updated "ideas" dictionary.
  'Blueberry Crumble': {'Blueberries': 2, 'Whipped Creme': 2, 'Granola Topping': 2, 'Yogurt': 3}}
 ```
 
-## 4. Sort the Items in the User Cart
+## 4. Sắp xếp các mặt hàng trong giỏ hàng của người dùng
 
-Once a user has started a cart, the app allows them to sort their items alphabetically.
-This makes things easier to find, and helps when there are data-entry errors like having 'potatoes' and 'Potato' in the database.
+Khi người dùng đã có giỏ hàng, ứng dụng cho phép họ sắp xếp các mặt hàng theo thứ tự bảng chữ cái.
+Điều này giúp tìm đồ dễ hơn, và hỗ trợ phát hiện các lỗi nhập liệu như có cả 'potatoes' và 'Potato' trong cơ sở dữ liệu.
 
-Create the function `sort_entries(<cart>)` that takes a shopping cart/dictionary as an argument and returns a new, alphabetically sorted one.
+Hãy tạo hàm `sort_entries(<cart>)` nhận vào một giỏ hàng/dictionary làm đối số và trả về một giỏ hàng mới đã được sắp xếp theo thứ tự bảng chữ cái.
 
 ```python
 >>> sort_entries({'Banana': 3, 'Apple': 2, 'Orange': 1})
 {'Apple': 2, 'Banana':3, 'Orange': 1}
 ```
 
-## 5. Send User Shopping Cart to Store for Fulfillment
+## 5. Gửi giỏ hàng của người dùng đến cửa hàng để xử lý đơn
 
-The app needs to send a given user's cart to the store for fulfillment.
-However, the shoppers in the store need to know which store aisle the item can be found in and if the item needs refrigeration.
-So (_rather arbitrarily_) the "fulfillment cart" needs to be sorted in reverse alphabetical order with item quantities combined with location and refrigeration information.
+Ứng dụng cần gửi giỏ hàng của một người dùng đến cửa hàng để xử lý đơn hàng.
+Tuy nhiên, nhân viên mua hộ tại cửa hàng cần biết mặt hàng nằm ở dãy kệ nào và có cần bảo quản lạnh hay không.
+Vì vậy (_khá tuỳ tiện_), "giỏ hàng xử lý đơn" (*fulfillment cart*) cần được sắp xếp theo thứ tự bảng chữ cái ngược lại, với số lượng mặt hàng kết hợp cùng thông tin vị trí và bảo quản lạnh.
 
-Create the function `send_to_store(<cart>, <aisle_mapping>)` that takes a user shopping cart and a dictionary that has store aisle number and a `True`/`False` for refrigeration needed for each item.
-The function should `return` a combined "fulfillment cart" that has (quantity, aisle, and refrigeration) for each item the customer is ordering.
-Items should appear in _reverse_ alphabetical order.
+Hãy tạo hàm `send_to_store(<cart>, <aisle_mapping>)` nhận vào giỏ hàng của người dùng và một dictionary chứa số dãy kệ cùng giá trị `True`/`False` cho biết mặt hàng có cần bảo quản lạnh hay không.
+Hàm cần `return` một "giỏ hàng xử lý đơn" kết hợp gồm (số lượng, dãy kệ và bảo quản lạnh) cho từng mặt hàng khách đang đặt.
+Các mặt hàng phải xuất hiện theo thứ tự bảng chữ cái _ngược lại_.
 
 ```python
 >>> send_to_store({'Banana': 3, 'Apple': 2, 'Orange': 1, 'Milk': 2},
@@ -111,16 +111,16 @@ Items should appear in _reverse_ alphabetical order.
 {'Orange': [1, 'Aisle 4', False], 'Milk': [2, 'Aisle 2', True], 'Banana': [3, 'Aisle 5', False], 'Apple': [2, 'Aisle 4', False]}
 ```
 
-## 6. Update the Store Inventory to Reflect what a User Has Ordered.
+## 6. Cập nhật tồn kho cửa hàng theo đơn hàng người dùng đã đặt
 
-The app can't just place customer orders endlessly.
-Eventually, the store is going to run out of various products.
-So your app MVP needs to update the store inventory every time a user sends their order to the store.
-Otherwise, customers will order products that aren't actually available.
+Ứng dụng không thể cứ nhận đơn đặt hàng mãi được.
+Cuối cùng thì cửa hàng cũng sẽ hết nhiều loại sản phẩm.
+Vì vậy bản MVP ứng dụng của bạn cần cập nhật tồn kho cửa hàng mỗi khi người dùng gửi đơn hàng đến cửa hàng.
+Nếu không, khách hàng sẽ đặt phải những sản phẩm thực tế đã hết.
 
-Create the function `update_store_inventory(<fulfillment_cart>, <store_inventory>)` that takes a "fulfillment cart" and a store inventory.
-The function should reduce the store inventory amounts by the number "ordered" in the "fulfillment cart" and then return the updated store inventory.
-Where a store item count falls to 0, the count should be replaced by the message 'Out of Stock'.
+Hãy tạo hàm `update_store_inventory(<fulfillment_cart>, <store_inventory>)` nhận vào một "giỏ hàng xử lý đơn" và một tồn kho cửa hàng.
+Hàm cần trừ số lượng tồn kho cửa hàng đi số lượng "đã đặt" trong "giỏ hàng xử lý đơn", rồi trả về tồn kho cửa hàng đã được cập nhật.
+Khi số lượng của một mặt hàng trong cửa hàng giảm xuống 0, số lượng đó cần được thay bằng thông báo 'Out of Stock'.
 
 ```python
 >>> update_store_inventory({'Orange': [1, 'Aisle 4', False], 'Milk': [2, 'Aisle 2', True], 'Banana': [3, 'Aisle 5', False], 'Apple': [2, 'Aisle 4', False]},

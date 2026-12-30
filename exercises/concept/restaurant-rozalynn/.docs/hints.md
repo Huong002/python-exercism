@@ -1,29 +1,39 @@
-# Hints
+# Gợi ý
 
-## General
+## Tổng quan
 
-- In Python, `None` is frequently used as a placeholder to represent the **absence of a value** for a variable, object, or argument.
+- Trong Python, `None` thường được dùng làm giá trị giữ chỗ (*placeholder*) để biểu thị việc **thiếu giá trị** cho một biến, đối tượng, hoặc đối số (*argument*).
 
-## 1. Make New Seating Chart
+## 1. Tạo sơ đồ chỗ ngồi mới
 
-Remember, you will need to create an empty dictionary first. Next, fill the dictionary _keys_ with however many seats are available and set their _values_ to a **placeholder** to indicate that they are available but unassigned.
+Hãy nhớ rằng trước tiên bạn cần tạo một `dict` rỗng.
+Tiếp theo, điền các *key* của `dict` bằng số lượng ghế còn trống và đặt *value* của chúng thành một **giá trị giữ chỗ** để biểu thị rằng các ghế đó còn trống và chưa được xếp khách.
 
-## 2. Arrange Reservations
+## 2. Sắp xếp đặt bàn
 
-- If there isn't a guest list, you will want to return a `new_seating_chart()` filled with placeholders. A `default argument` for your function might be helpful here. If you do have a guest list, you can start with a `new_seating_chart()`, then loop from 1 to the number of guests and assign them to seats in order.
+- Nếu chưa có danh sách khách, bạn sẽ muốn trả về một `new_seating_chart()` chứa đầy các giá trị giữ chỗ.
+Một `default argument` cho hàm của bạn có thể hữu ích ở đây.
+Nếu đã có danh sách khách, bạn có thể bắt đầu với một `new_seating_chart()`, sau đó lặp từ 1 đến số lượng khách và xếp họ vào các ghế theo thứ tự.
 
-## 3. Find all Available Seats
+## 3. Tìm tất cả các ghế còn trống
 
-- You can loop through all the (key, value) pairs in a dictionary by calling `dict.items()`. You can verify that a variable or value is None through an `if statement` -- `if var is None` will return True if the value is `None`. You can add things to a `list` by calling `list.append()`
+- Bạn có thể lặp qua tất cả các cặp (key, value) trong một `dict` bằng cách gọi `dict.items()`.
+Bạn có thể kiểm tra xem một biến hoặc giá trị có phải là `None` hay không thông qua một `if statement` -- `if var is None` sẽ trả về `True` nếu giá trị là `None`.
+Bạn có thể thêm phần tử vào một `list` bằng cách gọi `list.append()`.
 
-## 4. Current seating capacity
+## 4. Số chỗ ngồi còn trống hiện tại
 
-- You can loop through all of the values in the dict object by calling `dict.values()`. Seats are available when their value is `None`.
+- Bạn có thể lặp qua tất cả các giá trị trong đối tượng `dict` bằng cách gọi `dict.values()`.
+Các ghế được coi là còn trống khi giá trị của chúng là `None`.
 
-## 5. Accommodate Waiting Guests
+## 5. Xếp chỗ cho khách đang chờ
 
-- You need to find the current number of empty seats and check to see if it is greater than or equal to the number of guests waiting. If the guests can be accommodated, you will need to call `find_all_available_seats()` to get a list of seat numbers you can assign guests to. Remember that `range()` can take any sort of number as an argument....**including** the number returned from calling `len()` on a list. Also remember that using `list[index_number]` will return the **value** that is located at the **index number** inside the brackets.
+- Bạn cần tìm số ghế trống hiện tại và kiểm tra xem nó có lớn hơn hoặc bằng số khách đang chờ hay không.
+Nếu có thể xếp chỗ cho khách, bạn sẽ cần gọi `find_all_available_seats()` để lấy danh sách số ghế mà bạn có thể xếp khách vào.
+Hãy nhớ rằng `range()` có thể nhận bất kỳ số nào làm đối số, **bao gồm cả** con số trả về khi gọi `len()` trên một `list`.
+Ngoài ra, hãy nhớ rằng việc dùng `list[index_number]` sẽ trả về **giá trị** nằm tại **chỉ số** bên trong dấu ngoặc vuông.
 
-## 6. Empty the Seats
+## 6. Trả ghế trống
 
-- Given the seating chart `dict`, and a `list` of seat numbers, you'll want to indicate the seat is now available for another guest by replacing their name with a placeholder. Looping through the seat number list and looking for those seats in the dictionary might be helpful here.
+- Với sơ đồ chỗ ngồi `dict` và một `list` các số ghế, bạn sẽ muốn đánh dấu ghế đó giờ đã trống cho khách khác bằng cách thay tên khách bằng giá trị giữ chỗ.
+Việc lặp qua danh sách số ghế và tìm các ghế đó trong `dict` có thể hữu ích ở đây.

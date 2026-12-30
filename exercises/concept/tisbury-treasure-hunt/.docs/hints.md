@@ -1,39 +1,41 @@
-# Hints
+# Gợi ý
 
-## General
+## Tổng quan
 
+- [Tuple][tuples] là các [kiểu dãy (*sequence types*)][sequence types] bất biến (*immutable*) có thể chứa bất kỳ kiểu dữ liệu nào.
+- Tuple là đối tượng [khả lặp (*iterable*)][iterable].
+Nếu bạn cần cả chỉ số lẫn giá trị, hãy dùng [`enumerate()`][enumerate].
+- Các phần tử bên trong tuple có thể được truy cập qua [ký pháp ngoặc vuông (*bracket notation*)][bracket notation], dùng chỉ số bắt đầu từ 0 tính từ bên trái, hoặc -1 tính từ bên phải.
+Bạn cũng có thể dùng các [thao tác dãy thông dụng (*Common Sequence Operations*)][common sequence operations] khác khi làm việc với tuple.
 
-- [Tuples][tuples] are immutable [sequence types][sequence types] that can contain any data type.
-- Tuples are [iterable][iterable].  If you need indexes as well as values, use [`enumerate()`][enumerate]
-- Elements within tuples can be accessed via [bracket notation][bracket notation], using a zero-based index from the left, or -1 from the right. Other [Common Sequence Operations][common sequence operations] can also be used when working with tuples.
+## 1. Trích xuất toạ độ
 
-## 1. Extract coordinates
+- Hãy nhớ: tuple cho phép truy cập qua *chỉ số*, bằng *dấu ngoặc vuông*.
+Chỉ số bắt đầu từ 0 tính từ bên trái.
 
-- Remember: tuples allow access via _index_, using _brackets_. Indexes start from the left at zero.
+## 2. Định dạng toạ độ
 
-## 2. Format coordinates
+- Xem [`class tuple`][class tuple] để biết thêm chi tiết về tuple.
+- Xem [`class str`][class str] để biết thêm chi tiết về chuỗi.
 
-- Check [`class tuple`][class tuple] for more details on tuples.
-- Check [`class str`][class str] for more details on strings.
+## 3. So khớp toạ độ
 
-## 3. Match coordinates
+- Bạn có thể dùng những phương thức nào ở đây để [kiểm tra sự tồn tại (*testing membership*)][testing membership]?
+- Xem [`class tuple`][class tuple] để biết thêm chi tiết về tuple.
+- Bạn có thể tái sử dụng hàm `convert_coordinate()` của mình không?
 
-- What methods could be used here for for [testing membership][testing membership]?.
-- Check [`class tuple`][class tuple] for more details on tuples.
-- Could you re-use your `convert_coordinate()` function?
+## 4. Kết hợp các bản ghi trùng khớp
 
-## 4. Combine matched records
+- Hãy nhớ rằng tuple hỗ trợ tất cả các [thao tác dãy thông dụng][common sequence operations].
+- Bạn có thể tái sử dụng hàm `compare_records()` của mình ở đây không?
 
-- Remember that tuples support all [common sequence operations][common sequence operations].
-- Could you re-use your `compare_records()` function here?
+## 5. "Dọn dẹp" và tạo báo cáo cho tất cả bản ghi
 
-## 5. "Clean up" & make a report of all records
-
-- Remember: tuples are _immutable_, but the contents can be accessed via _index_ using _bracket notation_.
-- Tuples don't have to use parentheses unless there is _ambiguity_.
-- Python has multiple methods of string formatting. [`str.format()`][str.format] and [`f-strings`][f-strings] are two very common ones.
-- There are multiple textual formatting options available via Python's [`format specification mini-language`][format specification mini-language].
-
+- Hãy nhớ: tuple là *bất biến*, nhưng nội dung bên trong vẫn có thể truy cập qua *chỉ số* bằng *ký pháp ngoặc vuông*.
+- Tuple không bắt buộc phải dùng dấu ngoặc đơn trừ khi có sự *mơ hồ*.
+- Python có nhiều cách định dạng chuỗi.
+[`str.format()`][str.format] và [`f-strings`][f-strings] là hai cách rất phổ biến.
+- Có nhiều tuỳ chọn định dạng văn bản khả dụng thông qua [`format specification mini-language`][format specification mini-language] của Python.
 
 [bracket notation]: https://stackoverflow.com/questions/30250282/whats-the-difference-between-the-square-bracket-and-dot-notations-in-python
 [class str]: https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str

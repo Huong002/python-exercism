@@ -1,8 +1,8 @@
-# Instructions
+# Hướng dẫn
 
-Azara and Rui are teammates competing in a pirate-themed treasure hunt.
-One has a list of treasures with map coordinates, the other a list of location names with map coordinates.
-They've also been given blank maps with a starting place marked YOU ARE HERE.
+Azara và Rui là hai đồng đội đang tham gia một cuộc săn tìm kho báu theo chủ đề cướp biển.
+Một người giữ danh sách các kho báu kèm toạ độ trên bản đồ, người kia giữ danh sách tên các địa điểm kèm toạ độ trên bản đồ.
+Họ cũng được phát những tấm bản đồ trống có đánh dấu điểm xuất phát là YOU ARE HERE.
 
 <br>
 <table>
@@ -48,36 +48,32 @@ They've also been given blank maps with a starting place marked YOU ARE HERE.
 
 <br>
 
-But things are a bit disorganized: Azara's coordinates appear to be formatted and sorted differently from Rui's, and they have to keep looking from one list to the other to figure out which treasures go with which locations.
-Being budding pythonistas, they have come to you for help in writing a small program (a set of functions, really) to better organize their hunt information.
+Nhưng mọi thứ đang hơi lộn xộn: toạ độ của Azara dường như được định dạng và sắp xếp khác với toạ độ của Rui, và họ cứ phải nhìn qua lại giữa hai danh sách để tìm xem kho báu nào ứng với địa điểm nào.
+Là những người mới học Python, họ nhờ bạn giúp viết một chương trình nhỏ (thực ra là một tập hợp các hàm) để tổ chức thông tin cuộc săn kho báu của họ gọn gàng hơn.
 
+## 1. Trích xuất toạ độ
 
-## 1. Extract coordinates
-
-Implement the `get_coordinate()` function that takes a `(treasure, coordinate)` pair from Azara's list and returns only the extracted map coordinate.
-
+Hãy triển khai hàm `get_coordinate()` nhận một cặp `(treasure, coordinate)` từ danh sách của Azara và chỉ trả về toạ độ bản đồ đã trích xuất.
 
 ```python
 >>> get_coordinate(('Scrimshawed Whale Tooth', '2A'))
 2A
 ```
 
-## 2. Format coordinates
+## 2. Định dạng toạ độ
 
-Implement the `convert_coordinate()` function that takes a coordinate in the format "2A" and returns a tuple in the format `("2", "A")`.
-
+Hãy triển khai hàm `convert_coordinate()` nhận một toạ độ ở định dạng "2A" và trả về một `tuple` ở định dạng `("2", "A")`.
 
 ```python
 >>> convert_coordinate("2A")
 ("2", "A")
 ```
 
-## 3. Match coordinates
+## 3. So khớp toạ độ
 
-Implement the `compare_records()` function that takes a `(treasure, coordinate)` pair and a `(location, coordinate, quadrant)` record and compares coordinates from each.
-Return **`True`** if the coordinates "match", and return **`False`** if they do not.
-Re-format coordinates as needed for accurate comparison.
-
+Hãy triển khai hàm `compare_records()` nhận một cặp `(treasure, coordinate)` và một bản ghi `(location, coordinate, quadrant)` rồi so sánh toạ độ từ mỗi bên.
+Trả về **`True`** nếu hai toạ độ "khớp nhau", và trả về **`False`** nếu không khớp.
+Định dạng lại toạ độ nếu cần để so sánh chính xác.
 
 ```python
 >>> compare_records(('Brass Spyglass', '4B'), ('Seaside Cottages', ('1', 'C'), 'blue'))
@@ -87,12 +83,11 @@ False
 True
 ```
 
-## 4. Combine matched records
+## 4. Kết hợp các bản ghi trùng khớp
 
-Implement the `create_record()` function that takes a `(treasure, coordinate)` pair from Azara's list and a `(location, coordinate, quadrant)` record from Rui's list and returns `(treasure, coordinate, location, coordinate, quadrant)` **if the coordinates match**.
-If the coordinates _do not_ match, return the string **"not a match"**.
-Re-format the coordinate as needed for accurate comparison.
-
+Hãy triển khai hàm `create_record()` nhận một cặp `(treasure, coordinate)` từ danh sách của Azara và một bản ghi `(location, coordinate, quadrant)` từ danh sách của Rui rồi trả về `(treasure, coordinate, location, coordinate, quadrant)` **nếu hai toạ độ khớp nhau**.
+Nếu hai toạ độ *không* khớp nhau, trả về chuỗi **"not a match"**.
+Định dạng lại toạ độ nếu cần để so sánh chính xác.
 
 ```python
 >>> create_record(('Brass Spyglass', '4B'), ('Abandoned Lighthouse', ('4', 'B'), 'Blue'))
@@ -102,12 +97,12 @@ Re-format the coordinate as needed for accurate comparison.
 "not a match"
 ```
 
-## 5. "Clean up" & make a report of all records
+## 5. "Dọn dẹp" và tạo báo cáo cho tất cả bản ghi
 
-Clean up the combined records from Azara and Rui so that there's only one set of coordinates per record. Make a report so they can see one list of everything they need to put on their maps.
-Implement the `clean_up()` function that takes a tuple of tuples (_everything from both lists_), looping through the _outer_ tuple, dropping the unwanted coordinates from each _inner_ tuple and adding each to a 'report'.
-Format and return the 'report' so that there is one cleaned record on each line.
-
+Dọn dẹp các bản ghi đã kết hợp từ Azara và Rui để mỗi bản ghi chỉ còn một bộ toạ độ.
+Tạo một báo cáo để họ có thể xem một danh sách duy nhất gồm mọi thứ cần đánh dấu lên bản đồ.
+Hãy triển khai hàm `clean_up()` nhận một `tuple` chứa các `tuple` (_mọi thứ từ cả hai danh sách_), lặp qua `tuple` *ngoài*, loại bỏ toạ độ không mong muốn khỏi mỗi `tuple` *trong* và thêm từng mục vào một 'report'.
+Định dạng và trả về 'report' sao cho mỗi dòng chứa một bản ghi đã được dọn dẹp.
 
 ```python
 >>> clean_up((('Brass Spyglass', '4B', 'Abandoned Lighthouse', ('4', 'B'), 'Blue'), ('Vintage Pirate Hat', '7E', 'Quiet Inlet (Island of Mystery)', ('7', 'E'), 'Orange'), ('Crystal Crab', '6A', 'Old Schooner', ('6', 'A'), 'Purple')))

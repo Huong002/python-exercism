@@ -1,29 +1,31 @@
-# Tests
+<a id="tests"></a>
+# Kiểm thử (Tests)
 
-We use [pytest][Getting Started Guide] as our website test runner.
-You will need to install `pytest` on your development machine if you want to download and run exercise tests for the Python track locally.
-You should also install the following `pytest` plugins:
+Chúng tôi dùng [pytest][Getting Started Guide] làm trình chạy kiểm thử (*test runner*) trên website.
+Bạn sẽ cần cài đặt `pytest` trên máy dev nếu muốn tải về và chạy các bài kiểm thử bài tập của nhánh Python cục bộ.
+Bạn cũng nên cài đặt các plugin `pytest` sau:
 
 - [pytest-cache][pytest-cache]
 
-We also recommend using a code linting program ([pylint][pylint] or [ruff][ruff]), which can be a very useful static code analysis tool.
-You may or may not also want a type checker like [`mypy`][mypy] or [`ty`][ty], although we recommend **not** using either if you are new to Python and not familiar with typehints.
-For ease-of-use, the [pytest-pylint][pytest-pylint] plugin for `pytest` will allow you to run `pylint` via `pytest` on the command line, and [pytest-ruff][pytest-ruff] will do the same for `ruff`.
+Chúng tôi cũng khuyến nghị dùng một công cụ linter cho code ([pylint][pylint] hoặc [ruff][ruff]), đây là công cụ phân tích code tĩnh rất hữu ích.
+Bạn cũng có thể cân nhắc dùng bộ kiểm tra kiểu dữ liệu (*type checker*) như [`mypy`][mypy] hoặc [`ty`][ty], tuy nhiên chúng tôi khuyến nghị **không** nên dùng cả hai nếu bạn mới học Python và chưa quen với type hints.
+Để thuận tiện, plugin [pytest-pylint][pytest-pylint] cho phép bạn chạy `pylint` thông qua `pytest` trên dòng lệnh, và [pytest-ruff][pytest-ruff] cũng làm tương tự với `ruff`.
 
-Linter configurations can be a bit much, so this [tutorial from pylint.readthedocs.io][tutorial from pylint.readthedocs.io] can be helpful for getting started, as can this overview of [Code Quality: Tools and Best Practices][Code Quality: Tools and Best Practices] from Real Python.
-This [tutorial from Astral][ruff-tutorial] can help you get started with `ruff`.
+Cấu hình linter đôi khi khá phức tạp, vì vậy [hướng dẫn này từ pylint.readthedocs.io][tutorial from pylint.readthedocs.io] có thể hữu ích để bắt đầu, cũng như bài tổng quan [Code Quality: Tools and Best Practices][Code Quality: Tools and Best Practices] từ Real Python.
+[Hướng dẫn này từ Astral][ruff-tutorial] có thể giúp bạn bắt đầu với `ruff`.
 
-## Installing pytest
+<a id="installing-pytest"></a>
+## Cài đặt pytest
 
-Pytest can be installed and updated using the built-in Python utility [`pip`][pip].
+Bạn có thể cài đặt và cập nhật `pytest` bằng tiện ích tích hợp sẵn của Python là [`pip`][pip].
 
-For additional tips, Brett Cannon has a nice [quick-and-dirty guide on how to install packages for python][quick-and-dirty], along with a great explanation on [why you should use `python -m pip`][python-m-pip].
-For more on Python's command line arguments, see [command line and environment][python command line] in the Python documentation.
+Để có thêm mẹo hữu ích, Brett Cannon có một [hướng dẫn nhanh gọn về cách cài đặt package cho Python][quick-and-dirty], kèm theo phần giải thích rất hay về [lý do bạn nên dùng `python -m pip`][python-m-pip].
+Để biết thêm về các đối số (*argument*) dòng lệnh của Python, hãy xem mục [dòng lệnh và môi trường][python command line] trong tài liệu Python.
 
-**Note:** `python3` and `py` may or may not be aliases for Python on your system.
-Please adjust the commands below accordingly.
-To install `pytest` in a virtual environment, ensure the environment **is activated** prior to executing commands.
-Otherwise, the `pytest` installation will be global.
+**Lưu ý:** `python3` và `py` có thể là bí danh (*alias*) cho Python trên hệ thống của bạn hoặc không.
+Vui lòng điều chỉnh các lệnh bên dưới cho phù hợp.
+Để cài đặt `pytest` trong môi trường ảo (*virtual environment*), hãy đảm bảo môi trường **đã được kích hoạt** trước khi thực thi lệnh.
+Nếu không, `pytest` sẽ được cài đặt ở phạm vi toàn cục.
 
 #### Windows
 
@@ -40,16 +42,17 @@ Successfully installed pytest-9.2.0 ...
 
 ```
 
-To check if installation was successful:
+Để kiểm tra việc cài đặt đã thành công chưa:
 
 ```bash
 $ python3 -m pytest --version
 pytest 9.2.0
 ```
 
-## Running the tests
+<a id="running-the-tests"></a>
+## Chạy các bài kiểm thử
 
-To run the tests, go to the folder where the exercise is stored using `cd` in your terminal (_replace `<exercise-folder-location>` below with your path_).
+Để chạy bài kiểm thử, hãy chuyển tới thư mục lưu bài tập bằng lệnh `cd` trong terminal (_thay `<exercise-folder-location>` bên dưới bằng đường dẫn của bạn_).
 
 ```bash
 $ cd <exercise-folder-location>
@@ -58,32 +61,33 @@ $ cd <exercise-folder-location>
 <br>
 
 ~~~~exercism/note
- `<exercise-folder-location>` or most things inside angle brackets denote a **_placeholder value_**.
-A normal path or file name should be written _without_ any brackets.  
+ `<exercise-folder-location>` hoặc hầu hết nội dung nằm trong dấu ngoặc nhọn đều biểu thị một **_giá trị giữ chỗ_ (*placeholder value*)**.
+Đường dẫn hoặc tên file thông thường phải được viết _không có_ dấu ngoặc nhọn.
 
 
-For example: `/Users/janedoe/exercism/python/exercises/concept/chaitanas-colossal-coaster` (on *nix systems), `C:\Users\janedoe\exercism\python\exercises\practice\hello-world\` (on Windows), `myFolder` or `my_file.py`.
+Ví dụ: `/Users/janedoe/exercism/python/exercises/concept/chaitanas-colossal-coaster` (trên hệ thống *nix), `C:\Users\janedoe\exercism\python\exercises\practice\hello-world\` (trên Windows), `myFolder` hoặc `my_file.py`.
 ~~~~  
 
 <br>
 
 
-The file you will want to run usually ends in `_test.py`.
-This file contains the tests for the exercise solution, and are the same tests that run on the website when a solution is uploaded.
-Next, run the following command in your terminal, replacing `<exercise_test.py>` with the location/name of the test file:
+File bạn cần chạy thường có phần mở rộng kết thúc bằng `_test.py`.
+File này chứa các bài kiểm thử cho lời giải bài tập, và cũng là các bài kiểm thử chạy trên website khi bạn tải lời giải lên.
+Tiếp theo, chạy lệnh sau trong terminal, thay `<exercise_test.py>` bằng đường dẫn/tên file kiểm thử:
 
 ```bash
 $ python3 -m pytest -o markers=task <exercise_test.py>
 ==================== 7 passed in 0.08s ====================
 ```
 
-### Fixing warnings
+<a id="fixing-warnings"></a>
+### Khắc phục cảnh báo (Warnings)
 
-If you do not use the `pytest -o markers=task` in the command above, is possible that you will get `warnings` about "unknown markers" when running a test that uses our _new_ syntax.
+Nếu bạn không dùng `pytest -o markers=task` trong lệnh trên, bạn có thể gặp các cảnh báo `warnings` về "unknown markers" khi chạy bài kiểm thử dùng cú pháp _mới_ của chúng tôi.
 
-To avoid typing `pytest -o markers=task` for every test you run, you can use a `pytest.ini` configuration file, which can be downloaded from the top level of the Python track directory: [pytest.ini][pytest.ini].
+Để tránh phải gõ `pytest -o markers=task` mỗi lần chạy kiểm thử, bạn có thể dùng file cấu hình `pytest.ini`, tải về từ thư mục gốc của nhánh Python: [pytest.ini][pytest.ini].
 
-You can also create your own `pytest.ini` file with the following content:
+Bạn cũng có thể tự tạo file `pytest.ini` của riêng mình với nội dung sau:
 
 ```ini
 [pytest]
@@ -91,15 +95,16 @@ markers =
     task: A concept exercise task.
 ```
 
-Placing this file in the _root_ or _working_ directory for Exercism exercises will register the marks and stop the warnings.
-More information on pytest marks can be found in the `pytest` documentation on [marking test functions][marking test functions with attributes] and the `pytest` documentation on [working with custom markers][working with custom markers].
+Đặt file này ở thư mục _gốc_ hoặc thư mục _làm việc_ cho các bài tập Exercism sẽ đăng ký các marker và ngừng hiển thị cảnh báo.
+Thông tin thêm về marker của pytest có trong tài liệu `pytest` về [đánh dấu hàm kiểm thử][marking test functions with attributes] và tài liệu `pytest` về [làm việc với marker tuỳ chỉnh][working with custom markers].
 
-_More information on customizing pytest configurations can be found in the pytest documentation on [configuration file formats][configuration file formats]._
+_Thông tin thêm về việc tuỳ chỉnh cấu hình pytest có trong tài liệu pytest về [định dạng file cấu hình][configuration file formats]._
 
-### Test Failures
+<a id="test-failures"></a>
+### Khi kiểm thử thất bại
 
-When tests fail, `pytest` prints the text of each failed test, along with the expected and actual `return` values of each to the terminal.
-Below is a generic example of a failed test:
+Khi bài kiểm thử thất bại, `pytest` sẽ in nội dung của từng bài bị lỗi cùng với các giá trị `return` kỳ vọng và thực tế ra terminal.
+Dưới đây là một ví dụ chung về bài kiểm thử thất bại:
 
 ```bash
 $(my_venv) python3 -m pytest -o markers=task <exercise_test.py>
@@ -116,13 +121,15 @@ FAILED exercise_test.py::ExerciseTest::name_of_failed_test
 ========== 1 failed, 2 passed in 0.13s ==========
 ```
 
-### Extra arguments
+<a id="extra-arguments"></a>
+### Các đối số bổ sung
 
-If you really want to be specific about what pytest returns on your screen, here are some handy command-line arguments that allows you to configure its behavior.
+Nếu bạn muốn kiểm soát chi tiết hơn kết quả mà pytest in ra màn hình, dưới đây là một số đối số dòng lệnh hữu ích giúp cấu hình hành vi của nó.
 
-#### Return All Details [`-v`]
+<a id="return-all-details--v"></a>
+#### Trả về toàn bộ chi tiết [`-v`]
 
-Adding the `-v` (_verbose_) flag will return both environment information and a test summary in addition to test failures:
+Thêm cờ `-v` (_verbose_) sẽ trả về cả thông tin môi trường lẫn bản tóm tắt kiểm thử bên cạnh các lỗi thất bại:
 
 ```bash
 $(my_venv)  python3 -m pytest -o markers=task -v exercises/<exercise_name>/<test_file_test.py>
@@ -152,10 +159,11 @@ exercises/concept/exercise-name/exercise_file_test.py::ExerciseNameTest::test_ni
 .......
 ```
 
-#### Stop After First Failure [`-x`]
+<a id="stop-after-first-failure--x"></a>
+#### Dừng sau lỗi đầu tiên [`-x`]
 
-Using the `-x` flag will run the tests as normal, but stop the test run upon the first test failure.
-This helps when you want to debug a single task or test failure at a time:
+Dùng cờ `-x` sẽ chạy các bài kiểm thử như bình thường, nhưng dừng lại ngay khi gặp bài kiểm thử thất bại đầu tiên.
+Điều này rất hữu ích khi bạn muốn debug từng nhiệm vụ hoặc từng bài lỗi một:
 
 ```bash
 $(my_venv) python3 -m pytest -o markers=task -x exercises/<exercise_name>/<test_file_test.py>
@@ -170,91 +178,97 @@ FAILED example_test.py::ExampleTest::example_test_foo
 ========== 1 failed, 5 passed in 0.28s ==========
 ```
 
-#### Failed Tests First [`--ff`]
+<a id="failed-tests-first---ff"></a>
+#### Chạy bài thất bại trước [`--ff`]
 
-The `pytest-cache` plugin remembers which tests failed last time you ran `pytest`, so using the flag `--ff` will tell `pytest` to run previously failed tests **first**, then continue with the remainder of the tests.
-This might speed up your testing if you are making a lot of smaller fixes around one particular task or set of inputs.
+Plugin `pytest-cache` ghi nhớ những bài kiểm thử đã thất bại ở lần chạy `pytest` trước, nên cờ `--ff` sẽ yêu cầu `pytest` chạy các bài đã thất bại đó **trước**, rồi mới tiếp tục các bài còn lại.
+Điều này có thể giúp tăng tốc việc kiểm thử nếu bạn đang thực hiện nhiều bản sửa nhỏ quanh một nhiệm vụ hoặc một bộ đầu vào cụ thể.
 
 ```bash
 $(my_venv) python3 -m pytest -o markers=task --ff <example_file_test.py>
 ==================== 7 passed in 503s ====================
 ```
 
-### Recommended Workflow
+<a id="recommended-workflow"></a>
+### Quy trình khuyến nghị
 
-We recommend using the following commands to make your debugging easier and (possibly) faster:
+Chúng tôi khuyến nghị dùng các lệnh sau để việc debug dễ dàng và (có thể) nhanh hơn:
 
-First change your working directory to the directory of the exercise you want to test:
+Đầu tiên, chuyển thư mục làm việc sang thư mục của bài tập bạn muốn kiểm thử:
 
 ```bash
 $(my_venv) cd <path_to_exercise>
 ```
 
-Then, run the tests together with the previously explained arguments `-x` and`--ff`:
+Sau đó, chạy các bài kiểm thử cùng với các đối số đã giải thích trước đó là `-x` và `--ff`:
 
 ```bash
 $(my_venv) python3 -m pytest -o markers=task -x --ff <example_file_test.py>
 ```
 
-This will test your solution.
-When `pytest` encounters a failed test, the program will stop and tell you which test failed.
-When you make fixes and run the test again, `pytest` will first run the previous test that failed, then continue with the remaining tests.
+Lệnh này sẽ kiểm thử lời giải của bạn.
+Khi `pytest` gặp một bài kiểm thử thất bại, chương trình sẽ dừng lại và cho bạn biết bài nào bị lỗi.
+Khi bạn sửa xong và chạy lại, `pytest` sẽ chạy bài kiểm thử từng thất bại trước, sau đó tiếp tục các bài còn lại.
 
-### Using PDB, the Python Debugger, with pytest
+<a id="using-pdb-the-python-debugger-with-pytest"></a>
+### Dùng PDB, trình gỡ lỗi Python, với pytest
 
-If you want to "debug like a pro", you can use the `--pdb` argument after the `pytest` command, and drop into the built-in [Python debugger][pdb], `PDB`.
+Nếu bạn muốn "debug như dân chuyên nghiệp", bạn có thể thêm đối số `--pdb` sau lệnh `pytest` để mở [trình gỡ lỗi Python][pdb] tích hợp sẵn là `PDB`.
 
 ```bash
 $(my_venv) python3 -m pytest -o markers=task -x --ff --pdb <example_file_test.py>
 =============== 4 passed in 0.15s ===============
 ```
 
-When a test fails, dropping into `PDB` will allow you to step through your code viewing the current scope, as well as checking the value of variables and the signature of different functions.
-More details on the `PDB` module can be found in the [Python documentation on PDB][pdb].
-Additionally, the [pytest docs on PDB][pytest-pdb] and [this guide from Real Python][real-python-pdb] are extremely helpful.
+Khi một bài kiểm thử thất bại, việc mở `PDB` cho phép bạn đi từng bước qua code để xem scope hiện tại, cũng như kiểm tra giá trị các biến và chữ ký (*signature*) của các hàm khác nhau.
+Chi tiết hơn về module `PDB` có thể xem trong [tài liệu Python về PDB][pdb].
+Ngoài ra, [tài liệu pytest về PDB][pytest-pdb] và [hướng dẫn này từ Real Python][real-python-pdb] cũng cực kỳ hữu ích.
 
-## Extending your IDE
+<a id="extending-your-ide"></a>
+## Mở rộng IDE của bạn
 
-If you'd like to extend your IDE with some tools that will help you with testing and improving your code, check the [tools][exercism-tools] page.
-We explore multiple IDEs, editors, and some useful extensions for linting and debugging there.
+Nếu bạn muốn bổ sung cho IDE các công cụ hỗ trợ kiểm thử và cải thiện code, hãy xem trang [công cụ][exercism-tools].
+Ở đó chúng tôi giới thiệu nhiều IDE, trình soạn thảo và một số extension hữu ích cho việc lint và debug.
 
-## Additional information
+<a id="additional-information"></a>
+## Thông tin bổ sung
 
-### Adding python to your PATH
+<a id="adding-python-to-your-path"></a>
+### Thêm Python vào PATH
 
-**Note:** If you have installed Python on Windows via the [PSF Installer][psf-installer], then the command will be `py` as opposed to `python3`.
+**Lưu ý:** Nếu bạn đã cài Python trên Windows qua [PSF Installer][psf-installer], lệnh sẽ là `py` thay vì `python3`.
 
-Typing `python3 -m` every time you want to run a module can get a little annoying.
-To avoid this, you can add the `Scripts` folder of your Python installation to your path.
-If you do not know where you have installed Python, run the following command in your terminal:
+Gõ `python3 -m` mỗi lần muốn chạy một module có thể hơi phiền.
+Để tránh điều này, bạn có thể thêm thư mục `Scripts` của bản cài đặt Python vào biến PATH của mình.
+Nếu không biết bạn đã cài Python ở đâu, hãy chạy lệnh sau trong terminal:
 
 ```bash
 $ python3 -c "import os, sys; print(os.path.dirname(sys.executable))"
 <python_directory>
 ```
 
-The _returned_ directory is where your current active Python version is installed, in this section it is referred to as `<python_directory>`.
+Thư mục _trả về_ là nơi phiên bản Python hiện đang kích hoạt được cài đặt; trong phần này nó được gọi là `<python_directory>`.
 
 #### Windows
 
-Click the `Windows Start` button and lookup _Edit the system environment variables_ and press enter.
-Next, press `Environment Variables...`:
+Nhấp vào nút `Windows Start`, tìm kiếm _Edit the system environment variables_ và nhấn Enter.
+Tiếp theo, nhấn `Environment Variables...`:
 
-![Press the Environment Variables button in the lower right of the dialogue box](https://raw.githubusercontent.com/exercism/python/main/docs/img/Windows-SystemProperties.png)
+![Nhấn nút Environment Variables ở góc dưới bên phải hộp thoại](https://raw.githubusercontent.com/exercism/python/main/docs/img/Windows-SystemProperties.png)
 
-Then find the `Path` variable in your _User variables_, select it, and click `Edit...`:
+Sau đó tìm biến `Path` trong mục _User variables_, chọn nó và nhấp `Edit...`:
 
-![Select the path variable and click the edit button at the bottom of the dialogue](https://raw.githubusercontent.com/exercism/python/main/docs/img/Windows-EnvironmentVariables.png)
+![Chọn biến path và nhấp nút edit ở cuối hộp thoại](https://raw.githubusercontent.com/exercism/python/main/docs/img/Windows-EnvironmentVariables.png)
 
-Then add a new line, as shown in the picture, replacing `<python_directory>` with your Python installation's directory:
+Sau đó thêm một dòng mới như trong hình, thay `<python_directory>` bằng thư mục cài đặt Python của bạn:
 
-![Add python to path](https://raw.githubusercontent.com/exercism/python/main/docs/img/Windows-AddPythonPath.png)
+![Thêm Python vào path](https://raw.githubusercontent.com/exercism/python/main/docs/img/Windows-AddPythonPath.png)
 
 #### MacOS/Linux
 
-The below should work for most Linux and MacOS flavors with a `bash` shell.
-Commands may vary by Linux distro, and whether a `fish` or `zsh` shell is used.
-Replace `<python_directory>` with the output of `python3 -c "import os, sys; print(os.path.dirname(sys.executable))"`.
+Lệnh bên dưới sẽ hoạt động trên hầu hết các bản Linux và MacOS dùng shell `bash`.
+Các lệnh có thể khác nhau tuỳ bản phân phối (*distro*) Linux và tuỳ bạn dùng shell `fish` hay `zsh`.
+Hãy thay `<python_directory>` bằng kết quả của lệnh `python3 -c "import os, sys; print(os.path.dirname(sys.executable))"`.
 
 ```bash
 export PATH="$PATH:<python_directory>"

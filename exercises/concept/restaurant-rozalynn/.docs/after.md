@@ -1,8 +1,9 @@
-# After
+# Sau khi hoàn thành
 
-All variables that are assigned `None` point to the same object. New instances of `None` are not created, that is `None` by nature is of type Singleton.
+Tất cả các biến được gán `None` đều trỏ đến cùng một đối tượng.
+Các thực thể mới của `None` không được tạo ra, tức là `None` về bản chất thuộc kiểu Singleton.
 
-Example, when you assign 2 variables with `None`, both point to the same object.
+Ví dụ, khi bạn gán 2 biến với `None`, cả hai đều trỏ đến cùng một đối tượng.
 
 ```python
 a = None
@@ -11,7 +12,7 @@ a == b
 #=> True
 ```
 
-Python will also return `None` from a function that doesn't already have a stated `return` value, making it easy to check if the function completed without errors.
+Python cũng sẽ trả về `None` từ một hàm chưa có giá trị `return` được khai báo, giúp bạn dễ dàng kiểm tra xem hàm đã hoàn tất mà không có lỗi hay chưa.
 
 ```python
 def test_func():
@@ -24,7 +25,8 @@ def test_func2():
 #=> returns None
 ```
 
-The `None` Object is a singleton of class `NoneType`. So when you find the type of a variable which is assigned with `None` it will always be of type `NoneType`.
+Đối tượng `None` là một singleton của `class` `NoneType`.
+Vì vậy, khi bạn tìm kiểu của một biến được gán `None`, kết quả luôn có kiểu `NoneType`.
 
 ```python
 a = None
@@ -32,7 +34,7 @@ type(a)
 #=> <class 'NoneType'>
 ```
 
-When you toggle a variable between a value and `None`, what basically happens is a reset of the variable.
+Khi bạn chuyển đổi một biến giữa một giá trị và `None`, về cơ bản điều đang xảy ra là việc đặt lại (*reset*) biến đó.
 
 ```python
 
