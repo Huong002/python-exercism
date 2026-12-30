@@ -1,27 +1,27 @@
-# Dictionary Methods in Python
+# Các method của Dictionary trong Python
 
-The `dict` class in Python provides many useful [methods][dict-methods] for working with dictionaries.
-Some were introduced in the concept for `dict`s.
-Here we cover a few more - along with some techniques for iterating through and manipulating dictionaries.
+Lớp `dict` trong Python cung cấp nhiều [method][dict-methods] hữu ích để làm việc với dictionary.
+Một số method đã được giới thiệu trong concept về `dict`.
+Ở đây chúng ta tìm hiểu thêm một vài method nữa, cùng với các kỹ thuật duyệt và thao tác trên dictionary.
 
-- `<dict>.setdefault()` automatically adds keys without throwing a KeyError.
-- `<dict>.fromkeys(<iterable>, <default value>)` creates a new `dict` from any number of iterables.
-- `<dict>.keys()`, `<dict>.values()`, and `<dict>.items()` provide convenient iterators.
-- `sorted(<dict>.items())` can easily re-order entries in a `dict`.
-- `<dict_one>.update(<dict_two>)` updates one `dict` with overlapping values from another `dict`.
-- `<dict> | <other_dict>` and `<dict> |= <other_dict>` merges or updates two `dict`s via operators.
-- `reversed(<dict>.keys())`, `reversed(<dict>.values())`, or `reversed(<dict>.items())` produce _reversed_ views.
-- `<dict>.popitem()` removes and returns a `key`, `value` pair.
+- `<dict>.setdefault()` tự động thêm key mà không phát sinh KeyError.
+- `<dict>.fromkeys(<iterable>, <default value>)` tạo một `dict` mới từ một đối tượng khả lặp (*iterable*).
+- `<dict>.keys()`, `<dict>.values()`, và `<dict>.items()` cung cấp các iterator tiện lợi.
+- `sorted(<dict>.items())` có thể dễ dàng sắp xếp lại các phần tử trong một `dict`.
+- `<dict_one>.update(<dict_two>)` cập nhật một `dict` với các giá trị trùng key từ một `dict` khác.
+- `<dict> | <other_dict>` và `<dict> |= <other_dict>` gộp hoặc cập nhật hai `dict` thông qua toán tử.
+- `reversed(<dict>.keys())`, `reversed(<dict>.values())`, hoặc `reversed(<dict>.items())` tạo ra các view _đảo ngược_.
+- `<dict>.popitem()` xoá và trả về một cặp `key`, `value`.
 
 
-## `setdefault()` for Error-Free Insertion
+## `setdefault()` để chèn không gây lỗi
 
-The dictionary concept previously covered that `<dict>.get(<key>, <default value>)` returns an existing `value` or the `default value` if a `key` is not found in a dictionary, thereby avoiding a `KeyError`.
-This works well in situations where you would rather not have extra error handling but cannot trust that a looked-for `key` will be present.
+Concept về dictionary trước đó đã đề cập rằng `<dict>.get(<key>, <default value>)` trả về `value` hiện có hoặc `default value` nếu không tìm thấy `key` trong dictionary, qua đó tránh được `KeyError`.
+Cách này rất phù hợp khi bạn không muốn viết thêm logic xử lý lỗi nhưng lại không chắc `key` cần tìm có tồn tại hay không.
 
-For a similarly "safe" (_without `KeyError`_) insertion operation, there is the `<dict>.setdefault(<key>, <default value>)` method.
-`<dict>.setdefault(<key>, <default value>)` will return the `value` if the `key` is found in the dictionary.
-If the key is **not** found, it will _insert_ the (`key`, `default value`) pair and return the `default value` for use.
+Để thực hiện thao tác chèn "an toàn" tương tự (_không gây `KeyError`_), Python cung cấp method `<dict>.setdefault(<key>, <default value>)`.
+`<dict>.setdefault(<key>, <default value>)` sẽ trả về `value` nếu `key` có mặt trong dictionary.
+Nếu **không** tìm thấy key, nó sẽ _chèn_ cặp (`key`, `default value`) và trả về `default value` để sử dụng.
 
 
 ```python
@@ -37,10 +37,10 @@ If the key is **not** found, it will _insert_ the (`key`, `default value`) pair 
 {'Grassy Green': '#9bc400', 'Purple Mountains Majesty': '#8076a3', 'Misty Mountain Pink': '#f9c5bd', 'Rock Brown': '#694605'}
 ```
 
-## `fromkeys()` to Populate a Dictionary from an Iterable
+## `fromkeys()` để tạo dictionary từ một iterable
 
-To quickly populate a dictionary with various `keys` and default values, the _class method_ [`fromkeys(<iterable>, <default value>)`][fromkeys] will iterate through an iterable of `keys` and create a new `dict`.
-All `values` will be set to the `default value` provided:
+Để nhanh chóng tạo một dictionary với nhiều `keys` và giá trị mặc định, _class method_ [`fromkeys(<iterable>, <default value>)`][fromkeys] sẽ duyệt qua một iterable chứa các `keys` và tạo ra một `dict` mới.
+Tất cả `values` sẽ được gán bằng `default value` đã truyền vào:
 
 ```python
 >>> new_dict = dict.fromkeys(['Grassy Green', 'Purple Mountains Majesty', 'Misty Mountain Pink'], 'fill in hex color here')
@@ -50,11 +50,11 @@ All `values` will be set to the `default value` provided:
  'Misty Mountain Pink': 'fill in hex color here'}
 ```
 
-## Remove and Return a (key, value) Pair With `.popitem()`
+## Xoá và trả về một cặp (key, value) với `.popitem()`
 
-`.popitem()` removes & returns a single (`key`, `value`) pair from a dictionary.
-Pairs are returned in Last-in-First-out (`LIFO`) order.
-If the dictionary is empty, calling `popitem()` will raise a `KeyError`:
+`.popitem()` xoá và trả về một cặp (`key`, `value`) từ dictionary.
+Các cặp được trả về theo thứ tự vào sau ra trước (`LIFO`).
+Nếu dictionary rỗng, việc gọi `popitem()` sẽ phát sinh ngoại lệ (*exception*) `KeyError`:
 
 ```python
 >>> palette_I = {'Grassy Green': '#9bc400', 
@@ -78,12 +78,12 @@ KeyError: 'popitem(): dictionary is empty'
 ```
 
 
-## Iterating Over Entries in a Dictionary Via Views
+## Duyệt qua các phần tử trong dictionary bằng view
 
-The `.keys()`, `.values()`, and `.items()` methods return [_iterable views_][dict-views] of a dictionary.
+Các method `.keys()`, `.values()`, và `.items()` trả về các [_view khả lặp_][dict-views] của dictionary.
 
-These views can be used to easily loop over entries without altering them.
-Views are also _dynamic_ -- when underlying dictionary data changes, the associated `view object` will reflect the change:
+Các view này cho phép bạn dễ dàng lặp qua các phần tử mà không làm thay đổi chúng.
+View cũng có tính _động_ — khi dữ liệu gốc trong dictionary thay đổi, `view object` tương ứng sẽ phản ánh sự thay đổi đó:
 
 ```python
 >>> palette_I = {'Grassy Green': '#9bc400', 
@@ -117,12 +117,12 @@ dict_keys(['Grassy Green', 'Purple Mountains Majesty', 'Misty Mountain Pink', 'D
 dict_items([('Grassy Green', '#9bc400'), ('Purple Mountains Majesty', (128, 118, 163)), ('Misty Mountain Pink', '#f9c5bd'), ('Deep Red', '#932432')])
 ```
 
-## More on `.keys()`, `.values()`, and `.items()`
+## Tìm hiểu thêm về `.keys()`, `.values()`, và `.items()`
 
-In Python 3.7+, `dicts` preserve the order in which entries are inserted allowing First-in, First-out (_`FIFO`_),  iteration when using `.keys()`, `.values()`, or `.items()`.
+Từ Python 3.7 trở lên, `dicts` bảo toàn thứ tự chèn của các phần tử, cho phép duyệt theo thứ tự vào trước ra trước (_`FIFO`_) khi sử dụng `.keys()`, `.values()`, hoặc `.items()`.
 
-In Python 3.8+, views are also _reversible_.
-This allows keys, values, or (`key`, `value`) pairs to be iterated over in Last-in, First-out (`LIFO`) order by using `reversed(<dict>.keys())`, `reversed(<dict>.values())`, or `reversed(<dict>.items())`:
+Từ Python 3.8 trở lên, các view còn có thể _đảo ngược_.
+Điều này cho phép bạn duyệt qua các key, value hoặc cặp (`key`, `value`) theo thứ tự vào sau ra trước (`LIFO`) bằng cách sử dụng `reversed(<dict>.keys())`, `reversed(<dict>.values())`, hoặc `reversed(<dict>.items())`:
 
 ```python
 >>> palette_II = {'Factory Stone Purple': '#7c677f', 
@@ -143,10 +143,10 @@ This allows keys, values, or (`key`, `value`) pairs to be iterated over in Last-
 ('Factory Stone Purple', '#7c677f')
 ```
 
-## Combine Dictionaries with `.update()`
+## Kết hợp dictionary với `.update()`
 
-`<dict_one>.update(<dict_two>)` can be used to _combine_ two dictionaries.
-This method will take the (`key`,`value`) pairs of `<dict_two>` and write them into `<dict_one>`:
+`<dict_one>.update(<dict_two>)` có thể được dùng để _kết hợp_ hai dictionary.
+Method này lấy các cặp (`key`,`value`) của `<dict_two>` và ghi chúng vào `<dict_one>`:
 
 ```python
 >>> palette_I = {'Grassy Green': '#9bc400',
@@ -163,7 +163,7 @@ This method will take the (`key`,`value`) pairs of `<dict_two>` and write them i
 {'Grassy Green': '#9bc400', 'Purple Mountains Majesty': '#8076a3', 'Misty Mountain Pink': '#f9c5bd', 'Factory Stone Purple': '#7c677f', 'Green Treeline': '#478559', 'Purple Baseline': '#161748'}
 ```
 
-Where keys in the two dictionaries _overlap_, the `value` in `dict_one` will be _overwritten_ by the corresponding `value` from `dict_two`:
+Khi key trong hai dictionary _trùng nhau_, `value` trong `dict_one` sẽ bị _ghi đè_ bởi `value` tương ứng từ `dict_two`:
 
 ```python
 >>> palette_I = {'Grassy Green': '#9bc400', 
@@ -188,11 +188,11 @@ Where keys in the two dictionaries _overlap_, the `value` in `dict_one` will be 
   'Green Treeline': '#478559', 'Purple baseline': '#161748'}
 ```
 
-## Merge or Update Dictionaries Using Union (`|` and `|=`) Operators
+## Gộp hoặc cập nhật dictionary bằng toán tử Union (`|` và `|=`)
 
-Python 3.9 introduces a different means of merging `dicts`: the `union` operators.
-`dict_one | dict_two` will create a **new dictionary**, made up of the (`key`, `value`) pairs of `dict_one` and `dict_two`.
-When both dictionaries share keys, `dict_two` values take precedence.
+Python 3.9 giới thiệu một cách khác để gộp `dicts`: các toán tử `union`.
+`dict_one | dict_two` sẽ tạo ra một **dictionary mới** gồm các cặp (`key`, `value`) của `dict_one` và `dict_two`.
+Khi cả hai dictionary có chung key, giá trị từ `dict_two` sẽ được ưu tiên.
 
 ```python
 >>> palette_I = {'Grassy Green': '#9bc400', 
@@ -214,7 +214,7 @@ When both dictionaries share keys, `dict_two` values take precedence.
  'Purple baseline': '#161748'}
 ```
 
-`dict_one |= other` behaves similar to `<dict_one>.update(<other>)`, but in this case, `other` can be either a `dict` or an iterable of (`key`, `value`) pairs:
+`dict_one |= other` hoạt động tương tự `<dict_one>.update(<other>)`, nhưng trong trường hợp này, `other` có thể là một `dict` hoặc một iterable chứa các cặp (`key`, `value`):
 
 ```python
 >>> palette_III = {'Grassy Green': (155, 196, 0),
@@ -231,12 +231,12 @@ When both dictionaries share keys, `dict_two` values take precedence.
 'Purple baseline': '#161748'}
 ```
 
-## Sorting a Dictionary
+## Sắp xếp dictionary
 
-Dictionaries do not have a built-in sorting method.
-However, it is possible to sort a `dict` _view_ using the built-in function `sorted()` with `.items()`.
-The sorted view can then be used to create a new dictionary.
-Unless a _sort key_ is specified, the default sort is over dictionary `keys`.
+Dictionary không có sẵn method sắp xếp.
+Tuy nhiên, bạn có thể sắp xếp một _view_ của `dict` bằng hàm dựng sẵn `sorted()` kết hợp với `.items()`.
+View đã sắp xếp sau đó có thể được dùng để tạo một dictionary mới.
+Nếu không chỉ định _khoá sắp xếp_, thứ tự mặc định sẽ dựa trên các `keys` của dictionary.
 
 ```python
 # Default ordering for a dictionary is last in, first out (LIFO).
@@ -271,10 +271,10 @@ Unless a _sort key_ is specified, the default sort is over dictionary `keys`.
  'Misty Mountain Pink': '#f9c5bd'} 
 ```
 
-## Transposing Dictionary Keys and Values
+## Hoán đổi key và value của dictionary
 
-Swapping keys and values reliably in a dictionary takes a little work, but can be accomplished via a `loop` using `dict.items()` or in a dictionary comprehension.
-Safe swapping assumes that `dict` keys and values are both _hashable_.
+Việc hoán đổi key và value một cách tin cậy trong dictionary cần chú ý một chút, nhưng có thể thực hiện thông qua một `loop` dùng `dict.items()` hoặc bằng dictionary comprehension.
+Để hoán đổi an toàn, cả key và value của `dict` đều phải là _hashable_.
 
 ```python
 color_reference = {'Purple Mountains Majesty': '#8076a3',
@@ -309,7 +309,7 @@ color_reference = {'Purple Mountains Majesty': '#8076a3',
  '#161748': 'Purple baseline'}
 ```
 
-If the values stored in the `dict` are not unique, extra checks become necessary before key and value swapping can happen:
+Nếu các giá trị được lưu trong `dict` không phải duy nhất, bạn sẽ cần thêm bước kiểm tra trước khi hoán đổi key và value:
 
 ```python
 # Things become more complicated if there are duplicates in 
@@ -345,11 +345,11 @@ If the values stored in the `dict` are not unique, extra checks become necessary
  'Green Treeline': ['#478559', (71, 133, 89), (47, 0, 33, 48)]}  
 ```
 
-For a detailed explanation of dictionaries and methods for working with them, the [official tutorial][dicts-docs] and the [official library reference][mapping-types-dict] are excellent starting places.
+Để xem giải thích chi tiết về dictionary và các method làm việc với chúng, [hướng dẫn chính thức][dicts-docs] và [tài liệu tham khảo thư viện chính thức][mapping-types-dict] là những điểm bắt đầu tuyệt vời.
 
-[Real Python][how-to-dicts] and [Finxter][fi-dict-guide] also have very thorough articles on Python dictionaries.
+[Real Python][how-to-dicts] và [Finxter][fi-dict-guide] cũng có các bài viết rất chi tiết về dictionary trong Python.
 
-For more on sorting, see the [Sorting HOW TO][sorting-howto] in the Python docs.
+Để tìm hiểu thêm về sắp xếp, hãy xem [Sorting HOW TO][sorting-howto] trong tài liệu Python.
 
 [dict-methods]: https://docs.python.org/3/library/stdtypes.html#dict
 [dict-views]: https://docs.python.org/3/library/stdtypes.html#dict-views

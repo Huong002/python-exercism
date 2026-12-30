@@ -75,7 +75,8 @@
       ],
       "checkpoint_commits": [
         "d1194461",
-        "3847f7b2"
+        "3847f7b2",
+        "a2a87851"
       ]
     },
     {
@@ -680,9 +681,9 @@
         "concepts/bytes/about.md"
       ],
       "est_en_tokens": 5117,
-      "status": "in_progress",
+      "status": "validated",
       "worker_conversation_id": null,
-      "error_summary": null
+      "error_summary": "8/8 passed exit 0."
     },
     {
       "batch_id": "w1m-002",
@@ -702,9 +703,9 @@
         "concepts/complex-numbers/about.md"
       ],
       "est_en_tokens": 8252,
-      "status": "in_progress",
+      "status": "validated",
       "worker_conversation_id": null,
-      "error_summary": null
+      "error_summary": "8/8 passed exit 0."
     },
     {
       "batch_id": "w1m-003",
@@ -722,9 +723,9 @@
         "concepts/dict-methods/about.md"
       ],
       "est_en_tokens": 7708,
-      "status": "in_progress",
+      "status": "validated",
       "worker_conversation_id": null,
-      "error_summary": null
+      "error_summary": "6/6 passed exit 0."
     },
     {
       "batch_id": "w1m-004",
@@ -2313,11 +2314,11 @@
       "en_chars": 36,
       "est_en_tokens": 9,
       "lint_scoped": false,
-      "status": "in_progress",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": "2026-12-30T07:37:48.010847Z"
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Medium)",
+      "updated_at": "2026-12-30T07:39:00.674535Z"
     },
     {
       "path": "concepts/aliasing/introduction.md",
@@ -2343,11 +2344,11 @@
       "en_chars": 36,
       "est_en_tokens": 9,
       "lint_scoped": false,
-      "status": "in_progress",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": "2026-12-30T07:37:48.010847Z"
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Medium)",
+      "updated_at": "2026-12-30T07:39:00.674535Z"
     },
     {
       "path": "concepts/anonymous-functions/introduction.md",
@@ -2403,11 +2404,11 @@
       "en_chars": 36,
       "est_en_tokens": 9,
       "lint_scoped": false,
-      "status": "in_progress",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": "2026-12-30T07:37:48.010847Z"
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Medium)",
+      "updated_at": "2026-12-30T07:39:00.674535Z"
     },
     {
       "path": "concepts/binary-data/introduction.md",
@@ -2433,11 +2434,11 @@
       "en_chars": 6794,
       "est_en_tokens": 1788,
       "lint_scoped": false,
-      "status": "in_progress",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": "2026-12-30T07:37:48.010847Z"
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Medium)",
+      "updated_at": "2026-12-30T07:39:00.674535Z"
     },
     {
       "path": "concepts/binary-octal-hexadecimal/introduction.md",
@@ -2463,11 +2464,11 @@
       "en_chars": 36,
       "est_en_tokens": 9,
       "lint_scoped": false,
-      "status": "in_progress",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": "2026-12-30T07:37:48.010847Z"
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Medium)",
+      "updated_at": "2026-12-30T07:39:00.674535Z"
     },
     {
       "path": "concepts/bitflags/introduction.md",
@@ -2493,11 +2494,11 @@
       "en_chars": 8690,
       "est_en_tokens": 2287,
       "lint_scoped": false,
-      "status": "in_progress",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": "2026-12-30T07:37:48.010847Z"
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Medium)",
+      "updated_at": "2026-12-30T07:39:00.674535Z"
     },
     {
       "path": "concepts/bitwise-operators/introduction.md",
@@ -2523,11 +2524,11 @@
       "en_chars": 3788,
       "est_en_tokens": 997,
       "lint_scoped": false,
-      "status": "in_progress",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": "2026-12-30T07:37:48.010847Z"
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Medium)",
+      "updated_at": "2026-12-30T07:39:00.674535Z"
     },
     {
       "path": "concepts/bools/introduction.md",
@@ -2553,11 +2554,11 @@
       "en_chars": 35,
       "est_en_tokens": 9,
       "lint_scoped": false,
-      "status": "in_progress",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": "2026-12-30T07:37:48.010847Z"
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 1,
+      "model_used": "Gemini Helium (Medium)",
+      "updated_at": "2026-12-30T07:39:00.674535Z"
     },
     {
       "path": "concepts/bytes/introduction.md",
@@ -2583,11 +2584,11 @@
       "en_chars": 36,
       "est_en_tokens": 9,
       "lint_scoped": false,
-      "status": "in_progress",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": "2026-12-30T07:37:48.149013Z"
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 2,
+      "model_used": "Gemini Helium (Medium)",
+      "updated_at": "2026-12-30T07:39:02.427344Z"
     },
     {
       "path": "concepts/class-composition/introduction.md",
@@ -2613,11 +2614,11 @@
       "en_chars": 36,
       "est_en_tokens": 9,
       "lint_scoped": false,
-      "status": "in_progress",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": "2026-12-30T07:37:48.149013Z"
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 2,
+      "model_used": "Gemini Helium (Medium)",
+      "updated_at": "2026-12-30T07:39:02.427344Z"
     },
     {
       "path": "concepts/class-customization/introduction.md",
@@ -2643,11 +2644,11 @@
       "en_chars": 35,
       "est_en_tokens": 9,
       "lint_scoped": false,
-      "status": "in_progress",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": "2026-12-30T07:37:48.149013Z"
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 2,
+      "model_used": "Gemini Helium (Medium)",
+      "updated_at": "2026-12-30T07:39:02.427344Z"
     },
     {
       "path": "concepts/class-inheritance/introduction.md",
@@ -2673,11 +2674,11 @@
       "en_chars": 36,
       "est_en_tokens": 9,
       "lint_scoped": false,
-      "status": "in_progress",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": "2026-12-30T07:37:48.149013Z"
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 2,
+      "model_used": "Gemini Helium (Medium)",
+      "updated_at": "2026-12-30T07:39:02.427344Z"
     },
     {
       "path": "concepts/class-interfaces/introduction.md",
@@ -2703,11 +2704,11 @@
       "en_chars": 11895,
       "est_en_tokens": 3130,
       "lint_scoped": false,
-      "status": "in_progress",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": "2026-12-30T07:37:48.149013Z"
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 2,
+      "model_used": "Gemini Helium (Medium)",
+      "updated_at": "2026-12-30T07:39:02.427344Z"
     },
     {
       "path": "concepts/classes/introduction.md",
@@ -2733,11 +2734,11 @@
       "en_chars": 36,
       "est_en_tokens": 9,
       "lint_scoped": false,
-      "status": "in_progress",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": "2026-12-30T07:37:48.149013Z"
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 2,
+      "model_used": "Gemini Helium (Medium)",
+      "updated_at": "2026-12-30T07:39:02.427344Z"
     },
     {
       "path": "concepts/collections/introduction.md",
@@ -2763,11 +2764,11 @@
       "en_chars": 11036,
       "est_en_tokens": 2904,
       "lint_scoped": false,
-      "status": "in_progress",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": "2026-12-30T07:37:48.149013Z"
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 2,
+      "model_used": "Gemini Helium (Medium)",
+      "updated_at": "2026-12-30T07:39:02.427344Z"
     },
     {
       "path": "concepts/comparisons/introduction.md",
@@ -2793,11 +2794,11 @@
       "en_chars": 8258,
       "est_en_tokens": 2173,
       "lint_scoped": false,
-      "status": "in_progress",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": "2026-12-30T07:37:48.149013Z"
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 2,
+      "model_used": "Gemini Helium (Medium)",
+      "updated_at": "2026-12-30T07:39:02.427344Z"
     },
     {
       "path": "concepts/complex-numbers/introduction.md",
@@ -2823,11 +2824,11 @@
       "en_chars": 5233,
       "est_en_tokens": 1377,
       "lint_scoped": false,
-      "status": "in_progress",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": "2026-12-30T07:37:48.301349Z"
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 2,
+      "model_used": "Gemini Helium (Medium)",
+      "updated_at": "2026-12-30T07:39:03.823751Z"
     },
     {
       "path": "concepts/conditionals/introduction.md",
@@ -2853,11 +2854,11 @@
       "en_chars": 36,
       "est_en_tokens": 9,
       "lint_scoped": false,
-      "status": "in_progress",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": "2026-12-30T07:37:48.301349Z"
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 2,
+      "model_used": "Gemini Helium (Medium)",
+      "updated_at": "2026-12-30T07:39:03.823751Z"
     },
     {
       "path": "concepts/context-manager-customization/introduction.md",
@@ -2883,11 +2884,11 @@
       "en_chars": 36,
       "est_en_tokens": 9,
       "lint_scoped": false,
-      "status": "in_progress",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": "2026-12-30T07:37:48.301349Z"
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 2,
+      "model_used": "Gemini Helium (Medium)",
+      "updated_at": "2026-12-30T07:39:03.823751Z"
     },
     {
       "path": "concepts/dataclasses/introduction.md",
@@ -2913,11 +2914,11 @@
       "en_chars": 8779,
       "est_en_tokens": 2310,
       "lint_scoped": false,
-      "status": "in_progress",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": "2026-12-30T07:37:48.301349Z"
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 2,
+      "model_used": "Gemini Helium (Medium)",
+      "updated_at": "2026-12-30T07:39:03.823751Z"
     },
     {
       "path": "concepts/decorators/introduction.md",
@@ -2943,11 +2944,11 @@
       "en_chars": 36,
       "est_en_tokens": 9,
       "lint_scoped": false,
-      "status": "in_progress",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": "2026-12-30T07:37:48.301349Z"
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 2,
+      "model_used": "Gemini Helium (Medium)",
+      "updated_at": "2026-12-30T07:39:03.823751Z"
     },
     {
       "path": "concepts/descriptors/introduction.md",
@@ -2973,11 +2974,11 @@
       "en_chars": 15176,
       "est_en_tokens": 3994,
       "lint_scoped": false,
-      "status": "in_progress",
-      "validator_exit": null,
-      "attempts": 0,
-      "model_used": null,
-      "updated_at": "2026-12-30T07:37:48.301349Z"
+      "status": "validated",
+      "validator_exit": 0,
+      "attempts": 2,
+      "model_used": "Gemini Helium (Medium)",
+      "updated_at": "2026-12-30T07:39:03.823751Z"
     },
     {
       "path": "concepts/dict-methods/introduction.md",

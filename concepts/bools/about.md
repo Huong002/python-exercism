@@ -1,8 +1,8 @@
-# About
+# Giới thiệu
 
-Python represents true and false values with the [`bool`][bools] type, which is a subclass of `int`.
- There are only two Boolean values in this type: `True` and `False`.
-  These values can be assigned to a variable and combined with the [Boolean operators][boolean-operators] (`and`, `or`, `not`):
+Python biểu diễn giá trị đúng và sai bằng kiểu [`bool`][bools], là một lớp con của `int`.
+Kiểu này chỉ có hai giá trị Boolean: `True` và `False`.
+Bạn có thể gán các giá trị này cho một biến và kết hợp chúng bằng các [toán tử Boolean][boolean-operators] (`and`, `or`, `not`):
 
 
 ```python
@@ -16,10 +16,10 @@ Python represents true and false values with the [`bool`][bools] type, which is 
 >>> false_variable = not True
 ```
 
-[Boolean operators][boolean-operators] use _short-circuit evaluation_, which means that expression on the right-hand side of the operator is only evaluated if needed.
+Các [toán tử Boolean][boolean-operators] sử dụng cơ chế _đánh giá ngắn mạch_ (short-circuit evaluation), nghĩa là biểu thức (*expression*) ở vế phải của toán tử chỉ được đánh giá khi thực sự cần thiết.
 
-Each of the operators has a different precedence, where `not` is evaluated before `and` and `or`.
- Brackets can be used to evaluate one part of the expression before the others:
+Mỗi toán tử có độ ưu tiên khác nhau, trong đó `not` được đánh giá trước `and` và `or`.
+Bạn có thể dùng dấu ngoặc đơn để ưu tiên đánh giá một phần của biểu thức trước các phần còn lại:
 
 ```python
 >>> not True and True
@@ -29,19 +29,19 @@ False
 True
 ```
 
-All `boolean operators` are considered lower precedence than Python's [`comparison operators`][comparisons], such as `==`, `>`, `<`, `is` and `is not`.
+Tất cả các `boolean operators` đều có độ ưu tiên thấp hơn so với các [`comparison operators`][comparisons] của Python, chẳng hạn như `==`, `>`, `<`, `is` và `is not`.
 
 
-## Type Coercion and Truthiness
+## Ép kiểu và tính truthy
 
-The `bool` function ([`bool()`][bool-function]) converts any object to a Boolean value.
- By default all objects return `True` unless defined to return `False`.
+Hàm `bool` ([`bool()`][bool-function]) chuyển đổi bất kỳ đối tượng nào sang giá trị Boolean.
+Theo mặc định, mọi đối tượng đều trả về `True` trừ khi được định nghĩa để trả về `False`.
 
-A few `built-ins` are always considered `False` by definition:
+Một vài `built-ins` luôn được coi là `False` theo định nghĩa:
 
-- the constants `None` and `False`
-- zero of any _numeric type_ (`int`, `float`, `complex`, `decimal`, or `fraction`)
-- empty _sequences_ and _collections_ (`str`, `list`, `set`, `tuple`, `dict`, `range(0)`)
+- hai hằng số `None` và `False`
+- số không của mọi _kiểu số_ (`int`, `float`, `complex`, `decimal` hoặc `fraction`)
+- các _dãy_ và _tập hợp_ rỗng (`str`, `list`, `set`, `tuple`, `dict`, `range(0)`)
 
 
 ```python
@@ -67,7 +67,7 @@ True
 False
 ```
 
-When an object is used in a _boolean context_, it is evaluated transparently as _truthy_ or _falsey_ using `bool()`:
+Khi một đối tượng được dùng trong _ngữ cảnh boolean_, nó sẽ được đánh giá một cách tự động thành _truthy_ hoặc _falsy_ bằng hàm `bool()`:
 
 
 ```python
@@ -84,14 +84,14 @@ When an object is used in a _boolean context_, it is evaluated transparently as 
 ```
 
 
-Classes may define how they are evaluated in truthy situations if they override and implement a `__bool__()` method, and/or a `__len__()` method.
+Các lớp có thể tự định nghĩa cách đối tượng được đánh giá trong ngữ cảnh truthy bằng cách ghi đè và cài đặt method `__bool__()`, và/hoặc method `__len__()`.
 
 
-## How Booleans work under the hood
+## Cách hoạt động của Boolean ở bên dưới
 
-The `bool` type is implemented as a _sub-type_ of _int_.
- That means that `True` is _numerically equal_ to `1` and `False` is _numerically equal_ to `0`.
-  This is observable when comparing them using an _equality operator_:
+Kiểu `bool` được cài đặt như một _kiểu con_ của _int_.
+Điều đó có nghĩa là `True` _bằng về mặt số học_ với `1` và `False` _bằng về mặt số học_ với `0`.
+Bạn có thể thấy điều này khi so sánh chúng bằng _toán tử so sánh bằng_:
 
 
 ```python
@@ -102,7 +102,7 @@ True
 True
 ```
 
-However, `bools` are **still different** from `ints`, as noted when comparing them using the _identity operator_, `is`:
+Tuy nhiên, `bools` **vẫn khác** với `ints`, điều này thể hiện rõ khi so sánh chúng bằng _toán tử định danh_ `is`:
 
 
 ```python
@@ -113,11 +113,11 @@ False
 False
 ```
 
-> Note: in python >= 3.8, using a literal (such as `1`, `''`, `[]`, or `{}`) on the _left side_ of `is` will raise a warning.
+> Lưu ý: từ Python >= 3.8, việc dùng một giá trị literal (như `1`, `''`, `[]` hoặc `{}`) ở _vế trái_ của toán tử `is` sẽ phát sinh cảnh báo.
 
 
-It is considered a [Python anti-pattern][comparing to true in the wrong way] to use the equality operator to compare a boolean variable to `True` or `False`.
- Instead, the identity operator `is` should be used:
+Việc dùng toán tử so sánh bằng để so sánh một biến boolean với `True` hoặc `False` được xem là một [anti-pattern trong Python][comparing to true in the wrong way].
+Thay vào đó, bạn nên dùng toán tử định danh `is`:
 
 
 ```python

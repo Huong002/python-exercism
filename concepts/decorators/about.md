@@ -1,21 +1,21 @@
-# About
+# Giới thiệu
 
-Decorators are functions that take another function as an argument for the purpose of extending or replacing the behavior of the passed-in function.
-If function `A` is a decorator, and function `B` is its argument, then function `A` modifies, extends, or replaces function `B`'s **behavior** _without modifying_ function `B`'s code.
-We say that the decorator function `A` _wraps_ function `B`.
-While we talk about "modifying" behavior, the wrapped function is _not actually changed_.
-Behavior is either added _around_ the wrapped function (_and what it returns_), or the wrapped function's behavior is _substituted_ for some other behavior.
+Decorator là các hàm nhận một hàm khác làm đối số (*argument*) với mục đích mở rộng hoặc thay thế hành vi của hàm được truyền vào.
+Nếu hàm `A` là một decorator và hàm `B` là đối số của nó, thì hàm `A` sửa đổi, mở rộng hoặc thay thế **hành vi** của hàm `B` mà _không chỉnh sửa_ code của hàm `B`.
+Chúng ta nói rằng hàm decorator `A` _bọc_ hàm `B`.
+Dù ta nói đến việc "sửa đổi" hành vi, hàm được bọc _không thực sự bị thay đổi_.
+Hành vi được thêm vào _xung quanh_ hàm được bọc (_và giá trị nó trả về_), hoặc hành vi của hàm được bọc được _thay thế_ bằng một hành vi khác.
 
-## A Decorator is a Higher-Order Function
+## Decorator là một hàm bậc cao
 
-A [higher-order function][higher-order functions] is a function that accepts one or more functions as arguments and/or returns one or more functions.
-A function, used as an argument or returned from another function, is a [first-class function][first-class functions].
-A Python function, as a [callable object][callable objects], is a first-class function which can be stored in a variable or used as an argument, much like any other value or object.
-Higher-order functions and first-class functions work together to make decorators possible.
+Một [hàm bậc cao][higher-order functions] là hàm nhận một hoặc nhiều hàm làm đối số và/hoặc trả về một hoặc nhiều hàm.
+Một hàm được dùng làm đối số hoặc trả về từ một hàm khác là một [hàm hạng nhất][first-class functions].
+Một hàm Python, với tư cách là một [đối tượng khả gọi][callable objects], là hàm hạng nhất có thể được lưu trong một biến hoặc dùng làm đối số, giống như bất kỳ giá trị hay đối tượng nào khác.
+Hàm bậc cao và hàm hạng nhất kết hợp với nhau để giúp decorator có thể hoạt động.
 
-## What Using a Decorator Looks Like
+## Cách sử dụng decorator
 
-The `@` symbol is prepended to the name of the decorator function and placed just above the function to be decorated, like so:
+Ký hiệu `@` được đặt ngay trước tên hàm decorator và nằm phía trên hàm cần trang trí hành vi, như sau:
 
 ```python
 @decorator
@@ -23,7 +23,7 @@ def decorated_function():
     pass
 ```
 
-Some decorators accept arguments:
+Một số decorator chấp nhận đối số:
 
 ```python
 @decorator_with_arg(name="Bob")
@@ -31,7 +31,7 @@ def decorated_function2():
     pass
 ```
 
-If a decorator has defined default arguments, you must use parenthesis in the `@decorator()` call for the decorator to work, as you would in calling any function:
+Nếu một decorator có định nghĩa đối số mặc định, bạn phải dùng dấu ngoặc đơn trong lời gọi `@decorator()` để decorator hoạt động, giống như khi gọi bất kỳ hàm nào:
 
 ```python
 @decorator_with_default_arg()
@@ -39,14 +39,14 @@ def decorated_function3():
     pass
 ```
 
-If a decorator takes a _positional_ arguments, not supplying the arguments will result in an error which will look something like:
+Nếu một decorator nhận đối số _theo vị trí_, việc không truyền đối số sẽ gây ra lỗi tương tự như sau:
 
 ```
 TypeError: decorator_with_pos_arg() missing 1 required positional argument: 'name'
 ```
 
-The `@decorator` syntax is syntactic sugar or a shorthand for calling the _decorating function_ and passing the _decorated function_ to it as an argument.
-Following are examples of alternative ways for calling a decorator:
+Cú pháp `@decorator` là cú pháp rút gọn (*syntactic sugar*) cho việc gọi _hàm decorator_ và truyền _hàm được bọc_ vào đó làm đối số.
+Dưới đây là các ví dụ về những cách khác để gọi decorator:
 
 ```python
 def function():
@@ -67,14 +67,14 @@ def function3():
 function3 = decorator_with_default_arg()(function3)
 ```
 
-## Writing a Simple Decorator
+## Viết một decorator đơn giản
 
-Most decorators are intended to _extend_ or _replace_ the behavior of another function, but some decorators may do nothing but return the functions they are wrapping.
+Hầu hết decorator nhằm mục đích _mở rộng_ hoặc _thay thế_ hành vi của một hàm khác, nhưng một số decorator có thể không làm gì ngoài việc trả về chính hàm chúng đang bọc.
 
-Decorators are functions which take at least one argument - the function which they are wrapping.
-They usually return either the wrapped function or the result of an expression that uses the wrapped function.
+Decorator là các hàm nhận ít nhất một đối số — chính là hàm mà chúng đang bọc.
+Chúng thường trả về hàm được bọc hoặc kết quả của một biểu thức (*expression*) sử dụng hàm được bọc đó.
 
-A simple decorator - one that simply returns its wrapped function - can be written as follows:
+Một decorator đơn giản — chỉ trả về hàm được bọc — có thể được viết như sau:
 ```python
 >>> def do_nothing(func):
 ...     return func
@@ -87,7 +87,7 @@ A simple decorator - one that simply returns its wrapped function - can be writt
 4
 ```
 
-A decorator may only add side effects, such as additional information used for logging:
+Một decorator có thể chỉ thêm tác dụng phụ (*side effect*), chẳng hạn như thông tin bổ sung dùng cho việc ghi log:
 
 ```python
 >>> def my_logger(func):
@@ -103,21 +103,21 @@ Entering my_func
 Hello
 ```
 
-A decorator does not return itself.
-It may return its function arguments, another function, or one or more values that replace the return from the passed-in or decorated function.
-If a decorator returns another function, it will usually return an [inner function][inner functions].
+Decorator không trả về chính nó.
+Nó có thể trả về các đối số hàm của nó, một hàm khác, hoặc một hay nhiều giá trị thay thế giá trị trả về từ hàm được truyền vào hoặc hàm được bọc.
+Nếu decorator trả về một hàm khác, đó thường là một [hàm lồng nhau][inner functions].
 
-## Inner Functions
+## Hàm lồng nhau (Inner Functions)
 
-A function can be defined within a function.
-Such a nested function is called an [inner function][inner functions].
-A decorator may use an inner function to wrap its function argument.
-The decorator then returns its inner function.
-The inner function may then return the original function argument.
+Một hàm có thể được định nghĩa bên trong một hàm khác.
+Hàm lồng nhau như vậy gọi là [hàm bên trong][inner functions] (*inner function*).
+Một decorator có thể dùng hàm bên trong để bọc đối số hàm của nó.
+Sau đó decorator sẽ trả về hàm bên trong đó.
+Hàm bên trong có thể trả về đối số hàm ban đầu.
 
-### A Validating Decorator Using an Inner Function
+### Decorator kiểm tra hợp lệ bằng hàm bên trong
 
-Following is an example of a decorator being used for validation:
+Dưới đây là ví dụ về một decorator dùng để kiểm tra hợp lệ dữ liệu:
 
 ```python
 def my_validator(func):
@@ -143,24 +143,24 @@ my_func("Pluto")
 #-> Pluto is not a planet!
 ```
 
-On the first line, we have the definition for the decorator's `func` argument.
-On the next line is the definition for the decorator's _inner function_, which wraps the `func` argument.
-Since the _inner function_ wraps the decorator's `func` argument, it is passed the same argument that is passed to `func`.
-Note that the wrapper doesn't have to use the same name for the argument that was defined in `func`.
-The original function uses `planet` and the decorator uses `world` — and the decorator still works.
+Ở dòng đầu tiên, chúng ta định nghĩa đối số `func` của decorator.
+Ở dòng tiếp theo là định nghĩa _hàm bên trong_ của decorator, hàm này bọc đối số `func`.
+Vì _hàm bên trong_ bọc đối số `func` của decorator, nó sẽ được truyền cùng đối số mà `func` nhận vào.
+Lưu ý rằng hàm bọc không cần phải dùng cùng tên đối số như đã định nghĩa trong `func`.
+Hàm gốc dùng `planet` còn decorator dùng `world` — và decorator vẫn hoạt động bình thường.
 
-The inner function returns either `func` — or if `world == "Pluto"` — prints that Pluto is not a planet.
-It could be coded to raise a `ValueError` instead.
-So, the _inner function_ wraps `func`, and returns either `func` or does something that substitutes for what `func` would do.
-The decorator returns its _inner function_.
-The _inner function_ may or may not return the original, passed-in function.
-Depending on what code conditionally executes in the wrapper function or _inner function_, `func` may be returned, an error could be raised, or a value of `func`'s return type could be returned.
+Hàm bên trong trả về `func` — hoặc nếu `world == "Pluto"` — in ra rằng Pluto không phải là một hành tinh.
+Nó cũng có thể được viết để phát sinh một `ValueError` thay thế.
+Như vậy, _hàm bên trong_ bọc `func`, rồi trả về `func` hoặc làm điều gì đó thay thế cho việc `func` sẽ làm.
+Decorator trả về _hàm bên trong_ của nó.
+_Hàm bên trong_ có thể trả về hàm gốc được truyền vào hoặc không.
+Tuỳ thuộc vào đoạn code nào được thực thi theo điều kiện trong hàm bọc hoặc _hàm bên trong_, `func` có thể được trả về, một lỗi có thể được phát sinh, hoặc một giá trị cùng kiểu trả về với `func` có thể được trả về.
 
-### Decorating a Function that Takes an Arbitrary Number of Arguments
+### Áp dụng decorator cho hàm nhận số lượng đối số tuỳ ý
 
-Decorators can be written for functions that take an arbitrary number of arguments by using the `*args` and `**kwargs` syntax.
+Bạn có thể viết decorator cho các hàm nhận số lượng đối số tuỳ ý bằng cách sử dụng cú pháp `*args` và `**kwargs`.
 
-Following is an example of a decorator for a function that takes an arbitrary number of arguments:
+Dưới đây là ví dụ về decorator cho một hàm nhận số lượng đối số tuỳ ý:
 
 ```python
 def double(func):
@@ -179,12 +179,12 @@ print(add(2, 3, 4, 5, 6))
 #-> 40
 ```
 
-This works for doubling the return value from the function argument.
-If we want to triple, quadruple, etc. the return value, we can add a parameter to the decorator itself, as we show in the next section.
+Cách này giúp nhân đôi giá trị trả về từ hàm đối số.
+Nếu muốn nhân ba, nhân bốn, v.v. giá trị trả về, chúng ta có thể thêm tham số (*parameter*) vào chính decorator đó như trình bày ở phần tiếp theo.
 
-### Decorators Which Have Their own Parameters
+### Decorator có tham số riêng
 
-Following is an example of a decorator that can be configured to multiply the decorated function's return value by an arbitrary amount:
+Dưới đây là ví dụ về một decorator có thể cấu hình để nhân giá trị trả về của hàm được bọc lên một số lần tuỳ ý:
 
 ```python
 def multi(factor=1):
@@ -208,14 +208,14 @@ print(add(2, 3, 4, 5, 6))
 #-> 60
 ```
 
-The first lines validate that `factor` is not `0`.
-Then the outer wrapper is defined.
-This has the same signature we expect for an unparameterized decorator.
-The outer wrapper has an inner function with the same signature as the original function.
-The inner wrapper does the work of multiplying the returned value from the original function by the argument passed to the decorator.
-The outer wrapper returns the inner wrapper, and the decorator returns the outer wrapper.
+Những dòng đầu tiên kiểm tra xem `factor` có khác `0` hay không.
+Sau đó hàm bọc ngoài được định nghĩa.
+Hàm này có cùng chữ ký (*signature*) như một decorator không có tham số thông thường.
+Hàm bọc ngoài chứa một hàm bên trong có cùng chữ ký với hàm gốc.
+Hàm bọc trong thực hiện việc nhân giá trị trả về của hàm gốc với đối số truyền vào cho decorator.
+Hàm bọc ngoài trả về hàm bọc trong, và decorator trả về hàm bọc ngoài.
 
-Following is an example of a parameterized decorator that controls whether it validates the argument passed to the original function:
+Dưới đây là ví dụ về một decorator có tham số để điều khiển việc có kiểm tra đối số truyền vào hàm gốc hay không:
 
 ```python
 def check_for_pluto(check=True):
@@ -243,7 +243,7 @@ my_func("Pluto")
 #-> Hello, Pluto!
 ```
 
-This allows for easy toggling between checking for `Pluto` or not, and is done without having to modify `my_func`.
+Cách này cho phép dễ dàng bật/tắt việc kiểm tra `Pluto` mà không cần phải sửa đổi `my_func`.
 
 [callable objects]: https://www.pythonmorsels.com/callables/
 [first-class functions]: https://www.geeksforgeeks.org/first-class-functions-python/

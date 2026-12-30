@@ -1,11 +1,11 @@
-# About
+# Giới thiệu
 
-In Python, [`if`][if statement], `elif` (_a contraction of 'else and if'_) and `else` statements are used to [control the flow][control flow tools] of execution and make decisions in a program.
-Unlike many other programming languages, Python versions 3.9 and below do not offer a formal case-switch statement, instead using multiple `elif` statements to serve a similar purpose.
+Trong Python, các câu lệnh (*statement*) [`if`][if statement], `elif` (_viết tắt của 'else and if'_) và `else` được dùng để [điều khiển luồng][control flow tools] thực thi và đưa ra quyết định trong chương trình.
+Khác với nhiều ngôn ngữ lập trình khác, Python phiên bản 3.9 trở về trước không có câu lệnh case-switch chính thức, mà thay vào đó dùng nhiều câu lệnh `elif` để phục vụ mục đích tương tự.
 
-Python 3.10 introduces a variant case-switch statement called `pattern matching`, which will be covered separately in another concept.
+Python 3.10 giới thiệu một biến thể của câu lệnh case-switch gọi là `pattern matching`, nội dung này sẽ được trình bày riêng trong một concept khác.
 
-Conditional statements use expressions that must resolve to `True` or `False` -- either by returning a `bool` directly, or by evaluating ["truthy" or "falsy"][truth value testing].
+Các câu lệnh điều kiện sử dụng các biểu thức (*expression*) phải cho ra kết quả `True` hoặc `False` -- bằng cách trả về trực tiếp một `bool`, hoặc bằng cách đánh giá giá trị ["truthy" hoặc "falsy"][truth value testing].
 
 
 ```python
@@ -20,7 +20,7 @@ if x > y:
 >>> x is greater than y
 ```
 
-When paired with `if`, an optional `else` code block will execute when the original `if` condition evaluates to `False`:
+Khi đi kèm với `if`, một khối mã `else` tuỳ chọn sẽ được thực thi khi điều kiện `if` ban đầu đánh giá ra `False`:
 
 ```python
 x = 5
@@ -36,7 +36,7 @@ else:
 >>> y is greater than x
 ```
 
-`elif` allows for multiple evaluations/branches.
+`elif` cho phép kiểm tra nhiều điều kiện/nhánh khác nhau.
 
 ```python
 x = 5
@@ -54,7 +54,7 @@ else:
 >>> z is greater than x and y
 ```
 
-[Boolean operations][boolean operations] and [comparisons][comparisons] can be combined with conditionals for more complex testing:
+[Phép toán boolean][boolean operations] và [phép so sánh][comparisons] có thể được kết hợp với câu lệnh điều kiện để kiểm tra các trường hợp phức tạp hơn:
 
 
 ```python
@@ -77,8 +77,8 @@ else:
 '13'
 ```
 
-As an alternative, the example above can be re-written to only use `if` statements with `returns`.
-However, re-writing in this way might obscure that the conditions are intended to be [_mutually exclusive_][mutually-exclusive] and could lead to future bugs or maintenance issues.
+Ngoài ra, ví dụ trên có thể được viết lại để chỉ sử dụng các câu lệnh `if` kèm với `returns`.
+Tuy nhiên, việc viết lại theo cách này có thể làm mờ đi ý định rằng các điều kiện đó là [_loại trừ lẫn nhau_][mutually-exclusive] và có thể dẫn đến bug hoặc khó khăn khi bảo trì về sau.
 
 
 ```python
@@ -100,7 +100,7 @@ However, re-writing in this way might obscure that the conditions are intended t
 ```
 
 
-Conditionals can also be nested.
+Các câu lệnh điều kiện cũng có thể được lồng vào nhau.
 
 
 ```python
@@ -128,11 +128,11 @@ Conditionals can also be nested.
 'Fully licensed driver.'
 ```
 
-## Conditional expressions or "ternary operators"
+## Biểu thức điều kiện hay "toán tử ba ngôi"
 
-While Python has no specific `?` ternary operator, it is possible to write single-line `conditional expressions`.
-These take the form of `<value if True> if <conditional test> else <value if False>`.
-Since these expressions can become hard to read, it's recommended to use this single-line form only if it shortens code and helps readability.
+Mặc dù Python không có toán tử ba ngôi `?` riêng biệt, bạn vẫn có thể viết các `conditional expressions` trên một dòng.
+Chúng có dạng `<value if True> if <conditional test> else <value if False>`.
+Vì các biểu thức này có thể trở nên khó đọc, chúng ta chỉ nên dùng dạng một dòng này khi nó giúp rút gọn code và tăng khả năng đọc hiểu.
 
 
 ```python
@@ -146,10 +146,10 @@ Since these expressions can become hard to read, it's recommended to use this si
 '7'
 ```
 
-## Truthy and Falsy
+## Truthy và Falsy
 
-In Python, any object can be tested for [truth value][truth value testing], and can therefore be used with a conditional, comparison, or boolean operation.
-Objects that are evaluated in this fashion are considered "truthy" or "falsy", and used in a `boolean context`.
+Trong Python, bất kỳ đối tượng nào cũng có thể được kiểm tra [giá trị chân lý][truth value testing], và do đó có thể dùng với câu lệnh điều kiện, phép so sánh hoặc phép toán boolean.
+Các đối tượng được đánh giá theo cách này được coi là "truthy" hoặc "falsy", và được sử dụng trong một `boolean context`.
 
 ```python
 >>> def truthy_test(thing):

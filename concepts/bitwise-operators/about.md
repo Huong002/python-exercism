@@ -1,25 +1,25 @@
-# About
+# Giới thiệu
 
-Down at the hardware level, transistors can only be on or off: two states that we traditionally represent with `1` and `0`.
-These are the [`binary digits`][binary-digits], abbreviated as [`bits`][bits].
-Awareness of `bits` and `binary` is particularly important for systems programmers working in low-level languages.
+Ở tầng phần cứng, các transistor chỉ có thể bật hoặc tắt: hai trạng thái mà chúng ta thường biểu diễn bằng `1` và `0`.
+Đây chính là các [`binary digits`][binary-digits], viết tắt là [`bits`][bits].
+Việc nắm rõ `bits` và `binary` đặc biệt quan trọng đối với lập trình viên hệ thống làm việc ở các ngôn ngữ bậc thấp.
 
-However, for most of the history of computing the programming priority has been to find increasingly sophisticated ways to _abstract away_ this binary reality.
-In Python (and many other [high-level programming languages][high-level-language]), we work with `int`, `float`, `string` and other defined _types_, up to and including audio and video formats.
-We let the Python internals take care of (eventually) translating everything to bits.
+Tuy nhiên, trong phần lớn lịch sử ngành máy tính, ưu tiên của lập trình là tìm ra những cách ngày càng tinh vi hơn để _trừu tượng hoá_ (*abstraction*) thực tại nhị phân này.
+Trong Python (và nhiều [ngôn ngữ lập trình bậc cao][high-level-language] khác), chúng ta làm việc với `int`, `float`, `string` cùng các _kiểu dữ liệu_ (*data type*) được định nghĩa khác, thậm chí cả định dạng âm thanh và video.
+Chúng ta để phần nội bộ của Python tự lo việc (cuối cùng) chuyển đổi mọi thứ về bit.
 
-Nevertheless, using [bitwise-operators][python-bitwise-operators] and [bitwise operations][python-bitwise-operations] can sometimes have significant advantages in speed and memory efficiency, even in a high-level language like Python.
+Dù vậy, việc sử dụng [toán tử bitwise][python-bitwise-operators] và [phép toán bitwise][python-bitwise-operations] đôi khi vẫn mang lại lợi thế đáng kể về tốc độ và hiệu quả bộ nhớ, ngay cả trong ngôn ngữ bậc cao như Python.
 
 
-## Entering and Displaying Binary Numbers
+## Nhập và hiển thị số nhị phân
 
-Unsurprisingly, Python interacts with the user using decimal numbers, but a programmer can override this default.
-In fact, Python will readily accept an `int` in `binary`, `hexadecimal`, or `octal` format, and will happily perform mathematical operations between them.
-For more details, you can review the [concept:python/binary-octal-hexadecimal]() concept.
+Không có gì ngạc nhiên khi Python tương tác với người dùng bằng số thập phân, nhưng lập trình viên có thể ghi đè mặc định này.
+Trên thực tế, Python sẵn sàng nhận một `int` ở định dạng `binary`, `hexadecimal` hoặc `octal`, và thực hiện các phép toán số học giữa chúng một cách bình thường.
+Để biết thêm chi tiết, bạn có thể xem lại concept [concept:python/binary-octal-hexadecimal]().
 
-Binary numbers are entered with a `0b` prefix, just as `0x` can be used for hexadecimal (_hex numbers are a concise way to represent groups of 4 bits_), and `oct` can be used for octal numbers.
+Số nhị phân được nhập với tiền tố `0b`, tương tự `0x` dùng cho hệ thập lục phân (_số hex là cách viết gọn để biểu diễn các nhóm 4 bit_), và `oct` cho số bát phân.
 
-There are multiple ways to convert integers to binary strings, varying in whether they include the `0b` prefix and whether they support left-padding with zeros:
+Có nhiều cách để chuyển số nguyên thành chuỗi nhị phân, khác nhau ở chỗ chúng có bao gồm tiền tố `0b` hay không và có hỗ trợ thêm số 0 ở bên trái hay không:
 
 
 ```python
@@ -45,11 +45,11 @@ There are multiple ways to convert integers to binary strings, varying in whethe
 
 ## [`Bitwise Logic`][python-bitwise-operations]
 
-In the [concept:python/bools]() concept, we discussed the _logical operators_ `and`, `or` and `not` used with Boolean (_`True` and `False`_) values.
-The same logic rules apply when working with bits.
+Trong concept [concept:python/bools](), chúng ta đã thảo luận về các _toán tử logic_ `and`, `or` và `not` được dùng với các giá trị Boolean (_`True` và `False`_).
+Các quy tắc logic tương tự cũng được áp dụng khi làm việc với bit.
 
-However, the bitwise equivalents of the logical operators `&` (_and_), `|` (_or_), `~` (_not_), and  `^` (_[XOR][xor]_), are applied to each _bit_ in a binary representation, treating `1` as `True` ("on") and `0` as `False` ("off").
-An example with the bitwise `&` might make this clearer:
+Tuy nhiên, các toán tử bitwise tương ứng của toán tử logic gồm `&` (_and_), `|` (_or_), `~` (_not_), và `^` (_[XOR][xor]_) được áp dụng lên từng _bit_ trong biểu diễn nhị phân, coi `1` là `True` ("bật") và `0` là `False` ("tắt").
+Một ví dụ với toán tử bitwise `&` sẽ giúp điều này rõ ràng hơn:
 
 
 ```python
@@ -60,10 +60,10 @@ An example with the bitwise `&` might make this clearer:
 '00100010'
 ```
 
-Only positions with a `1` in _**both**_ the input numbers are set to `1` in the output.
+Chỉ những vị trí có giá trị `1` ở _**cả hai**_ số đầu vào mới được đặt thành `1` ở đầu ra.
 
-Bitwise `&` is commonly used as a way to isolate single bits in a compacted set of `True`/`False` values, such as user-configurable settings in an app.
-This enables the value of individual bits to control program logic:
+Toán tử bitwise `&` thường được dùng để tách riêng từng bit trong một tập nén các giá trị `True`/`False`, chẳng hạn như các tuỳ chỉnh người dùng trong ứng dụng.
+Điều này cho phép giá trị của từng bit riêng lẻ điều khiển logic chương trình:
 
 
 ```python
@@ -76,7 +76,7 @@ True
 ```
 
 
-For a bitwise `|` (or), a `1` is set in the output if there is a `1` in _**either**_ of the inputs:
+Với toán tử bitwise `|` (or), bit đầu ra được đặt thành `1` nếu có giá trị `1` ở _**một trong hai**_ đầu vào:
 
 
 ```python
@@ -88,9 +88,9 @@ For a bitwise `|` (or), a `1` is set in the output if there is a `1` in _**eithe
 ```
 
 
-With the `^` operator for bitwise e**x**clusive **or** (xor), a `1` is set if it appears in _**either**_ of the inputs _**but not both**_ inputs.
-This symbol might seem familiar from the [concept:python/sets]() concept, where it is used for `set` _symmetric difference_, which is the same as [xor applied to sets][symmetric-difference].
-If xor `^` seems strange, be aware that this is by far the [most common operation in cryptography][xor-cipher].
+Với toán tử `^` cho phép **or** loại trừ bitwise (xor), đầu ra được đặt thành `1` nếu bit đó xuất hiện ở _**một trong hai**_ đầu vào _**nhưng không phải cả hai**_.
+Ký hiệu này có thể quen thuộc từ concept [concept:python/sets](), nơi nó được dùng cho _hiệu đối xứng_ của `set`, vốn giống hệt [phép xor áp dụng cho tập hợp][symmetric-difference].
+Nếu phép xor `^` nghe có vẻ lạ, bạn hãy biết rằng đây là [phép toán phổ biến nhất trong mật mã học][xor-cipher].
 
 
 ```python
@@ -102,25 +102,25 @@ If xor `^` seems strange, be aware that this is by far the [most common operatio
 ```
 
 
-Finally, there is the `~` operator (_the [tilde][tilde] character_), which is a bitwise `not` that takes a single input and _**inverts all the bits**_, which might not be the result you were expecting!
-Each `1` in the representation changes to `0`, and vice versa.
-See the section below for details.
+Cuối cùng là toán tử `~` (_ký tự [tilde][tilde]_), một phép bitwise `not` nhận một đầu vào duy nhất và _**đảo ngược toàn bộ các bit**_, có thể cho kết quả không như bạn mong đợi!
+Mỗi bit `1` trong biểu diễn sẽ đổi thành `0`, và ngược lại.
+Hãy xem phần dưới đây để biết chi tiết.
 
 
-## Negative Numbers and Binary Representation
+## Số âm và biểu diễn nhị phân
 
-In decimal representation, we distinguish positive and negative numbers by using a `+` or `-` sign to the left of the digits.
-Using these symbols at a binary level proved inefficient for digital computing and raised the problem that `+0` is not the same as `-0`.
+Trong biểu diễn thập phân, chúng ta phân biệt số dương và số âm bằng dấu `+` hoặc `-` ở bên trái các chữ số.
+Việc dùng các ký hiệu này ở mức nhị phân tỏ ra kém hiệu quả cho tính toán số và gây ra vấn đề là `+0` không giống `-0`.
 
-Rather than using `-` and `+`, all modern computers use a [`two's complement`][twos-complement] representation for negative numbers, right down to the silicon chip level.
-This means that all bits are inverted and a number is _**interpreted as negative**_ if the left-most bit (also termed the "most significant bit", or MSB) is a `1`.
-Positive numbers have an MSB of `0`.
-This representation has the advantage of only having one version of zero, so that the programmer doesn't have to manage `-0` and `+0`.
+Thay vì dùng `-` và `+`, mọi máy tính hiện đại đều sử dụng biểu diễn [`two's complement`][twos-complement] (bù hai) cho số âm, ngay ở cấp độ chip silicon.
+Điều này có nghĩa là mọi bit đều được đảo ngược và một số được _**hiểu là số âm**_ nếu bit ngoài cùng bên trái (còn gọi là "bit có trọng số cao nhất", hay MSB) là `1`.
+Số dương có bit MSB là `0`.
+Cách biểu diễn này có ưu điểm là chỉ có duy nhất một phiên bản số không, giúp lập trình viên không phải xử lý riêng `-0` và `+0`.
 
-This way of representing negative and positive numbers adds a complication for Python: there are no finite-integer concepts like `int32` or `int64` internally in the core language.
-In 'modern' Python, `int`s are of unlimited size (_limited only by hardware capacity_), and a negative or bit-inverted number has a (_theoretically_) infinite number of `1`'s to the left, just as a positive number has unlimited `0`'s.
+Cách biểu diễn số âm và số dương này tạo ra một điểm phức tạp đối với Python: trong nhân ngôn ngữ không có các khái niệm số nguyên kích thước cố định như `int32` hay `int64`.
+Trong Python hiện đại, các `int` có kích thước không giới hạn (_chỉ giới hạn bởi năng lực phần cứng_), và một số âm hoặc số đã đảo bit (_về mặt lý thuyết_) có vô số bit `1` ở bên trái, giống như số dương có vô số bit `0`.
 
-This makes it difficult to give a useful example of `bitwise not`:
+Điều này khiến việc đưa ra một ví dụ trực quan cho `bitwise not` trở nên khó khăn:
 
 ```python
 >>> x = 0b01100110
@@ -140,26 +140,26 @@ This makes it difficult to give a useful example of `bitwise not`:
 -103
 ```
 
-This is **not** the `0b10011001` we would see in languages with fixed-size integers.
+Đây **không phải** là `0b10011001` mà chúng ta thường thấy ở các ngôn ngữ có số nguyên kích thước cố định.
 
-The `~` operator only works as expected with _**unsigned**_ byte or integer types, or with fixed-sized integer types.
-These numeric types are supported in third-party packages such as [`NumPy`][numpy], [`pandas`][pandas], and [`sympy`][sympy] but not in core Python.
+Toán tử `~` chỉ hoạt động như mong đợi với các kiểu byte hoặc số nguyên _**không dấu**_, hoặc với các kiểu số nguyên có kích thước cố định.
+Các kiểu số này được hỗ trợ trong các package bên thứ ba như [`NumPy`][numpy], [`pandas`][pandas] và [`sympy`][sympy], chứ không có trong Python cốt lõi.
 
-In practice, Python programmers quite often use `&`,  `|`,  `^`, and the shift operators described below with positive numbers only.
-Bitwise operations with negative numbers are much less common.
-One technique is to add [`2**32 (or 1 << 32)`][unsigned-int-python] to a negative value to make an `int` unsigned, but this gets difficult to manage.
-Another strategy is to work with the [`ctypes`][ctypes-module] module, and use c-style integer types, but this is equally unwieldy.
+Trên thực tế, lập trình viên Python thường chỉ sử dụng `&`, `|`, `^` và các toán tử dịch bit mô tả bên dưới với số dương.
+Các phép toán bitwise với số âm ít phổ biến hơn nhiều.
+Một kỹ thuật là cộng thêm [`2**32 (or 1 << 32)`][unsigned-int-python] vào giá trị âm để biến `int` thành số không dấu, nhưng cách này khá khó quản lý.
+Một hướng khác là làm việc với module [`ctypes`][ctypes-module] và dùng các kiểu số nguyên theo phong cách C, nhưng cách này cũng cồng kềnh không kém.
 
 
 ## [`Shift operators`][bitwise-shift-operators]
 
-The left-shift operator `x << y` moves all the bits in `x` by `y` places to the left, filling the new gaps with zeros.
-Note that this is arithmetically identical to multiplying a number by `(2**y)`.
+Toán tử dịch trái `x << y` di chuyển tất cả các bit trong `x` sang trái `y` vị trí và điền số 0 vào các chỗ trống mới.
+Lưu ý rằng về mặt số học, thao tác này tương đương với việc nhân số đó với `(2**y)`.
 
-The right-shift operator `x >> y` does the opposite.
-This is arithmetically identical to integer division `x // (2**y)`.
+Toán tử dịch phải `x >> y` làm điều ngược lại.
+Về mặt số học, thao tác này tương đương với phép chia lấy nguyên `x // (2**y)`.
 
-Keep in mind the previous section on negative numbers and their pitfalls when shifting them in Python.
+Hãy nhớ lại phần trước về số âm và những cạm bẫy khi dịch bit số âm trong Python.
 
 
 ```python

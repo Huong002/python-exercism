@@ -1,35 +1,35 @@
-# About
+# Giới thiệu
 
-A [comparison operator][comparisons] in Python (_also called a Python relational operator_), looks at the _values_ of two [operands][operand] and returns a boolean `True` or `False` if the `comparison` condition is or is not met.
+Một [toán tử so sánh][comparisons] trong Python (_còn gọi là toán tử quan hệ trong Python_) xem xét _giá trị_ của hai [toán hạng][operand] và trả về giá trị boolean `True` hoặc `False` tuỳ theo điều kiện `comparison` có thoả mãn hay không.
 
-The table below shows the most common Python comparison operators:
+Bảng dưới đây liệt kê các toán tử so sánh phổ biến nhất trong Python:
 
-| Operator | Operation                  | Description                                                               |
+| Toán tử | Phép toán | Mô tả |
 | -------- | -------------------------- | ------------------------------------------------------------------------- |
-| `>`      | "greater than"             | `a > b` is `True` if `a` is **strictly** greater in value than `b`        |
-| `<`      | "less than"                | `a < b` is `True` if `a` is **strictly** less in value than `b`           |
-| `==`     | "equal to"                 | `a == b` is `True` if `a` is **strictly** equal to `b` in value           |
-| `>=`     | "greater than or equal to" | `a >= b` is `True` if `a > b` OR `a == b` in value                        |
-| `<=`     | "less than or equal to"    | `a <= b` is `True` if `a < b` or `a == b` in value                        |
-| `!=`     | "not equal to"             | `a != b` is `True` if `a == b` is `False`                                 |
-| `is`     | "identity"                 | `a is b` is `True` if **_and only if_** `a` and `b` are the same _object_ |
-| `is not` | "negated identity"         | `a is not b` is `True` if  **_and only if_** `a` and `b` are **not** the same _object_       |
-| `in`     | "containment test"         | `a in b` is `True` if `a` is member, subset, or element of `b`            |
-| `not in` | "negated containment test" | `a not in b` is `True` if `a` is not a member, subset, or element of `b`  |
+| `>` | "lớn hơn" | `a > b` là `True` nếu giá trị của `a` **lớn hơn hẳn** `b` |
+| `<` | "nhỏ hơn" | `a < b` là `True` nếu giá trị của `a` **nhỏ hơn hẳn** `b` |
+| `==` | "bằng" | `a == b` là `True` nếu giá trị của `a` **bằng chính xác** `b` |
+| `>=` | "lớn hơn hoặc bằng" | `a >= b` là `True` nếu `a > b` hoặc `a == b` |
+| `<=` | "nhỏ hơn hoặc bằng" | `a <= b` là `True` nếu `a < b` hoặc `a == b` |
+| `!=` | "khác" | `a != b` là `True` nếu `a == b` là `False` |
+| `is` | "đồng nhất" | `a is b` là `True` **_khi và chỉ khi_** `a` và `b` là cùng một _đối tượng_ |
+| `is not` | "không đồng nhất" | `a is not b` là `True` **_khi và chỉ khi_** `a` và `b` **không** phải cùng một _đối tượng_ |
+| `in` | "kiểm tra phần tử thuộc" | `a in b` là `True` nếu `a` là thành viên, tập con hoặc phần tử của `b` |
+| `not in` | "kiểm tra không thuộc" | `a not in b` là `True` nếu `a` không phải là thành viên, tập con hoặc phần tử của `b` |
 
-They all have the same priority (_which is higher than that of [Boolean operations][boolean operations], but lower than that of arithmetic or bitwise operations_).
+Tất cả đều có cùng mức độ ưu tiên (_cao hơn [phép toán boolean][boolean operations], nhưng thấp hơn phép toán số học hoặc bitwise_).
 
-## Comparison between different data types
+## So sánh giữa các kiểu dữ liệu khác nhau
 
-Objects that are different types (_except numeric types_) never compare equal by default.
-Non-identical instances of a `class` will also _**not**_ compare as equal unless the `class` defines special [rich comparison][rich comparisons] methods that customize the default `object` comparison behavior.
-For (much) more detail, see [Value comparisons][value comparisons] in the Python documentation.
+Theo mặc định, các đối tượng thuộc các kiểu dữ liệu (*data type*) khác nhau (_trừ kiểu số_) không bao giờ được coi là bằng nhau.
+Các instance không đồng nhất của một `class` cũng sẽ _**không**_ bằng nhau trừ khi `class` đó định nghĩa các method [rich comparison][rich comparisons] đặc biệt để tuỳ chỉnh hành vi so sánh mặc định của `object`.
+Để biết thêm (rất nhiều) chi tiết, hãy xem mục [So sánh giá trị][value comparisons] trong tài liệu Python.
 
-Numeric types are (mostly) an exception to this type matching rule.
-An `integer` **can** be considered equal to a `float` (_or an [`octal`][octal] equal to a [`hexadecimal`][hex]_), as long as the types can be implicitly converted for comparison.
+Các kiểu số (đa phần) là ngoại lệ của quy tắc khớp kiểu này.
+Một `integer` **có thể** bằng một `float` (_hoặc một số [`octal`][octal] bằng một số [`hexadecimal`][hex]_), miễn là hai kiểu đó có thể chuyển đổi ngầm định để so sánh.
 
-For the other numeric types ([complex][complex numbers], [decimal][decimal numbers], [fractions][rational numbers]), comparison operators are defined where they "make sense" (_where implicit conversion does not change the outcome_), but throw a `TypeError` if the underlying objects cannot be accurately converted for comparison.
-For more information on the rules that Python uses for numeric conversion, see [arithmetic conversions][arithmetic conversions] in the Python documentation.
+Với các kiểu số khác ([complex][complex numbers], [decimal][decimal numbers], [fractions][rational numbers]), toán tử so sánh được định nghĩa ở những trường hợp "hợp lý" (_nơi việc chuyển đổi ngầm định không làm thay đổi kết quả_), nhưng sẽ phát sinh `TypeError` nếu không thể chuyển đổi chính xác để so sánh.
+Để tìm hiểu thêm về các quy tắc chuyển đổi số trong Python, hãy xem mục [chuyển đổi số học][arithmetic conversions] trong tài liệu Python.
 
 ```python
 >>> import fractions
@@ -60,9 +60,9 @@ True
 True
 ```
 
-Any ordered comparison of a number to a `NaN` (_not a number_) type is `False`.
-A confusing side effect of Python's `NaN` definition is that `NaN` never compares equal to `NaN`.
-If you are curious as to why `NaN` was defined this way in Python, this [Stack Overflow Post on NaN][so nan post] around the setting of the international standard is an interesting read.
+Mọi phép so sánh thứ tự giữa một số với `NaN` (_not a number_) đều trả về `False`.
+Một hệ quả dễ gây nhầm lẫn trong định nghĩa `NaN` của Python là `NaN` không bao giờ bằng `NaN`.
+Nếu bạn tò mò vì sao Python định nghĩa `NaN` theo cách này, [bài đăng trên Stack Overflow về NaN][so nan post] liên quan đến tiêu chuẩn quốc tế sẽ là một nguồn đọc rất thú vị.
 
 ```python
 >>> x = float('NaN')
@@ -78,12 +78,12 @@ False
 False
 ```
 
-## Comparing Strings
+## So sánh chuỗi
 
-Strings (`str`) are compared [_lexicographically_][lexographic order], using their individual Unicode code points (_the result of passing each code point in the `str` to the built-in function [`ord()`][ord], which returns an `int`_).
-If all code points in both strings match and are _**in the same order**_, the two strings are considered equal.
-This comparison is done in a 'pair-wise' fashion - first-to-first, second-to-second, etc.
-In Python 3.x, `str` and `bytes` cannot be directly coerced/compared.
+Chuỗi (`str`) được so sánh theo [_thứ tự từ điển_][lexographic order], dựa trên từng mã điểm Unicode riêng lẻ (_kết quả khi truyền từng mã điểm trong `str` vào hàm dựng sẵn [`ord()`][ord], vốn trả về một `int`_).
+Nếu mọi mã điểm trong hai chuỗi đều khớp và _**theo đúng thứ tự**_, hai chuỗi được coi là bằng nhau.
+Phép so sánh này được thực hiện theo từng cặp — ký tự đầu với đầu, ký tự thứ hai với thứ hai, v.v.
+Trong Python 3.x, `str` và `bytes` không thể bị ép kiểu hay so sánh trực tiếp với nhau.
 
 ```python
 >>> 'Python' > 'Rust'
@@ -114,9 +114,9 @@ False
 (50696, 50500)
 ```
 
-## Comparing Container Data Types
+## So sánh các kiểu dữ liệu chứa
 
-Container data types (_`lists`, `tuples`, `sets`, `dicts`, etc._) also compare [_lexicographically_][lexographic order] - they are equal if both containers have the same data **and** the same data types (_in the case of `lists` and `tuples`, they must also have the same **ordering**_), unequal otherwise.
+Các kiểu dữ liệu chứa (_`lists`, `tuples`, `sets`, `dicts`, v.v._) cũng được so sánh theo [_thứ tự từ điển_][lexographic order] — chúng bằng nhau nếu cả hai có cùng dữ liệu **và** cùng kiểu dữ liệu (_với `lists` và `tuples`, các phần tử còn phải có cùng **thứ tự**_), ngược lại là khác nhau.
 
 ```python
 >>> [1, 2] == [1, 2]
@@ -142,16 +142,16 @@ False
 True
 ```
 
-## Comparison Chaining
+## Nối chuỗi phép so sánh
 
-Comparison operators can be chained _arbitrarily_.
-Note that the evaluation of an expression takes place from `left` to `right`.
-For example, `x < y <= z` is equivalent to `x < y and y <= z`, except that `y` is evaluated **only once**.
-In both cases, `z` is _not_ evaluated **at all** when `x < y` is found to be `False`.
-This is often called `short-circuit evaluation` - the evaluation stops if the truth value of the expression has already been determined.
+Các toán tử so sánh có thể được nối chuỗi _tuỳ ý_.
+Lưu ý rằng biểu thức (*expression*) được đánh giá từ `left` sang `right`.
+Ví dụ, `x < y <= z` tương đương với `x < y and y <= z`, ngoại trừ việc `y` chỉ được đánh giá **một lần duy nhất**.
+Trong cả hai trường hợp, `z` sẽ _không_ được đánh giá **một chút nào** nếu `x < y` được xác định là `False`.
+Cơ chế này thường được gọi là `short-circuit evaluation` — quá trình đánh giá sẽ dừng lại ngay khi giá trị chân lý của biểu thức đã được xác định.
 
-`Short circuiting` is supported by various boolean operators, functions, and also by comparison chaining in Python.
-Unlike many other programming languages, including `C`, `C++`, `C#`, and `Java`, chained expressions like `a < b < c` in Python have a conventional [mathematical interpretation][three way boolean comparison] and precedence.
+`Short circuiting` được hỗ trợ bởi nhiều toán tử boolean, các hàm, cũng như phép nối chuỗi so sánh trong Python.
+Không giống như nhiều ngôn ngữ lập trình khác như `C`, `C++`, `C#` và `Java`, các biểu thức nối chuỗi như `a < b < c` trong Python tuân theo [cách hiểu toán học][three way boolean comparison] và thứ tự ưu tiên thông thường.
 
 ```python
 >>> x = 2
@@ -168,16 +168,16 @@ False
 False
 ```
 
-## Identity comparisons
+## So sánh đồng nhất
 
-The operators `is` and `is not` test for object [_identity_][object identity], as opposed to object _value_.
-An object's identity never changes after creation and can be found by using the [`id()`][id function] function.
+Hai toán tử `is` và `is not` kiểm tra [_tính đồng nhất_][object identity] của đối tượng, khác với việc kiểm tra _giá trị_ của đối tượng.
+Tính đồng nhất của một đối tượng không bao giờ thay đổi sau khi được tạo và có thể kiểm tra bằng hàm [`id()`][id function].
 
-`<apple> is <orange>` evaluates to `True` if _**and only if**_ `id(<apple>)` == `id(<orange>)`.
-`<apple> is not <orange>` yields the inverse.
+`<apple> is <orange>` trả về `True` **_khi và chỉ khi_** `id(<apple>)` == `id(<orange>)`.
+`<apple> is not <orange>` cho kết quả ngược lại.
 
-Due to their singleton status, `None` and `NotImplemented` should always be compared to items using `is` and `is not`.
-See the Python reference docs on [value comparisons][value comparisons none] and [PEP8][PEP8 programming recommendations] for more details on this convention.
+Vì mang tính chất singleton, `None` và `NotImplemented` luôn phải được so sánh bằng `is` và `is not`.
+Xem tài liệu tham chiếu Python về [so sánh giá trị][value comparisons none] và [PEP 8][PEP8 programming recommendations] để biết thêm chi tiết về quy ước này.
 
 ```python
 
@@ -209,13 +209,13 @@ True
 False
 ```
 
-## Membership comparisons
+## So sánh thành viên
 
-The operators `in` and `not in` test for _membership_.
-`<fish> in <soup>` evaluates to `True` if `<fish>` is a member of `<soup>` (_if `<fish>` is a subset of or is contained within `<soup>`_), and evaluates `False` otherwise.
-`<fish> not in <soup>` returns the negation, or _opposite of_ `<fish> in <soup>`.
+Hai toán tử `in` và `not in` kiểm tra _quan hệ thành viên_.
+`<fish> in <soup>` trả về `True` nếu `<fish>` là thành viên của `<soup>` (_nếu `<fish>` là tập con hoặc nằm bên trong `<soup>`_), và trả về `False` trong trường hợp ngược lại.
+`<fish> not in <soup>` trả về phép phủ định, hay _ngược lại_ của `<fish> in <soup>`.
 
-For string and bytes types, `<name> in <fullname>` is `True` _**if and only if**_ `<name>` is a substring of `<fullname>`.
+Đối với kiểu chuỗi và bytes, `<name> in <fullname>` là `True` **_khi và chỉ khi_** `<name>` là chuỗi con của `<fullname>`.
 
 ```python
 
@@ -249,10 +249,10 @@ True
 False
 ```
 
-# Customizing comparison behavior
+# Tuỳ chỉnh hành vi so sánh
 
-Comparison behavior for objects can be customized through the implementation of `rich comparison methods`.
-For more information, see [Python Tutorial: classes][classes], [Python Classes and Magic Methods (Dan Bader)][magic methods], and [Special method names][dunder methods].
+Bạn có thể tuỳ chỉnh hành vi so sánh cho đối tượng bằng cách cài đặt các `rich comparison methods`.
+Để biết thêm thông tin, hãy xem [Hướng dẫn Python: lớp][classes], [Lớp và magic method trong Python (Dan Bader)][magic methods] và [Tên phương thức đặc biệt][dunder methods].
 
 [PEP8 programming recommendations]: https://pep8.org/#programming-recommendations
 [arithmetic conversions]: https://docs.python.org/3/reference/expressions.html?highlight=number%20conversion#arithmetic-conversions

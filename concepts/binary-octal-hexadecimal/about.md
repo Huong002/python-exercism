@@ -1,44 +1,44 @@
-# Binary, Octal, and Hexadecimal
+# Nhị phân, bát phân và thập lục phân
 
-Binary, octal, and hexadecimal (_also known as hex_) are different [numeral systems][numeral-systems] with different bases.
-Binary is base 2, octal is base 8, and hexadecimal is base 16.
-Normal integers are base 10 in python.
-Binary, octal, and hexadecimal are all representations of integers.
-Which means that they represent positive and negative numbers (_including zero_) without fractions or decimals, and support all the operations that we can do with integers.
+Nhị phân, bát phân và thập lục phân (_còn gọi là hex_) là các [hệ đếm][numeral-systems] khác nhau với các cơ số khác nhau.
+Hệ nhị phân là cơ số 2, hệ bát phân là cơ số 8 và hệ thập lục phân là cơ số 16.
+Trong Python, số nguyên thông thường là cơ số 10.
+Nhị phân, bát phân và thập lục phân đều là các cách biểu diễn số nguyên.
+Điều này có nghĩa là chúng biểu diễn các số nguyên dương và nguyên âm (_bao gồm cả số không_) không có phần phân số hay thập phân, đồng thời hỗ trợ mọi phép toán mà chúng ta có thể thực hiện với số nguyên.
 
-## Binary
+## Nhị phân
 
-[Binary][binary] is a base 2 numeral system, using only the digits 0 and 1.
-It commonly represents the 0 ("off") and 1 ("on") states of electrical flow through transistors and switches in computers, as well as the positive and negative charges in magnetic storage media.
-Binary can represent all the integers that are used in base 10.
+[Nhị phân][binary] là hệ đếm cơ số 2, chỉ sử dụng hai chữ số 0 và 1.
+Hệ này thường biểu diễn trạng thái 0 ("tắt") và 1 ("bật") của dòng điện đi qua transistor và công tắc trong máy tính, cũng như điện tích dương và âm trong phương tiện lưu trữ từ tính.
+Hệ nhị phân có thể biểu diễn mọi số nguyên được dùng trong cơ số 10.
 
-A snippet from the base 2 system looks like this, although it continues infinitely and doesn't stop at 128:
+Dưới đây là một phần nhỏ của hệ cơ số 2, tuy nhiên nó tiếp tục vô hạn và không dừng lại ở 128:
 
 | 128      | 64       | 32       | 16       | 8        | 4        | 2        | 1        |
 | -------- | -------- | -------- | -------- | -------- | -------- | -------- | -------- |
 | 2 \*\* 7 | 2 \*\* 6 | 2 \*\* 5 | 2 \*\* 4 | 2 \*\* 3 | 2 \*\* 2 | 2 \*\* 1 | 2 \*\* 0 |
 
-So if we want to represent the number 6 in binary, it would be 110.
+Vì vậy, nếu chúng ta muốn biểu diễn số 6 ở dạng nhị phân, kết quả sẽ là 110.
 
-| Place value   | 4   | 2   | 1   |
-| ------------- | --- | --- | --- |
-| Binary number | 1   | 1   | 0   |
+| Giá trị hàng | 4   | 2   | 1   |
+| ------------ | --- | --- | --- |
+| Số nhị phân  | 1   | 1   | 0   |
 
-And the operation would be: `4 + 2 + 0 = 6`
+Và phép tính sẽ là: `4 + 2 + 0 = 6`
 
-Another example: 19
+Một ví dụ khác: 19
 
-| Place value   | 16  | 8   | 4   | 2   | 1   |
-| ------------- | --- | --- | --- | --- | --- |
-| Binary number | 1   | 0   | 0   | 1   | 1   |
+| Giá trị hàng | 16  | 8   | 4   | 2   | 1   |
+| ------------ | --- | --- | --- | --- | --- |
+| Số nhị phân  | 1   | 0   | 0   | 1   | 1   |
 
-The binary number would be: 10011
-And the operation would be: `16 + 0 + 0 + 2 + 1 = 19`
+Số nhị phân sẽ là: 10011
+Và phép tính sẽ là: `16 + 0 + 0 + 2 + 1 = 19`
 
-## Binary in Python
+## Hệ nhị phân trong Python
 
-In Python, we can represent binary literals using the `0b` prefix.
-If we write `0b10011`, Python will interpret it as a binary number and convert it to base 10.
+Trong Python, chúng ta có thể biểu diễn giá trị nhị phân bằng tiền tố `0b`.
+Nếu ta viết `0b10011`, Python sẽ hiểu đó là một số nhị phân và chuyển nó sang cơ số 10.
 
 ```python
 >>> 0b10011
@@ -48,9 +48,9 @@ If we write `0b10011`, Python will interpret it as a binary number and convert i
 <class 'int'>
 ```
 
-Binary in Python is just a different way of writing an integer and so the binary representation **is an integer** for all mathematical operations.
+Số nhị phân trong Python chỉ là một cách viết khác của số nguyên, vì vậy biểu diễn nhị phân **là một số nguyên** trong mọi phép toán số học.
 
-If you write a number with a `0b` prefix that is not in the binary system, it will raise a `SyntaxError`.
+Nếu bạn viết một số có tiền tố `0b` nhưng không hợp lệ trong hệ nhị phân, Python sẽ phát sinh ngoại lệ (*exception*) `SyntaxError`.
 
 ```python
 Traceback (most recent call last):
@@ -59,9 +59,9 @@ Traceback (most recent call last):
 SyntaxError: invalid digit '2' in binary literal
 ```
 
-### Operations with Binary Numbers
+### Phép toán với số nhị phân
 
-Since binary numbers are integers, we can perform all operations on them that we can with integers.
+Vì số nhị phân là số nguyên, chúng ta có thể thực hiện mọi phép toán trên chúng giống như với số nguyên.
 
 ```python
 # addition
@@ -73,8 +73,8 @@ Since binary numbers are integers, we can perform all operations on them that we
 361
 ```
 
-We can also perform operations between both binary and integer representations.
-However, the usual mathematical operator rules apply:  dividing two binary numbers or integer numbers will return a `float`, even if the division does not result in a decimal portion.
+Chúng ta cũng có thể thực hiện các phép toán giữa cả biểu diễn nhị phân và số nguyên thông thường.
+Tuy nhiên, các quy tắc toán tử thông thường vẫn được áp dụng: chia hai số nhị phân hoặc hai số nguyên sẽ trả về một `float`, ngay cả khi phép chia không có phần thập phân.
 
 ```python
 >>> 0b10011 + 19
@@ -88,25 +88,25 @@ However, the usual mathematical operator rules apply:  dividing two binary numbe
 ```
 
 
-### Converting to and from Binary Representation
+### Chuyển đổi qua lại với biểu diễn nhị phân
 
-Python will automatically convert a binary literal into `int`.
- To convert an `int` into a binary representation, use the built-in [`bin()`][bin] function.
-`bin()` will return a `str` of the binary equivalent with the prefix `0b` .
+Python sẽ tự động chuyển đổi một giá trị nhị phân sang kiểu `int`.
+Để chuyển một `int` sang biểu diễn nhị phân, hãy dùng hàm tích hợp [`bin()`][bin].
+Hàm `bin()` sẽ trả về một `str` biểu diễn nhị phân tương ứng kèm tiền tố `0b`.
 
 ```python
 >>> bin(19)
 '0b10011'
 ```
 
-To convert a binary literal to an integer, we can use the built-in `int()` function, and pass a string of the binary representation and a base argument:
+Để chuyển một giá trị nhị phân về số nguyên, chúng ta có thể dùng hàm tích hợp `int()`, truyền vào chuỗi biểu diễn nhị phân và đối số (*argument*) cơ số:
 
 ```python
 >>> int("0b10011", 2)
 19
 ```
 
-Giving the wrong base (_or an invalid binary representation_) will raise a `ValueError`:
+Truyền sai cơ số (_hoặc biểu diễn nhị phân không hợp lệ_) sẽ phát sinh ngoại lệ `ValueError`:
 
 ```python
 Traceback (most recent call last):
@@ -115,12 +115,12 @@ Traceback (most recent call last):
 ValueError: invalid literal for int() with base 3: '0b10011'
 ```
 
-### Binary Methods
+### Các method cho số nhị phân
 
-There are also some special [methods][numeral-systems] that we can use on binary numbers.
+Cũng có một số [method][numeral-systems] đặc biệt mà chúng ta có thể dùng trên số nhị phân.
 
 
-[`<int>.bit_length()`][bit_length] will return the number of bits that are needed to represent the number:
+[`<int>.bit_length()`][bit_length] sẽ trả về số bit cần thiết để biểu diễn số đó:
 
 ```python
 >>> 0b11011.bit_length()
@@ -128,8 +128,8 @@ There are also some special [methods][numeral-systems] that we can use on binary
 ```
 
 
-[`<int>.bit_count()`][bit_count] will return the number of **ones** in the binary number.
-For example, `bit_count()` on '0b11011' will return 4:
+[`<int>.bit_count()`][bit_count] sẽ trả về số lượng **bit 1** trong số nhị phân.
+Ví dụ, gọi `bit_count()` trên '0b11011' sẽ trả về 4:
 
 ```python
 >>> 0b11011.bit_count()
@@ -138,31 +138,31 @@ For example, `bit_count()` on '0b11011' will return 4:
 
 
 ~~~~exercism/note
-If you are working locally, `bit_count()` requires at least Python 3.10.
-The Exercism online editor currently supports all features through Python 3.11.
+Nếu bạn làm việc trên máy cá nhân, `bit_count()` yêu cầu tối thiểu Python 3.10.
+Trình soạn thảo trực tuyến của Exercism hiện hỗ trợ mọi tính năng đến Python 3.11.
 ~~~~ 
 
 
-## Octal
+## Bát phân
 
-[Octal][octal] is a base 8 numeral system.
-It uses the digits 0, 1, 2, 3, 4, 5, 6, and 7.
+[Bát phân][octal] là hệ đếm cơ số 8.
+Hệ này sử dụng các chữ số 0, 1, 2, 3, 4, 5, 6 và 7.
 
-In Python, we can represent octal numbers using the `0o` prefix.
-As with binary, Python automatically converts an octal representation to an `int`.
+Trong Python, chúng ta có thể biểu diễn số bát phân bằng tiền tố `0o`.
+Tương tự hệ nhị phân, Python tự động chuyển đổi biểu diễn bát phân thành `int`.
 
 ```python
 >>> 0o123
 83
 ```
 
-As with binary, octal numbers **are ints** and support all integer operations.
-Prefixing a number with `0o` that is not in the octal system will raise a `SyntaxError`.
+Giống như nhị phân, số bát phân **là int** và hỗ trợ mọi phép toán số nguyên.
+Thêm tiền tố `0o` cho một số không thuộc hệ bát phân sẽ phát sinh ngoại lệ `SyntaxError`.
 
- ### Converting to and from Octal Representation
+### Chuyển đổi qua lại với biểu diễn bát phân
 
-To convert an `int` into an octal representation, you can use the built-in [`oct()`][oct] function.
-This acts similarly to the `bin()` function, returning a string:
+Để chuyển một `int` sang biểu diễn bát phân, bạn có thể dùng hàm tích hợp [`oct()`][oct].
+Hàm này hoạt động tương tự `bin()`, trả về một chuỗi:
 
 ```python
 >>> oct(83)
@@ -170,37 +170,37 @@ This acts similarly to the `bin()` function, returning a string:
 ```
 
 
-To convert an octal number to an integer, we can use the `int()` function, passing an octal string representation and the base (8) as arguments:
+Để chuyển một số bát phân sang số nguyên, chúng ta có thể dùng hàm `int()`, truyền chuỗi biểu diễn bát phân và cơ số (8) làm đối số:
 
 ```python
 >>> int("0o123", 8)
 83
 ```
 
-As with binary, giving the wrong base will raise a `ValueError`.
+Tương tự nhị phân, truyền sai cơ số sẽ phát sinh ngoại lệ `ValueError`.
 
-## Hexadecimal
+## Thập lục phân
 
-[Hexadecimal][hexadecimal] is a base 16 numeral system.
-It uses the digits 0 - 9 and the letters A, B, C, D, E, and F.
-A is 10, B is 11, C is 12, D is 13, E is 14, and F is 15.
+[Thập lục phân][hexadecimal] là hệ đếm cơ số 16.
+Hệ này sử dụng các chữ số từ 0 đến 9 cùng các chữ cái A, B, C, D, E và F.
+A là 10, B là 11, C là 12, D là 13, E là 14 và F là 15.
 
-We can represent hexadecimal numbers in Python using the `0x` prefix.
-As with binary and octal, Python will automatically convert hexadecimal literals to `int`s.
+Chúng ta có thể biểu diễn số thập lục phân trong Python bằng tiền tố `0x`.
+Tương tự nhị phân và bát phân, Python sẽ tự động chuyển đổi giá trị thập lục phân thành kiểu `int`.
 
 ```python
 >>> 0x123
 291
 ```
 
-As with binary and octal — hexadecimal literals **are ints**, and you can perform all integer operations with them.
-Prefixing a non-hexadecimal number with `0x` will raise a `SyntaxError`.
+Cũng như nhị phân và bát phân — giá trị thập lục phân **là int**, và bạn có thể thực hiện mọi phép toán số nguyên với chúng.
+Thêm tiền tố `0x` cho một số không thuộc hệ thập lục phân sẽ phát sinh ngoại lệ `SyntaxError`.
 
 
-###  Converting to and from Hexadecimal Representation
+### Chuyển đổi qua lại với biểu diễn thập lục phân
 
-To convert an `int` into a hexadecimal representation, you can use the built-in [`hex()`][hex] function.
-This acts similarly to the `bin()` function, returning a string:
+Để chuyển một `int` sang biểu diễn thập lục phân, bạn có thể dùng hàm tích hợp [`hex()`][hex].
+Hàm này hoạt động tương tự `bin()`, trả về một chuỗi:
 
 ```python
 >>> hex(291)
@@ -208,14 +208,14 @@ This acts similarly to the `bin()` function, returning a string:
 ```
 
 
-To convert a hexadecimal representation to an integer, we can use the `int()` function, passing a hexadecimal string with the base (16) as arguments:
+Để chuyển một biểu diễn thập lục phân sang số nguyên, chúng ta có thể dùng hàm `int()`, truyền vào chuỗi thập lục phân cùng cơ số (16) làm đối số:
 
 ```python
 >>> int("0x123", 16)
 291
 ```
 
-As with binary and octal, giving the wrong base will raise a `ValueError`.
+Tương tự nhị phân và bát phân, truyền sai cơ số sẽ phát sinh ngoại lệ `ValueError`.
 
 
 [binary]: https://en.wikipedia.org/wiki/Binary_number

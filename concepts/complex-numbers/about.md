@@ -1,20 +1,19 @@
-# About
+# Giới thiệu
 
-`Complex numbers` are not complicated.
-They just need a less alarming name.
+`Complex numbers` (số phức) không hề phức tạp.
+Chúng chỉ cần một cái tên bớt đáng sợ hơn thôi.
 
-They are so useful — especially in engineering and science — that Python includes [`complex`][complex] as a standard numeric type, alongside integers ([`int`s][ints]) and floating-point numbers ([`float`s][floats]).
+Số phức hữu ích đến mức — đặc biệt trong kỹ thuật và khoa học — Python đưa sẵn [`complex`][complex] làm kiểu số tiêu chuẩn, bên cạnh số nguyên ([`int`s][ints]) và số thực dấu phẩy động ([`float`s][floats]).
 
+## Cơ bản
 
-## Basics
+Một giá trị `complex` trong Python về bản chất là một cặp số thực dấu phẩy động.
+Vì lý do lịch sử đáng tiếc, hai số này được gọi là phần "thực" và phần "ảo".
+Một lần nữa, tốt nhất bạn nên tập trung vào sự đơn giản ở bên dưới thay vì những cái tên kỳ lạ đó.
 
-A `complex` value in Python is essentially a pair of floating-point numbers.
-These are called the "real" and "imaginary" parts, for unfortunate historical reasons.
-Again, it is best to focus on the underlying simplicity and not the strange names.
+Có hai cách phổ biến để tạo số phức.
 
-There are two common ways to create complex numbers.
-
-1) The [`complex(real, imag)`][complex] constructor takes two `float` parameters:
+1) Hàm khởi tạo [`complex(real, imag)`][complex] nhận hai tham số (*parameter*) `float`:
 
 ```python
 >>> z1 = complex(1.5, 2.0)
@@ -22,8 +21,8 @@ There are two common ways to create complex numbers.
 (1.5+2j)
 ```
 
-The constructor can also parse string input.
-This has the odd limitation that it fails if the string contains spaces.
+Hàm khởi tạo này cũng có thể phân tích dữ liệu đầu vào dạng chuỗi.
+Nó có một hạn chế khá lạ là sẽ báo lỗi nếu chuỗi chứa khoảng trắng.
 
 ```python
 >>> complex('4+2j')
@@ -35,24 +34,21 @@ Traceback (most recent call last):
 ValueError: complex() arg is a malformed string
 ```
 
-
-2) The complex number can be specified as `<real part> + <complex part>j` literal, or just `<complex part>j` if the real part is zero:
-
+2) Số phức có thể được viết dưới dạng literal `<real part> + <complex part>j`, hoặc chỉ `<complex part>j` nếu phần thực bằng không:
 
 ```python
 >>> z2 = 2.0 + 1.5j
 >>> z2
 (2+1.5j)
 ```
-The end result is identical to using the `complex()` constructor.
 
+Kết quả cuối cùng hoàn toàn giống với khi dùng hàm khởi tạo `complex()`.
 
-There are two rules for that imaginary part of the complex number:
+Có hai quy tắc cho phần ảo của số phức:
 
-
-- It is designated with `j` (not `i` as you may see in math textbooks).
-
-- The `j` must immediately follow a number, to prevent Python seeing it as a variable name. If necessary, use `1j`.
+- Nó được ký hiệu bằng `j` (không phải `i` như bạn có thể thấy trong sách giáo khoa toán).
+- Chữ `j` phải đứng ngay sau một con số để Python không hiểu nhầm đó là tên biến.
+Nếu cần, hãy dùng `1j`.
 
 ```python
 >>> j
@@ -67,12 +63,11 @@ NameError: name 'j' is not defined
 <class 'complex'>
 ```
 
-Most engineers are happy with `j`.
-Most scientists and mathematicians prefer the mathematical notation `i` for _imaginary_, but that notation conflicts with the use of `i` to mean _current_ in Electrical Engineering.
-So in designing Python, the Electrical Engineers won.
+Phần lớn kỹ sư đều hài lòng với `j`.
+Đa số nhà khoa học và nhà toán học ưa chuộng ký hiệu toán học `i` cho phần _ảo_ (*imaginary*), nhưng ký hiệu đó lại trùng với chữ `i` vốn dùng để chỉ _dòng điện_ trong Kỹ thuật Điện.
+Vì vậy, khi thiết kế Python, các kỹ sư điện đã thắng.
 
-
-To access the parts of a complex number individually:
+Để truy cập riêng từng phần của số phức:
 
 ```python
 >>> z2.real
@@ -81,9 +76,8 @@ To access the parts of a complex number individually:
 1.5
 ```
 
-Either part can be zero and mathematicians may then talk of the number being "wholly real" or "wholly imaginary".
-However, it is still a complex number in Python:
-
+Một trong hai phần có thể bằng không và các nhà toán học khi đó có thể gọi con số là "thuần thực" hoặc "thuần ảo".
+Tuy nhiên, trong Python nó vẫn là một số phức:
 
 ```python
 >>> complex(0, 1)
@@ -95,19 +89,19 @@ However, it is still a complex number in Python:
 (1+0j)
 ```
 
-You may have heard that "`i` (or `j`) is the square root of -1".
+Bạn có thể đã từng nghe rằng "`i` (hoặc `j`) là căn bậc hai của -1".
 
-For now, all this means is that the imaginary part _by definition_ satisfies the equality
+Hiện tại, điều đó chỉ có nghĩa là phần ảo _theo định nghĩa_ thoả mãn đẳng thức:
+
 ```python
 1j * 1j == -1  # => True
 ```
 
-This is a simple idea, but it leads to interesting consequences.
+Đây là một ý tưởng đơn giản nhưng lại dẫn đến nhiều hệ quả thú vị.
 
-## Arithmetic
+## Số học
 
-Most of the [`operators`][operators] used with floats and ints also work with complex numbers:
-
+Phần lớn các [`operators`][operators] dùng với float và int cũng hoạt động với số phức:
 
 ```python
 >>> z1 = (1.5+2j)
@@ -136,22 +130,19 @@ Most of the [`operators`][operators] used with floats and ints also work with co
 (-1+0j)
 ```
 
-Explaining the rules for complex number multiplication and division is out of scope for this concept (_and you are unlikely to have to perform those operations "by hand" very often_).
+Việc giải thích các quy tắc nhân và chia số phức nằm ngoài phạm vi của khái niệm này (_và bạn cũng hiếm khi phải tự tính những phép đó "bằng tay"_).
 
-Any [mathematical][math-complex] or [electrical engineering][engineering-complex] introduction to complex numbers will cover this, should you want to dig into the topic.
+Nếu muốn đào sâu chủ đề này, bất kỳ tài liệu nhập môn số phức nào trong [toán học][math-complex] hoặc [kỹ thuật điện][engineering-complex] đều có trình bày.
 
-Alternatively, Exercism has a `Complex Numbers` practice exercise where you can implement a complex number class with these operations from first principles.
+Ngoài ra, Exercism có bài tập thực hành `Complex Numbers`, nơi bạn có thể cài đặt một lớp số phức cùng các phép toán này từ những nguyên lý cơ bản.
 
+Phép chia nguyên ___không___ thể thực hiện trên số phức, nên các toán tử `//`, `%` và hàm `divmod()` sẽ báo lỗi với kiểu số phức.
 
-Integer division is ___not___ possible on complex numbers, so the `//` and `%` operators and the `divmod()` function will fail for the complex number type.
+Có hai hàm được cài đặt sẵn cho các kiểu số rất hữu ích khi làm việc với số phức:
 
-
-There are two functions implemented for numeric types that are very useful when working with complex numbers:
-
-- `<complex number>.conjugate()` simply flips the sign of the imaginary part of a complex number (_from + to - or vice-versa_).
-    - Because of the way complex multiplication works, this is more useful than you might think.
-- `abs(<complex number>)` is guaranteed to return a real number with no imaginary part.
-
+- `<complex number>.conjugate()` đơn giản là đổi dấu phần ảo của số phức (_từ + sang - hoặc ngược lại_).
+    - Do cách hoạt động của phép nhân số phức, hàm này hữu ích hơn bạn tưởng nhiều.
+- `abs(<complex number>)` được đảm bảo trả về một số thực không có phần ảo.
 
 ```python
 >>> z1
@@ -164,23 +155,22 @@ There are two functions implemented for numeric types that are very useful when 
 2.5
 ```
 
-## The `cmath` module
+## Module `cmath`
 
-The Python standard library has a [`math`][math-module] module full of useful functionality for working with real numbers.
+Thư viện chuẩn (*standard library*) của Python có module [`math`][math-module] chứa đầy đủ tính năng hữu ích để làm việc với số thực.
 
-It also has an equivalent [`cmath`][cmath] module for working with complex numbers.
+Nó cũng có một module tương đương là [`cmath`][cmath] dành cho số phức.
 
+Chúng tôi khuyến khích bạn đọc qua module này và tự thử nghiệm; các nhóm chính bao gồm:
 
-We encourage you to read through the module and experiment, but the main categories are:
+- Chuyển đổi giữa toạ độ Descartes và toạ độ cực,
+- Các hàm mũ và logarit,
+- Các hàm lượng giác,
+- Các hàm hyperbolic,
+- Các hàm phân loại, và
+- Các hằng số hữu ích.
 
-- Conversion between Cartesian and polar coordinates,
-- Exponential and log functions,
-- Trigonometric functions,
-- Hyperbolic functions,
-- Classification functions, and
-- Useful constants.
-
-Here is an example using some constants:
+Dưới đây là ví dụ sử dụng một số hằng số:
 
 ```python
 >>> import cmath
@@ -193,61 +183,53 @@ Here is an example using some constants:
 0.0
 ```
 
-So a simple expression with three of the most important constants in nature `e`, `i` (or `j`) and `pi` gives the result `-1`. 
-Some people believe this is the most beautiful result in all of mathematics.
-It dates back to around 1740.
+Như vậy một biểu thức (*expression*) đơn giản với ba trong số những hằng số quan trọng nhất của tự nhiên `e`, `i` (hoặc `j`) và `pi` cho ra kết quả `-1`.
+Một số người tin rằng đây là kết quả đẹp nhất trong toàn bộ toán học.
+Nó có từ khoảng năm 1740.
 
 -----
 
-## Optional section: a Complex Numbers FAQ
+## Phần tuỳ chọn: Hỏi đáp về số phức
 
-This part can be skipped, unless you are interested.
+Bạn có thể bỏ qua phần này nếu không quan tâm.
 
-### Isn't this some strange new piece of pure mathematics?
+### Đây chẳng phải là một mảng toán học thuần tuý mới mẻ kỳ lạ sao?
 
-It was strange and new in the 16th century.
+Nó từng lạ lẫm và mới mẻ vào thế kỷ 16.
 
-500 years later, it is central to most of engineering and the physical sciences.
+500 năm sau, nó trở thành trọng tâm của phần lớn các ngành kỹ thuật và khoa học tự nhiên.
 
-### Why would anyone use these?
+### Tại sao người ta lại dùng số phức?
 
-It turns out that complex numbers are the simplest way to describe anything that rotates or anything with a wave-like property.
-So they are used widely in electrical engineering, audio processing, physics, computer gaming, and navigation - to name only a few applications.
+Hoá ra số phức là cách đơn giản nhất để mô tả bất cứ thứ gì quay hoặc mang tính chất sóng.
+Vì vậy chúng được dùng rộng rãi trong kỹ thuật điện, xử lý âm thanh, vật lý, trò chơi điện tử và điều hướng — mới chỉ kể vài ứng dụng.
 
-You can see things rotate.
-Complex numbers may not make the world go round, but they are great for explaining _what happens_ as a result of the world going round: look at any satellite image of a major storm.
+Bạn có thể nhìn thấy những thứ đang quay.
+Số phức có thể không làm thế giới quay tròn, nhưng chúng tuyệt vời trong việc giải thích _điều gì xảy ra_ khi thế giới quay: hãy nhìn bất kỳ ảnh vệ tinh nào của một cơn bão lớn.
 
+Ít trực quan hơn, âm thanh có tính sóng, ánh sáng có tính sóng, tín hiệu vô tuyến có tính sóng, và ngay cả nền kinh tế của quốc gia bạn ít nhất cũng phần nào mang tính sóng.
 
-Less obviously, sound is wave-like, light is wave-like, radio signals are wave-like, and even the economy of your home country is at least partly wave-like.
+Phần lớn việc xử lý sóng này có thể làm bằng hàm lượng giác (`sin()` và `cos()`), nhưng cách đó sẽ nhanh chóng trở nên rắc rối.
 
+Hàm mũ phức dễ làm việc hơn ___rất nhiều___.
 
-A lot of this wave processing can be done with trig functions (`sin()` and `cos()`) but that gets messy quite quickly.
+### Nhưng tôi đâu cần số phức!
 
-Complex exponentials are ___much___ easier to work with.
+Điều đó chỉ đúng nếu bạn đang sống trong hang động và tự hái lượm thức ăn.
 
-### But I don't need complex numbers!
+Nếu bạn đang đọc dòng này trên bất kỳ loại màn hình nào, bạn hoàn toàn đang phụ thuộc vào những tiến bộ hữu ích của thế kỷ 20 được tạo ra nhờ số phức.
 
+1. __Chip bán dẫn__.
+    - Chúng hoàn toàn vô nghĩa trong vật lý cổ điển và chỉ có thể giải thích (cũng như thiết kế) bằng cơ học lượng tử (QM).
+    - Trong cơ học lượng tử, mọi thứ về bản chất đều mang giá trị phức. (_mọi thứ tận gốc đều là hàm sóng_)
 
-Only true if you are living in a cave and foraging for your food.
+2. __Thuật toán Biến đổi Fourier nhanh (FFT)__.
+    - FFT là một ứng dụng của số phức và có mặt trong _mọi thứ_ liên quan đến truyền âm thanh, xử lý âm thanh, hình ảnh và video.
+    - MP3 và các định dạng âm thanh khác dùng FFT để nén, giúp lưu trữ nhiều âm thanh hơn trong không gian nhỏ hơn.
+    - Chuẩn nén JPEG và video MP4, cùng nhiều định dạng ảnh và video khác, cũng dùng FFT để nén.
+    - FFT còn được triển khai trong các bộ lọc số giúp trạm phát sóng di động tách riêng tín hiệu điện thoại của bạn khỏi mọi người khác.
 
-If you are reading this on any sort of screen, you are utterly dependent on some useful 20th-Century advances made through the use of complex numbers.
-
-
-1. __Semiconductor chips__. 
-    - These make no sense in classical physics and can only be explained (and designed) by quantum mechanics (QM).
-    - In QM, everything is complex-valued by definition. (_it's waveforms all the way down_)
-
-2. __The Fast Fourier Transform (FFT) algorithm__.
-    - FFT is an application of complex numbers, and it is in _everything_ connected to sound transmission, audio processing, photos, and video.
-
-    - MP3 and other audio formats use FFT for compression, ensuring more audio can fit within a smaller storage space.
-    - JPEG compression and MP4 video, among many other image and video formats, also use FTT for compression.
-
-    - FFT is also deployed in the digital filters that allow cellphone towers to separate your personal cell signal from everyone else's.
-
-
-So, you are probably using technology that relies on complex number calculations thousands of times per second.
-
+Vì vậy, có thể bạn đang sử dụng công nghệ dựa trên các phép tính số phức hàng nghìn lần mỗi giây.
 
 [complex]: https://docs.python.org/3/library/functions.html#complex
 [cmath]: https://docs.python.org/3/library/cmath.html
@@ -257,4 +239,3 @@ So, you are probably using technology that relies on complex number calculations
 [engineering-complex]: https://www.khanacademy.org/science/electrical-engineering/ee-circuit-analysis-topic/ee-ac-analysis/v/ee-complex-numbers
 [ints]: https://docs.python.org/3/library/functions.html#int
 [floats]: https://docs.python.org/3/library/functions.html#float
-
